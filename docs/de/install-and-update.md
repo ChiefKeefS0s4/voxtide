@@ -6,9 +6,17 @@ Auf dieser Seite geht es um Windows. Für den Mac gibt es [eine eigene](mac.md).
 
 ## Installieren
 
-Öffne [Voxtide-Setup.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe) und drück **Installieren**. Mehr ist es nicht. Voxtide wird nur für dein Windows-Konto installiert, nach `%LOCALAPPDATA%\Programs\Voxtide`. Deshalb fragt es auch nicht nach Administratorrechten.
+Öffne [Voxtide-Setup.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe) und drück **Installieren**. Wenn du nichts ändern willst, war es das schon.
 
-Neue Server landen im Ordner `Voxtide Servers` in deinem Benutzerordner. Wenn du sie lieber auf einem anderen Laufwerk hast, wähl beim Erstellen unter **Optionen** einen anderen Ordner.
+Falls doch, steht alles auf derselben Seite:
+
+- **Sprache**, oben rechts. Am Anfang ist es die Sprache deines Windows.
+- **Farben**. Klick einen der acht Looks an, und das Fenster zieht mit.
+- **Voxtide kommt nach** ist der Ordner für das Programm, normalerweise `%LOCALAPPDATA%\Programs\Voxtide`. Mit **Ändern** legst du es woandershin, zum Beispiel auf ein anderes Laufwerk.
+- **Neue Server kommen nach** ist der Ordner für deine Server, normalerweise `Voxtide Servers` in deinem Benutzerordner. Welten und Backups wachsen mit der Zeit, ein Laufwerk mit viel Platz ist also eine gute Wahl.
+- **Symbol auf dem Desktop**, wenn du eins möchtest.
+
+Voxtide wird nur für dein Windows-Konto installiert, deshalb fragt es nicht nach Administratorrechten. Ein Ordner, der welche braucht, zum Beispiel `Program Files`, geht deshalb nicht, und Voxtide sagt dir das. Willst du es später umziehen, öffne das Installationsprogramm noch einmal und wähl einen anderen Ordner.
 
 `Voxtide-Portable.exe` ist dasselbe Programm ohne Installation. Es legt seine Server direkt neben sich ab. So passt alles zusammen auf eine externe Festplatte.
 

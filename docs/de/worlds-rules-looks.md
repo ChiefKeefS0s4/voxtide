@@ -10,7 +10,7 @@
 
 **Jetzt sichern** speichert die aktuelle Welt als ZIP, und jedes Backup auf der Seite lässt sich mit einem Klick zurückholen. Wenn du **Nach jeder Sitzung sichern** einschaltest, musst du nie wieder daran denken.
 
-Auch Datenpakete gehören zu einer Welt. Zieh sie auf das Fenster, und sie landen in der aktuellen. Dafür braucht es Minecraft 1.13 oder neuer.
+Auch Datenpakete gehören zu einer Welt. Du findest sie [unter Mods](mods-and-modpacks.md#datenpakete-und-texturpakete), oder du ziehst eins auf das Fenster, und es landet in der aktuellen Welt. Dafür braucht es Minecraft 1.13 oder neuer.
 
 ## Die Konsole und ihre Schnellbefehle
 
@@ -22,6 +22,8 @@ Auch Datenpakete gehören zu einer Welt. Zieh sie auf das Fenster, und sie lande
 - **Spieler** heilt, macht satt, verteilt Level und Items oder ändert den Spielmodus. Im Menü rechts stellst du ein, ob das für alle gilt oder für eine Person.
 - **Server** schickt eine Nachricht oder einen großen Titel, prüft auf Lags und startet den Server neu, nachdem alle eine Minute lang vorgewarnt wurden.
 - **Eigene** ist für deine Befehle. Speichere als Knopf, was du oft tippst. Schreibst du `<player>` hinein, setzt Voxtide den Namen ein, den du rechts gewählt hast.
+
+Diese Knöpfe sind für dich. Was deine Spieler im Spiel tippen können, zum Beispiel `/home`, steht [auf einer eigenen Seite](player-commands.md).
 
 ## Regeln
 

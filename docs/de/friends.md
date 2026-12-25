@@ -21,6 +21,10 @@ Ab dann steht diese Adresse auch auf der Startseite. **Einladung kopieren** legt
 > [!IMPORTANT]
 > Wer eine öffentliche Adresse kennt, kann versuchen beizutreten. Schalte unter **Spieler** die Option **Nur mit Einladung** ein, dann kommen nur Leute von deiner Liste herein.
 
+## Sie brauchen deine Mods
+
+Hat dein Server Mods, brauchen deine Freunde dieselben. Unter **Freunde** kannst du [ein Modpack machen](mods-and-modpacks.md#ein-modpack-für-deine-freunde), in dem alles steckt, und es zusammen mit der Adresse verschicken.
+
 ## Wer was darf
 
 Unter **Spieler** entscheidest du, wer hereinkommt und wer das Sagen hat:

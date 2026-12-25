@@ -34,6 +34,14 @@ Klick eine Mod an und öffne **Versionen**, um selbst eine auszusuchen. Der Knop
 - **Versuchen** heißt: für eine andere Minecraft-Version gemacht. Manchmal klappt das, meistens nicht. Deshalb fragt Voxtide vorher.
 - **Anderer Loader** kann nicht funktionieren. Mit einer Fabric-Mod kann Forge nichts anfangen.
 
+## Datenpakete und Texturpakete
+
+Beide haben unter **Mods** einen eigenen Reiter, mit denselben zwei Stores und derselben Suche.
+
+Ein **Datenpaket** verändert das Spiel ganz ohne Mod: neue Bauwerke, andere Rezepte, eine andere Welt. Es kommt in die aktuelle Welt und gilt sofort. Verändert ein Paket, wie die Welt entsteht, sehen nur Orte anders aus, an denen noch niemand war.
+
+Ein **Texturpaket** wird allen angeboten, die beitreten. Minecraft lädt es selbst aus dem Store, deine Internetleitung hat damit also nichts zu tun. Mit **Zur Pflicht machen** kommt nur herein, wer es annimmt. Das geht ab Minecraft 1.17. Ein paar Texturpakete lassen sich so nicht benutzen, weil ihre Autoren Downloads nur auf der Website von CurseForge erlauben oder weil sie für Minecraft zu groß sind. Voxtide sagt es dir dann.
+
 ## CurseForge verbinden
 
 Modrinth funktioniert sofort. CurseForge möchte, dass jeder Host einen eigenen Schlüssel benutzt. Der ist kostenlos:
@@ -48,4 +56,18 @@ Du kannst CurseForge auch ohne Schlüssel benutzen. Voxtide öffnet dann die Web
 
 ## Was deine Freunde brauchen
 
-Alle brauchen dieselbe Minecraft-Version, denselben Loader und bei den meisten Mods auch dieselben Mods wie der Server. Dateien hin und her zu kopieren wird schnell lästig. Am einfachsten ist es, wenn alle dasselbe Modpack in der App von Modrinth oder CurseForge installieren.
+Alle brauchen dieselbe Minecraft-Version, denselben Loader und bei den meisten Mods auch dieselben Mods wie der Server. Dateien hin und her zu kopieren wird schnell lästig. Lass Voxtide also ein Modpack machen.
+
+### Ein Modpack für deine Freunde
+
+![Ein Modpack für Freunde machen](../images/de-export.png)
+
+1. Öffne **Mods**, dann **Modpack**. Die Mods deines Servers und ihre Einstellungen sind schon drin. Mods, die nur auf einem Server arbeiten, bleiben draußen.
+2. Wenn du magst, drück **Mods, Texturen oder Shader hinzufügen**. Was du dort ergänzt, ist nur für das Spiel deiner Freunde. Fügst du einen Shader hinzu, kommt die Mod mit, die Shader anzeigt.
+3. Wähl **Modrinth und Prism** oder **CurseForge-App** und drück **Modpack speichern**.
+
+Schick deinen Freunden die Datei. Sie öffnen sie mit der App oder ziehen sie in Prism. Hat dein Server eine Adresse, die über das Internet geht, steht er vom ersten Start an in ihrer Serverliste.
+
+Mods, die Voxtide im Store findet, sind im Pack nur genannt, und die App deiner Freunde lädt sie von dort. Die anderen stecken in der Datei selbst. Unter Freunden ist das in Ordnung. Bevor du das Pack für alle veröffentlichst, prüfe, ob die Autoren dieser Mods das erlauben. Einstellungsdateien mit einem Passwort oder Schlüssel darin bleiben draußen. Voxtide sagt dir, welche es sind, denn manche Mods brauchen sie.
+
+Hat dein Server keine Mods, kannst du trotzdem ein Pack machen. Es bringt dann Fabric mit, damit deine Freunde Shader und eine Minimap benutzen können.
