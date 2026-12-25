@@ -17,7 +17,7 @@ The app has the same eight looks and seven languages as Voxtide. It needs iOS or
 
 This part takes some patience, and there's a reason for it. Apple only offers apps in the App Store whose makers pay for a developer account every year. Voxtide is free and doesn't have one, so for now you put the app on your device yourself. You need a Mac for that, but only for this step. Afterwards the app controls servers on Windows just as well.
 
-1. Install [Xcode](https://apps.apple.com/app/xcode/id497799835) from the App Store on your Mac, version 16 or newer. It's free, but large, so give it some time. Open it once and let it add support for iOS when it asks.
+1. Install [Xcode](https://apps.apple.com/app/xcode/id497799835) from the App Store on your Mac, version 16.4 or newer. It's free, but large, so give it some time. Open it once and let it add support for iOS when it asks.
 
    The App Store only has the newest Xcode, and that one wants a very recent macOS. If it refuses, you don't need a new Mac. Install the updates that System Settings offers for the macOS you have, then look up the newest Xcode for it [in Apple's table](https://developer.apple.com/support/xcode/) and get exactly that version from [Apple's download page](https://developer.apple.com/download/all/?q=Xcode) after signing in. With macOS 15.6 or a later 15, that is Xcode 26.3.
 2. [Download the source of Voxtide](https://github.com/ChiefKeefS0s4/voxtide/archive/refs/heads/main.zip), unpack it, and open `ios/Voxtide.xcodeproj`.

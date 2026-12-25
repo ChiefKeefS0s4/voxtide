@@ -55,7 +55,7 @@ A console isn't a copy of the program here, as it is on Windows. The app itself 
 
 ## Building the app for iPhone and iPad
 
-The app is in `ios`, written in Swift and SwiftUI, with no packages from elsewhere. You need Xcode 16 or newer. Open `ios/Voxtide.xcodeproj`, choose a simulator or your own device and press the play button. The [guide](en/phone.md#getting-the-app) explains the way onto a real phone.
+The app is in `ios`, written in Swift and SwiftUI, with no packages from elsewhere. You need Xcode 16.4 or newer. Open `ios/Voxtide.xcodeproj`, choose a simulator or your own device and press the play button. The [guide](en/phone.md#getting-the-app) explains the way onto a real phone.
 
 `ios/Tour` walks through the whole app and takes pictures on the way: pairing, starting, console, players, stopping, being removed. It needs a Voxtide on the other side. How to start it is at the top of the file. The texts are in `Localizable.xcstrings`, in the same seven languages as on the computer.
 

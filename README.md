@@ -11,6 +11,7 @@
 <p align="center">
 <a href="https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe"><b>Download for Windows</b></a>
 &nbsp;·&nbsp; <a href="docs/en/mac.md"><b>Try it on a Mac</b></a>
+&nbsp;·&nbsp; <a href="docs/en/phone.md"><b>The iPhone app</b></a>
 &nbsp;·&nbsp; <a href="docs/en/first-server.md">Set up your first server</a>
 &nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a>
 &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a>
@@ -63,6 +64,14 @@ More than 25 buttons below the console cover what you'd otherwise look up: make 
 
 ![The console with quick commands for one player](docs/images/en-console.png)
 
+### Look after it from the sofa
+
+With the app for iPhone and iPad you start and stop your servers, read along in the console and help your players, wherever you are. Scan the code that Voxtide shows on your computer, and the two know each other. The connection is encrypted and goes straight to your computer, with no account and no server of ours in between.
+
+![The app on an iPhone: a running server, its console and its players](docs/images/en-phone.png)
+
+The App Store costs its makers money every year, so for now you put the app on your phone yourself, with a Mac and a cable. [The guide goes through it step by step](docs/en/phone.md).
+
 ### Change the rules while people play
 
 Every game rule and every server setting is there as a switch, a slider or a field, including rules added by mods. Game rules take effect right away. Settings such as the player limit are used after the next restart, and Voxtide offers to do that for you.
@@ -111,7 +120,7 @@ From then on Voxtide keeps itself up to date. When there is a new version, the n
 
 ### On a Mac
 
-There's a test version for macOS 11 and newer, for [Macs with an Apple chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.4.0/Voxtide-Mac-Apple-chip.dmg) and for [Macs with an Intel processor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.4.0/Voxtide-Mac-Intel.dmg). It does everything described here. What it hasn't had yet is a long evening with real players, so start with a new world.
+There's a test version for macOS 11 and newer, for [Macs with an Apple chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.5.0/Voxtide-Mac-Apple-chip.dmg) and for [Macs with an Intel processor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.5.0/Voxtide-Mac-Intel.dmg). It does everything described here. What it hasn't had yet is a long evening with real players, so start with a new world.
 
 Your Mac stops the first start, for the same reason Windows does. The [Mac guide](docs/en/mac.md) shows how to allow it, and what else is different.
 
@@ -126,6 +135,7 @@ Your Mac stops the first start, for the same reason Windows does. The [Mac guide
 | Worlds, commands, rules and looks | [Read](docs/en/worlds-rules-looks.md) | [Lesen](docs/de/worlds-rules-looks.md) |
 | Installing, updating and removing | [Read](docs/en/install-and-update.md) | [Lesen](docs/de/install-and-update.md) |
 | Voxtide on a Mac | [Read](docs/en/mac.md) | [Lesen](docs/de/mac.md) |
+| The app for iPhone and iPad | [Read](docs/en/phone.md) | [Lesen](docs/de/phone.md) |
 | When something goes wrong | [Read](docs/en/troubleshooting.md) | [Lesen](docs/de/troubleshooting.md) |
 | Building it from source, and how it works inside | [Read](docs/building.md) | |
 
@@ -162,6 +172,14 @@ A CurseForge key is encrypted for your Windows account and is only ever sent to 
 <br>
 
 Yes. It's an ordinary server folder with the usual `server.properties`, `mods` and `world` inside. You can copy it, edit it or start it by hand.
+
+</details>
+
+<details>
+<summary><b>Can I control it from an Android phone?</b></summary>
+<br>
+
+Not yet, there is only an app for iPhone and iPad so far. How the phone and the computer talk to each other is [described for developers](docs/building.md#how-the-phone-reaches-the-computer), and nothing about it is tied to Apple.
 
 </details>
 

@@ -2,6 +2,38 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.5.0 - 2026-12-25
+
+Voxtide has an app for the iPhone and the iPad. Start your server from the sofa, and see who joins.
+
+**New**
+
+- The app shows all your servers with their state, players and memory. You can start, stop and restart them, read the console live, send commands, make a backup, and kick, ban or allow players. It works with Voxtide on Windows and on the Mac.
+- Open **Phone** in the launcher, turn on **Control from your phone** and scan the code with the app. From then on your phone finds the computer by itself, in your Wi-Fi or, with a tunnel from Playit, from anywhere.
+- The connection is encrypted, and only devices that scanned a code get in. You see all of them on the same page and can remove each one.
+- Your servers' windows don't have to be open for it. Voxtide waits in the background, and if you like, also right after a restart.
+- The app isn't in the App Store, because that costs money every year. You put it on your phone yourself with a Mac. The guide on the project page shows how, step by step.
+
+**Better**
+
+- A Windows PC no longer falls asleep while a server runs. The Mac version did that already. The screen may still turn off.
+
+### Deutsch
+
+Voxtide hat eine App für iPhone und iPad. Starte deinen Server vom Sofa aus und sieh, wer beitritt.
+
+**Neu**
+
+- Die App zeigt alle deine Server mit Zustand, Spielern und Speicher. Du kannst sie starten, stoppen und neu starten, die Konsole live mitlesen, Befehle senden, ein Backup machen und Spieler kicken, bannen oder erlauben. Das klappt mit Voxtide unter Windows und auf dem Mac.
+- Öffne im Launcher **Handy**, schalte **Steuerung vom Handy** ein und scanne den Code mit der App. Ab dann findet dein Handy den Computer von allein, im WLAN oder mit einem Tunnel von Playit von überall.
+- Die Verbindung ist verschlüsselt, und nur Geräte, die einen Code gescannt haben, kommen hinein. Auf derselben Seite siehst du alle und kannst jedes entfernen.
+- Die Fenster deiner Server müssen dafür nicht offen sein. Voxtide wartet im Hintergrund, auf Wunsch auch gleich nach einem Neustart.
+- Im App Store ist die App nicht, denn das kostet jedes Jahr Geld. Du bringst sie mit einem Mac selbst auf dein Handy. Wie das geht, zeigt die Anleitung auf der Projektseite Schritt für Schritt.
+
+**Besser**
+
+- Ein Windows-PC schläft nicht mehr ein, solange ein Server läuft. Die Version für den Mac konnte das schon. Der Bildschirm darf trotzdem ausgehen.
+
 ## 1.4.0 - 2026-12-25
 
 Your players get commands like /home, your friends get a modpack made from your server, and the stores now have texture packs and data packs too.

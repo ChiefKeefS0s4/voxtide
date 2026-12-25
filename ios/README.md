@@ -2,7 +2,7 @@
 
 The remote control for the servers on your PC or Mac. If you only want to use it, [the guide](../docs/en/phone.md) ([Deutsch](../docs/de/phone.md)) takes you from Xcode to the first scan. This page is for people who want to change something.
 
-Open `Voxtide.xcodeproj` with Xcode 16 or newer. The app needs iOS 17 and uses nothing but Apple's own frameworks.
+Open `Voxtide.xcodeproj` with Xcode 16.4 or newer. The app needs iOS 17 and uses nothing but Apple's own frameworks.
 
 | File in `Voxtide` | What's in there |
 | --- | --- |
