@@ -43,6 +43,10 @@ def main():
         lang.use(code)
         if code != "en":
             faults += [f"{code}: other number of blanks in {text!r}" for text, other in lang.WORDS.items() if len(BLANK.findall(text)) != len(BLANK.findall(other))]
+    for file in (*ROOT.glob("README*.md"), *ROOT.glob("docs/*/mac.md")):
+        old = set(re.findall(r"mac-v(\d+\.\d+\.\d+)", file.read_text(encoding="utf-8"))) - {version.VERSION}
+        if old:
+            faults.append(f"{file.relative_to(ROOT)} still links to the Mac version {', '.join(sorted(old))}.")
     print("\n".join(faults) or f"Voxtide {version.VERSION}: all good.")
     return bool(faults)
 
