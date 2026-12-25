@@ -17,6 +17,7 @@ This one is about [Playit](https://playit.gg), the free service that lets friend
 - On a Mac, Voxtide didn't find Playit if it was installed as an app or had moved.
 - Voxtide sometimes suggested one of Playit's own computers as the address for your friends. Nobody could have joined there.
 - The lines from Playit stayed missing in the console when Playit had no window to draw in.
+- On a slow or very busy computer, the glowing drop behind the chosen page could get stuck for a moment.
 
 ### Deutsch
 
@@ -33,6 +34,7 @@ Diesmal geht es um [Playit](https://playit.gg), den kostenlosen Dienst, mit dem 
 - Auf dem Mac hat Voxtide Playit nicht gefunden, wenn es als App installiert war oder an einen anderen Ort gewandert ist.
 - Voxtide hat als Adresse für deine Freunde manchmal einen von Playits eigenen Computern vorgeschlagen. Dort hätte niemand beitreten können.
 - Die Zeilen von Playit fehlten in der Konsole, wenn Playit kein Fenster zum Zeichnen hatte.
+- Auf einem langsamen oder stark beschäftigten Computer konnte der leuchtende Tropfen hinter der gewählten Seite kurz hängen bleiben.
 ## 1.6.0 - 2026-12-25
 
 This is about the update button and the long lists. If you had to download Voxtide by hand to get a new version, that was the last time.
