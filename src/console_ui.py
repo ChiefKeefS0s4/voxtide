@@ -2,7 +2,9 @@
 import dataclasses
 import json
 import os
+import platform
 import re
+import subprocess
 import shutil
 import sys
 import threading
@@ -1068,7 +1070,36 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
                   "Copied a message with the address and version.")
 
     def get_playit(self):
-        webbrowser.open("https://playit.gg/download/" + ("macos" if system.MAC else "windows"))
+        if not system.MAC:
+            webbrowser.open("https://playit.gg/download/windows")
+            return
+        neon.ask(self.root, "Playit for your Mac", "Playit's own page has no finished download for Macs, but its makers publish one on GitHub. Three steps, and you only do this once.", ("Done",), body=self.playit_steps)
+        if hosting.playit_path():
+            self.say("Playit is installed. Next, press Open tunnels.", neon.LIME, seconds=8)
+
+    def playit_steps(self, card):
+        """What to press on a Mac. The browser loads the file, so macOS checks it like any other download."""
+        def load():
+            threading.Thread(target=lambda: webbrowser.open(hosting.playit_download()), daemon=True).start()
+
+        def settings():
+            subprocess.Popen(["open", "x-apple.systempreferences:com.apple.preference.security?Security"])
+        allow = int(platform.mac_ver()[0].split(".")[0] or 15) >= 15
+        steps = [("Download the installer. It ends in .pkg and lands in your Downloads folder.", "Download", load),
+                 ("Open it. macOS stops it, because Apple has not checked Playit. Close the message, open Privacy & Security, scroll down and press Open Anyway.", "Privacy & Security", settings) if allow else
+                 ("Hold the Control key, click the file, choose Open and then Open again. macOS asks because Apple has not checked Playit.", None, None),
+                 ("Follow the installer. Then Playit opens and shows you a link. Sign in there with your free account.", None, None)]
+        for number, (text, name, command) in enumerate(steps, 1):
+            line = tk.Frame(card, bg=neon.CARD)
+            line.pack(fill="x", padx=12, pady=(12, 0))
+            neon.words(line, str(number), 26, neon.MAGENTA, True).pack(side="left", anchor="n", padx=(0, 14))
+            side = tk.Frame(line, bg=neon.CARD)
+            side.pack(side="left", fill="x", expand=True)
+            label = neon.words(side, text, 14, wrap=390)
+            label.configure(justify="left")
+            label.pack(anchor="w")
+            if name:
+                neon.push(side, name, command, "primary" if number == 1 else "secondary", 150).pack(anchor="w", pady=(8, 0))
 
     def switch_playit(self):
         if self.auto_start_playit_var.get():
