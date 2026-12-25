@@ -6384,6 +6384,22 @@ No GitHub
 На GitHub
 在 GitHub 上
 
+Update {}
+Update {}
+Actualizar {}
+Installer {}
+Atualizar {}
+Обновить {}
+更新 {}
+
+Installing. Voxtide opens again in a moment.
+Wird installiert. Voxtide öffnet sich gleich wieder.
+Instalando. Voxtide se abrirá de nuevo enseguida.
+Installation en cours. Voxtide se rouvre dans un instant.
+Instalando. O Voxtide abre de novo em instantes.
+Идёт установка. Voxtide сейчас откроется снова.
+正在安装。Voxtide 马上会重新打开。
+
 Downloading version {}
 Version {} wird geladen
 Descargando la versión {}

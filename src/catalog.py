@@ -19,7 +19,7 @@ CF = "CurseForge"
 LOCAL = "On this PC"
 LOADERS = {"Forge":1, "Fabric":4, "Quilt":5, "NeoForge":6}
 SORT = {"Popular":("downloads",6),"Recently updated":("updated",3),"Relevance":("relevance",1)}
-PAGE = 10
+PAGE = 20
 
 
 @dataclass
@@ -93,9 +93,10 @@ def local_projects(query, game, loader, directory):
 
 
 def search(provider,query="",game="",loader="",sort="Popular",offset=0,key="",directory=None):
+    """One page of packs, how many there are, and where the next page begins. Packs without a server part are left out of the page, but they count."""
     if provider==LOCAL:
         entries=local_projects(query,game,loader,directory)
-        return entries[offset:offset+PAGE],len(entries)
+        return entries[offset:offset+PAGE],len(entries),offset+PAGE
     if provider==MR:
         filters=[["project_type:modpack"],["server_side:required","server_side:optional"]]
         if game:
@@ -106,7 +107,7 @@ def search(provider,query="",game="",loader="",sort="Popular",offset=0,key="",di
         items=[Project(MR,i["project_id"],i["title"],i["author"],i.get("description",""),
                        i["downloads"],i.get("icon_url"),"https://modrinth.com/modpack/"+i["slug"])
                for i in data["hits"] if i.get("server_side")!="unsupported"]
-        return items,data["total_hits"]
+        return items,data["total_hits"],offset+PAGE
     params=dict(gameId=432,classId=4471,searchFilter=query,sortField=SORT[sort][1],
                 sortOrder="desc",index=offset,pageSize=PAGE)
     if game:
@@ -118,7 +119,7 @@ def search(provider,query="",game="",loader="",sort="Popular",offset=0,key="",di
                    i["summary"],int(i["downloadCount"]),(i.get("logo") or {}).get("thumbnailUrl"),
                    "https://www.curseforge.com/minecraft/modpacks/"+i["slug"])
            for i in data["data"]]
-    return items,min(data["pagination"]["totalCount"],10000)
+    return items,min(data["pagination"]["totalCount"],10000),offset+PAGE
 
 
 def versions(project,game="",loader="",key=""):

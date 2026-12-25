@@ -316,11 +316,22 @@ def scene(width, height, clock, first, second, s, power=.62, veil=None, touch=No
         if MOTIF in ("Liquid", "Bubbles"):  # A drop of its own that melts into the others.
             r = unit * .13 * touch[2]
             ImageDraw.Draw(low).ellipse([x - r, y - r, x + r, y + r], fill=255)
-    field = low.filter(ImageFilter.GaussianBlur(blur * s / K)).resize((width, height), Image.BICUBIC).point(LIGHT)
-    if veil is not None:
-        field = ImageChops.multiply(field, veil)
+    low, colors, weaker = low.filter(ImageFilter.GaussianBlur(blur * s / K)), glare(width, height, first, second), dimmed(power * (.45 + .55 * GLOW))
     result = Image.new("RGB", (width, height), BG)
-    result.paste(glare(width, height, first, second), mask=field.point(dimmed(power * (.45 + .55 * GLOW))))
+
+    def part(top, bottom):
+        """The colours and the mask for these lines."""
+        whole, box = (top, bottom) == (0, height), (0, top, width, bottom)
+        field = low.resize((width, bottom - top), Image.BICUBIC, (0, top * low.height / height, low.width, bottom * low.height / height)).point(LIGHT)
+        if veil is not None:
+            field = ImageChops.multiply(field, veil if whole else veil.crop(box))
+        return colors if whole else colors.crop(box), box, field.point(weaker)
+    if width * height < 200000:
+        result.paste(*part(0, height))
+    else:  # Two halves at the same time.
+        rest = motion.aside(part, height // 2, height)
+        result.paste(*part(0, height // 2))
+        result.paste(*rest())
     return result
 
 
@@ -2031,6 +2042,7 @@ class LiquidRail(tk.Canvas, Steady, Ticker):
 
 class LiquidOrb(tk.Canvas, Steady, Ticker):
     """Glass ball with moving liquid. With a command it is a button."""
+    ahead = True
 
     def __init__(self, master, size=170, bg=None, command=None):
         self.s = scale_of(master)
@@ -2109,7 +2121,8 @@ class LiquidOrb(tk.Canvas, Steady, Ticker):
         self.heat += (self.heat_goal - self.heat) * min(1, dt * 7)
         self.spin += dt * (190 if self.busy else 22)
         self.reach(dt)
-        self.render()
+        self.begin()
+        motion.beat_of(self).paint(self)
         return motion.AMBIENT
 
     def reach(self, dt):
@@ -2146,10 +2159,31 @@ class LiquidOrb(tk.Canvas, Steady, Ticker):
         return self.tones[first, second]
 
     def render(self):
-        big, t, k, side, off, size = self.big, self.clock, self.k * self.s * K, self.side, self.from_, self.fine
+        self.begin()
+        self.paint()
+
+    def begin(self):
+        """Let the helpers draw. Nothing the ball knows about itself may change until paint() has collected it."""
+        tones, lights = self.tone(*self.colors), self.lights()
+        self.parts = motion.aside(self.liquid, tones[0], lights), motion.aside(self.surroundings, tones[1]), tones[2]
+
+    def paint(self):
+        """Put the parts together and show them."""
+        if self.parts is None:
+            return
+        (inside, around, bright), self.parts = self.parts, None
+        (result, ring), inside = around(), inside()
+        result.paste(inside, (self.edge, self.edge), self.inner)
+        result.paste(bright, mask=ring)
+        self.shown.show(result, whole=True)
+
+    parts = None
+
+    def liquid(self, colors, lights):
+        """What is inside the glass."""
+        big, t, k, side, off = self.big, self.clock, self.k * self.s * K, self.side, self.from_
         slope = -(self.lean[0] * .13 + self.lean[2] * .035)
         first, second = self.colors
-        colors, small, bright = self.tone(first, second)
         picture = Image.new("RGB", (side, side), mix(FIELD, first, .05 + .05 * min(1, self.heat)))
         low, high = self.box[1], self.box[3]
         level = high - (high - low) * min(.93, max(.07, self.level + .02 * math.sin(t * .9)))
@@ -2175,32 +2209,33 @@ class LiquidOrb(tk.Canvas, Steady, Ticker):
             else:
                 draw.ellipse([x - r, y - r, x + r, y + r], outline=tone, width=max(1, round(k)))
         inside = picture.resize(self.inner.size, Image.BILINEAR, self.cut)
-        self.gloss(inside)
-        ring = self.hoop.copy()
+        for x, y, r, strong in lights:
+            inside.paste((255, 255, 255), (x - r, y - r), spot(r).point(dimmed(strong)))
+        return inside
+
+    def surroundings(self, small):
+        """The light around the ball, and the mask of its rings."""
+        k, size, ring = self.k * self.s * K, self.fine, self.hoop.copy()
         draw = ImageDraw.Draw(ring)
         gap = 13 * k
         outer = [self.box[0] - gap, self.box[1] - gap, self.box[2] + gap, self.box[3] + gap]
         for start, length in ((0, 70), (120, 34), (190, 96), (310, 26)):
             draw.arc(outer, self.spin + start, self.spin + start + length, fill=230 if self.busy else 120, width=round(2.6 * k))
         result = Image.new("RGB", (size, size), self.ground)
-        strength = .34 + .18 * min(1.6, self.heat) + .06 * math.sin(t * 2)
+        strength = .34 + .18 * min(1.6, self.heat) + .06 * math.sin(self.clock * 2)
         result.paste(small, mask=self.halo.point([v * strength for v in range(256)]))
-        result.paste(inside, (self.edge, self.edge), self.inner)
-        result.paste(bright, mask=ring.resize((size, size), Image.BILINEAR))
-        self.shown.show(result, whole=True)
+        return result, ring.resize((size, size), Image.BILINEAR)
 
-    def gloss(self, picture):
-        """Light on the glass, on the side the pointer is on."""
+    def lights(self):
+        """Light on the glass, on the side the pointer is on: places, sizes and strengths."""
         size, lamp = self.fine, getattr(self.winfo_toplevel(), "lamp", None)
         dx, dy = -.32, -.55
         if lamp is not None and lamp.power:
             x, y = (lamp.a[0] - self.winfo_rootx()) * K - size / 2, (lamp.a[1] - self.winfo_rooty()) * K - size / 2
             far = max(size * .75, math.hypot(x, y))
             dx, dy = dx + (x / far - dx) * lamp.power, dy + (y / far - dy) * lamp.power
-        for reach, push_out, strong in ((.13, .66, .42), (.30, .50, .20)):
-            r = round(size * reach)
-            x, y = round(size / 2 + dx * size * .385 * push_out * 1.3) - self.edge, round(size / 2 + dy * size * .385 * push_out * 1.3) - self.edge
-            picture.paste((255, 255, 255), (x - r, y - r), spot(r).point(dimmed(strong)))
+        return [(round(size / 2 + dx * size * .385 * push_out * 1.3) - self.edge, round(size / 2 + dy * size * .385 * push_out * 1.3) - self.edge, round(size * reach), strong)
+                for reach, push_out, strong in ((.13, .66, .42), (.30, .50, .20))]
 
 
 class LitTile(Glass, Ticker):
@@ -2432,14 +2467,15 @@ class Rows(tk.Canvas, Ticker):
     """Fast list for hundreds of entries. Only visible rows exist. A slab of glass slides to the row under the pointer.
 
     raw=True keeps titles and notes as they are, for names of mods, players and folders.
+    on_end() is called while the end of the list is in sight.
     """
 
-    def __init__(self, master, on_button=None, on_toggle=None, on_extra=None, on_open=None, height=70, bg=None, empty="", raw=False, on_step=None, on_value=None, lines=1):
+    def __init__(self, master, on_button=None, on_toggle=None, on_extra=None, on_open=None, height=70, bg=None, empty="", raw=False, on_step=None, on_value=None, lines=1, on_end=None):
         self.s = s = scale_of(master)
         self.ground, self.raw = bg or ground(master), raw
         super().__init__(master, bg=self.ground, highlightthickness=0, bd=0, width=10, height=10, takefocus=1)
         self.calls = dict(button=on_button, toggle=on_toggle, extra=on_extra, open=on_open, value=on_value, less=on_step and (lambda row: on_step(row, -1)), more=on_step and (lambda row: on_step(row, 1)))
-        self.lines = lines
+        self.lines, self.on_end = lines, on_end
         self.step, self.rows, self.empty = round(height * s), [], empty
         self.offset, self.to, self.point = 0.0, 0.0, None
         self.light = [0.0, 0.0, 0.0]  # Position, speed, brightness.
@@ -2711,6 +2747,8 @@ class Rows(tk.Canvas, Ticker):
             self.hand = hand
             tk.Canvas.configure(self, cursor=hand)
         self.clear()
+        if self.on_end and last >= len(self.rows):
+            self.on_end()
 
     def press(self, event):
         self.focus_set()

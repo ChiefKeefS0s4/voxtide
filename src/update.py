@@ -1,5 +1,6 @@
 """Finds new versions on GitHub, reads their patch notes and swaps the program for a newer one."""
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -21,6 +22,7 @@ import version
 API = f"https://api.github.com/repos/{version.REPO}/releases?per_page=60"
 FILE = version.NAME + ("-Setup.exe" if system.WINDOWS else "-Mac-Apple-chip.dmg" if system.APPLE_CHIP else "-Mac-Intel.dmg")  # On Windows, setup and program are the same file.
 MEMORY = version.HOME / "updates.json"
+TRIES = 4
 EXE = Path(sys.executable).resolve()
 Release = namedtuple("Release", "version date notes url size digest")
 
@@ -58,25 +60,36 @@ def understand(data):
     return result
 
 
-def look(age=3 * 3600):
-    """All releases GitHub knows. An answer younger than `age` seconds is used again."""
+def remembered():
+    """GitHub's last answer: when it came, its mark, and the releases. All windows share it. What another version of Voxtide noted does not count."""
     try:
         saved = json.loads(MEMORY.read_text(encoding="utf-8"))
-        if 0 <= time.time() - saved["time"] < age:
-            return [Release(*item) for item in saved["releases"]]
+        if saved["by"] == version.VERSION:
+            return float(saved["time"]), str(saved["mark"]), [Release(*item) for item in saved["releases"]]
     except (OSError, ValueError, KeyError, TypeError):
         pass
-    request = urllib.request.Request(API, headers={"User-Agent": version.AGENT, "Accept": "application/vnd.github+json"})
+    return 0.0, "", []
+
+
+def look(age=0):
+    """All releases GitHub knows. An answer younger than `age` seconds is used again."""
+    when, mark, found = remembered()
+    if 0 <= time.time() - when < age:
+        return found
+    headers = {"User-Agent": version.AGENT, "Accept": "application/vnd.github+json"}
+    if mark:
+        headers["If-None-Match"] = mark  # If nothing is new, GitHub only says so.
     try:
-        with urllib.request.urlopen(request, timeout=20) as response:
-            found = understand(json.loads(response.read(8 * 1024 * 1024).decode("utf-8")))
+        with urllib.request.urlopen(urllib.request.Request(API, headers=headers), timeout=20) as response:
+            found, mark = understand(json.loads(response.read(8 * 1024 * 1024).decode("utf-8"))), response.headers.get("ETag") or ""
     except urllib.error.HTTPError as error:
-        if error.code != 404:
+        if error.code == 404:
+            found, mark = [], ""  # Nothing is published yet.
+        elif error.code != 304:
             raise
-        found = []  # Nothing is published yet.
     try:
         MEMORY.parent.mkdir(parents=True, exist_ok=True)
-        MEMORY.write_text(json.dumps(dict(time=time.time(), releases=found)), encoding="utf-8")
+        MEMORY.write_text(json.dumps(dict(by=version.VERSION, time=time.time(), mark=mark, releases=found)), encoding="utf-8")
     except OSError:
         pass
     return found
@@ -109,25 +122,59 @@ def story(found):
     return "\n\n".join(result)
 
 
+def obstacle():
+    """Raise what keeps this copy from replacing itself, before anything is downloaded."""
+    if system.MAC and system.other_windows():
+        raise ValueError("Voxtide is open in another window. Close it there first, then the new version can be installed.")
+    if system.MAC and not system.moved_in():
+        raise ValueError("Drag Voxtide into your Applications folder first and open it there. From here it cannot update itself.")
+
+
+def intact(file, release):
+    """Whether a download is already there and complete."""
+    if not file.is_file() or file.stat().st_size != release.size:
+        return False
+    return "sha256:" + hashlib.sha256(file.read_bytes()).hexdigest() == release.digest
+
+
 def download(release, note):
     """Fetch a release and check that it arrived as GitHub has it. note(percent) shows the progress."""
     folder = MEMORY.parent / "updates"
     folder.mkdir(parents=True, exist_ok=True)
-    target, digest = folder / f"{version.NAME}-{release.version}{Path(FILE).suffix}", hashlib.sha256()
-    partial = target.with_suffix(".part")
-    request = urllib.request.Request(release.url, headers={"User-Agent": version.AGENT})
+    target = folder / f"{version.NAME}-{release.version}{Path(FILE).suffix}"
+    if intact(target, release):  # The host pressed Later the last time.
+        return target
+    partial, digest, size = target.with_suffix(f".{os.getpid()}.part"), hashlib.sha256(), 0  # Launcher and console may do this at the same time.
     try:
-        with urllib.request.urlopen(request, timeout=60) as response, partial.open("wb") as file:
-            for block in iter(lambda: response.read(256 * 1024), b""):
-                digest.update(block)
-                file.write(block)
-                note(min(100, file.tell() * 100 // max(1, release.size)))
-                if file.tell() > release.size:
+        with partial.open("wb") as file:
+            for turn in range(TRIES):  # A line that breaks off goes on where it was.
+                headers = {"User-Agent": version.AGENT, **({"Range": f"bytes={size}-"} if size else {})}
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(release.url, headers=headers), timeout=20) as response:
+                        if size and response.status != 206:  # The server begins at the start again.
+                            file.seek(0)
+                            file.truncate()
+                            digest, size = hashlib.sha256(), 0
+                        for block in iter(lambda: response.read(256 * 1024), b""):
+                            digest.update(block)
+                            file.write(block)
+                            size += len(block)
+                            note(min(100, size * 100 // max(1, release.size)))
+                            if size > release.size:
+                                break
+                except (OSError, http.client.HTTPException) as error:
+                    if turn == TRIES - 1 or isinstance(error, urllib.error.HTTPError):
+                        raise
+                if size >= release.size:
                     break
-            size = file.tell()
+                time.sleep(1)
         if size != release.size or "sha256:" + digest.hexdigest() != release.digest:
             raise ValueError("The download arrived damaged. Try again.")
-        partial.replace(target)
+        try:
+            patient(lambda: partial.replace(target))
+        except PermissionError:
+            if not intact(target, release):  # Otherwise the other window was faster and is just installing it.
+                raise
     finally:
         try:
             partial.unlink()
@@ -136,11 +183,22 @@ def download(release, note):
     return target
 
 
+def patient(work):
+    """A virus scanner may look at a new program for a moment and keep everyone else out."""
+    for _ in range(20):
+        try:
+            return work()
+        except PermissionError:
+            time.sleep(.1)
+    return work()
+
+
 def swap(fresh, exe=None):
     """Put a new program file in the place of this one. Windows allows renaming a program while it runs."""
     exe = exe or EXE
     partial = exe.with_name(exe.stem + ".new")
-    shutil.copyfile(fresh, partial)
+    if fresh != partial:
+        shutil.copyfile(fresh, partial)
     if not exe.exists():
         partial.replace(exe)
         return exe
@@ -151,9 +209,9 @@ def swap(fresh, exe=None):
         pass
     except OSError:  # An even older copy still runs.
         old = exe.with_name(f"{exe.stem}.old-{int(time.time())}")
-    exe.rename(old)
+    patient(lambda: exe.rename(old))
     try:
-        partial.rename(exe)
+        patient(lambda: partial.rename(exe))
     except OSError:
         old.rename(exe)
         raise
@@ -180,31 +238,48 @@ def replace(fresh, *arguments):
         raise
 
 
-def replace_app(fresh, arguments):
-    """The same on a Mac, where the program is a folder on a disk image."""
-    app = system.bundle()
-    if system.other_windows():
-        raise ValueError("Voxtide is open in another window. Close it there first, then the new version can be installed.")
-    if not system.moved_in():
-        raise ValueError("Drag Voxtide into your Applications folder first and open it there. From here it cannot update itself.")
-    old, new = (app.with_name(f".{version.NAME}-{word}-{int(time.time())}") for word in ("old", "new"))
+def unpack(file):
+    """Put the new program beside the old one, so that changing them takes no time. On a Mac it comes from a disk image. This may run in the background."""
+    if not system.MAC:
+        return Path(shutil.copyfile(file, EXE.with_name(EXE.stem + ".new")))
+    new = system.bundle().with_name(f".{version.NAME}-new-{int(time.time())}")
     try:
         with tempfile.TemporaryDirectory(prefix="voxtide-") as place:
-            run("/usr/bin/hdiutil", "attach", "-nobrowse", "-noautoopen", "-readonly", "-mountpoint", place, str(fresh))
+            run("/usr/bin/hdiutil", "attach", "-nobrowse", "-noautoopen", "-readonly", "-mountpoint", place, str(file))
             try:
                 run("/usr/bin/ditto", f"{place}/{version.NAME}.app", str(new))
             finally:
                 run("/usr/bin/hdiutil", "detach", "-force", place)
+    except OSError:
+        by_hand(file, new)
+    return new
+
+
+def by_hand(file, new):
+    """The folder belongs to someone else, or macOS guards it. Then the host has to do it."""
+    shutil.rmtree(new, ignore_errors=True)
+    system.show(file)
+    raise ValueError("Voxtide may not replace itself here. The new version is open in the Finder. Close Voxtide, drag the new one into Applications and replace the old one.")
+
+
+def replace_app(fresh, arguments):
+    """The same on a Mac. `fresh` is the disk image, or the app that unpack() took from it."""
+    obstacle()
+    app, image = system.bundle(), fresh
+    if fresh.suffix == ".dmg":
+        fresh = unpack(fresh)
+    else:
+        image = max((MEMORY.parent / "updates").glob("*.dmg"), key=lambda file: file.stat().st_mtime, default=fresh)
+    old, new = app.with_name(f".{version.NAME}-old-{int(time.time())}"), fresh
+    try:
         app.rename(old)
         try:
             new.rename(app)
         except OSError:
             old.rename(app)
             raise
-    except OSError:  # The folder belongs to someone else, or macOS guards it. Then a hand has to do it.
-        shutil.rmtree(new, ignore_errors=True)
-        system.show(fresh)
-        raise ValueError("Voxtide may not replace itself here. The new version is open in the Finder. Close Voxtide, drag the new one into Applications and replace the old one.")
+    except OSError:
+        by_hand(image, new)
     folder = system.console_folder()
     try:
         system.start_app(app, *(["--console", str(folder.parent)] if folder else []), *arguments)
@@ -228,11 +303,6 @@ def tidy():
     """Remove what an update left behind. The old program may need a moment to end."""
     if not getattr(sys, "frozen", False) or system.STORE:
         return
-    if system.MAC:
-        for folder in system.bundle().parent.glob(f".{version.NAME}-*"):
-            ours = re.fullmatch(rf"\.{version.NAME}-(old|new)-(\d{{10}})", folder.name)  # The names replace_app() gives.
-            if ours and time.time() - int(ours[2]) > (60 if ours[1] == "old" else 3600):  # Another window may be in the middle of it.
-                shutil.rmtree(folder, ignore_errors=True)
     leftovers = [*(() if system.MAC else EXE.parent.glob(EXE.stem + ".old*")), EXE.with_name(EXE.stem + ".new"),
                  *(file for file in (MEMORY.parent / "updates").glob("*") if time.time() - file.stat().st_mtime > 3600)]  # Another window may be updating.
     for _ in range(20):
@@ -245,5 +315,11 @@ def tidy():
             except OSError:
                 pass
         if not leftovers:
-            return
+            break
         time.sleep(1)
+    for folder in system.bundle().parent.glob(f".{version.NAME}-*") if system.MAC else ():
+        ours = re.fullmatch(rf"\.{version.NAME}-(old|new)-(\d{{10}})", folder.name)  # The names unpack() and replace_app() give.
+        rest = int(ours[2]) + (60 if ours[1] == "old" else 3600) - time.time() if ours else 0  # Another window may be in the middle of it.
+        if ours and rest <= 60:
+            time.sleep(max(0, rest))  # Right after an update the old version is only seconds old.
+            shutil.rmtree(folder, ignore_errors=True)

@@ -5,12 +5,14 @@ Here a thread waits for the screen itself and strikes once per picture. Whatever
 that one strike, so all parts of a window change together. On a Mac, mac.py brings the clock and the layer.
 """
 import ctypes
+import gc
 import math
 import sys
 import threading
 import time
 import tkinter as tk
 from collections import deque
+from concurrent import futures
 from ctypes import wintypes
 from functools import lru_cache
 
@@ -47,6 +49,54 @@ def refresh_time():
 sys.setswitchinterval(.0005)
 
 
+HELPERS = futures.ThreadPoolExecutor(2, "Drawing")
+
+
+def aside(work, *words):
+    """Let a helper draw while the window's own thread goes on. Pillow lets both work at once. Returns the function that hands out the result.
+
+    The work must not touch Tk, wait for other helpers or change anything it did not make itself. Should a helper get stuck
+    all the same, the window waits for a moment only and then does the work itself.
+    """
+    job = HELPERS.submit(work, *words)
+
+    def collect():
+        try:
+            return job.result(.2)
+        except futures.TimeoutError:
+            return work(*words)
+    return collect
+
+
+def sweep(root, pause=250):
+    """From now on, old objects are only cleared away here, in the window's own thread.
+
+    Python does this in whichever thread happens to make something new. If an old picture of Tk is among it, that thread has to
+    wait for the window. When the window was waiting for the same thread, if only for its start, neither ever moved again.
+    """
+    root = root.winfo_toplevel()._root()  # Once is enough, however many windows belong together.
+    if hasattr(root, "swept"):
+        return
+    root.swept = True
+    young, more, full = 2000, 10, [0.0]  # The last is when everything may be looked through again.
+
+    def look():
+        fresh, once, twice = gc.get_count()
+        begin = time.perf_counter()
+        if twice > more and begin > full[0]:
+            gc.collect()
+            now = time.perf_counter()
+            full[0] = now + 200 * (now - begin)  # It takes longer the more there is, so it happens less often then.
+        elif once > more:
+            gc.collect(1)
+        elif fresh > young:
+            gc.collect(0)
+        root.after(pause, look)
+    gc.disable()
+    root.bind("<Destroy>", lambda event: event.widget is root and gc.enable(), add="+")
+    root.after(pause, look)
+
+
 class Beat:
     """The clock of a window. Widgets join with Ticker.wake() and leave when they stand still."""
 
@@ -59,6 +109,7 @@ class Beat:
         KEPT.append(self.tk)
         self.tk.createcommand(self.name, self.strike)
         root.bind("<Destroy>", lambda event: event.widget is root and self.stop(), add="+")
+        sweep(root)
         self.start()
 
     def start(self):
@@ -141,7 +192,7 @@ class Beat:
         now, begin, number = float(now), time.perf_counter(), self.round
         self.striking = True
         try:
-            for mover, due in list(self.movers.items()):
+            for mover, due in sorted(self.movers.items(), key=lambda pair: not pair[0].ahead):
                 if due <= now + self.screen * .6:
                     self.move(mover, now)
             self.draw()
@@ -212,6 +263,7 @@ def beat_of(widget):
 class Ticker:
     """Mixin: once awake, frame(dt) is called with every picture. It returns True to go on, seconds to pause, or False when it is done."""
     _last = None
+    ahead = False  # True for those who hand their drawing to aside(). They go first, so it is done by the time the others are.
 
     def wake(self):
         beat_of(self).join(self)

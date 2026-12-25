@@ -113,14 +113,14 @@ Du brauchst Windows 10 oder 11 (64 Bit), mindestens 8 GB Arbeitsspeicher und ein
 
 Lade **[Voxtide-Setup.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe)** herunter, öffne sie und drück **Installieren**. Sprache, Farben und Ordner lassen sich auf derselben Seite ändern. Administratorrechte oder ein Konto brauchst du nicht. Wenn du lieber nichts installieren willst: [Voxtide-Portable.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Portable.exe) ist dasselbe Programm und läuft aus jedem Ordner.
 
-Ab da hält sich Voxtide selbst aktuell. Gibt es eine neue Version, fängt die Nummer neben dem Logo an zu leuchten. Klick darauf, um nachzulesen, was sich geändert hat, und um zu aktualisieren.
+Ab da hält sich Voxtide selbst aktuell. Gibt es eine neue Version, erscheint neben dem Logo ein leuchtender Knopf. Klick darauf, und Voxtide installiert sie und öffnet sich wieder. Hier noch einmal herunterladen musst du es nie.
 
 > [!NOTE]
 > Windows warnt dich vielleicht vor einem unbekannten Programm. Voxtide ist nicht signiert, weil ein Zertifikat dafür jedes Jahr Geld kostet. In der Anleitung steht, [was die einzelnen Meldungen bedeuten und was du tun kannst](docs/de/install-and-update.md#meldungen-von-windows).
 
 ### Auf dem Mac
 
-Für macOS 11 und neuer gibt es eine Testversion, für [Macs mit Apple-Chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.5.0/Voxtide-Mac-Apple-chip.dmg) und für [Macs mit Intel-Prozessor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.5.0/Voxtide-Mac-Intel.dmg). Sie kann alles, was hier beschrieben ist. Was ihr noch fehlt, ist ein langer Abend mit echten Spielern. Fang also mit einer neuen Welt an.
+Für macOS 11 und neuer gibt es eine Testversion, für [Macs mit Apple-Chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.0/Voxtide-Mac-Apple-chip.dmg) und für [Macs mit Intel-Prozessor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.0/Voxtide-Mac-Intel.dmg). Sie kann alles, was hier beschrieben ist. Was ihr noch fehlt, ist ein langer Abend mit echten Spielern. Fang also mit einer neuen Welt an.
 
 Dein Mac hält den ersten Start an, aus demselben Grund wie Windows. In der [Anleitung für den Mac](docs/de/mac.md) steht, wie du ihn erlaubst und was sonst noch anders ist.
 

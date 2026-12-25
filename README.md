@@ -113,14 +113,14 @@ You need Windows 10 or 11 (64 bit), at least 8 GB of memory and a few GB of free
 
 Download **[Voxtide-Setup.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe)**, open it and press **Install**. Language, colors and folders can be changed on the same page. It needs no administrator rights and no account. If you'd rather not install anything, [Voxtide-Portable.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Portable.exe) is the same program and runs from any folder.
 
-From then on Voxtide keeps itself up to date. When there is a new version, the number next to the logo starts to glow. Click it to read what changed and to update.
+From then on Voxtide keeps itself up to date. When there is a new version, a glowing button shows up next to the logo. Click it, and Voxtide installs the new version and opens again. You never have to download it from here a second time.
 
 > [!NOTE]
 > Windows may warn you about an unknown program. Voxtide isn't signed, because a signing certificate costs money every year. The guide explains [what each of these messages means and what you can do](docs/en/install-and-update.md#messages-from-windows).
 
 ### On a Mac
 
-There's a test version for macOS 11 and newer, for [Macs with an Apple chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.5.0/Voxtide-Mac-Apple-chip.dmg) and for [Macs with an Intel processor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.5.0/Voxtide-Mac-Intel.dmg). It does everything described here. What it hasn't had yet is a long evening with real players, so start with a new world.
+There's a test version for macOS 11 and newer, for [Macs with an Apple chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.0/Voxtide-Mac-Apple-chip.dmg) and for [Macs with an Intel processor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.0/Voxtide-Mac-Intel.dmg). It does everything described here. What it hasn't had yet is a long evening with real players, so start with a new world.
 
 Your Mac stops the first start, for the same reason Windows does. The [Mac guide](docs/en/mac.md) shows how to allow it, and what else is different.
 

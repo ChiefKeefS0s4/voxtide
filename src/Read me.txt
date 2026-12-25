@@ -73,8 +73,8 @@ locks a device out at once.
 Voxtide then waits in the background, also when its windows are closed. Ready
 after a restart does the same as soon as you sign in to Windows. While no
 server runs, the PC may fall asleep, and then the app cannot reach it. Change
-that in the energy settings of Windows if you like. For the way from outside your Wi-Fi, make a TCP tunnel in Playit and
-paste its address on the same page.
+that in the energy settings of Windows if you like. For the way from outside
+your Wi-Fi, make a TCP tunnel in Playit and paste its address on the same page.
 The app is not in the App Store. How you get it onto your phone with a Mac is at
 https://github.com/ChiefKeefS0s4/voxtide/blob/main/docs/en/phone.md
 
@@ -91,6 +91,7 @@ Modrinth app and Prism open the .mrpack, the CurseForge app the .zip. Mods that
 only work on the server stay out, and so do settings files with a password or
 key inside. Voxtide tells you which. Before you publish a pack for everyone,
 check that the authors of the files inside allow it.
+
 DRAG AND DROP
 Hold files over the window and Voxtide says what it would do with them.
 Console    Mods or a folder of mods, a world, data packs, pictures.
@@ -149,8 +150,8 @@ address. It does not work with servers that start through a .bat file.
 
 LANGUAGE AND COLORS
 Voxtide starts in the language of Windows. In the installer and under Launcher
-you can switch to
-English, German, Spanish, French, Portuguese, Russian or Chinese.
+you can switch to English, German, Spanish, French, Portuguese, Russian or
+Chinese.
 There are eight looks in the same place. Customize this look changes colors,
 background, corners, light and tint, with a preview. Your choice counts for the
 launcher and for every server console.
@@ -161,6 +162,13 @@ THE NEXT TIME
 Open Voxtide.exe and press Start under My servers, or run Open Console.bat in
 the server folder. Opening a server from Voxtide also updates its console.
 Closing the console saves the world and stops the server.
+
+UPDATES
+You only download Voxtide once. While it is open, it looks for a new version
+every five minutes. When there is one, a glowing button shows up next to the
+logo. Press it, and Voxtide loads the new version, checks that the file is
+complete, installs it and opens again. If a server is running, it asks first.
+Click the version number at any time to read what changed.
 
 OPTIONS
 Options on New server has the folder, port, memory, Java and your own server

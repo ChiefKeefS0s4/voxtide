@@ -184,6 +184,7 @@ class Market(tk.Frame):
         self.outside = outside
         self.install, self.open_project = install, opened or self.open
         self.number, self.timer, self.projects, self.total = 0, None, [], 0
+        self.next, self.loading, self.tired = 0, False, False  # Where the next page begins, whether it is on its way, and whether it needs a press.
         self.project = self.leave = None
         for name, value in (("source", sources[0]), ("query", ""), ("found", {})):
             memory.setdefault(name, value)
@@ -212,7 +213,7 @@ class Market(tk.Frame):
             self.strip.grid(row=1, column=0, sticky="ew", padx=6, pady=(0, 8))
             self.dress_strip()
         listing, self.detail, self.gate = self.stage.add("List"), self.stage.add("Detail"), self.stage.add("Gate")
-        self.rows = neon.Rows(listing, on_button=self.pressed, on_open=self.opened, height=76, raw=True)
+        self.rows = neon.Rows(listing, on_button=self.pressed, on_open=self.opened, height=76, raw=True, on_end=self.reached)
         self.rows.pack(fill="both", expand=True)
         if memory["source"] != sources[0]:
             self.tabs.pick(memory["source"])
@@ -271,24 +272,29 @@ class Market(tk.Frame):
         if self.timer:
             self.after_cancel(self.timer)
             self.timer = None
-        self.memory["query"] = self.entry.get().strip()
+        if not more:
+            self.memory["query"] = self.entry.get().strip()
         source = self.memory["source"]
         self.number += 1
         number = self.number
-        self.project = None
+        if not more:
+            self.project = None
         if self.locked():
             self.projects = []
             self.show_gate()
             return
-        self.stage.show("List")
         key = hosting.load_key() if source == catalog.CF else ""
-        if not more:
-            self.projects = []
-        params = self.values(len(self.projects))
+        if not more:  # More of the same list may arrive while the host looks at one project.
+            self.stage.show("List")
+            self.projects, self.next = [], 0
+        self.loading, self.tired = True, False
+        params = self.values(self.next)
         if params in self.memory["found"]:
             self.show(*self.memory["found"][params], number)
             return
-        if not more:
+        if more:
+            self.mark_more()
+        else:
             self.rows.empty = f"Searching {source}…"
             self.rows.set([])
 
@@ -305,8 +311,10 @@ class Market(tk.Frame):
     def failed(self, message, number):
         if not self.winfo_exists() or number != self.number:
             return
+        self.loading, self.tired = False, True
         self.rows.empty = message
         if self.projects:
+            self.mark_more()
             self.say(message, neon.RED)
         else:
             self.rows.set([])
@@ -315,12 +323,16 @@ class Market(tk.Frame):
             self.say(message, neon.RED)
             self.search()
 
-    def show(self, projects, total, number):
+    def show(self, projects, total, after, number):
         if not self.winfo_exists() or number != self.number:
             return
-        fresh = not self.projects
-        self.projects = self.projects + list(projects)
-        self.total = total
+        fresh, known = not self.projects, {(project.provider, project.id) for project in self.projects}
+        projects = [project for project in projects if (project.provider, project.id) not in known]  # The order may have changed between two pages.
+        self.projects = self.projects + projects
+        self.total, self.next, self.loading = total, after, False
+        if not projects and self.more():  # Everything on this page was left out, so look at the next one.
+            self.after(200, lambda: number == self.number and self.search(more=True))
+            return
         self.rows.empty = "Nothing found. Try another word."
         self.refresh(keep=not fresh)
         for project in projects:
@@ -340,6 +352,28 @@ class Market(tk.Frame):
         if image is not None:
             self.post(lambda: self.stage.then(lambda: self.arrived(address)))
 
+    # The end of the list
+
+    def more(self):
+        return self.next < self.total
+
+    def reached(self):
+        """The end of the list is in sight, so it goes on by itself. After a failure it waits for a press."""
+        if self.projects and self.more() and not self.loading and not self.tired and self.stage.current == "List":
+            self.loading = True
+            number = self.number
+            self.after(1, lambda: number == self.number and self.search(more=True))
+
+    def last_row(self):
+        if self.loading:
+            return neon.Row(t("More results"), t(f"Searching {self.memory['source']}…"), symbol="search")
+        return neon.Row(t("More results"), symbol="search", button="Show more", kind="secondary")
+
+    def mark_more(self):
+        """The last row says whether more is on its way."""
+        if self.rows.rows and self.rows.rows[-1].data is None:
+            self.rows.set(self.rows.rows[:-1] + [self.last_row()], keep=True)
+
     alive = True
 
     def destroy(self):
@@ -355,22 +389,19 @@ class Market(tk.Frame):
 
     def refresh(self, keep=True):
         """Redraw every row from the current install states."""
-        rows = []
+        rows, old = [], {id(row.data): row for row in self.rows.rows if row.data is not None and row.art is not None}
         for project in self.projects:
-            count = downloads(project)
+            count, before = downloads(project), old.get(id(project))
             note = "  ·  ".join(part for part in (project.author, count, project.description) if part)
-            row = neon.Row(project.title, note, art=PICTURES.get(project.icon), symbol="package", data=project)
+            row = neon.Row(project.title, note, art=before.art if before else PICTURES.get(project.icon), symbol="package", data=project)
+            row.photo = before.photo if before else None
             for name, value in self.look(project).items():
                 setattr(row, name, value)
             if row.button == "Install" and self.away():
                 row.button, row.kind = "Versions", "secondary"
             rows.append(row)
-        if self.projects and len(self.projects) < self.total:
-            rows.append(neon.Row(t("More results"), symbol="search", button="Show more", kind="secondary"))
-        old = {id(row.data): row.photo for row in self.rows.rows if row.data is not None and row.art is not None}
-        for row in rows:
-            if row.art is not None:
-                row.photo = old.get(id(row.data))
+        if self.projects and self.more():
+            rows.append(self.last_row())
         self.rows.set(rows, keep)
         if self.project is not None:
             self.dress_button()
@@ -378,7 +409,8 @@ class Market(tk.Frame):
 
     def pressed(self, row):
         if row.data is None:
-            self.search(more=True)
+            if not self.loading:
+                self.search(more=True)
         elif row.button == "Versions":
             self.open(row.data, tab="Versions")
         else:

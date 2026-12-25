@@ -24,7 +24,9 @@ Voxtide wird nur für dein Windows-Konto installiert, deshalb fragt es nicht nac
 
 ![Die Patchnotes in der App](../images/de-updates.png)
 
-Voxtide sucht beim Öffnen und danach alle paar Stunden nach einer neuen Version. Gibt es eine, wird die Versionsnummer neben dem Logo zu einem leuchtenden Knopf. Klick darauf, lies nach, was sich geändert hat, und drück **Jetzt updaten**. Voxtide lädt die neue Version von dieser Seite, prüft, ob die Datei vollständig und unverändert ist, und öffnet sich neu.
+Voxtide sucht beim Öffnen nach einer neuen Version, danach alle fünf Minuten und immer, wenn du in sein Fenster zurückkommst. Gibt es eine, wird die Versionsnummer neben dem Logo zu einem leuchtenden Knopf. Klick darauf, und der Rest geht von allein: Voxtide lädt die neue Version von dieser Seite, prüft, ob die Datei vollständig und unverändert ist, und öffnet sich neu. In der Zwischenzeit kannst du nachlesen, was sich geändert hat.
+
+Version 1.5.0 und ältere schauen seltener nach, dort kann es ein paar Stunden dauern, bis der Knopf erscheint. Schneller geht es, wenn du auf die Versionsnummer klickst und **Erneut prüfen** drückst.
 
 Serverkonsolen aktualisieren sich genauso. Läuft der Server gerade, fragt Voxtide vorher, speichert die Welt und startet den Server danach wieder. Sollte sich die neue Version aus irgendeinem Grund nicht öffnen lassen, kommt die alte zurück.
 

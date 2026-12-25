@@ -24,6 +24,7 @@ LOADERS = ("Fabric", "Vanilla", "Forge", "NeoForge", "Quilt", "Custom")
 MOJANG = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
 FABRIC = "https://meta.fabricmc.net/v2/versions"
 NEO = "https://maven.neoforged.net/releases/net/neoforged/neoforge"
+NEO_FIRST = "https://maven.neoforged.net/releases/net/neoforged/forge"  # For Minecraft 1.20.1 only.
 QUILT = "https://maven.quiltmc.org/repository/release/org/quiltmc/quilt-installer"
 FORGE = "https://maven.minecraftforge.net/net/minecraftforge/forge"
 
@@ -66,7 +67,8 @@ def inspect_jar(path, game, loader):
         kind, version, action = None, None, "jar"
         if "install_profile.json" in names:
             profile = json.loads(jar.read("install_profile.json"))
-            kind = "NeoForge" if "neoforge" in str(profile.get("version","")).lower() or "neoforge" in str(profile.get("profile","")).lower() else "Forge"
+            # The first NeoForge still calls itself forge, only its libraries tell.
+            kind = "NeoForge" if "neoforge" in json.dumps([profile.get(k) for k in ("version", "profile", "libraries")]).lower() else "Forge"
             version = profile.get("minecraft")
             action = "forge"
         elif "fabricmc" in main:
@@ -94,6 +96,8 @@ def inspect_jar(path, game, loader):
 def official(game, loader, pinned=""):
     if pinned and not re.fullmatch(r"\d[\w.+-]{0,62}", pinned):
         raise ValueError("Invalid loader build in the selected pack.")
+    if pinned.startswith(game + "-"):  # Some packs write 1.7.10-10.13.4.1614.
+        pinned = pinned[len(game) + 1:]
     if loader == "Vanilla":
         meta = releases().get(game)
         if not meta:
@@ -121,6 +125,12 @@ def official(game, loader, pinned=""):
                 version = next((v for v in known if v == version or v.startswith(version + "-")), version)
             return f"{FORGE}/{version}/forge-{version}-installer.jar", None
     if loader == "NeoForge":
+        if game == "1.20.1":
+            build = pinned
+            if not build:
+                known = [v.text for v in ET.fromstring(fetch(NEO_FIRST + "/maven-metadata.xml")).findall(".//versions/version")]
+                build = max((v[len(game) + 1:] for v in known if re.fullmatch(r"1\.20\.1-[\d.]+", v)), key=lambda v: [int(n) for n in v.split(".")])
+            return f"{NEO_FIRST}/{game}-{build}/forge-{game}-{build}-installer.jar", None
         if pinned:
             return f"{NEO}/{pinned}/neoforge-{pinned}-installer.jar", None
         versions = ET.fromstring(fetch(NEO + "/maven-metadata.xml")).findall(".//versions/version")
