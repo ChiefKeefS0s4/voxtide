@@ -1,25 +1,25 @@
-name: Something is broken / Etwas ist kaputt
-description: Tell us what went wrong. German and English are both fine.
+name: Something doesn't work / Etwas funktioniert nicht
+description: Tell us what went wrong. English and German are both fine.
 labels: [bug]
 body:
   - type: input
     id: version
     attributes:
       label: Version
-      description: It stands beside the sign at the top left. / Sie steht oben links neben dem Zeichen.
-      placeholder: "1.0.0"
+      description: The number next to the logo in the top left corner. / Die Nummer neben dem Logo oben links.
+      placeholder: "1.2.0"
     validations:
       required: true
   - type: textarea
     id: what
     attributes:
       label: What happened? / Was ist passiert?
-      description: What did you do, and what did the message say? / Was hast du gemacht, und was stand in der Meldung?
+      description: What did you do right before it, and what did the message say? A screenshot is welcome. / Was hast du direkt davor gemacht, und was stand in der Meldung? Ein Screenshot ist gern gesehen.
     validations:
       required: true
   - type: textarea
     id: log
     attributes:
       label: Log (optional)
-      description: Remove names and folder paths you do not want to show. / Entferne Namen und Ordnerpfade, die niemand sehen soll.
+      description: The troubleshooting guide says which file helps. Please remove names and folder paths you don't want to share. / In der Anleitung zur Fehlersuche steht, welche Datei hilft. Entferne bitte Namen und Ordnerpfade, die du nicht teilen willst.
       render: text

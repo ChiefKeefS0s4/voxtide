@@ -1,10 +1,11 @@
-name: Idea / Idee
-description: What should Voxtide be able to do?
+name: I have an idea / Ich habe eine Idee
+description: Something Voxtide should be able to do, or do better.
 labels: [enhancement]
 body:
   - type: textarea
     id: idea
     attributes:
-      label: Your idea / Deine Idee
+      label: What would you like to do? / Was würdest du gern machen?
+      description: Tell us what you were trying to do when you missed it. That often helps more than the finished solution. / Erzähl, was du gerade machen wolltest, als es dir gefehlt hat. Das hilft oft mehr als die fertige Lösung.
     validations:
       required: true
