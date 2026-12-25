@@ -10,7 +10,7 @@ Minecraft converts older worlds the first time it opens them. The other directio
 
 **Back up now** saves the current world as a ZIP, and every backup on the page can be restored with one press. If you turn on **Back up after every session**, you never have to think about it.
 
-Data packs belong to a world too. Drop them onto the window and they go into the current one. They need Minecraft 1.13 or newer.
+Data packs belong to a world too. You find them [under Mods](mods-and-modpacks.md#data-packs-and-texture-packs), or you drop one onto the window, and it goes into the current world. They need Minecraft 1.13 or newer.
 
 ## The console and its quick commands
 
@@ -22,6 +22,8 @@ Data packs belong to a world too. Drop them onto the window and they go into the
 - **Players** heals, feeds, hands out levels and items, or changes the game mode. The menu on the right decides whether that's for everyone or for one person.
 - **Server** sends a message or a big title, checks for lag, and restarts the server after warning everybody for a minute.
 - **Own** is for your commands. Save what you type a lot as a button. If you write `<player>` in it, Voxtide puts in the name you've picked on the right.
+
+These buttons are for you. What your players can type in the game, such as `/home`, has [its own page](player-commands.md).
 
 ## Rules
 

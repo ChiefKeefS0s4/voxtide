@@ -21,6 +21,10 @@ From now on this address is on Home as well. **Copy invitation** puts a ready-ma
 > [!IMPORTANT]
 > Anyone who knows a public address can try to join. Turn on **Invite only** under **Players**, so only the people on your list get in.
 
+## They need your mods
+
+If your server has mods, your friends need the same ones. Under **Friends** you can [make a modpack](mods-and-modpacks.md#a-modpack-for-your-friends) that contains everything, and send it along with the address.
+
 ## Who may do what
 
 Under **Players** you decide who gets in and who's in charge:
