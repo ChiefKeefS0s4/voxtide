@@ -274,6 +274,15 @@ def playit_app():
     return next((app for app in (Path("/Applications/playit.app"), system.HOME / "Applications/playit.app") if (app / "Contents/MacOS/playit").is_file()), None) if system.MAC else None
 
 
+def playit_window(path):
+    """The command that opens Playit's own window, where it is linked to an account. None if this Playit is older and has none."""
+    if system.MAC:
+        app = playit_app()
+        return ["open", str(app)] if app else None
+    window = Path(path).with_name("playit-gui.exe")
+    return [str(window)] if window.is_file() else None
+
+
 def playit_service():
     """The playit next to the service that already starts with this Mac, wherever somebody unpacked it."""
     try:

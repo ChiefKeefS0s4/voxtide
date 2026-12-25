@@ -1311,7 +1311,7 @@ class MinecraftLauncherApp(console_ui.Pages):
                     if start.returncode:
                         raise OSError("Open Playit once from your Applications folder, then restart the server." if system.MAC else "Check that the Playit Windows service is installed and linked.")
                     if hosting.playit_waits(playit_path):
-                        self._post_ui(self.link_playit)
+                        self._post_ui(lambda: self.link_playit(playit_path))
                         return
                     cmd+=["attach","--stdout"]  # Without a window of its own, Playit can only write lines.
                 if server.poll() is not None or self._closing:
@@ -1328,10 +1328,10 @@ class MinecraftLauncherApp(console_ui.Pages):
                 self._post_ui(lambda msg=str(exc): self.say("Playit could not start. "+msg))
         threading.Thread(target=worker,daemon=True).start()
 
-    def link_playit(self):
+    def link_playit(self, path):
         """Linking is done in Playit's own window, by the person the account belongs to."""
-        app = hosting.playit_app()
-        words = ("Open Playit", lambda: subprocess.Popen(["open", str(app)])) if app else ("Get Playit", self.get_playit)
+        window = hosting.playit_window(path)
+        words = ("Open Playit", lambda: subprocess.Popen(window)) if window else ("Get Playit", self.get_playit)
         self.say("Playit is not linked to your account yet, so friends elsewhere can't join.", neon.AMBER, *words, seconds=15)
 
     def inner_port(self, command):
