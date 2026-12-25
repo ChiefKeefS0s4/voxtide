@@ -1,5 +1,7 @@
 # Voxtide installieren, aktualisieren und entfernen
 
+Auf dieser Seite geht es um Windows. Für den Mac gibt es [eine eigene](mac.md).
+
 ![Das Installationsprogramm](../images/de-install.png)
 
 ## Installieren

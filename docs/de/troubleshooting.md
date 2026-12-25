@@ -40,6 +40,6 @@ In diesen Dateien steht oft schon die Antwort. Sieh sie durch, bevor du sie hoch
 
 | Datei | Hilft, wenn |
 | --- | --- |
-| `%LOCALAPPDATA%\Voxtide\problems.txt` | Voxtide selbst einen Fehler gezeigt hat |
+| `%LOCALAPPDATA%\Voxtide\problems.txt`, auf dem Mac `~/Library/Application Support/Voxtide/problems.txt` | Voxtide selbst einen Fehler gezeigt hat |
 | `logs\latest.log` im Serverordner | Minecraft gestartet ist und sich dann seltsam verhält |
 | die neueste Datei in `crash-reports` im Serverordner | Minecraft abgestürzt ist |
