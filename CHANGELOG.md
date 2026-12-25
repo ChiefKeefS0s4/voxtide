@@ -2,6 +2,23 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.6.2 - 2026-12-25
+
+A small one for everybody who uses [Playit](https://playit.gg).
+
+**Better**
+
+- A free Playit account only takes a limited number of computers. If yours is full, Playit is signed in but doesn't connect, and until now nobody told you why. Voxtide now says so, and a button opens the page where you remove an old computer. Playit then connects by itself.
+- Right after its start, Playit needs a few seconds until it knows whether everything is fine. Voxtide waits for that before it says anything.
+
+### Deutsch
+
+Eine kleine Version für alle, die [Playit](https://playit.gg) benutzen.
+
+**Besser**
+
+- In ein kostenloses Playit-Konto passen nur begrenzt viele Computer. Ist deins voll, bist du zwar angemeldet, aber Playit verbindet sich nicht, und bisher hat dir niemand gesagt, warum. Jetzt sagt Voxtide es dir, und ein Knopf öffnet die Seite, auf der du einen alten Computer entfernst. Danach verbindet sich Playit von allein.
+- Direkt nach dem Start braucht Playit ein paar Sekunden, bis es weiß, ob alles in Ordnung ist. Voxtide wartet das jetzt ab, bevor es etwas meldet.
 ## 1.6.1 - 2026-12-25
 
 This one is about [Playit](https://playit.gg), the free service that lets friends join who live somewhere else. On a Mac it was hard to get until now.

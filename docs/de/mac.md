@@ -10,8 +10,8 @@ Du brauchst macOS 11 oder neuer, mindestens 8 GB Arbeitsspeicher und ein paar GB
 
 | Dort steht | Das lädst du herunter |
 | --- | --- |
-| **Chip** Apple M1, M2, M3 oder ein anderer M-Chip | [Voxtide-Mac-Apple-chip.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.1/Voxtide-Mac-Apple-chip.dmg) |
-| **Prozessor** Intel | [Voxtide-Mac-Intel.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.1/Voxtide-Mac-Intel.dmg) |
+| **Chip** Apple M1, M2, M3 oder ein anderer M-Chip | [Voxtide-Mac-Apple-chip.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.2/Voxtide-Mac-Apple-chip.dmg) |
+| **Prozessor** Intel | [Voxtide-Mac-Intel.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.2/Voxtide-Mac-Intel.dmg) |
 
 Öffne die Datei und zieh **Voxtide** auf den Ordner **Programme** daneben. Danach kannst du das Image auswerfen und den Download löschen.
 
@@ -34,7 +34,7 @@ Das machst du nur ein einziges Mal, auch für spätere Updates. Die Ausnahme gil
 > [!IMPORTANT]
 > Meldet macOS, dass die App beschädigt ist oder Schadsoftware enthält, öffne sie nicht. Lösch sie, lade sie von dieser Seite neu herunter und [sag uns Bescheid](https://github.com/ChiefKeefS0s4/voxtide/issues), wenn die Meldung wiederkommt.
 
-Wenn du sichergehen willst, dass dein Download die Datei ist, die GitHub gebaut hat, vergleich ihren Fingerabdruck. Tipp `shasum -a 256` und ein Leerzeichen ins Terminal, zieh die Datei in das Fenster und drück die Eingabetaste. Dieselbe lange Nummer muss auf der [Seite der Version](https://github.com/ChiefKeefS0s4/voxtide/releases/tag/mac-v1.6.1) stehen.
+Wenn du sichergehen willst, dass dein Download die Datei ist, die GitHub gebaut hat, vergleich ihren Fingerabdruck. Tipp `shasum -a 256` und ein Leerzeichen ins Terminal, zieh die Datei in das Fenster und drück die Eingabetaste. Dieselbe lange Nummer muss auf der [Seite der Version](https://github.com/ChiefKeefS0s4/voxtide/releases/tag/mac-v1.6.2) stehen.
 
 ## Was anders ist als unter Windows
 

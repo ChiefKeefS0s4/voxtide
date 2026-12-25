@@ -10,8 +10,8 @@ Open the Apple menu in the top left corner and choose **About This Mac**.
 
 | It says | Download |
 | --- | --- |
-| **Chip** Apple M1, M2, M3 or another M | [Voxtide-Mac-Apple-chip.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.1/Voxtide-Mac-Apple-chip.dmg) |
-| **Processor** Intel | [Voxtide-Mac-Intel.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.1/Voxtide-Mac-Intel.dmg) |
+| **Chip** Apple M1, M2, M3 or another M | [Voxtide-Mac-Apple-chip.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.2/Voxtide-Mac-Apple-chip.dmg) |
+| **Processor** Intel | [Voxtide-Mac-Intel.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.2/Voxtide-Mac-Intel.dmg) |
 
 Open the file and drag **Voxtide** onto the **Applications** folder next to it. After that you can eject the disk image and throw the download away.
 
@@ -34,7 +34,7 @@ You only do this once, also for later updates. The exception is for Voxtide alon
 > [!IMPORTANT]
 > If macOS says that the app is damaged or contains malware, don't open it. Delete it, download it again from this page, and [tell us](https://github.com/ChiefKeefS0s4/voxtide/issues) if the message comes back.
 
-If you want to be sure that the download is the file GitHub built, compare its fingerprint. Type `shasum -a 256` and a space into the Terminal, drag the file into the window and press Return. The same long number has to be on the [release page](https://github.com/ChiefKeefS0s4/voxtide/releases/tag/mac-v1.6.1).
+If you want to be sure that the download is the file GitHub built, compare its fingerprint. Type `shasum -a 256` and a space into the Terminal, drag the file into the window and press Return. The same long number has to be on the [release page](https://github.com/ChiefKeefS0s4/voxtide/releases/tag/mac-v1.6.2).
 
 ## What's different from Windows
 
