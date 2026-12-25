@@ -1,37 +1,44 @@
 # Your first server
 
-![New server](../images/en-new.png)
+This takes a few minutes, and most of that is waiting for downloads. You need Voxtide on the PC that will run the server, and Minecraft: Java Edition on every PC that wants to join.
 
-## 1. Create it
+![The page for a new server](../images/en-new.png)
 
-1. Open Voxtide and choose **New server**.
-2. Type a name.
-3. Choose what it should run:
-   - **Vanilla** is plain Minecraft. Friends need nothing but the game.
-   - **Fabric**, **Forge**, **NeoForge** or **Quilt** let you add mods. Friends then need the same loader and usually the same mods.
-4. Choose the Minecraft version. It must be the one you and your friends play.
-5. Press **CREATE**.
+## Create it
 
-Voxtide downloads the server from its official source, finds or downloads the right Java, and chooses memory and a free port. **Options** lets you decide all of that yourself.
+Open Voxtide and go to **New server**. There are three things to decide.
 
-You already have a world? Drop its folder or ZIP onto the window. The new server starts with a copy of it, and the name and version are filled in.
+**The name** is up to you. It's also the name of the folder the server lives in.
 
-## 2. Start it
+**Mods.** If you leave it at *No mods*, you get plain Minecraft, and your friends need nothing but the game. With *Fabric*, *Forge*, *NeoForge* or *Quilt* you can add mods. These four are called loaders, and mods are made for one of them. So if you already know which mods you want, look up which loader they need. Fabric is a good start for newer versions, while many of the big, well-known mods are at home on Forge and NeoForge.
 
-The server console opens. Press the round **START** button on **Home**. At the first start you are asked about the Minecraft license agreement (EULA). Read it and decide for yourself. Without your yes, Minecraft does not start.
+**The Minecraft version** has to be the one you and your friends play. If someone has a different version, Minecraft won't let them in.
 
-The first start takes a minute or two because the world is made. Mods make it longer. Home tells you when the server is online.
+Press **CREATE**. Voxtide downloads the server from its official source and takes care of the rest: the right Java, a sensible amount of memory and a port nobody else is using. If you'd rather choose these yourself, open **Options** first.
 
-![Home](../images/en-home.png)
+> [!TIP]
+> Already have a world? Drop its folder or ZIP onto the window. Voxtide fills in the name and the version and starts the new server with a copy.
 
-## 3. Join
+## Start it
 
-Open Minecraft, **Multiplayer**, **Direct Connection**, and paste an address from Home:
+When everything is in place, the server's console opens. Press the round **START** button on **Home**.
 
-- **For you, on this PC:** `localhost`
-- **For friends in your Wi-Fi:** the second address
-- **For friends anywhere:** see [Playing with friends](friends.md)
+The first time, you are asked about Minecraft's license agreement, the EULA. Please read it and decide for yourself. Minecraft doesn't start without your yes, and Voxtide won't give it for you.
 
-## Next time
+The first start takes longer than all the others, because Minecraft has to generate the world. For plain Minecraft that's a minute or two, with a big modpack it can be ten. You'll see the liquid rise in the button, and Home tells you when the server is online.
 
-Open Voxtide and press **Start** under **My servers**. Closing the console saves the world and stops the server. Your PC has to stay on and awake while people play.
+![Home while the server is running](../images/en-home.png)
+
+## Join
+
+In Minecraft, click **Multiplayer**, then **Direct Connection**, and paste one of the addresses from Home:
+
+| Who wants to join | Address |
+| --- | --- |
+| You, on the same PC | `localhost` |
+| Friends in your Wi-Fi | the second address on Home |
+| Friends who live elsewhere | needs one more step, see [Letting friends in](friends.md) |
+
+## The next time
+
+Open Voxtide and press **Start** next to your server under **My servers**. When you're done playing, close the console. That saves the world and stops the server. Until then your PC has to stay on and awake, otherwise everybody gets kicked out.

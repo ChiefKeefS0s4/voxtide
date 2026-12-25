@@ -1,46 +1,48 @@
 # Worlds, commands, rules and looks
 
-## Worlds
+## Worlds and backups
 
-![Worlds](../images/en-worlds.png)
+![Backups of a world](../images/en-worlds.png)
 
-**Bring a world** lists the worlds on this PC: single player, CurseForge, Modrinth and your other servers. Press **Use**, or choose a ZIP or a folder. You can also drop one onto the window. The world is copied, the original stays where it is. The world your server had moves to the backups.
+**Bring a world** finds the worlds that are already on your PC: from single player, from CurseForge and Modrinth packs, and from your other servers. Press **Use** next to one, choose a ZIP or folder, or drop it onto the window. Voxtide works with a copy, so the original stays untouched. The world your server had until then goes to the backups, in case you want it back.
 
-Minecraft updates older worlds at the first start. A world from a newer version than your server usually does not open, so Voxtide warns you.
+Minecraft converts older worlds the first time it opens them. The other direction doesn't work: a world from a newer version usually can't be opened by an older server. Voxtide warns you before you try.
 
-**Back up now** saves the current world. Every backup can be restored on the same page.
+**Back up now** saves the current world as a ZIP, and every backup on the page can be restored with one press. If you turn on **Back up after every session**, you never have to think about it.
 
-**Data packs** go into the current world when you drop them onto the window. They need Minecraft 1.13 or newer.
+Data packs belong to a world too. Drop them onto the window and they go into the current one. They need Minecraft 1.13 or newer.
 
-## Quick commands
+## The console and its quick commands
 
-![Console](../images/en-console.png)
+![The console](../images/en-console.png)
 
-**Console** shows everything the server says. The buttons below it are commands you would otherwise type:
+**Console** shows everything Minecraft writes, and you can type any command below it. For the common ones there are buttons, in four groups:
 
-- **World:** time, weather, keeping items on death, creepers, items on the ground
-- **Players:** heal, feed, game mode, levels, items. Choose on the right whether it counts for everyone or for one player
-- **Server:** messages, a big title, a check for lag, and a restart that warns everyone a minute before
-- **Own:** save any command as a button. `<player>` stands for the player chosen on the right
+- **World** has the time and the weather, keeping your items when you die, creepers that no longer destroy blocks, and clearing items from the ground.
+- **Players** heals, feeds, hands out levels and items, or changes the game mode. The menu on the right decides whether that's for everyone or for one person.
+- **Server** sends a message or a big title, checks for lag, and restarts the server after warning everybody for a minute.
+- **Own** is for your commands. Save what you type a lot as a button. If you write `<player>` in it, Voxtide puts in the name you've picked on the right.
 
 ## Rules
 
-![Rules](../images/en-rules.png)
+![Game rules](../images/en-rules.png)
 
-**Rules** has the game mode, the difficulty, every game rule and every server setting. A game rule counts at once while the server runs. While it is off, it waits for the next start.
+**Rules** collects what is normally spread over `server.properties` and dozens of `/gamerule` commands: game mode, difficulty, player limit, view distance, all game rules, and the settings most people never touch under *Everything*.
 
-## Server list
+Game rules change immediately while the server is running. If it's off, Voxtide remembers your choice and applies it at the next start. Most other settings need a restart, because Minecraft only reads them when it starts.
 
-![Server list](../images/en-list.png)
+## Your entry in the server list
 
-This is what friends see in Minecraft before they join. Write one or several texts, mark words and give them colors, and add a picture or a GIF.
+![The editor for the server list](../images/en-list.png)
 
-Turn on the **living entry** to have the next text and picture appear at every refresh and to use any color. Voxtide then answers for Minecraft and passes players on. Ban players by name then, not by address, because everyone comes from the same one.
+This is the line your friends see in Minecraft before they join. Type a text, select a word and give it a color or a blend. You can write several texts and add pictures or a GIF.
+
+Normally Minecraft shows one text and one picture, in 16 colors. The **living entry** goes further: it shows the next text and picture every time the list is refreshed, in any color you like. To do that, Voxtide answers these requests itself and passes players on to Minecraft. This has one side effect. To Minecraft, everybody seems to come from the same address, so ban people by name and not by IP.
 
 ## Looks
 
-![Looks](../images/en-looks.png)
+![The eight looks](../images/en-looks.png)
 
-**Launcher** has eight looks and the language. **Customize this look** changes the colors, the background, the shape of the corners and the glow. Your choice counts for Voxtide and every server console.
+Under **Launcher** you'll find eight looks and the language. They differ in more than color: Inferno has embers rising in the background, Deep sea has waves. With **Customize this look** you can change the colors, the background, the shape of the corners and the strength of the glow. Your look is used by Voxtide and by all of your server consoles.
 
-Do you prefer things to stand still? Turn off *Animation effects* in Windows under Settings, Accessibility, Visual effects.
+If you'd rather have a quiet window without movement, turn off *Animation effects* in the Windows settings under Accessibility, Visual effects. Voxtide respects that.

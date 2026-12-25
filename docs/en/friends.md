@@ -1,25 +1,30 @@
-# Playing with friends
+# Letting friends in
 
-## In the same Wi-Fi
+Which address your friends need depends on where they are.
 
-Send the address **For friends in your Wi-Fi** from Home. If Windows asks whether Java may use the network, allow it for private networks.
+## They're in your Wi-Fi
 
-## From anywhere, with Playit
+Send them the address labelled **For friends on your Wi-Fi** from Home. If Windows asks whether Java may use the network, allow it for private networks. Without that, their Minecraft can't find your server.
 
-Your router does not let strangers in, and that is good. [Playit](https://playit.gg) is a free service that gives your server a public address without changing the router. You do this once:
+## They're somewhere else
 
-1. Open **Friends** in the console and press **Get Playit**. Install it and link it to your free Playit account.
-2. Press **Open tunnels**. Make a tunnel for **Minecraft Java** to the address Voxtide shows, usually `127.0.0.1` with your port.
-3. Copy the address Playit gives you, something like `name.playit.gg`, and paste it in Voxtide.
+Your router blocks connections from outside, and that's a good thing. The classic way around it is to open a port in the router, which is fiddly and doesn't work with every internet provider. Voxtide uses [Playit](https://playit.gg) instead, a service with a free plan. It gives your server a public address and passes your friends on to your PC, and your router stays as it is.
 
-From now on Home shows this address, and **Copy invitation** writes a message for your friends.
+You only have to do this once:
 
-## Who may play
+1. Open **Friends** in the console and press **Get Playit**. Install it and link it to your Playit account.
+2. Press **Open tunnels** and create a tunnel for **Minecraft Java**. As its target, enter the address Voxtide shows you, usually `127.0.0.1` and your port.
+3. Playit now shows an address that looks a bit like `name.playit.gg`. Copy it and paste it into Voxtide.
 
-Under **Players** you can:
+From now on this address is on Home as well. **Copy invitation** puts a ready-made message for your friends on the clipboard.
 
-- turn on **Invite only**, so that only people you allow can join
-- make someone operator, so they can use commands
-- remove or ban someone, also while the server is off
+> [!IMPORTANT]
+> Anyone who knows a public address can try to join. Turn on **Invite only** under **Players**, so only the people on your list get in.
 
-With a public address, turn on **Invite only**.
+## Who may do what
+
+Under **Players** you decide who gets in and who's in charge:
+
+- **Invite only** lets in the names on your list and nobody else.
+- **Operators** can use commands in the game, for example to change the time or teleport. Only give this to people you trust with your world.
+- **Kick** throws someone out for now, and **Ban** keeps them out. You can manage bans and invitations while the server is off, too.

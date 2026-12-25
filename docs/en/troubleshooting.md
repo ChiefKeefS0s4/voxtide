@@ -1,33 +1,45 @@
-# When something fails
+# When something goes wrong
 
-Voxtide tells you what is wrong, why it usually happens and what helps. This page is for the rest.
+Most messages in Voxtide already say what happened, why it usually happens and what you can do. This page covers the cases where that isn't enough.
 
-## The server does not start
+## The server doesn't start
 
-Before every start, Voxtide checks the mods. If Minecraft still stops, it reads the reason, repairs what it can and tries again by itself. Home shows what was done. If it cannot help:
+Voxtide looks through your mods before every start. If Minecraft crashes anyway, it reads the reason, repairs what can be repaired safely and tries again. You can see on Home what it did. When it gives up, it's usually one of these:
 
-- **A mod crashes.** Home names it. Turn it off under **Mods**, or install another version of it.
-- **The port is in use.** The server is probably open in another window. Otherwise choose another port under **Rules**.
-- **Not enough memory.** Close other programs or choose less memory under **Launcher**. Big modpacks need 6 to 8 GB for the server alone.
-- **Minecraft's license.** Without your yes to the EULA, it does not start. Press start again to be asked again.
+**One mod keeps crashing.** Home tells you which one. Turn it off under **Mods**, or open its page and install a different version. If it worked yesterday and you updated it today, go back to yesterday's version.
 
-A mod was turned off that you want? Turn it on by hand under **Mods**, and Voxtide leaves it alone. **Fix start problems by itself** under **Launcher** turns all repairs off.
+**The port is in use.** Most of the time that's the same server, still open in another window. If not, choose a different port under **Rules**.
 
-## Friends cannot join
+**There isn't enough memory.** A big modpack needs 6 to 8 GB for the server alone, plus whatever your own game uses. Close other programs, or change the amount under **Launcher**. More isn't always better: if you give Minecraft memory your PC doesn't have, it won't start at all.
 
-- Same Minecraft version, same loader, same mods?
-- **In your Wi-Fi:** use the second address, not `localhost`. Windows Firewall must allow Java for private networks.
-- **From anywhere:** Playit has to be running, and its tunnel has to point to the port on Home.
-- **"You are not white-listed"**: add the name under **Players**.
+**The license agreement.** Minecraft doesn't start until you accept the EULA. Press the start button again and Voxtide asks you once more.
 
-## Downloads fail
+If Voxtide turned off a mod you want to keep, turn it back on under **Mods**. It respects that and won't touch the mod again. If you'd rather do all repairs yourself, turn off **Fix start problems by itself** under **Launcher**.
 
-- **"The download server could not be verified"**: check the date and time of Windows, and any antivirus that reads connections.
-- **CurseForge finds nothing:** some authors do not allow downloads outside CurseForge. Voxtide then opens the page, and you press Download there.
+## A friend can't join
 
-## Still stuck
+First compare the basics. Everybody needs exactly the same Minecraft version, the same loader and the same mods. That explains most cases.
 
-[Open an issue](https://github.com/ChiefKeefS0s4/voxtide/issues) with the version of Voxtide, what you did, and the message. These files help, but look through them first, because they can contain names and folder paths:
+If your friend is **in your Wi-Fi**, make sure they use the second address from Home. `localhost` always means "this PC", so it only works for you. The Windows Firewall also has to allow Java on private networks.
 
-- `%LOCALAPPDATA%\Voxtide\problems.txt` for errors of the launcher
-- `logs\latest.log` and `crash-reports` in the server folder for errors of Minecraft
+If they're **somewhere else**, Playit has to be running on your PC, and its tunnel has to point to the port shown on Home.
+
+If Minecraft says **"You are not white-listed on this server"**, the server is set to invite only. Add their name under **Players**.
+
+## A download fails
+
+**"The download server could not be verified"** means that Voxtide can't trust the connection and would rather download nothing. Usually the date or time of the PC is wrong, or an antivirus is reading along with encrypted connections.
+
+**CurseForge won't hand over a file.** Some authors only allow downloads on the CurseForge website. Voxtide opens the right page for you. Press Download there, and it takes over again.
+
+## Nothing helps
+
+[Open an issue](https://github.com/ChiefKeefS0s4/voxtide/issues). Three things make it much easier to help you: the version number from the top left corner, what you did just before it happened, and the text of the message.
+
+These files often contain the answer. Have a look through them before you upload them, because names and folder paths may be in there:
+
+| File | Useful when |
+| --- | --- |
+| `%LOCALAPPDATA%\Voxtide\problems.txt` | Voxtide itself showed an error |
+| `logs\latest.log` in the server folder | Minecraft started and then did something odd |
+| the newest file in `crash-reports` in the server folder | Minecraft crashed |
