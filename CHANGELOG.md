@@ -19,6 +19,7 @@ Eine kleine Version für alle, die [Playit](https://playit.gg) benutzen.
 
 - In ein kostenloses Playit-Konto passen nur begrenzt viele Computer. Ist deins voll, bist du zwar angemeldet, aber Playit verbindet sich nicht, und bisher hat dir niemand gesagt, warum. Jetzt sagt Voxtide es dir, und ein Knopf öffnet die Seite, auf der du einen alten Computer entfernst. Danach verbindet sich Playit von allein.
 - Direkt nach dem Start braucht Playit ein paar Sekunden, bis es weiß, ob alles in Ordnung ist. Voxtide wartet das jetzt ab, bevor es etwas meldet.
+
 ## 1.6.1 - 2026-12-25
 
 This one is about [Playit](https://playit.gg), the free service that lets friends join who live somewhere else. On a Mac it was hard to get until now.

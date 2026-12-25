@@ -110,6 +110,9 @@ class Beat:
         self.tk.createcommand(self.name, self.strike)
         root.bind("<Destroy>", lambda event: event.widget is root and self.stop(), add="+")
         sweep(root)
+        self.asked, self.called = 0.0, threading.Event()  # Since when the window has been asked for a picture.
+        if WINDOWS:
+            threading.Thread(target=self.rouse, args=(root.winfo_id(),), daemon=True, name="Rouse").start()
         self.start()
 
     def start(self):
@@ -119,6 +122,7 @@ class Beat:
     def stop(self):
         self.alive = False
         self.again.set()
+        self.called.set()
 
     def join(self, mover):
         if mover not in self.movers:
@@ -175,6 +179,8 @@ class Beat:
             self.time += max(1, round((now - last) / self.screen)) * self.screen
             last = now
             self.again.clear()
+            self.asked = time.perf_counter()
+            self.called.set()
             try:
                 self.tk.willdispatch()
                 rest = float(self.tk.call(self.name, self.time))
@@ -182,6 +188,22 @@ class Beat:
                 rest = .1
             except (tk.TclError, ValueError):
                 return  # The window is gone.
+            finally:
+                self.asked = 0.0
+
+    def rouse(self, window):
+        """Wake a window that sleeps although it has been asked for a picture.
+
+        When another program takes its picture, as some do that share the screen, Windows can swallow the call that should wake
+        it. Everything then stands still until the mouse moves. An empty message is enough to go on.
+        """
+        while self.alive:
+            self.called.wait()
+            self.called.clear()
+            time.sleep(.25)
+            while self.alive and self.asked and time.perf_counter() - self.asked > .2:
+                user.PostMessageW(HANDLE(window), 0, 0, 0)
+                time.sleep(.25)
 
     # In the window
 
