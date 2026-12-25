@@ -18,7 +18,20 @@ Mods, die nur im Spiel eines Spielers laufen, würden einen Server abstürzen la
 
 **Installiert** zeigt jede Mod mit einem Schalter und einem Papierkorb. Entfernte Mods bleiben im Ordner `backups`.
 
-Eigene `.jar`-Dateien kannst du auswählen oder einfach auf das Fenster ziehen.
+Eigene `.jar`-Dateien kannst du mit **Datei hinzufügen** auswählen oder einfach auf das Fenster ziehen, auch einen ganzen Ordner voller Mods. Solange du Dateien über das Fenster hältst, sagt Voxtide, was es damit machen wird.
+
+![Eine Mod über dem Fenster](../images/de-drop.png)
+
+### Andere Versionen und Loader
+
+**Mods holen** zeigt nur, was zu deinem Server passt: dieselbe Minecraft-Version und derselbe Loader. Mit den beiden Menüs neben der Suche kannst du dich in anderen umsehen. **Zurück zu meinem Server** zeigt wieder, was passt.
+
+Klicke eine Mod an und öffne **Versionen**, um alle zu sehen:
+
+- **Installieren** passt zu deinem Server. Nimm auch eine ältere Version, wenn die neueste Ärger macht. Sie ersetzt die vorhandene, und die alte Datei bleibt in `backups`.
+- **Versuchen** ist für eine andere Minecraft-Version gemacht. Das klappt selten, deshalb fragt Voxtide vorher.
+- **Anderer Loader** kann auf deinem Server gar nicht laufen.
+
 
 ## CurseForge verbinden
 

@@ -14,6 +14,8 @@
 
 Voxtide lädt den Server von der offiziellen Quelle, findet oder lädt das passende Java und wählt Speicher und einen freien Port. Unter **Optionen** kannst du das alles selbst bestimmen.
 
+Du hast schon eine Welt? Zieh ihren Ordner oder ihr ZIP auf das Fenster. Der neue Server startet mit einer Kopie davon, und Name und Version sind schon eingetragen.
+
 ## 2. Starten
 
 Die Serverkonsole öffnet sich. Drücke auf **Start** den runden Knopf **STARTEN**. Beim ersten Mal wirst du nach der Lizenzvereinbarung von Minecraft (EULA) gefragt. Lies sie und entscheide selbst. Ohne dein Ja startet Minecraft nicht.

@@ -1,4 +1,4 @@
-# Welten, Regeln und Looks
+# Welten, Befehle, Regeln und Looks
 
 ## Welten
 
@@ -9,6 +9,19 @@
 Ältere Welten aktualisiert Minecraft beim ersten Start. Eine Welt aus einer neueren Version als der des Servers lässt sich meistens nicht öffnen, deshalb warnt dich Voxtide.
 
 **Jetzt sichern** speichert die aktuelle Welt. Jede Sicherung lässt sich auf derselben Seite zurückholen.
+
+**Datenpakete** kommen in die aktuelle Welt, wenn du sie auf das Fenster ziehst. Sie brauchen Minecraft 1.13 oder neuer.
+
+## Schnellbefehle
+
+![Konsole](../images/de-console.png)
+
+Die **Konsole** zeigt alles, was der Server meldet. Die Knöpfe darunter sind Befehle, die du sonst tippen müsstest:
+
+- **Welt:** Zeit, Wetter, Items beim Tod behalten, Creeper, liegende Items
+- **Spieler:** heilen, satt machen, Spielmodus, Level, Items. Rechts wählst du, ob es für alle gilt oder für einen Spieler
+- **Server:** Nachrichten, ein großer Titel, eine Prüfung auf Lag und ein Neustart, der alle eine Minute vorher warnt
+- **Eigene:** Speichere jeden Befehl als Knopf. `<player>` steht für den Spieler, der rechts ausgewählt ist
 
 ## Regeln
 
