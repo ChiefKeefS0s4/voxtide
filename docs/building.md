@@ -1,6 +1,6 @@
 # Building Voxtide, and how it works inside
 
-You need 64-bit Windows and Python 3.8 or newer. The published versions are built with Python 3.8.10.
+For Windows you need the 64-bit version of it and Python 3.8 or newer. The published versions are built with Python 3.8.10. The Mac has [its own section](#building-on-a-mac) below.
 
 ```
 git clone https://github.com/ChiefKeefS0s4/voxtide
@@ -22,6 +22,23 @@ build.bat
 
 You get `Voxtide.exe` and `Voxtide-Setup.exe`, which are byte for byte the same file. The name decides what it does when it's opened: anything that starts with `Voxtide-Setup` shows the installer. The same file is also copied into every server as `Console\Server Console.exe`, where it becomes the console of that server. One program to build, one program to update.
 
+## Building on a Mac
+
+You need Apple's command line tools (`xcode-select --install`) and Python 3.11 or newer with Tk 8.6. The published versions use Python 3.13 from python.org.
+
+```
+git clone https://github.com/ChiefKeefS0s4/voxtide
+cd voxtide
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r mac/requirements.txt
+sh mac/build.sh
+python src/mc_server_launcher.py
+```
+
+`mac/build.sh` compiles the small native part, and the last line runs Voxtide from the source. For the finished app and its disk image, use `sh mac/package.sh`. It builds for the kind of Mac you're on, starts the app once, and then looks through the disk image: right processor, nothing that needs more than macOS 11, all licenses inside.
+
+A console isn't a copy of the program here, as it is on Windows. The app itself is the console of every server and gets told which folder it belongs to. The file `Open Console.voxtide` in each server folder does exactly that when you double-click it.
+
 ## Finding your way around
 
 | Files in `src` | What's in there |
@@ -31,6 +48,8 @@ You get `Voxtide.exe` and `Voxtide-Setup.exe`, which are byte for byte the same 
 | `neon.py` | Colors and everything you can see: glass, liquid, buttons, lists, page changes |
 | `motion.py` | The clock all animations run on, and the wave between two pages |
 | `frame.py`, `studio.py` | The window frame, and the editor for your own look |
+| `system.py` | Everything that Windows and macOS do differently, apart from the window: folders, memory, keys, starting and ending programs |
+| `mac.py`, and `mac/native.m` outside of `src` | The window on a Mac: frame, sharp pictures, the wave, files held over it |
 | `hosting.py`, `provision.py` | Java, ports, memory, keys, and creating a server |
 | `market.py`, `catalog.py`, `mod_catalog.py`, `modrinth_pack.py`, `cursepack.py` | Modrinth, CurseForge and modpacks |
 | `doctor.py`, `sides.py` | Checking mods, reading crashes, repairing |
@@ -44,15 +63,17 @@ You get `Voxtide.exe` and `Voxtide-Setup.exe`, which are byte for byte the same 
 
 The windows are made with Tk, and every glow, wave and pane of glass is a picture that Pillow draws on the processor. The graphics card doesn't help with that. Doing that many times per second in Python takes some care, so here is what `motion.py` and `neon.py` do about it.
 
-**One clock per window.** Normal timers in Windows fire about every 16 milliseconds, and not evenly. Movement that depends on them stutters, no matter how fast the PC is. Voxtide has a small thread that waits for the screen itself (`DwmFlush`) and then wakes the window once per picture. Everything that moves is calculated and drawn in that one step. If a PC can't keep up, the clock slows down evenly.
+**One clock per window.** Normal timers in Windows fire about every 16 milliseconds, and not evenly. Movement that depends on them stutters, no matter how fast the PC is. Voxtide has a small thread that waits for the screen itself (`DwmFlush`) and then wakes the window once per picture. On a Mac, the display link of the system does the same job. Everything that moves is calculated and drawn in that one step. If a PC can't keep up, the clock slows down evenly.
 
-**Pages are ready before you see them.** A new page is built out of sight, laid out and drawn. Only then does the wave start. During the wave two finished pictures slide past each other in a layered window on top, so the real page underneath can't flicker into view. Pages you're likely to open next are prepared while nothing else is going on.
+**Pages are ready before you see them.** A new page is built out of sight, laid out and drawn. Only then does the wave start. During the wave two finished pictures slide past each other in a layer on top, so the real page underneath can't flicker into view. Pages you're likely to open next are prepared while nothing else is going on.
 
 **Work waits its turn.** Search results, icons and lists that arrive during a page change are held back until the wave is through. Reading mod files happens in another thread.
 
 **Resizing uses a snapshot.** Laying out a page takes longer than one picture. While you drag the edge of the window, a snapshot stands in for the page. As soon as the mouse rests, the page is laid out once and faded in.
 
 If you add something that moves, let it use `Ticker` from `motion.py` instead of `after()`. It returns whether it still has something to do, and sleeps when it doesn't.
+
+**Pictures in dots.** The screen of a newer Mac has two dots for every point that Tk counts. `neon.K` says how many there are. Widgets are laid out in points, and pictures are drawn in dots, so everything comes out sharp. On Windows `neon.K` is always 1.
 
 ## How a crash gets repaired
 
@@ -73,4 +94,6 @@ A mod that has already run on this server is never turned off because of a crash
 
 GitHub builds the program, starts it once to see whether it works and publishes it together with the notes. From then on every Voxtide out there offers it as an update.
 
-The updater is deliberately picky. It only downloads files from the release page of this repository, and their size and SHA-256 have to match what GitHub lists. The previous program is kept until the new one has opened. If Windows refuses to run the new one, the old one is put back.
+The Mac version is built from the same commit by a second workflow. For now it becomes a release of its own, marked as a pre-release, with a tag like `mac-v1.3.0`. Windows ignores those, and a Mac looks for them. The Mac guides and READMEs link to the disk images by version. `tools/check.py` reminds you when these links are out of date.
+
+The updater is deliberately picky. It only downloads files from the release page of this repository, and their size and SHA-256 have to match what GitHub lists. The previous program is kept until the new one has opened. If Windows or macOS refuses to run the new one, the old one is put back.
