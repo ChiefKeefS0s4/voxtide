@@ -23,6 +23,7 @@ Both files are the same program. Its name decides what it does: a name that star
 | `market.py`, `catalog.py`, `mod_catalog.py`, `modrinth_pack.py`, `cursepack.py` | Modrinth, CurseForge and modpacks |
 | `doctor.py`, `sides.py` | Checks before a start, reading crashes, repairs |
 | `trust.py` | Certificates, and errors in plain words |
+| `drops.py`, `quick.py` | Files dropped onto the window, and the quick commands |
 | `worlds.py`, `gamerules.py`, `players.py`, `listing.py` | Worlds, game rules, the server list entry |
 | `lang.py`, `texts.py` | Seven languages. The English text is the key |
 | `update.py`, `update_page.py`, `installer.py`, `version.py` | Updates, patch notes, installer, version |
