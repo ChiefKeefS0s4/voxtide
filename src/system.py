@@ -47,6 +47,31 @@ def ask(*command):
 
 
 # The program itself. On a Mac it is a folder named Voxtide.app, and every console is the same app started once more.
+# The Windows package that Microsoft signs works the same way, because nobody may copy a program out of it.
+
+def packaged():
+    """Whether Windows runs this copy from a package. Then it cannot be copied, and Windows brings the updates."""
+    if not WINDOWS or not FROZEN:
+        return False
+    import ctypes
+    try:
+        return ctypes.windll.kernel32.GetCurrentPackageFullName(ctypes.byref(ctypes.c_uint32(0)), None) == 122  # The name does not fit into nothing, so there is one.
+    except AttributeError:
+        return False
+
+
+STORE = packaged()
+ONE_APP = MAC or STORE
+
+
+def write_opener(folder):
+    """The file in a server's folder that opens its console with a double click."""
+    if MAC:  # Voxtide opens the folder this file lies in.
+        text = "Double-click this file to open the console of this server.\n"
+    else:
+        text = '@echo off\nstart "" ' + ('voxtide.exe --console "%~dp0."\n' if STORE else '"%~dp0Console\\Server Console.exe"\n')
+    (folder / OPENER).write_text(text)
+
 
 def bundle():
     """The app this program runs from, or None."""
@@ -73,6 +98,8 @@ def start_console(folder, start=False):
     words = ["--console", str(folder)] + ["--start"] * start
     if bundle():
         start_app(bundle(), *words)
+    elif STORE:
+        subprocess.Popen([str(PROGRAM), *words], cwd=str(folder), env=dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT="1"), **SILENT)
     else:  # From source.
         subprocess.Popen([sys.executable, str(Path(__file__).with_name("mc_server_launcher.py")), *words], start_new_session=True)
 

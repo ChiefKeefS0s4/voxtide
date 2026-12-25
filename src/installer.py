@@ -33,13 +33,13 @@ FROZEN = bool(getattr(sys, "frozen", False))
 
 
 def wanted():
-    """True if this start should show the installer. A Mac has none, there people drag the app into a folder."""
-    return system.WINDOWS and ("--install" in sys.argv[1:] or FROZEN and re.match(re.escape(version.NAME) + r"[ ._-]*setup", update.EXE.stem, re.I) is not None)
+    """True if this start should show the installer. A Mac has none, there people drag the app into a folder, and a package needs none."""
+    return not system.ONE_APP and ("--install" in sys.argv[1:] or FROZEN and re.match(re.escape(version.NAME) + r"[ ._-]*setup", update.EXE.stem, re.I) is not None)
 
 
 def installed():
     """True if this very copy is the installed one."""
-    return FROZEN and (system.MAC or update.EXE == PROGRAM.resolve())
+    return FROZEN and (system.ONE_APP or update.EXE == PROGRAM.resolve())
 
 
 def special(number):
@@ -101,7 +101,7 @@ def registered():
 
 def refresh():
     """After an update, Windows should show the new version."""
-    if system.WINDOWS and installed() and registered() != version.VERSION:
+    if not system.ONE_APP and installed() and registered() != version.VERSION:
         try:
             register()
         except OSError:

@@ -84,6 +84,8 @@ def look(age=3 * 3600):
 
 def newest(found):
     """The best release that is newer than this copy and can be downloaded, or None."""
+    if system.STORE:
+        return None  # Windows brings the updates.
     fresh = [item for item in found if item.url and version.number(item.version) > version.number(version.VERSION)]
     return max(fresh, key=lambda item: version.number(item.version), default=None)
 
@@ -224,7 +226,7 @@ def run(*command):
 
 def tidy():
     """Remove what an update left behind. The old program may need a moment to end."""
-    if not getattr(sys, "frozen", False):
+    if not getattr(sys, "frozen", False) or system.STORE:
         return
     if system.MAC:
         for folder in system.bundle().parent.glob(f".{version.NAME}-*"):

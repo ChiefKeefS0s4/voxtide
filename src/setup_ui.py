@@ -823,7 +823,7 @@ class Setup(update_page.UpdatePage, drops.Drops):
 
     def exported(self, path):
         self.set_free("New server")
-        self.say("The ZIP is ready. Your friend extracts it and opens Voxtide." if system.WINDOWS else "The ZIP is ready. Your friend drops it onto the window of Voxtide.", neon.LIME, "Show it", lambda: system.show(Path(path).parent))
+        self.say("The ZIP is ready. Your friend extracts it and opens Voxtide." if not system.ONE_APP else "The ZIP is ready. Your friend drops it onto the window of Voxtide.", neon.LIME, "Show it", lambda: system.show(Path(path).parent))
 
     def created(self, folder, start):
         self.set_free("New server")

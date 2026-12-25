@@ -6312,6 +6312,14 @@ Você tem a versão {}. Não há outra mais nova conhecida.
 У вас версия {}. Более новой пока нет.
 你的版本是 {}，目前没有更新的版本。
 
+You have version {}. Windows installs new ones by itself.
+Du hast Version {}. Neue installiert Windows von selbst.
+Tienes la versión {}. Windows instala las nuevas por sí solo.
+Tu as la version {}. Windows installe les nouvelles tout seul.
+Você tem a versão {}. O Windows instala as novas sozinho.
+У вас версия {}. Новые Windows устанавливает сама.
+你的版本是 {}。Windows 会自动安装新版本。
+
 Voxtide {} is here.
 Voxtide {} ist da.
 Ya está aquí Voxtide {}.

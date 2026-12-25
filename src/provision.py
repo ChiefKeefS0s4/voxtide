@@ -232,13 +232,11 @@ def finish_setup(folder,preset,source,java,address,agent,exe,status,staging=None
         (console / "host.json").write_text(json.dumps(config, indent=2))
         if staging:  # The import has sorted these mods already.
             (console / "care.json").write_text(json.dumps(dict(kept=sorted(path.name for path in (folder / "mods").glob("*.jar")))), encoding="utf-8")
-        if system.WINDOWS:
+        if not system.ONE_APP:
             shutil.copyfile(exe, console / "Server Console.exe")
             import hosting
             (console / "build.txt").write_text(str(hosting.BUILD))
-            (folder / system.OPENER).write_text('@echo off\nstart "" "%~dp0Console\\Server Console.exe"\n')
-        else:  # Voxtide opens the folder this file lies in.
-            (folder / system.OPENER).write_text("Double-click this file to open the console of this server.\n")
+        system.write_opener(folder)
         return folder
     except Exception as exc:
         # Keep installer diagnostics, but don't block retry with the same server name.
@@ -268,7 +266,7 @@ def export(dest, preset, source, exe, docs, pack=None):
             pack_handler(pack).write_export(pack, Path(temp)/filename)
             shared[provider] = True
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=2) as z:
-            if system.WINDOWS:  # The program of a Mac is of no use to friends with Windows. They drop the ZIP onto their own Voxtide.
+            if not system.ONE_APP:  # Without the program inside, friends drop the ZIP onto their own Voxtide.
                 z.write(exe, "Voxtide.exe")
             z.writestr("preset.json", json.dumps(shared, indent=2))
             if source:

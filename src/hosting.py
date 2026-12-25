@@ -298,9 +298,9 @@ def remember(folder):
 
 
 def console_path(folder):
-    """The console of a server. On a Mac the app itself is every server's console, so there is no file to look for."""
+    """The console of a server. Where the app itself is every server's console, there is no file to look for."""
     path = folder / "Console/Server Console.exe"
-    if system.WINDOWS and not path.is_file() or not (folder / "Console/host.json").is_file() or not (folder / "server-preset.json").is_file():
+    if not (path.is_file() or system.ONE_APP or system.FROZEN) or not (folder / "Console/host.json").is_file() or not (folder / "server-preset.json").is_file():
         raise ValueError("This folder is not a Voxtide server, or parts of it are missing. Choose the folder with Open Console.bat in it.")
     return path
 
@@ -309,12 +309,15 @@ def update_console(exe):
     """Setup and console are the same program, so setup can hand an older server its own version."""
     note = exe.with_name("build.txt")
     try:
-        built = int(note.read_text()) if note.is_file() else 0
+        missing = not exe.is_file()  # The server comes from a copy that works without this file.
+        built = int(note.read_text()) if note.is_file() and not missing else 0
         if getattr(sys, "frozen", False) and built < BUILD:
             partial = exe.with_suffix(".new")
             shutil.copyfile(sys.executable, partial)
             partial.replace(exe)
             note.write_text(str(BUILD))
+            if missing:
+                system.write_opener(exe.parent.parent)
     except (OSError, ValueError):
         pass  # A console that is already open keeps its version until next time.
 
@@ -322,7 +325,7 @@ def update_console(exe):
 def mark_console(folder):
     """A console that updated itself notes its number, so an older launcher does not put its own version back."""
     try:
-        if getattr(sys, "frozen", False) and system.WINDOWS:
+        if getattr(sys, "frozen", False) and not system.ONE_APP:
             (folder / "build.txt").write_text(str(BUILD))
     except OSError:
         pass
@@ -330,7 +333,7 @@ def mark_console(folder):
 
 def open_console(folder, start=False):
     exe = console_path(folder)
-    if system.MAC:
+    if system.ONE_APP:
         system.start_console(folder, start)
     else:
         update_console(exe)

@@ -6,6 +6,7 @@ import webbrowser
 
 import article
 import neon
+import system
 import trust
 import update
 import version
@@ -83,7 +84,9 @@ class UpdatePage:
 
     def fill_updates(self):
         fresh = self.fresh_release
-        self.update_note(f"Version {fresh.version} is ready. You have {version.VERSION}." if fresh else f"You have version {version.VERSION}. That is the newest one known.")
+        self.update_note(f"Version {fresh.version} is ready. You have {version.VERSION}." if fresh
+                         else f"You have version {version.VERSION}. Windows installs new ones by itself." if system.STORE
+                         else f"You have version {version.VERSION}. That is the newest one known.")
         self.update_article.show(update.story(self.published))
         self.draw_update_buttons()
 
