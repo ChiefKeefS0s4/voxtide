@@ -1,97 +1,135 @@
 # Changelog
 
-Every version of Voxtide, newest first. The launcher shows these notes under **What's new**. The text below "Deutsch" is what German users see.
+What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
+
+## 1.2.0 - 2026-12-25
+
+The smooth one. Nothing was removed and nothing looks different, it just stopped stuttering.
+
+**Smoother**
+
+- Switching tabs is fluid now. The new page is completely finished before the wave starts to move, so nothing pops in halfway and the dark strip at the edge is gone. The longest hiccup during a switch used to be around 150 ms on our test PC. Now it's 10 to 35 ms.
+- Animations follow the rhythm of your screen, and the wave between two pages takes 1 ms to draw instead of 6. Every glow, wave and color is still there. To be sure, we compared pictures of the windows with 1.1.0 in all eight looks.
+- Long pages glide when you scroll instead of jumping.
+- Dragging the edge of the window no longer drags the whole app down. The page holds still while you pull and settles into the new size when your hand rests.
+- Searching, downloading and reading mods happens in the background without slowing down the window.
+- On a slower PC, Voxtide draws a little less often but evenly. That looks calmer than rushing and tripping.
+
+**Fixed**
+
+- The colors at the side now also change when the server starts or stops while you're in another window.
+- Patch notes in the app always show the newest wording.
+- Quick commands that change a game rule, like keeping items on death, showed an error if you had opened Rules before.
+
+### Deutsch
+
+Das Update für flüssige Bewegung. Nichts ist weggefallen, nichts sieht anders aus, es ruckelt nur nicht mehr.
+
+**Flüssiger**
+
+- Der Wechsel zwischen den Seiten läuft jetzt flüssig. Die neue Seite ist komplett fertig, bevor die Welle losläuft. So springt nichts mehr mittendrin ins Bild, und der dunkle Streifen am Rand ist weg. Der längste Hänger beim Wechseln lag auf unserem Test-PC bei rund 150 ms, jetzt sind es 10 bis 35 ms.
+- Animationen folgen dem Takt deines Bildschirms, und die Welle zwischen zwei Seiten ist in 1 ms gezeichnet statt in 6. Jedes Leuchten, jede Welle und jede Farbe ist noch da. Zur Sicherheit haben wir Bilder der Fenster in allen acht Looks mit 1.1.0 verglichen.
+- Lange Seiten gleiten beim Scrollen, statt zu springen.
+- Wenn du am Fensterrand ziehst, kommt die App mit. Die Seite bleibt beim Ziehen stehen und passt sich an, sobald deine Hand ruht.
+- Suchen, Herunterladen und das Einlesen von Mods laufen im Hintergrund, ohne das Fenster auszubremsen.
+- Auf einem langsameren PC zeichnet Voxtide etwas seltener, aber gleichmäßig. Das wirkt ruhiger als schnell und stolpernd.
+
+**Behoben**
+
+- Die Farben am Rand wechseln jetzt auch, wenn der Server startet oder stoppt, während du in einem anderen Fenster bist.
+- Die Patchnotes in der App zeigen immer die neueste Fassung.
+- Schnellbefehle, die eine Spielregel ändern, zum Beispiel „Items beim Tod behalten“, zeigten einen Fehler, wenn du vorher „Regeln“ geöffnet hattest.
 
 ## 1.1.0 - 2026-12-25
 
-Look around in other mod versions, drop files anywhere, and a console full of quick commands.
+More ways to get a mod in, and a console you can use without knowing a single command.
 
 **New**
 
-- Get mods is matched to your server and says so. Version and loader can now be changed to look around, and one press brings you back to your server.
-- Every mod has a page with all its versions. Those that fit your server come first and can be installed, also older ones. A version for another Minecraft can be tried after a question. One for another loader only explains why it does not fit.
-- Drag and drop everywhere. Hold files over the window and it says what will happen. In the console: mods or a folder of mods, worlds, data packs and pictures. In the launcher: modpacks, worlds and server folders.
-- A new server can start with your own world. Drop the world onto the launcher, and its name and Minecraft version are filled in.
-- Over 25 quick commands below the console, in groups: World, Players, Server and Own. Player commands count for everyone or for one player you choose.
-- Save your own commands as buttons.
-- Restart in a minute warns everyone in the chat first. Press again to call it off.
+- Get mods knows your server and only shows what runs on it. Curious what exists for another Minecraft version or loader? Change the two menus and look around. One button brings you back.
+- Every mod has a page with all of its versions. The ones that fit your server are at the top, older ones included, which helps when the newest release has a bug. A version for a different Minecraft can be tried, but Voxtide asks first because it rarely works. For a different loader it tells you why it can't.
+- Drag and drop. Hold files over the window and Voxtide says what it would do with them before you let go. The console takes mods, whole mod folders, worlds, data packs and pictures. The launcher takes modpacks, worlds and server folders.
+- Start a new server from a world you already have. Drop it on the launcher and the name and Minecraft version are filled in.
+- More than 25 quick commands below the console, sorted into World, Players, Server and Own. Player commands work for everyone or for the one player you pick.
+- Commands you use often can be saved as your own buttons.
+- Restart in a minute warns everybody in the chat first. Press it again if you change your mind.
 
 **Better**
 
-- The version filter for modpacks lists every release instead of seven.
-- Quilt servers also find mods made for Fabric, and NeoForge 1.20.1 also finds those for Forge.
+- The version filter for modpacks lists every release. It used to stop after seven.
+- Quilt servers also find mods made for Fabric, and NeoForge 1.20.1 finds the ones for Forge.
 - Messages no longer cover the buttons of the console.
 
 **Fixed**
 
-- After the search for updates, New server could show wrong Minecraft versions or call an existing one unknown.
-- Two short messages were always in English.
+- After looking for updates, New server could list the wrong Minecraft versions or claim that a real one doesn't exist.
+- Two short messages were in English no matter which language you had chosen.
 
 ### Deutsch
 
-Sieh dich in anderen Mod-Versionen um, zieh Dateien einfach ins Fenster, und nutze viele neue Schnellbefehle.
+Mehr Wege, eine Mod auf den Server zu bekommen, und eine Konsole, für die du keinen einzigen Befehl kennen musst.
 
 **Neu**
 
-- „Mods holen“ ist auf deinen Server abgestimmt und sagt das auch. Version und Loader lassen sich jetzt wechseln, um sich umzusehen. Ein Klick bringt dich zurück zu deinem Server.
-- Jede Mod hat eine Seite mit allen Versionen. Was zu deinem Server passt, steht oben und lässt sich installieren, auch ältere Versionen. Eine Version für ein anderes Minecraft kannst du nach einer Rückfrage versuchen. Bei einem anderen Loader steht dort, warum sie nicht passt.
-- Drag-and-drop überall. Halte Dateien über das Fenster, und es sagt dir, was passieren wird. In der Konsole: Mods oder ein Ordner voller Mods, Welten, Datenpakete und Bilder. Im Launcher: Modpacks, Welten und Serverordner.
-- Ein neuer Server kann mit deiner eigenen Welt starten. Zieh die Welt auf den Launcher, dann sind Name und Minecraft-Version schon eingetragen.
-- Über 25 Schnellbefehle unter der Konsole, in Gruppen: Welt, Spieler, Server und Eigene. Spielerbefehle gelten für alle oder für einen Spieler, den du auswählst.
-- Speichere eigene Befehle als Knöpfe.
-- „In einer Minute neu starten“ warnt vorher alle im Chat. Noch einmal drücken sagt es ab.
+- „Mods holen“ kennt deinen Server und zeigt nur, was darauf läuft. Neugierig, was es für eine andere Minecraft-Version oder einen anderen Loader gibt? Stell die beiden Menüs um und sieh dich um. Ein Knopf bringt dich zurück.
+- Jede Mod hat eine Seite mit all ihren Versionen. Oben stehen die, die zu deinem Server passen, auch ältere. Das hilft, wenn die neueste einen Fehler hat. Eine Version für ein anderes Minecraft kannst du ausprobieren, aber Voxtide fragt vorher, weil das selten klappt. Bei einem anderen Loader steht dort, warum es nicht geht.
+- Drag-and-drop. Halte Dateien über das Fenster, und Voxtide sagt dir, was es damit machen würde, bevor du loslässt. Die Konsole nimmt Mods, ganze Mod-Ordner, Welten, Datenpakete und Bilder. Der Launcher nimmt Modpacks, Welten und Serverordner.
+- Starte einen neuen Server mit einer Welt, die du schon hast. Zieh sie auf den Launcher, und Name und Minecraft-Version sind eingetragen.
+- Über 25 Schnellbefehle unter der Konsole, sortiert nach Welt, Spieler, Server und Eigene. Spielerbefehle gelten für alle oder für den einen Spieler, den du auswählst.
+- Befehle, die du oft brauchst, kannst du als eigene Knöpfe speichern.
+- „In einer Minute neu starten“ warnt vorher alle im Chat. Drück noch einmal, wenn du es dir anders überlegst.
 
 **Besser**
 
-- Der Versionsfilter für Modpacks zeigt jede Version statt nur sieben.
-- Quilt-Server finden auch Mods für Fabric, und NeoForge 1.20.1 auch die für Forge.
+- Der Versionsfilter für Modpacks zeigt jede Version. Vorher war nach sieben Schluss.
+- Quilt-Server finden auch Mods für Fabric, und NeoForge 1.20.1 findet die für Forge.
 - Meldungen verdecken die Knöpfe der Konsole nicht mehr.
 
 **Behoben**
 
-- Nach der Suche nach Updates konnte „Neuer Server“ falsche Minecraft-Versionen zeigen oder eine vorhandene als unbekannt ablehnen.
-- Zwei kurze Meldungen waren immer auf Englisch.
+- Nach der Suche nach Updates konnte „Neuer Server“ falsche Minecraft-Versionen anzeigen oder behaupten, eine echte gebe es nicht.
+- Zwei kurze Meldungen waren immer auf Englisch, egal welche Sprache du gewählt hattest.
 
 ## 1.0.0 - 2026-12-25
 
-The first public version, under a new name. Older copies called "Homestead" or "Server Setup" keep their servers, colors and key.
+The first public version, with a new name. If you still have a copy called "Homestead" or "Server Setup": your servers, colors and CurseForge key move over by themselves.
 
 **New**
 
-- A new name and a new sign: a block of glass, half full of glowing liquid.
-- A real installer. Voxtide gets its own folder, a Start menu entry, a desktop icon and can be removed in Windows like any other app.
-- The version stands beside the sign. Voxtide looks for new versions by itself, shows all patch notes and updates with one press.
-- Server consoles update themselves too. The world is saved first, and a running server starts again afterwards.
-- Failed starts are repaired by the launcher: mods that only players need, damaged or double files, missing mods, wrong Java, too little memory.
-- Every error message says what is wrong, why it usually happens and what helps.
-- Buttons, tiles, lists and backgrounds move with the mouse.
+- A new name and a new logo: a block of glass, half full of glowing liquid.
+- A real installer. Voxtide gets its own folder, a Start menu entry and a desktop icon, and Windows can remove it like any other app.
+- Updates come to you. The version number next to the logo lights up when there is a new one. You can read what changed and install it from there.
+- Server consoles update themselves as well. The world is saved first, and a server that was running starts again afterwards.
+- Failed starts get repaired. Voxtide deals with mods that only belong in a player's game, damaged or doubled files, missing mods, the wrong Java and too little memory.
+- Error messages explain themselves: what went wrong, why that usually happens, and what you can do.
+- Buttons, tiles, lists and backgrounds react to the mouse.
 
 **Already there**
 
-- Servers with Vanilla, Fabric, Forge, NeoForge or Quilt in one press. Java, memory and port are chosen for you.
+- Vanilla, Fabric, Forge, NeoForge and Quilt servers, with Java, memory and port chosen for you.
 - Modpacks and mods from Modrinth and CurseForge, with search, pictures and descriptions.
 - Every game rule and server setting, player management, backups and your own worlds.
-- A server list entry with changing texts, colors and pictures.
-- Eight looks and a look editor, seven languages.
+- An entry in the server list with changing texts, colors and pictures.
+- Eight looks, a look editor and seven languages.
 
 ### Deutsch
 
-Die erste öffentliche Version, unter neuem Namen. Ältere Kopien namens „Homestead“ oder „Server Setup“ behalten ihre Server, Farben und den Schlüssel.
+Die erste öffentliche Version, mit neuem Namen. Falls du noch eine Kopie namens „Homestead“ oder „Server Setup“ hast: Deine Server, Farben und dein CurseForge-Schlüssel ziehen von selbst um.
 
 **Neu**
 
-- Ein neuer Name und ein neues Zeichen: ein Block aus Glas, halb voll mit leuchtender Flüssigkeit.
-- Ein richtiges Installationsprogramm. Voxtide bekommt einen eigenen Ordner, einen Eintrag im Startmenü, ein Desktop-Symbol und lässt sich in Windows wie jede andere App entfernen.
-- Die Version steht neben dem Zeichen. Voxtide sucht selbst nach neuen Versionen, zeigt alle Patchnotes und aktualisiert sich mit einem Klick.
+- Ein neuer Name und ein neues Logo: ein Block aus Glas, halb voll mit leuchtender Flüssigkeit.
+- Ein richtiges Installationsprogramm. Voxtide bekommt einen eigenen Ordner, einen Eintrag im Startmenü und ein Desktop-Symbol, und Windows kann es wie jede andere App entfernen.
+- Updates kommen zu dir. Die Versionsnummer neben dem Logo leuchtet, wenn es eine neue gibt. Dort kannst du nachlesen, was sich geändert hat, und sie installieren.
 - Auch Serverkonsolen aktualisieren sich. Vorher wird die Welt gespeichert, und ein laufender Server startet danach wieder.
-- Fehlgeschlagene Starts repariert der Launcher selbst: Mods, die nur Spieler brauchen, beschädigte oder doppelte Dateien, fehlende Mods, falsches Java, zu wenig Speicher.
-- Jede Fehlermeldung sagt, was falsch ist, woran es meistens liegt und was hilft.
-- Knöpfe, Kacheln, Listen und Hintergründe bewegen sich mit der Maus.
+- Fehlgeschlagene Starts werden repariert. Voxtide kümmert sich um Mods, die nur ins Spiel eines Spielers gehören, um beschädigte oder doppelte Dateien, fehlende Mods, das falsche Java und zu wenig Speicher.
+- Fehlermeldungen erklären sich selbst: was schiefging, woran es meistens liegt und was du tun kannst.
+- Knöpfe, Kacheln, Listen und Hintergründe reagieren auf die Maus.
 
 **Schon länger dabei**
 
-- Server mit Vanilla, Fabric, Forge, NeoForge oder Quilt mit einem Klick. Java, Speicher und Port werden für dich gewählt.
+- Server mit Vanilla, Fabric, Forge, NeoForge und Quilt. Java, Speicher und Port werden für dich gewählt.
 - Modpacks und Mods von Modrinth und CurseForge, mit Suche, Bildern und Beschreibungen.
 - Alle Spielregeln und Servereinstellungen, Spielerverwaltung, Sicherungen und eigene Welten.
 - Ein Eintrag in der Serverliste mit wechselnden Texten, Farben und Bildern.
-- Acht Looks und ein Look-Editor, sieben Sprachen.
+- Acht Looks, ein Look-Editor und sieben Sprachen.

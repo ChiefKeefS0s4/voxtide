@@ -1,97 +1,172 @@
-<p align="center"><img src="assets/logo.png" width="150" alt="Voxtide: a glass block, half full of glowing liquid"></p>
+<p align="center"><img src="docs/images/banner.png" width="100%" alt="Voxtide. Minecraft servers for you and your friends, on your own PC"></p>
 
-<h1 align="center">Voxtide</h1>
+<p align="center">
+<a href="https://github.com/ChiefKeefS0s4/voxtide/releases/latest"><img src="https://img.shields.io/github/v/release/ChiefKeefS0s4/voxtide?style=flat-square&label=version&labelColor=0B0B16&color=00C2D6" alt="Newest version"></a>
+<a href="https://github.com/ChiefKeefS0s4/voxtide/actions"><img src="https://img.shields.io/github/actions/workflow/status/ChiefKeefS0s4/voxtide/release.yml?style=flat-square&label=build&labelColor=0B0B16&color=8A5CFF" alt="Build status"></a>
+<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-FF2BD6?style=flat-square&labelColor=0B0B16" alt="For Windows 10 and 11">
+<a href="LICENSE"><img src="https://img.shields.io/github/license/ChiefKeefS0s4/voxtide?style=flat-square&labelColor=0B0B16&color=5A6BFF" alt="MIT license"></a>
+</p>
 
-<p align="center">Your own Minecraft server on your own PC, ready in one press.<br>
-<b><a href="https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe">Download for Windows</a></b> &nbsp;·&nbsp; <a href="docs/en/first-server.md">First server</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Patch notes</a> &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a></p>
+<p align="center">
+<a href="https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe"><b>Download for Windows</b></a>
+&nbsp;·&nbsp; <a href="docs/en/first-server.md">Set up your first server</a>
+&nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a>
+&nbsp;·&nbsp; <a href="README.de.md">Deutsch</a>
+</p>
 
-![The console of a running server](docs/images/en-home.png)
+Hosting a Minecraft server for a few friends usually starts with a wiki page. Which Java do I need, what goes into the start script, why does it crash, and which of these 180 mods is to blame? Voxtide takes over that part. You pick a name and a Minecraft version, press one button and get a server that runs on your PC, with a proper window to manage it.
 
-Voxtide sets up a Minecraft Java Edition server, keeps it running and lets you manage it without typing a single command. It is free, needs no account and no administrator rights.
+<p align="center"><img src="docs/images/demo.webp" width="900" alt="A tour through the console of a running server: mods, game rules, the console and a change of colors"></p>
 
-## What it can do
+## From download to playing
 
-**Set up**
-- Vanilla, Fabric, Forge, NeoForge and Quilt, for every version they support
-- Finds or downloads the right Java, and picks memory and port for you
-- Installs whole modpacks from Modrinth and CurseForge, or from a `.mrpack` or `.zip` file
-- Starts a new server with your own world: just drop it onto the window
+Say you want a modded server for tonight. In Voxtide you open **Modpacks**, search for the pack and press **Install**. While the progress bar moves, this happens behind it:
 
-**Play**
-- Search mods from Modrinth and CurseForge with pictures and descriptions. One press installs a mod and everything it needs
-- The search is matched to your server. Look around in other versions and loaders, and pick any version of a mod
-- Drop mods, worlds, data packs and pictures onto the window, and they go where they belong
-- Over 25 quick commands as buttons, plus your own
-- Players, operators, invitations and bans
-- Every game rule and every server setting, including those that mods add
-- Backups, and your own worlds from single player, CurseForge, Modrinth or a ZIP
-- A server list entry with several texts, any color, and pictures that change
-- Friends join over your Wi-Fi, or from anywhere with [Playit](docs/en/friends.md)
+1. The pack and the matching Fabric, Forge, NeoForge or Quilt server are downloaded from their official sources.
+2. Voxtide looks at what Minecraft version it is and finds the Java it needs. If your PC doesn't have it, it gets its own copy and leaves the Java you already have alone.
+3. Mods that only do something on a player's screen, such as shader loaders or new menus, are set aside. On a server, many of them crash the start.
+4. Memory is set to what your PC can spare, and a free port is picked.
 
-**Keep it running**
-- Checks the mods before every start. Mods that only players need, damaged files and second copies are turned off, never deleted
-- Reads why Minecraft crashed, repairs what it can and starts again
-- Says in plain words what is wrong, why, and what helps
+Then the server's own console opens. Press the big round button, and the address for your friends shows up on the same page.
 
-**Feel good**
-- Eight looks and an editor for your own. Everything moves with the mouse
-- English, German, Spanish, French, Portuguese, Russian and Chinese
-- Updates itself: the version stands beside the sign, and all patch notes are inside
+No modpack in mind? **New server** does the same for plain Minecraft or an empty modded server. If you already have a world, drop it onto the window and the server starts with a copy of it.
 
-| New server | Looks |
-| --- | --- |
-| ![New server](docs/images/en-new.png) | ![Looks](docs/images/en-looks.png) |
-| **Mods** | **Console and quick commands** |
-| ![Mods](docs/images/en-mods.png) | ![Console](docs/images/en-console.png) |
-| **Game rules** | **Server list** |
-| ![Game rules](docs/images/en-rules.png) | ![Server list](docs/images/en-list.png) |
+## What you can do with it
+
+### Add mods without leaving the window
+
+Search Modrinth and CurseForge with pictures and descriptions. The list only contains what runs on your server, so you can't pick a Fabric mod for a Forge server by accident. Installing a mod also installs the libraries it depends on. If the newest version turns out to be broken, open the mod's page and take an older one.
+
+You can also hold files over the window. Voxtide tells you what it would do with them before you let go.
+
+![Searching for mods that fit the server](docs/images/en-mods.png)
+
+### Run the server without knowing commands
+
+More than 25 buttons below the console cover what you'd otherwise look up: make it day, stop creepers from blowing up the house, heal everyone, give Steve five diamonds, or restart in a minute with a warning in the chat. Commands of your own can be saved as buttons too. And if you do know the commands, just type them.
+
+![The console with quick commands for one player](docs/images/en-console.png)
+
+### Change the rules while people play
+
+Every game rule and every server setting is there as a switch, a slider or a field, including rules added by mods. Game rules take effect right away. Settings such as the player limit are used after the next restart, and Voxtide offers to do that for you.
+
+![Game rules as switches](docs/images/en-rules.png)
+
+### Give it a face
+
+Write the text your friends see in their server list, color it, and add pictures or a GIF. With the living entry turned on, it shows something new each time the list is refreshed.
+
+![The editor for the server list entry](docs/images/en-list.png)
+
+There is more: [backups and your own worlds](docs/en/worlds-rules-looks.md), invitations, operators and bans, [an address for friends who live elsewhere](docs/en/friends.md), eight looks plus an editor for your own, and seven languages (English, German, Spanish, French, Portuguese, Russian and Chinese).
+
+![Eight looks to choose from](docs/images/en-looks.png)
+
+## When a server won't start
+
+This is the part most of the work went into. A modded server that crashes prints a few hundred lines, and somewhere in there is the one that matters. Voxtide reads them for you.
+
+```mermaid
+flowchart LR
+    A([Start]) --> B[Look through the mods]
+    B --> C[Run Minecraft]
+    C -->|running| D([Online])
+    C -->|crashed| E[Read the reason]
+    E -->|safe to fix| F[Repair it]
+    F --> C
+    E -->|your decision| G([Explain it on Home])
+```
+
+It can fetch a missing library, turn off a mod that doesn't belong on a server, turn off the older of two copies, renew a damaged settings file, switch to the right Java or change the memory. Then it tries again on its own. Nothing gets deleted along the way: a mod that was turned off stays in the list with the reason next to it, and you can turn it back on.
+
+One thing it won't do is turn off a mod that worked before. Your world may contain blocks from it, and they'd be gone. In that case Voxtide tells you what happened and leaves the choice to you.
 
 ## Install
 
-You need Windows 10 or 11 (64 bit), 8 GB of memory or more, and a few GB of free space.
+You need Windows 10 or 11 (64 bit), at least 8 GB of memory and a few GB of free space. Big modpacks want 16 GB if you play on the same PC.
 
-1. Download **[Voxtide-Setup.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe)** and open it.
-2. Press **Install**. Voxtide appears in the Start menu and, if you like, on the desktop.
+Download **[Voxtide-Setup.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe)**, open it and press **Install**. It needs no administrator rights and no account. If you'd rather not install anything, [Voxtide-Portable.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Portable.exe) is the same program and runs from any folder.
 
-Prefer no installation? [Voxtide-Portable.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Portable.exe) is the same program and runs from any folder.
+From then on Voxtide keeps itself up to date. When there is a new version, the number next to the logo starts to glow. Click it to read what changed and to update.
 
 > [!NOTE]
-> Voxtide has no paid signature, so Windows may warn you about an unknown program. [What the messages mean and what you can do](docs/en/install-and-update.md#messages-from-windows).
+> Windows may warn you about an unknown program. Voxtide isn't signed, because a signing certificate costs money every year. The guide explains [what each of these messages means and what you can do](docs/en/install-and-update.md#messages-from-windows).
 
 ## Guides
 
 | | English | Deutsch |
 | --- | --- | --- |
-| Your first server | [Open](docs/en/first-server.md) | [Öffnen](docs/de/first-server.md) |
-| Mods and modpacks | [Open](docs/en/mods-and-modpacks.md) | [Öffnen](docs/de/mods-and-modpacks.md) |
-| Playing with friends | [Open](docs/en/friends.md) | [Öffnen](docs/de/friends.md) |
-| Worlds, rules and looks | [Open](docs/en/worlds-rules-looks.md) | [Öffnen](docs/de/worlds-rules-looks.md) |
-| Install, update, remove | [Open](docs/en/install-and-update.md) | [Öffnen](docs/de/install-and-update.md) |
-| When something fails | [Open](docs/en/troubleshooting.md) | [Öffnen](docs/de/troubleshooting.md) |
-| Build it yourself | [Open](docs/building.md) | |
+| Setting up your first server | [Read](docs/en/first-server.md) | [Lesen](docs/de/first-server.md) |
+| Mods, modpacks and CurseForge | [Read](docs/en/mods-and-modpacks.md) | [Lesen](docs/de/mods-and-modpacks.md) |
+| Letting friends in | [Read](docs/en/friends.md) | [Lesen](docs/de/friends.md) |
+| Worlds, commands, rules and looks | [Read](docs/en/worlds-rules-looks.md) | [Lesen](docs/de/worlds-rules-looks.md) |
+| Installing, updating and removing | [Read](docs/en/install-and-update.md) | [Lesen](docs/de/install-and-update.md) |
+| When something goes wrong | [Read](docs/en/troubleshooting.md) | [Lesen](docs/de/troubleshooting.md) |
+| Building it from source, and how it works inside | [Read](docs/building.md) | |
 
-## What Voxtide sends and stores
+## Questions
 
-There is no tracking and no Voxtide server. The program talks to Modrinth, CurseForge, Mojang, the mod loaders and Eclipse Adoptium to find and download what you install, and to GitHub to look for updates. To recognize a mod, it sends the file's fingerprint to Modrinth. A CurseForge key is encrypted for your Windows account and only goes to CurseForge. Settings are in `%LOCALAPPDATA%\Voxtide`, servers in the folder you choose.
+<details>
+<summary><b>Does my PC have to stay on?</b></summary>
+<br>
+
+Yes. The server is a program on your PC, so your friends can only play while it runs. If you want a world that is online day and night, a rented server is the better choice.
+
+</details>
+
+<details>
+<summary><b>Do my friends need Voxtide?</b></summary>
+<br>
+
+No, only you do. They need Minecraft: Java Edition in the same version, and for a modded server the same loader and mods. The simplest way is for everybody to install the same modpack.
+
+</details>
+
+<details>
+<summary><b>What does it send over the internet?</b></summary>
+<br>
+
+There is no tracking, and there is no Voxtide server that could collect anything. The program talks to Modrinth, CurseForge, Mojang, the mod loaders and Eclipse Adoptium to find and download what you install, and to GitHub to look for updates. To find out which mod a file is, it sends the file's fingerprint (a hash) to Modrinth, not the file.
+
+A CurseForge key is encrypted for your Windows account and is only ever sent to CurseForge. Settings are in `%LOCALAPPDATA%\Voxtide`, and servers are in the folder you choose.
+
+</details>
+
+<details>
+<summary><b>Can I still use the server without Voxtide?</b></summary>
+<br>
+
+Yes. It's an ordinary server folder with the usual `server.properties`, `mods` and `world` inside. You can copy it, edit it or start it by hand.
+
+</details>
+
+<details>
+<summary><b>Is there a version for Mac or Linux?</b></summary>
+<br>
+
+Not at the moment. Voxtide uses a lot of Windows directly, from the window frame to the way it stores your key.
+
+</details>
 
 ## Built with
 
-| Part | Used for | License |
+| Part | What it does here | License |
 | --- | --- | --- |
-| [Python](https://www.python.org) and Tk | The program itself | PSF, Tcl/Tk |
-| [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) 5.2.2 | Window toolkit | MIT |
+| [Python](https://www.python.org) and Tk | Runs the program | PSF, Tcl/Tk |
+| [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) 5.2.2 | The base for the windows | MIT |
 | [darkdetect](https://github.com/albertosottile/darkdetect) 0.8.0 | Needed by CustomTkinter | BSD 3-Clause |
 | [packaging](https://github.com/pypa/packaging) | Needed by CustomTkinter | Apache 2.0 or BSD |
-| [Pillow](https://github.com/python-pillow/Pillow) 10.4.0 | Everything that glows and flows | HPND |
+| [Pillow](https://github.com/python-pillow/Pillow) 10.4.0 | Draws everything that glows, flows or looks like glass | HPND |
 | [certifi](https://github.com/certifi/python-certifi) | Trusted certificates for downloads | MPL 2.0 |
-| [PyInstaller](https://pyinstaller.org) 6.19.0 | Turns it into one program | GPL with exception for built programs |
+| [PyInstaller](https://pyinstaller.org) 6.19.0 | Packs it all into one file | GPL with exception for built programs |
 | [Lucide](https://lucide.dev) | Icons | ISC |
-| [Chakra Petch](https://github.com/cadsondemak/Chakra-Petch) | Font | SIL OFL 1.1 |
+| [Chakra Petch](https://github.com/cadsondemak/Chakra-Petch) | Typeface | SIL OFL 1.1 |
 
-The full texts are in [src/design/licenses](src/design/licenses). Voxtide itself is under the [MIT License](LICENSE).
+The full license texts are in [src/design/licenses](src/design/licenses). Voxtide itself is released under the [MIT License](LICENSE), so you're free to use, change and share it.
 
-## Help and ideas
+## Something broken, or an idea?
 
-Something is broken or missing? [Open an issue](https://github.com/ChiefKeefS0s4/voxtide/issues). Voxtide shows the version beside its sign, please add it.
+[Open an issue](https://github.com/ChiefKeefS0s4/voxtide/issues) in English or German. For a bug, please add the version number from the top left corner and what the message said.
 
-Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft, nor with CurseForge, Modrinth or Playit. To run a server you accept the [Minecraft EULA](https://www.minecraft.net/eula) yourself.
+<sub>Voxtide is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft, nor with CurseForge, Modrinth or Playit. To run a server you have to accept the <a href="https://www.minecraft.net/eula">Minecraft EULA</a> yourself. Voxtide asks you before the first start.</sub>
