@@ -35,6 +35,11 @@ jobs:
       - name: Check
         run: python tools/check.py
 
+      - name: Compare the helper for the server with its source
+        run: |
+          $env:JAVA_HOME = $env:JAVA_HOME_21_X64
+          python tools/helper.py check
+
       - name: Build
         run: python -m PyInstaller --noconfirm --clean --log-level WARN voxtide.spec
 
