@@ -1,5 +1,6 @@
 """Finds new versions on GitHub, reads their patch notes and swaps the program for a newer one."""
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -21,6 +22,7 @@ import version
 API = f"https://api.github.com/repos/{version.REPO}/releases?per_page=60"
 FILE = version.NAME + ("-Setup.exe" if system.WINDOWS else "-Mac-Apple-chip.dmg" if system.APPLE_CHIP else "-Mac-Intel.dmg")  # On Windows, setup and program are the same file.
 MEMORY = version.HOME / "updates.json"
+TRIES = 4
 EXE = Path(sys.executable).resolve()
 Release = namedtuple("Release", "version date notes url size digest")
 
@@ -139,20 +141,33 @@ def download(release, note):
     """Fetch a release and check that it arrived as GitHub has it. note(percent) shows the progress."""
     folder = MEMORY.parent / "updates"
     folder.mkdir(parents=True, exist_ok=True)
-    target, digest = folder / f"{version.NAME}-{release.version}{Path(FILE).suffix}", hashlib.sha256()
+    target = folder / f"{version.NAME}-{release.version}{Path(FILE).suffix}"
     if intact(target, release):  # The host pressed Later the last time.
         return target
-    partial = target.with_suffix(".part")
-    request = urllib.request.Request(release.url, headers={"User-Agent": version.AGENT})
+    partial, digest, size = target.with_suffix(".part"), hashlib.sha256(), 0
     try:
-        with urllib.request.urlopen(request, timeout=60) as response, partial.open("wb") as file:
-            for block in iter(lambda: response.read(256 * 1024), b""):
-                digest.update(block)
-                file.write(block)
-                note(min(100, file.tell() * 100 // max(1, release.size)))
-                if file.tell() > release.size:
+        with partial.open("wb") as file:
+            for turn in range(TRIES):  # A line that breaks off goes on where it was.
+                headers = {"User-Agent": version.AGENT, **({"Range": f"bytes={size}-"} if size else {})}
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(release.url, headers=headers), timeout=20) as response:
+                        if size and response.status != 206:  # The server begins at the start again.
+                            file.seek(0)
+                            file.truncate()
+                            digest, size = hashlib.sha256(), 0
+                        for block in iter(lambda: response.read(256 * 1024), b""):
+                            digest.update(block)
+                            file.write(block)
+                            size += len(block)
+                            note(min(100, size * 100 // max(1, release.size)))
+                            if size > release.size:
+                                break
+                except (OSError, http.client.HTTPException) as error:
+                    if turn == TRIES - 1 or isinstance(error, urllib.error.HTTPError):
+                        raise
+                if size >= release.size:
                     break
-            size = file.tell()
+                time.sleep(1)
         if size != release.size or "sha256:" + digest.hexdigest() != release.digest:
             raise ValueError("The download arrived damaged. Try again.")
         partial.replace(target)
@@ -164,11 +179,22 @@ def download(release, note):
     return target
 
 
+def patient(work):
+    """A virus scanner may look at a new program for a moment and keep everyone else out."""
+    for _ in range(20):
+        try:
+            return work()
+        except PermissionError:
+            time.sleep(.1)
+    return work()
+
+
 def swap(fresh, exe=None):
     """Put a new program file in the place of this one. Windows allows renaming a program while it runs."""
     exe = exe or EXE
     partial = exe.with_name(exe.stem + ".new")
-    shutil.copyfile(fresh, partial)
+    if fresh != partial:
+        shutil.copyfile(fresh, partial)
     if not exe.exists():
         partial.replace(exe)
         return exe
@@ -179,9 +205,9 @@ def swap(fresh, exe=None):
         pass
     except OSError:  # An even older copy still runs.
         old = exe.with_name(f"{exe.stem}.old-{int(time.time())}")
-    exe.rename(old)
+    patient(lambda: exe.rename(old))
     try:
-        partial.rename(exe)
+        patient(lambda: partial.rename(exe))
     except OSError:
         old.rename(exe)
         raise
@@ -209,9 +235,9 @@ def replace(fresh, *arguments):
 
 
 def unpack(file):
-    """On a Mac the program is a folder on a disk image. This puts it beside the old one, so that changing them takes no time. It may run in the background."""
+    """Put the new program beside the old one, so that changing them takes no time. On a Mac it comes from a disk image. This may run in the background."""
     if not system.MAC:
-        return file
+        return Path(shutil.copyfile(file, EXE.with_name(EXE.stem + ".new")))
     new = system.bundle().with_name(f".{version.NAME}-new-{int(time.time())}")
     try:
         with tempfile.TemporaryDirectory(prefix="voxtide-") as place:

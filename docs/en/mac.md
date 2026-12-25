@@ -71,7 +71,7 @@ If you have ten minutes, this covers the most important parts:
 
 ## Updating and removing
 
-Voxtide updates itself on the Mac as well. When there is a new version, the number next to the logo starts to glow.
+Voxtide updates itself on the Mac as well. When there is a new version, a glowing button shows up next to the logo. One click on it is enough.
 
 To remove it, drag Voxtide from your Applications folder to the Trash. If you control it from your phone, turn that off first on the page **Phone**, and **Ready after a restart** too. Your servers and worlds stay where they are. If you want those and the settings gone too, delete `Voxtide Servers` and `~/Library/Application Support/Voxtide`.
 

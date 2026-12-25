@@ -24,7 +24,9 @@ Voxtide is installed for your Windows account only, which is why it doesn't ask 
 
 ![The patch notes in the app](../images/en-updates.png)
 
-Voxtide looks for a new version when you open it and every few hours after that. If there is one, the version number next to the logo turns into a glowing button. Click it, read what changed, and press **Update now**. Voxtide downloads the new version from this page, makes sure the file is complete and unchanged, and opens again.
+Voxtide looks for a new version when you open it, every five minutes while it's open, and when you come back to its window. If there is one, the version number next to the logo turns into a glowing button. Click it, and the rest happens by itself: Voxtide downloads the new version from this page, makes sure the file is complete and unchanged, and opens again. In the meantime you can read what changed.
+
+Version 1.5.0 and older look less often, so it can take a few hours until the button appears there. To speed that up, click the version number and press **Check again**.
 
 Server consoles update the same way. If the server is running, Voxtide asks first, saves the world and starts the server again when it's done. Should the new version refuse to open for some reason, the old one is put back.
 

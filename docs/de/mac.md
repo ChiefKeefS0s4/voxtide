@@ -71,7 +71,7 @@ Wenn du zehn Minuten hast, deckt das die wichtigsten Teile ab:
 
 ## Aktualisieren und entfernen
 
-Voxtide aktualisiert sich auch auf dem Mac selbst. Gibt es eine neue Version, fängt die Nummer neben dem Logo an zu leuchten.
+Voxtide aktualisiert sich auch auf dem Mac selbst. Gibt es eine neue Version, erscheint neben dem Logo ein leuchtender Knopf. Ein Klick darauf genügt.
 
 Zum Entfernen ziehst du Voxtide aus dem Ordner Programme in den Papierkorb. Steuerst du es vom Handy, schalte das vorher auf der Seite **Handy** aus, und **Nach einem Neustart bereit** auch. Deine Server und Welten bleiben, wo sie sind. Wenn auch die und die Einstellungen weg sollen, lösch `Voxtide Servers` und `~/Library/Application Support/Voxtide`.
 

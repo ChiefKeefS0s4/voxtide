@@ -2,6 +2,40 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.6.0 - 2026-12-25
+
+This is about the update button and the long lists. If you had to download Voxtide by hand to get a new version, that was the last time.
+
+**Better**
+
+- New versions show up within minutes. Voxtide now asks GitHub whenever you open it, every five minutes while it's open, and when you come back to its window. Until now it could take three hours, or six if you left it open.
+- One press is enough. Click the glowing button next to the logo, and Voxtide downloads the new version, installs it and opens again. While you wait, you can read what changed.
+- If your internet connection breaks off in the middle of an update, the download goes on where it stopped.
+- The lists of modpacks, mods and texture packs load more by themselves when you scroll down. You don't have to press **Show more** any longer.
+
+**Fixed**
+
+- The same modpack could be in the list twice.
+- If one result from the internet couldn't be shown, the launcher ignored all the others that came after it, and then nothing happened when you pressed a button.
+- On a Mac, the window froze for a moment while an update was being installed.
+
+### Deutsch
+
+Diesmal geht es um den Update-Knopf und die langen Listen. Falls du Voxtide bisher von Hand herunterladen musstest, um an eine neue Version zu kommen, war das jetzt das letzte Mal.
+
+**Besser**
+
+- Neue Versionen tauchen nach wenigen Minuten auf. Voxtide fragt jetzt bei jedem Öffnen bei GitHub nach, danach alle fünf Minuten und immer, wenn du in sein Fenster zurückkommst. Bisher konnte das drei Stunden dauern, bei offenem Fenster sogar sechs.
+- Ein Klick reicht. Drück auf den leuchtenden Knopf neben dem Logo, und Voxtide lädt die neue Version, installiert sie und öffnet sich wieder. Solange du wartest, kannst du nachlesen, was sich geändert hat.
+- Bricht deine Internetverbindung mitten im Update ab, macht der Download dort weiter, wo er aufgehört hat.
+- Die Listen mit Modpacks, Mods und Texturpaketen laden von allein nach, wenn du nach unten scrollst. **Mehr zeigen** musst du nicht mehr drücken.
+
+**Behoben**
+
+- Dasselbe Modpack konnte zweimal in der Liste stehen.
+- Ließ sich ein Ergebnis aus dem Internet nicht anzeigen, hat der Launcher alle weiteren danach ignoriert. Dann passierte nichts mehr, wenn du einen Knopf gedrückt hast.
+- Auf dem Mac fror das Fenster kurz ein, während ein Update installiert wurde.
+
 ## 1.5.0 - 2026-12-25
 
 Voxtide has an app for the iPhone and the iPad. Start your server from the sofa, and see who joins.

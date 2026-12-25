@@ -113,7 +113,7 @@ Du brauchst Windows 10 oder 11 (64 Bit), mindestens 8 GB Arbeitsspeicher und ein
 
 Lade **[Voxtide-Setup.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe)** herunter, öffne sie und drück **Installieren**. Sprache, Farben und Ordner lassen sich auf derselben Seite ändern. Administratorrechte oder ein Konto brauchst du nicht. Wenn du lieber nichts installieren willst: [Voxtide-Portable.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Portable.exe) ist dasselbe Programm und läuft aus jedem Ordner.
 
-Ab da hält sich Voxtide selbst aktuell. Gibt es eine neue Version, fängt die Nummer neben dem Logo an zu leuchten. Klick darauf, um nachzulesen, was sich geändert hat, und um zu aktualisieren.
+Ab da hält sich Voxtide selbst aktuell. Gibt es eine neue Version, erscheint neben dem Logo ein leuchtender Knopf. Klick darauf, und Voxtide installiert sie und öffnet sich wieder. Hier noch einmal herunterladen musst du es nie.
 
 > [!NOTE]
 > Windows warnt dich vielleicht vor einem unbekannten Programm. Voxtide ist nicht signiert, weil ein Zertifikat dafür jedes Jahr Geld kostet. In der Anleitung steht, [was die einzelnen Meldungen bedeuten und was du tun kannst](docs/de/install-and-update.md#meldungen-von-windows).
