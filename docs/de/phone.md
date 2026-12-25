@@ -18,6 +18,8 @@ Die App hat dieselben acht Looks und sieben Sprachen wie Voxtide. Sie braucht iO
 Dieser Teil verlangt etwas Geduld, und das hat einen Grund. Im App Store gibt es nur Apps, deren Macher jedes Jahr für ein Entwicklerkonto bezahlen. Voxtide ist kostenlos und hat keins, deshalb bringst du die App vorerst selbst auf dein Gerät. Dafür brauchst du einen Mac, aber nur für diesen Schritt. Danach steuert die App Server unter Windows genauso gut.
 
 1. Installiere auf deinem Mac [Xcode](https://apps.apple.com/app/xcode/id497799835) aus dem App Store, Version 16 oder neuer. Es ist kostenlos, aber groß, also gib ihm etwas Zeit. Öffne es einmal und lass es die Unterstützung für iOS hinzufügen, wenn es danach fragt.
+
+   Im App Store gibt es nur das neueste Xcode, und das verlangt ein sehr neues macOS. Wenn es ablehnt, brauchst du keinen neuen Mac. Installiere die Updates, die dir die Systemeinstellungen für dein macOS anbieten. Such dann [in Apples Tabelle](https://developer.apple.com/support/xcode/) das neueste Xcode dafür heraus und lade genau diese Version nach dem Anmelden von [Apples Downloadseite](https://developer.apple.com/download/all/?q=Xcode). Mit macOS 15.6 oder einem späteren 15 ist das Xcode 26.3.
 2. [Lade den Quelltext von Voxtide herunter](https://github.com/ChiefKeefS0s4/voxtide/archive/refs/heads/main.zip), entpacke ihn und öffne `ios/Voxtide.xcodeproj`.
 3. Wähle in Xcode im Menü **Settings**, dann **Accounts**, und melde dich mit deinem Apple Account an. Ein normaler reicht.
 4. Klick links ganz oben in der Liste auf den blauen Eintrag **Voxtide**, wähle das Ziel **Voxtide**, dann **Signing & Capabilities**, und wähle bei **Team** dich selbst aus.
