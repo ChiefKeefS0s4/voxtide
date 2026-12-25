@@ -4,11 +4,13 @@
 <a href="https://github.com/ChiefKeefS0s4/voxtide/releases/latest"><img src="https://img.shields.io/github/v/release/ChiefKeefS0s4/voxtide?style=flat-square&label=Version&labelColor=0B0B16&color=00C2D6" alt="Neueste Version"></a>
 <a href="https://github.com/ChiefKeefS0s4/voxtide/actions"><img src="https://img.shields.io/github/actions/workflow/status/ChiefKeefS0s4/voxtide/release.yml?style=flat-square&label=Build&labelColor=0B0B16&color=8A5CFF" alt="Stand des Builds"></a>
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-FF2BD6?style=flat-square&labelColor=0B0B16" alt="Für Windows 10 und 11">
+<a href="docs/de/mac.md"><img src="https://img.shields.io/badge/macOS%2011%2B-Testversion-8A5CFF?style=flat-square&labelColor=0B0B16" alt="Testversion für macOS 11 und neuer"></a>
 <a href="LICENSE"><img src="https://img.shields.io/github/license/ChiefKeefS0s4/voxtide?style=flat-square&label=Lizenz&labelColor=0B0B16&color=5A6BFF" alt="MIT-Lizenz"></a>
 </p>
 
 <p align="center">
 <a href="https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe"><b>Für Windows herunterladen</b></a>
+&nbsp;·&nbsp; <a href="docs/de/mac.md"><b>Auf dem Mac ausprobieren</b></a>
 &nbsp;·&nbsp; <a href="docs/de/first-server.md">Den ersten Server einrichten</a>
 &nbsp;·&nbsp; <a href="CHANGELOG.md">Neuigkeiten</a>
 &nbsp;·&nbsp; <a href="README.md">English</a>
@@ -93,6 +95,12 @@ Ab da hält sich Voxtide selbst aktuell. Gibt es eine neue Version, fängt die N
 > [!NOTE]
 > Windows warnt dich vielleicht vor einem unbekannten Programm. Voxtide ist nicht signiert, weil ein Zertifikat dafür jedes Jahr Geld kostet. In der Anleitung steht, [was die einzelnen Meldungen bedeuten und was du tun kannst](docs/de/install-and-update.md#meldungen-von-windows).
 
+### Auf dem Mac
+
+Für macOS 11 und neuer gibt es eine Testversion, für [Macs mit Apple-Chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.3.0/Voxtide-Mac-Apple-chip.dmg) und für [Macs mit Intel-Prozessor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.3.0/Voxtide-Mac-Intel.dmg). Sie kann alles, was hier beschrieben ist. Was ihr noch fehlt, ist ein langer Abend mit echten Spielern. Fang also mit einer neuen Welt an.
+
+Dein Mac hält den ersten Start an, aus demselben Grund wie Windows. In der [Anleitung für den Mac](docs/de/mac.md) steht, wie du ihn erlaubst und was sonst noch anders ist.
+
 ## Anleitungen
 
 | | Deutsch | English |
@@ -102,6 +110,7 @@ Ab da hält sich Voxtide selbst aktuell. Gibt es eine neue Version, fängt die N
 | Freunde auf den Server lassen | [Lesen](docs/de/friends.md) | [Read](docs/en/friends.md) |
 | Welten, Befehle, Regeln und Looks | [Lesen](docs/de/worlds-rules-looks.md) | [Read](docs/en/worlds-rules-looks.md) |
 | Installieren, aktualisieren, entfernen | [Lesen](docs/de/install-and-update.md) | [Read](docs/en/install-and-update.md) |
+| Voxtide auf dem Mac | [Lesen](docs/de/mac.md) | [Read](docs/en/mac.md) |
 | Wenn etwas nicht klappt | [Lesen](docs/de/troubleshooting.md) | [Read](docs/en/troubleshooting.md) |
 | Selbst bauen, und wie es innen funktioniert | | [Read](docs/building.md) |
 
@@ -127,9 +136,9 @@ Nein, nur du. Sie brauchen Minecraft: Java Edition in derselben Version und bei 
 <summary><b>Was schickt Voxtide ins Internet?</b></summary>
 <br>
 
-Es gibt kein Tracking und auch keinen Voxtide-Server, der etwas sammeln könnte. Das Programm spricht mit Modrinth, CurseForge, Mojang, den Mod-Loadern und Eclipse Adoptium, um zu finden und zu laden, was du installierst, und mit GitHub, um nach Updates zu sehen. Um herauszufinden, welche Mod in einer Datei steckt, schickt es den Fingerabdruck der Datei (einen Hash) an Modrinth, nicht die Datei selbst.
+Es gibt kein Tracking und auch keinen Voxtide-Server, der etwas sammeln könnte. Das Programm spricht mit Modrinth, CurseForge, Mojang, den Mod-Loadern und Eclipse Adoptium (auf einem Mac mit Apple-Chip für alte Minecraft-Versionen auch mit Azul), um zu finden und zu laden, was du installierst, und mit GitHub, um nach Updates zu sehen. Um herauszufinden, welche Mod in einer Datei steckt, schickt es den Fingerabdruck der Datei (einen Hash) an Modrinth, nicht die Datei selbst.
 
-Ein CurseForge-Schlüssel wird für dein Windows-Konto verschlüsselt und geht nur an CurseForge. Einstellungen liegen in `%LOCALAPPDATA%\Voxtide`, Server in dem Ordner, den du wählst.
+Ein CurseForge-Schlüssel wird für dein Windows-Konto verschlüsselt und geht nur an CurseForge. Auf dem Mac liegt er in deinem Schlüsselbund. Einstellungen liegen in `%LOCALAPPDATA%\Voxtide`, auf dem Mac in `~/Library/Application Support/Voxtide`, und Server in dem Ordner, den du wählst.
 
 </details>
 
@@ -145,7 +154,7 @@ Ja. Es ist ein ganz normaler Serverordner mit `server.properties`, `mods` und `w
 <summary><b>Gibt es eine Version für Mac oder Linux?</b></summary>
 <br>
 
-Zurzeit nicht. Voxtide benutzt vieles direkt von Windows, vom Fensterrahmen bis zu der Art, wie es deinen Schlüssel speichert.
+Für den Mac ja, als [Testversion](docs/de/mac.md). Für Linux gibt es zurzeit keine. Voxtide benutzt vieles direkt vom jeweiligen System, vom Fensterrahmen bis zu der Art, wie es deinen Schlüssel speichert. Deshalb macht jedes System eigene Arbeit.
 
 </details>
 

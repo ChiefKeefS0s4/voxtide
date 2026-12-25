@@ -4,11 +4,13 @@
 <a href="https://github.com/ChiefKeefS0s4/voxtide/releases/latest"><img src="https://img.shields.io/github/v/release/ChiefKeefS0s4/voxtide?style=flat-square&label=version&labelColor=0B0B16&color=00C2D6" alt="Newest version"></a>
 <a href="https://github.com/ChiefKeefS0s4/voxtide/actions"><img src="https://img.shields.io/github/actions/workflow/status/ChiefKeefS0s4/voxtide/release.yml?style=flat-square&label=build&labelColor=0B0B16&color=8A5CFF" alt="Build status"></a>
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-FF2BD6?style=flat-square&labelColor=0B0B16" alt="For Windows 10 and 11">
+<a href="docs/en/mac.md"><img src="https://img.shields.io/badge/macOS%2011%2B-test%20version-8A5CFF?style=flat-square&labelColor=0B0B16" alt="Test version for macOS 11 and newer"></a>
 <a href="LICENSE"><img src="https://img.shields.io/github/license/ChiefKeefS0s4/voxtide?style=flat-square&labelColor=0B0B16&color=5A6BFF" alt="MIT license"></a>
 </p>
 
 <p align="center">
 <a href="https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe"><b>Download for Windows</b></a>
+&nbsp;·&nbsp; <a href="docs/en/mac.md"><b>Try it on a Mac</b></a>
 &nbsp;·&nbsp; <a href="docs/en/first-server.md">Set up your first server</a>
 &nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a>
 &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a>
@@ -93,6 +95,12 @@ From then on Voxtide keeps itself up to date. When there is a new version, the n
 > [!NOTE]
 > Windows may warn you about an unknown program. Voxtide isn't signed, because a signing certificate costs money every year. The guide explains [what each of these messages means and what you can do](docs/en/install-and-update.md#messages-from-windows).
 
+### On a Mac
+
+There's a test version for macOS 11 and newer, for [Macs with an Apple chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.3.0/Voxtide-Mac-Apple-chip.dmg) and for [Macs with an Intel processor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.3.0/Voxtide-Mac-Intel.dmg). It does everything described here. What it hasn't had yet is a long evening with real players, so start with a new world.
+
+Your Mac stops the first start, for the same reason Windows does. The [Mac guide](docs/en/mac.md) shows how to allow it, and what else is different.
+
 ## Guides
 
 | | English | Deutsch |
@@ -102,6 +110,7 @@ From then on Voxtide keeps itself up to date. When there is a new version, the n
 | Letting friends in | [Read](docs/en/friends.md) | [Lesen](docs/de/friends.md) |
 | Worlds, commands, rules and looks | [Read](docs/en/worlds-rules-looks.md) | [Lesen](docs/de/worlds-rules-looks.md) |
 | Installing, updating and removing | [Read](docs/en/install-and-update.md) | [Lesen](docs/de/install-and-update.md) |
+| Voxtide on a Mac | [Read](docs/en/mac.md) | [Lesen](docs/de/mac.md) |
 | When something goes wrong | [Read](docs/en/troubleshooting.md) | [Lesen](docs/de/troubleshooting.md) |
 | Building it from source, and how it works inside | [Read](docs/building.md) | |
 
@@ -127,9 +136,9 @@ No, only you do. They need Minecraft: Java Edition in the same version, and for 
 <summary><b>What does it send over the internet?</b></summary>
 <br>
 
-There is no tracking, and there is no Voxtide server that could collect anything. The program talks to Modrinth, CurseForge, Mojang, the mod loaders and Eclipse Adoptium to find and download what you install, and to GitHub to look for updates. To find out which mod a file is, it sends the file's fingerprint (a hash) to Modrinth, not the file.
+There is no tracking, and there is no Voxtide server that could collect anything. The program talks to Modrinth, CurseForge, Mojang, the mod loaders and Eclipse Adoptium (on a Mac with an Apple chip also Azul, for old Minecraft versions) to find and download what you install, and to GitHub to look for updates. To find out which mod a file is, it sends the file's fingerprint (a hash) to Modrinth, not the file.
 
-A CurseForge key is encrypted for your Windows account and is only ever sent to CurseForge. Settings are in `%LOCALAPPDATA%\Voxtide`, and servers are in the folder you choose.
+A CurseForge key is encrypted for your Windows account and is only ever sent to CurseForge. On a Mac it lies in your keychain. Settings are in `%LOCALAPPDATA%\Voxtide` or, on a Mac, in `~/Library/Application Support/Voxtide`. Servers are in the folder you choose.
 
 </details>
 
@@ -145,7 +154,7 @@ Yes. It's an ordinary server folder with the usual `server.properties`, `mods` a
 <summary><b>Is there a version for Mac or Linux?</b></summary>
 <br>
 
-Not at the moment. Voxtide uses a lot of Windows directly, from the window frame to the way it stores your key.
+For the Mac, yes, as a [test version](docs/en/mac.md). For Linux there is none at the moment. Voxtide uses a lot of each system directly, from the window frame to the way it stores your key, so every system needs its own work.
 
 </details>
 

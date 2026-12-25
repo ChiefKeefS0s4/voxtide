@@ -2,6 +2,48 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.3.0 - 2026-12-25
+
+Voxtide comes to the Mac. And if you're on Windows, worlds, modpacks and crash reports got some care.
+
+**New**
+
+- There is a first version for the Mac, for Apple chips and for Intel. It does the same things and looks the same, animations included. We call it a test version, because so far it has only run on test machines. You'll find it on the project page, together with a guide.
+- Drop a setup ZIP from a friend onto the launcher, and the name, the Minecraft version, the loader, the memory and the modpack are filled in. You no longer have to extract it and use the copy of Voxtide inside. It also works between Windows and Mac.
+
+**Better**
+
+- After a crash, Voxtide looks at each mod's own part of the report. If two mods failed at once, it finds both, and it no longer blames a mod that just happened to stand next to someone else's error. It also understands Quilt when a mod is missing.
+- A mod that you turned back on by hand stays on, even if it crashes. Home tells you which one it was, and the decision is yours.
+- If GitHub has no time to say where the right Java is, Voxtide asks the people who make it.
+- The helper behind the living server list entry hangs up on connections that never say what they want, so they can't pile up on a public server.
+
+**Fixed**
+
+- A ZIP with several worlds in it, or with a copy of a world inside the world: the preview could show a different one than your server got. Now they always mean the same world.
+- Modpacks with a damaged list of mods are turned down with an explanation. Before, you got a message only a programmer could love.
+
+### Deutsch
+
+Voxtide kommt auf den Mac. Und unter Windows haben Welten, Modpacks und Absturzberichte etwas Pflege bekommen.
+
+**Neu**
+
+- Es gibt eine erste Version für den Mac, für Apple-Chips und für Intel. Sie kann dasselbe und sieht genauso aus, mit allen Animationen. Wir nennen sie Testversion, weil sie bisher nur auf Testrechnern gelaufen ist. Du findest sie auf der Projektseite, zusammen mit einer Anleitung.
+- Zieh das Setup-ZIP eines Freundes auf den Launcher, und Name, Minecraft-Version, Loader, Speicher und Modpack sind eingetragen. Du musst es nicht mehr entpacken und das Voxtide darin benutzen. Das klappt auch zwischen Windows und Mac.
+
+**Besser**
+
+- Nach einem Absturz schaut sich Voxtide für jede Mod ihren eigenen Teil des Berichts an. Sind zwei Mods auf einmal gescheitert, findet es beide. Und es gibt keiner Mod mehr die Schuld, die nur zufällig neben dem Fehler einer anderen stand. Auch bei Quilt erkennt es jetzt, wenn eine Mod fehlt.
+- Eine Mod, die du von Hand wieder eingeschaltet hast, bleibt an, auch wenn sie abstürzt. Auf der Startseite steht, welche es war, und du entscheidest.
+- Hat GitHub gerade keine Zeit zu sagen, wo das passende Java liegt, fragt Voxtide direkt bei dessen Machern nach.
+- Der Helfer hinter dem lebendigen Eintrag in der Serverliste legt bei Verbindungen auf, die nie sagen, was sie wollen. So können sie sich auf einem öffentlichen Server nicht stapeln.
+
+**Behoben**
+
+- Ein ZIP mit mehreren Welten, oder mit einer Kopie der Welt in der Welt: Die Vorschau konnte eine andere zeigen als die, die dein Server bekam. Jetzt meinen beide immer dieselbe.
+- Modpacks mit einer beschädigten Modliste werden mit einer Erklärung abgelehnt. Vorher kam eine Meldung, mit der nur Programmierer etwas anfangen konnten.
+
 ## 1.2.1 - 2026-12-25
 
 A quick repair. If you're on 1.2.0, please update.
