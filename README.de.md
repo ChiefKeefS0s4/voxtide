@@ -120,7 +120,7 @@ Ab da hält sich Voxtide selbst aktuell. Gibt es eine neue Version, erscheint ne
 
 ### Auf dem Mac
 
-Für macOS 11 und neuer gibt es eine Testversion, für [Macs mit Apple-Chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.0/Voxtide-Mac-Apple-chip.dmg) und für [Macs mit Intel-Prozessor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.0/Voxtide-Mac-Intel.dmg). Sie kann alles, was hier beschrieben ist. Was ihr noch fehlt, ist ein langer Abend mit echten Spielern. Fang also mit einer neuen Welt an.
+Für macOS 11 und neuer gibt es eine Testversion, für [Macs mit Apple-Chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.1/Voxtide-Mac-Apple-chip.dmg) und für [Macs mit Intel-Prozessor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.1/Voxtide-Mac-Intel.dmg). Sie kann alles, was hier beschrieben ist. Was ihr noch fehlt, ist ein langer Abend mit echten Spielern. Fang also mit einer neuen Welt an.
 
 Dein Mac hält den ersten Start an, aus demselben Grund wie Windows. In der [Anleitung für den Mac](docs/de/mac.md) steht, wie du ihn erlaubst und was sonst noch anders ist.
 

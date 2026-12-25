@@ -2,6 +2,37 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.6.1 - 2026-12-25
+
+This one is about [Playit](https://playit.gg), the free service that lets friends join who live somewhere else. On a Mac it was hard to get until now.
+
+**Better**
+
+- On a Mac, **Get Playit** now loads the right installer and shows you, step by step, how to allow it and link your account. Voxtide then finds Playit by itself. The page the button used to open has no finished download for Macs.
+- If Playit runs but isn't linked to an account yet, Voxtide tells you. A button takes you to Playit's own window, where you link it.
+- If you want to start Playit with the server and don't have it yet, the message now has a button that gets it.
+
+**Fixed**
+
+- On a Mac, Voxtide didn't find Playit if it was installed as an app or had moved.
+- Voxtide sometimes suggested one of Playit's own computers as the address for your friends. Nobody could have joined there.
+- The lines from Playit stayed missing in the console when Playit had no window to draw in.
+
+### Deutsch
+
+Diesmal geht es um [Playit](https://playit.gg), den kostenlosen Dienst, mit dem auch Freunde mitspielen können, die woanders wohnen. Auf dem Mac kam man bisher nur schwer an ihn heran.
+
+**Besser**
+
+- Auf dem Mac lädt **Playit holen** jetzt das richtige Installationsprogramm und zeigt dir Schritt für Schritt, wie du es erlaubst und mit deinem Konto verbindest. Danach findet Voxtide Playit von allein. Auf der Seite, die der Knopf bisher geöffnet hat, gibt es keinen fertigen Download für den Mac.
+- Läuft Playit, ist aber noch mit keinem Konto verbunden, sagt Voxtide dir das. Ein Knopf bringt dich in das Fenster von Playit, wo du es verbindest.
+- Willst du Playit mit dem Server starten und hast es noch gar nicht, holst du es jetzt gleich über den Knopf in der Meldung.
+
+**Behoben**
+
+- Auf dem Mac hat Voxtide Playit nicht gefunden, wenn es als App installiert war oder an einen anderen Ort gewandert ist.
+- Voxtide hat als Adresse für deine Freunde manchmal einen von Playits eigenen Computern vorgeschlagen. Dort hätte niemand beitreten können.
+- Die Zeilen von Playit fehlten in der Konsole, wenn Playit kein Fenster zum Zeichnen hatte.
 ## 1.6.0 - 2026-12-25
 
 This is about the update button and the long lists. If you had to download Voxtide by hand to get a new version, that was the last time.

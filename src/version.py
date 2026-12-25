@@ -4,7 +4,7 @@ import shutil
 import system
 
 NAME = "Voxtide"
-VERSION = "1.6.0"
+VERSION = "1.6.1"
 REPO = "ChiefKeefS0s4/voxtide"
 PAGE = "https://github.com/" + REPO
 AGENT = f"{NAME}/{VERSION} ({'Mac' if system.MAC else 'Windows'} Minecraft server setup)"
