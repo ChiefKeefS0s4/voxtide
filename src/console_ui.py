@@ -1015,14 +1015,13 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
         neon.words(page, "Playit is a free service that gives your PC a public address. You do this once.", 14, neon.TEXT_SOFT, fit=True).grid(
             row=3, column=0, sticky="ew", padx=8, pady=(2, 10))
         self.tunnel_text = tk.StringVar()
-        steps = [("Install Playit and link it to your free account.", [("Get Playit", "https://playit.gg/download/" + ("macos" if system.MAC else "windows"))]),
-                 (None, [("Copy target", None), ("Open tunnels", "https://playit.gg/account/tunnels")])]
+        steps = [("Install Playit and link it to your free account.", [("Get Playit", self.get_playit)]),
+                 (None, [("Copy target", self.copy_target), ("Open tunnels", lambda: webbrowser.open("https://playit.gg/account/tunnels"))])]
         for number, (text, buttons) in enumerate(steps, 1):
             card = neon.Panel(page, neon.CARD)
             card.grid(row=3 + number, column=0, sticky="ew", padx=4, pady=4)
             neon.words(card, str(number), 30, neon.MAGENTA, True).pack(side="left", padx=(20, 14), pady=14)
-            for name, address in reversed(buttons):
-                command = (lambda address=address: webbrowser.open(address)) if address else self.copy_target
+            for name, command in reversed(buttons):
                 neon.push(card, name, command, "secondary", 108).pack(side="right", padx=(0, 12))
             neon.words(card, text or "", 14, fit=True, var=None if text else self.tunnel_text).pack(side="left", fill="x", expand=True, padx=(0, 10), pady=12)
         line = tk.Frame(page, bg=neon.BG)
@@ -1068,14 +1067,17 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
         self.copy(t(f"Join my Minecraft server: {address}") + f"\nMinecraft {self.core.SERVER_GAME_VERSION}" + (f", {self.core.LOADER_NAMES.get(kind, kind)}" if kind != "vanilla" else ""),
                   "Copied a message with the address and version.")
 
+    def get_playit(self):
+        webbrowser.open("https://playit.gg/download/" + ("macos" if system.MAC else "windows"))
+
     def switch_playit(self):
         if self.auto_start_playit_var.get():
             path = self.playit_path_var.get().strip()
             if not Path(path).is_file():
-                path = hosting.playit_path() or filedialog.askopenfilename(parent=self.root, title=t("Where is playit.exe?"), filetypes=[("Playit", "*.exe" if system.WINDOWS else "*")])
+                path = hosting.playit_path() or system.WINDOWS and filedialog.askopenfilename(parent=self.root, title=t("Where is playit.exe?"), filetypes=[("Playit", "*.exe")])
             if not path:
                 self.auto_start_playit_var.set(False)
-                self.say("Install Playit first.", neon.AMBER)
+                self.say("Install Playit first.", neon.AMBER, "Get Playit", self.get_playit)
                 return
             self.playit_path_var.set(path)
         self.persist_config()

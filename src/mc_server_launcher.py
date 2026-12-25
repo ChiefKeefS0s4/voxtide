@@ -152,8 +152,8 @@ DESIGN_DIR = next(
 
 LOADER_NAMES = {"vanilla": "Minecraft", "fabric": "Fabric", "forge": "Forge", "neoforge": "NeoForge", "quilt": "Quilt"}
 messagebox = None  # Set to the in-window version when the console opens.
-PLAYIT_ADDR_PATTERN = re.compile(r"([a-z0-9][a-z0-9\-]*\.playit\.(?:gg|cloud)(?::\d+)?)", re.IGNORECASE)
-GENERIC_HOST_PORT_PATTERN = re.compile(r"\b([a-z0-9][a-z0-9\-.]*:[0-9]{2,5})\b", re.IGNORECASE)
+# Only addresses that friends can use. Playit's log also names its own computers, and those lead nowhere.
+PLAYIT_ADDR_PATTERN = re.compile(r"(?<![\w.-])((?!(?:api|www)\.)(?:[a-z0-9][a-z0-9-]*\.)+(?:playit\.gg|playit\.cloud|ply\.gg|joinmc\.link)(?::\d+)?)(?![\w.-]*\w)", re.IGNORECASE)
 DEFAULT_PLAYIT_ADDRESS = ""
 PROFILE = APP_DIR.parent / "server-preset.json"
 SERVER_GAME_VERSION = ""
@@ -1176,7 +1176,9 @@ class MinecraftLauncherApp(console_ui.Pages):
                 return None
             self.start_command_var.set(start_command)
 
-        playit_path = Path(self.playit_path_var.get().strip()) if self.playit_path_var.get().strip() else detect_playit_path(server_dir)
+        playit_path = Path(self.playit_path_var.get().strip())
+        if not playit_path.is_file():  # Never chosen, or moved by an update of Playit.
+            playit_path = Path(hosting.playit_path() or detect_playit_path(server_dir))
         return server_dir, start_command, min_ram, max_ram, playit_path
 
     def _ai_service_port(self, server_dir):
@@ -1305,10 +1307,13 @@ class MinecraftLauncherApp(console_ui.Pages):
                 cmd=[str(playit_path)]
                 if playit_path.name.lower() in ("playit.exe", "playit"):
                     start=subprocess.run(cmd+["start"],cwd=playit_path.parent,stdin=subprocess.DEVNULL,
-                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,timeout=15,**system.SILENT)
+                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,timeout=40,**system.SILENT)  # Playit itself waits up to 30 seconds.
                     if start.returncode:
                         raise OSError("Check that the Playit Windows service is installed and linked.")
-                    cmd.append("attach")
+                    if hosting.playit_waits(playit_path):
+                        self._post_ui(self.link_playit)
+                        return
+                    cmd+=["attach","--stdout"]  # Without a window of its own, Playit can only write lines.
                 if server.poll() is not None or self._closing:
                     return
                 agent=subprocess.Popen(cmd,cwd=playit_path.parent,stdin=subprocess.DEVNULL,
@@ -1322,6 +1327,12 @@ class MinecraftLauncherApp(console_ui.Pages):
             except (OSError,subprocess.TimeoutExpired) as exc:
                 self._post_ui(lambda msg=str(exc): self.say("Playit could not start. "+msg))
         threading.Thread(target=worker,daemon=True).start()
+
+    def link_playit(self):
+        """Linking is done in Playit's own window, by the person the account belongs to."""
+        app = hosting.playit_app()
+        words = ("Open Playit", lambda: subprocess.Popen(["open", str(app)])) if app else ("Get Playit", self.get_playit)
+        self.say("Playit is not linked to your account yet, so friends elsewhere can't join.", neon.AMBER, *words, seconds=15)
 
     def inner_port(self, command):
         """Port for Minecraft behind the living entry. None if the entry is off or a script starts Minecraft."""
@@ -1392,12 +1403,7 @@ class MinecraftLauncherApp(console_ui.Pages):
 
     def _extract_playit_address(self, line):
         match = PLAYIT_ADDR_PATTERN.search(line)
-        if match:
-            return match.group(1)
-        match = GENERIC_HOST_PORT_PATTERN.search(line)
-        if match and "127.0.0.1" not in match.group(1) and "localhost" not in match.group(1).lower():
-            return match.group(1)
-        return None
+        return match.group(1) if match else None
 
     def offer_address(self, address):
         def take():
