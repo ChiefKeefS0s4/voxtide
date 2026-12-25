@@ -55,13 +55,9 @@ HELPERS = futures.ThreadPoolExecutor(2, "Drawing")
 def aside(work, *words):
     """Let a helper draw while the window's own thread goes on. Pillow lets both work at once. Returns the function that hands out the result.
 
-    The work must not touch Tk, wait for other helpers or change anything it did not make itself. Python may clear away old
-    pictures of Tk in any thread, and that has to wait for the window. Should a helper get caught in this while the window waits
-    for the helper, nobody would ever move again. So nothing is cleared away until the result is there, and the window waits
-    for a moment only and then does the work itself.
+    The work must not touch Tk, wait for other helpers or change anything it did not make itself. Should a helper get stuck
+    all the same, the window waits for a moment only and then does the work itself.
     """
-    tidy = gc.isenabled()
-    gc.disable()
     job = HELPERS.submit(work, *words)
 
     def collect():
@@ -69,10 +65,36 @@ def aside(work, *words):
             return job.result(.2)
         except futures.TimeoutError:
             return work(*words)
-        finally:
-            if tidy:
-                gc.enable()
     return collect
+
+
+def sweep(root, pause=250):
+    """From now on, old objects are only cleared away here, in the window's own thread.
+
+    Python does this in whichever thread happens to make something new. If an old picture of Tk is among it, that thread has to
+    wait for the window. When the window was waiting for the same thread, if only for its start, neither ever moved again.
+    """
+    root = root.winfo_toplevel()._root()  # Once is enough, however many windows belong together.
+    if hasattr(root, "swept"):
+        return
+    root.swept = True
+    young, more, full = 2000, 10, [0.0]  # The last is when everything may be looked through again.
+
+    def look():
+        fresh, once, twice = gc.get_count()
+        begin = time.perf_counter()
+        if twice > more and begin > full[0]:
+            gc.collect()
+            now = time.perf_counter()
+            full[0] = now + 200 * (now - begin)  # It takes longer the more there is, so it happens less often then.
+        elif once > more:
+            gc.collect(1)
+        elif fresh > young:
+            gc.collect(0)
+        root.after(pause, look)
+    gc.disable()
+    root.bind("<Destroy>", lambda event: event.widget is root and gc.enable(), add="+")
+    root.after(pause, look)
 
 
 class Beat:
@@ -87,6 +109,7 @@ class Beat:
         KEPT.append(self.tk)
         self.tk.createcommand(self.name, self.strike)
         root.bind("<Destroy>", lambda event: event.widget is root and self.stop(), add="+")
+        sweep(root)
         self.start()
 
     def start(self):
@@ -116,7 +139,6 @@ class Beat:
         """A question is about to be asked. Should that happen in the middle of a strike, another thread goes on."""
         if self.striking:
             self.striking = False
-            gc.enable()
             self.start()
 
     # In the thread
@@ -169,7 +191,6 @@ class Beat:
             return 1.0
         now, begin, number = float(now), time.perf_counter(), self.round
         self.striking = True
-        gc.disable()  # Python clears its memory between two pictures, not in the middle of one. See aside().
         try:
             for mover, due in sorted(self.movers.items(), key=lambda pair: not pair[0].ahead):
                 if due <= now + self.screen * .6:
@@ -180,8 +201,6 @@ class Beat:
             pass
         except Exception:
             self.report()
-        finally:
-            gc.enable()
         if number != self.round:
             return 1.0
         self.striking = False
