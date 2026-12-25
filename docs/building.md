@@ -53,6 +53,14 @@ python src/mc_server_launcher.py
 
 A console isn't a copy of the program here, as it is on Windows. The app itself is the console of every server and gets told which folder it belongs to. The file `Open Console.voxtide` in each server folder does exactly that when you double-click it.
 
+## Building the app for iPhone and iPad
+
+The app is in `ios`, written in Swift and SwiftUI, with no packages from elsewhere. You need Xcode 16 or newer. Open `ios/Voxtide.xcodeproj`, choose a simulator or your own device and press the play button. The [guide](en/phone.md#getting-the-app) explains the way onto a real phone.
+
+`ios/Tour` walks through the whole app and takes pictures on the way: pairing, starting, console, players, stopping, being removed. It needs a Voxtide on the other side. How to start it is at the top of the file. The texts are in `Localizable.xcstrings`, in the same seven languages as on the computer.
+
+GitHub builds the app after every change in `ios` and stops if a text has no translation.
+
 ## Finding your way around
 
 | Files in `src` | What's in there |
@@ -73,6 +81,7 @@ A console isn't a copy of the program here, as it is on Windows. The app itself 
 | `packs.py`, `packs_page.py` | Data packs and texture packs |
 | `modpack.py`, `export_page.py` | The modpack for friends |
 | `commander.py`, `commands_page.py`, and `helper` outside of `src` | What players can type in the game |
+| `remote.py`, `seal.py`, `qr.py`, `phone_page.py`, and `ios` outside of `src` | Control from a phone: the service, its certificate, the code to scan, the page for it, and the app |
 | `lang.py`, `texts.py` | The seven languages. The English text is the key |
 | `update.py`, `update_page.py`, `installer.py`, `version.py` | Updates, patch notes, the installer, the version number |
 
@@ -116,6 +125,19 @@ The newest Minecraft versions copy the list as soon as it's complete and refuse 
 If the server crashes and the report names the helper, the console switches the commands off and starts again without them.
 
 The finished helper is in the repository, so you don't need a Java compiler to build Voxtide. After a change in `helper`, run `python tools/helper.py` with a JDK in `JAVA_HOME`. GitHub compiles it again on every push and stops if the result isn't the file in the repository.
+
+## How the phone reaches the computer
+
+Every server has a console with a process of its own, and the launcher is another one. A phone needs one place to talk to, which is there even when all windows are closed. That's `remote.py`: the same program, started with `--phone`, without a window. The windows report to it, and it passes wishes on to them. If a server's console isn't open, it opens it.
+
+1. **The certificate.** The first time, `seal.py` makes a key and a certificate that the computer signs itself. No authority has to vouch for it, because of the next step.
+2. **The code.** What you scan is a link: `voxtide://pair?k=…&f=…&a=…&n=…`, with a password that works once and for ten minutes, the SHA-256 fingerprint of the certificate, the addresses of the computer, and its name.
+3. **Pairing.** The phone connects to all addresses at once with TLS 1.2 or newer and keeps the first computer that shows exactly this certificate. It sends the password and gets a key of its own. The computer only stores a hash of that key.
+4. **Talking.** Both sides send one JSON object per line, on port 25580. The phone asks (`{"id": 7, "do": "start", "server": "…"}`), the computer answers with the same `id` and reports changes without being asked: the state, new lines of the console, players.
+
+A phone can ask for: `ping`, `servers`, `watch` and `leave` (the console of one server), `people`, `start`, `stop`, `restart`, `kill`, `command`, `backup`, `player`. There's nothing in it for files or programs, and it can't accept Minecraft's license. Whoever hasn't shown a valid key within a few seconds is disconnected without an answer to anything.
+
+If you'd like to write an app for another system, this and `ios/Voxtide/Wire.swift` are all you need.
 
 ## Publishing a version
 

@@ -11,6 +11,7 @@
 <p align="center">
 <a href="https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe"><b>Für Windows herunterladen</b></a>
 &nbsp;·&nbsp; <a href="docs/de/mac.md"><b>Auf dem Mac ausprobieren</b></a>
+&nbsp;·&nbsp; <a href="docs/de/phone.md"><b>Die iPhone-App</b></a>
 &nbsp;·&nbsp; <a href="docs/de/first-server.md">Den ersten Server einrichten</a>
 &nbsp;·&nbsp; <a href="CHANGELOG.md">Neuigkeiten</a>
 &nbsp;·&nbsp; <a href="README.md">English</a>
@@ -63,6 +64,14 @@ Ein Server mit Mods macht nur Spaß, wenn alle dieselben haben. Voxtide macht au
 
 ![Die Konsole mit Schnellbefehlen für einen Spieler](docs/images/de-console.png)
 
+### Vom Sofa aus nach ihm sehen
+
+Mit der App für iPhone und iPad startest und stoppst du deine Server, liest in der Konsole mit und hilfst deinen Spielern, wo du auch bist. Scanne den Code, den Voxtide auf deinem Computer zeigt, und die beiden kennen sich. Die Verbindung ist verschlüsselt und geht direkt zu deinem Computer, ohne Konto und ohne einen Server von uns dazwischen.
+
+![Die App auf einem iPhone: ein laufender Server, seine Konsole und seine Spieler](docs/images/de-phone.png)
+
+Der App Store kostet jedes Jahr Geld, deshalb bringst du die App vorerst selbst auf dein Handy, mit einem Mac und einem Kabel. [Die Anleitung führt dich Schritt für Schritt hindurch](docs/de/phone.md).
+
 ### Regeln ändern, während gespielt wird
 
 Jede Spielregel und jede Servereinstellung gibt es als Schalter, Regler oder Feld, auch die Regeln, die von Mods kommen. Spielregeln gelten sofort. Einstellungen wie die Spielerzahl gelten nach dem nächsten Neustart, und den nimmt dir Voxtide auf Wunsch ab.
@@ -111,7 +120,7 @@ Ab da hält sich Voxtide selbst aktuell. Gibt es eine neue Version, fängt die N
 
 ### Auf dem Mac
 
-Für macOS 11 und neuer gibt es eine Testversion, für [Macs mit Apple-Chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.4.0/Voxtide-Mac-Apple-chip.dmg) und für [Macs mit Intel-Prozessor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.4.0/Voxtide-Mac-Intel.dmg). Sie kann alles, was hier beschrieben ist. Was ihr noch fehlt, ist ein langer Abend mit echten Spielern. Fang also mit einer neuen Welt an.
+Für macOS 11 und neuer gibt es eine Testversion, für [Macs mit Apple-Chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.5.0/Voxtide-Mac-Apple-chip.dmg) und für [Macs mit Intel-Prozessor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.5.0/Voxtide-Mac-Intel.dmg). Sie kann alles, was hier beschrieben ist. Was ihr noch fehlt, ist ein langer Abend mit echten Spielern. Fang also mit einer neuen Welt an.
 
 Dein Mac hält den ersten Start an, aus demselben Grund wie Windows. In der [Anleitung für den Mac](docs/de/mac.md) steht, wie du ihn erlaubst und was sonst noch anders ist.
 
@@ -126,6 +135,7 @@ Dein Mac hält den ersten Start an, aus demselben Grund wie Windows. In der [Anl
 | Welten, Befehle, Regeln und Looks | [Lesen](docs/de/worlds-rules-looks.md) | [Read](docs/en/worlds-rules-looks.md) |
 | Installieren, aktualisieren, entfernen | [Lesen](docs/de/install-and-update.md) | [Read](docs/en/install-and-update.md) |
 | Voxtide auf dem Mac | [Lesen](docs/de/mac.md) | [Read](docs/en/mac.md) |
+| Die App für iPhone und iPad | [Lesen](docs/de/phone.md) | [Read](docs/en/phone.md) |
 | Wenn etwas nicht klappt | [Lesen](docs/de/troubleshooting.md) | [Read](docs/en/troubleshooting.md) |
 | Selbst bauen, und wie es innen funktioniert | | [Read](docs/building.md) |
 
@@ -162,6 +172,14 @@ Ein CurseForge-Schlüssel wird für dein Windows-Konto verschlüsselt und geht n
 <br>
 
 Ja. Es ist ein ganz normaler Serverordner mit `server.properties`, `mods` und `world`. Du kannst ihn kopieren, bearbeiten oder von Hand starten.
+
+</details>
+
+<details>
+<summary><b>Kann ich ihn auch mit einem Android-Handy steuern?</b></summary>
+<br>
+
+Noch nicht, bisher gibt es nur eine App für iPhone und iPad. Wie Handy und Computer miteinander reden, ist [für Entwickler beschrieben](docs/building.md#how-the-phone-reaches-the-computer) (auf Englisch), und nichts davon hängt an Apple.
 
 </details>
 

@@ -9191,4 +9191,284 @@ Les commandes pour tous demandent Minecraft 1.13 ou plus récent. Ton serveur to
 Os comandos para todos precisam do Minecraft 1.13 ou mais novo. Seu servidor usa {}.
 Командам для всех нужен Minecraft 1.13 или новее. На вашем сервере {}.
 所有人的命令需要 Minecraft 1.13 或更高版本。你的服务器运行 {}。
+
+Phone
+Handy
+Teléfono
+Téléphone
+Celular
+Телефон
+手机
+
+Your phone
+Dein Handy
+Tu teléfono
+Ton téléphone
+Seu celular
+Твой телефон
+你的手机
+
+Get the app
+App holen
+Obtener la app
+Obtenir l’app
+Obter o app
+Получить приложение
+获取应用
+
+Start and stop your servers, read the console and help your players, from the sofa or from anywhere. The app runs on iPhone and iPad.
+Starte und stoppe deine Server, lies die Konsole mit und hilf deinen Spielern, vom Sofa oder von überall. Die App läuft auf iPhone und iPad.
+Inicia y detén tus servidores, lee la consola y ayuda a tus jugadores, desde el sofá o desde cualquier lugar. La app funciona en iPhone y iPad.
+Démarre et arrête tes serveurs, lis la console et aide tes joueurs, depuis le canapé ou de n’importe où. L’app fonctionne sur iPhone et iPad.
+Inicie e pare seus servidores, leia o console e ajude seus jogadores, do sofá ou de qualquer lugar. O app funciona no iPhone e no iPad.
+Запускай и останавливай серверы, читай консоль и помогай игрокам с дивана или откуда угодно. Приложение работает на iPhone и iPad.
+在沙发上或任何地方启动和停止服务器、查看控制台并帮助玩家。该应用可在 iPhone 和 iPad 上运行。
+
+Control from your phone
+Steuerung vom Handy
+Control desde tu teléfono
+Contrôle depuis ton téléphone
+Controle pelo celular
+Управление с телефона
+用手机控制
+
+Voxtide stays ready in the background, even when its windows are closed.
+Voxtide bleibt im Hintergrund bereit, auch wenn seine Fenster geschlossen sind.
+Voxtide sigue listo en segundo plano, incluso con sus ventanas cerradas.
+Voxtide reste prêt en arrière-plan, même quand ses fenêtres sont fermées.
+O Voxtide fica pronto em segundo plano, mesmo com as janelas fechadas.
+Voxtide остаётся наготове в фоне, даже когда его окна закрыты.
+即使窗口已关闭，Voxtide 也会在后台待命。
+
+Start, stop and restart
+Starten, stoppen und neu starten
+Iniciar, detener y reiniciar
+Démarrer, arrêter et redémarrer
+Iniciar, parar e reiniciar
+Запуск, остановка и перезапуск
+启动、停止和重启
+
+Even when the window of a server is closed.
+Auch wenn das Fenster eines Servers geschlossen ist.
+Incluso con la ventana del servidor cerrada.
+Même quand la fenêtre d’un serveur est fermée.
+Mesmo com a janela do servidor fechada.
+Даже если окно сервера закрыто.
+即使服务器窗口已关闭。
+
+Read the console live
+Die Konsole live mitlesen
+Leer la consola en directo
+Lire la console en direct
+Ler o console ao vivo
+Читать консоль вживую
+实时查看控制台
+
+Send commands and back up the world.
+Befehle senden und die Welt sichern.
+Enviar comandos y hacer copias del mundo.
+Envoyer des commandes et sauvegarder le monde.
+Enviar comandos e fazer backup do mundo.
+Отправлять команды и сохранять копию мира.
+发送命令并备份世界。
+
+Help your players
+Deinen Spielern helfen
+Ayudar a tus jugadores
+Aider tes joueurs
+Ajudar seus jogadores
+Помогать игрокам
+帮助你的玩家
+
+See who is online. Kick, ban and allow with a tap.
+Sieh, wer online ist. Kicken, bannen und erlauben mit einem Tipp.
+Mira quién está en línea. Expulsa, banea y permite con un toque.
+Vois qui est en ligne. Expulse, bannis et autorise d’un geste.
+Veja quem está online. Expulse, bana e permita com um toque.
+Смотри, кто в сети. Кик, бан и допуск одним касанием.
+查看谁在线。轻点即可踢出、封禁和允许。
+
+Only devices that scanned your code can connect, and the connection is encrypted.
+Nur Geräte, die deinen Code gescannt haben, können sich verbinden, und die Verbindung ist verschlüsselt.
+Solo se pueden conectar los dispositivos que escanearon tu código, y la conexión está cifrada.
+Seuls les appareils qui ont scanné ton code peuvent se connecter, et la connexion est chiffrée.
+Só dispositivos que escanearam seu código podem se conectar, e a conexão é criptografada.
+Подключиться могут только устройства, которые отсканировали твой код, и соединение зашифровано.
+只有扫描过你的二维码的设备才能连接，并且连接已加密。
+
+Windows may ask once whether Voxtide can use your network. Allow it, or your phone cannot find this PC.
+Windows fragt vielleicht einmal, ob Voxtide dein Netzwerk nutzen darf. Erlaube es, sonst findet dein Handy diesen PC nicht.
+Windows puede preguntar una vez si Voxtide puede usar tu red. Permítelo, o tu teléfono no encontrará este PC.
+Windows demandera peut-être une fois si Voxtide peut utiliser ton réseau. Autorise-le, sinon ton téléphone ne trouvera pas ce PC.
+O Windows pode perguntar uma vez se o Voxtide pode usar sua rede. Permita, ou seu celular não encontrará este PC.
+Windows может один раз спросить, можно ли Voxtide использовать сеть. Разреши, иначе телефон не найдёт этот ПК.
+Windows 可能会询问一次是否允许 Voxtide 使用你的网络。请允许，否则手机找不到这台电脑。
+
+Paired devices
+Gekoppelte Geräte
+Dispositivos vinculados
+Appareils associés
+Dispositivos pareados
+Подключённые устройства
+已配对的设备
+
+None yet. Open Voxtide on your iPhone or iPad and scan the code.
+Noch keine. Öffne Voxtide auf deinem iPhone oder iPad und scanne den Code.
+Ninguno todavía. Abre Voxtide en tu iPhone o iPad y escanea el código.
+Aucun pour l’instant. Ouvre Voxtide sur ton iPhone ou iPad et scanne le code.
+Nenhum ainda. Abra o Voxtide no seu iPhone ou iPad e escaneie o código.
+Пока нет. Открой Voxtide на iPhone или iPad и отсканируй код.
+还没有。在 iPhone 或 iPad 上打开 Voxtide 并扫描二维码。
+
+When you are not at home
+Wenn du nicht zu Hause bist
+Cuando no estás en casa
+Quand tu n’es pas chez toi
+Quando você não está em casa
+Когда ты не дома
+不在家时
+
+At home your phone finds this PC by itself. For everywhere else, make a TCP tunnel to 127.0.0.1:{} in Playit and paste the address it gives you.
+Zu Hause findet dein Handy diesen PC von allein. Für überall sonst erstelle in Playit einen TCP-Tunnel zu 127.0.0.1:{} und füge die Adresse ein, die du dort bekommst.
+En casa tu teléfono encuentra este PC por sí solo. Para el resto, crea en Playit un túnel TCP a 127.0.0.1:{} y pega la dirección que te da.
+Chez toi, ton téléphone trouve ce PC tout seul. Pour partout ailleurs, crée dans Playit un tunnel TCP vers 127.0.0.1:{} et colle l’adresse obtenue.
+Em casa seu celular encontra este PC sozinho. Para outros lugares, crie no Playit um túnel TCP para 127.0.0.1:{} e cole o endereço que ele der.
+Дома телефон сам находит этот ПК. Для других мест создай в Playit TCP-туннель к 127.0.0.1:{} и вставь полученный адрес.
+在家时手机会自动找到这台PC。在其他地方，请在 Playit 中创建指向 127.0.0.1:{} 的 TCP 隧道，并粘贴它给出的地址。
+
+Ready after a restart
+Nach einem Neustart bereit
+Listo tras reiniciar
+Prêt après un redémarrage
+Pronto após reiniciar
+Готов после перезагрузки
+重启后自动待命
+
+Voxtide listens for your phone as soon as you sign in to Windows. No window opens.
+Voxtide wartet auf dein Handy, sobald du dich bei Windows anmeldest. Es öffnet sich kein Fenster.
+Voxtide espera a tu teléfono en cuanto inicias sesión en Windows. No se abre ninguna ventana.
+Voxtide attend ton téléphone dès que tu ouvres ta session Windows. Aucune fenêtre ne s’ouvre.
+O Voxtide aguarda seu celular assim que você entra no Windows. Nenhuma janela se abre.
+Voxtide ждёт телефон, как только ты входишь в Windows. Окно не открывается.
+登录 Windows 后，Voxtide 就会等待手机连接，不会打开窗口。
+
+Scan this with the Voxtide app. It works once, until {}.
+Scanne das mit der Voxtide-App. Es gilt einmal, bis {}.
+Escanéalo con la app Voxtide. Sirve una vez, hasta las {}.
+Scanne ceci avec l’app Voxtide. Valable une fois, jusqu’à {}.
+Escaneie com o app Voxtide. Funciona uma vez, até {}.
+Отсканируй это в приложении Voxtide. Действует один раз, до {}.
+用 Voxtide 应用扫描。仅可使用一次，有效至 {}。
+
+Copy as link
+Als Link kopieren
+Copiar enlace
+Copier le lien
+Copiar como link
+Скопировать ссылку
+复制为链接
+
+New code
+Neuer Code
+Nuevo código
+Nouveau code
+Novo código
+Новый код
+新二维码
+
+Pair a device
+Gerät koppeln
+Vincular dispositivo
+Associer un appareil
+Parear dispositivo
+Подключить устройство
+配对设备
+
+Getting the connection ready…
+Verbindung wird vorbereitet…
+Preparando la conexión…
+Préparation de la connexion…
+Preparando a conexão…
+Готовим соединение…
+正在准备连接…
+
+Copied. Open the link on your own iPhone or iPad, and send it to nobody else. Whoever has it can control your servers.
+Kopiert. Öffne den Link auf deinem eigenen iPhone oder iPad und schick ihn sonst niemandem. Wer ihn hat, kann deine Server steuern.
+Copiado. Abre el enlace en tu propio iPhone o iPad y no se lo envíes a nadie más. Quien lo tenga puede controlar tus servidores.
+Copié. Ouvre le lien sur ton propre iPhone ou iPad et ne l’envoie à personne d’autre. Celui qui l’a peut contrôler tes serveurs.
+Copiado. Abra o link no seu próprio iPhone ou iPad e não o envie a mais ninguém. Quem o tiver pode controlar seus servidores.
+Скопировано. Открой ссылку на своём iPhone или iPad и никому её не отправляй. Кто её получит, сможет управлять твоими серверами.
+已复制。请在你自己的 iPhone 或 iPad 上打开此链接，不要发给其他人。拥有它的人可以控制你的服务器。
+
+Connected now
+Gerade verbunden
+Conectado ahora
+Connecté
+Conectado agora
+Сейчас подключено
+当前已连接
+
+Last here on {}
+Zuletzt hier: {}
+Última vez: {}
+Dernière fois : {}
+Última vez: {}
+Последний раз: {}
+上次连接：{}
+
+{} can control your servers now.
+{} kann deine Server jetzt steuern.
+{} ya puede controlar tus servidores.
+{} peut maintenant contrôler tes serveurs.
+{} já pode controlar seus servidores.
+{} теперь может управлять серверами.
+{} 现在可以控制你的服务器了。
+
+Voxtide could not start the connection for your phone. A virus scanner may have stopped it. Turn it off and on again.
+Voxtide konnte die Verbindung für dein Handy nicht starten. Vielleicht hat ein Virenscanner sie gestoppt. Schalte sie aus und wieder ein.
+Voxtide no pudo iniciar la conexión para tu teléfono. Quizá la detuvo un antivirus. Apágala y vuelve a encenderla.
+Voxtide n’a pas pu démarrer la connexion pour ton téléphone. Un antivirus l’a peut-être bloquée. Désactive-la puis réactive-la.
+O Voxtide não conseguiu iniciar a conexão para seu celular. Um antivírus pode tê-la bloqueado. Desligue e ligue de novo.
+Voxtide не смог запустить соединение для телефона. Возможно, его остановил антивирус. Выключи и включи его снова.
+Voxtide 无法启动手机连接，可能被杀毒软件拦截。请关闭后重新打开。
+
+Remove {}?
+{} entfernen?
+¿Quitar {}?
+Retirer {} ?
+Remover {}?
+Удалить {}?
+移除 {}？
+
+It can no longer control your servers. To use it again, scan a new code.
+Es kann deine Server dann nicht mehr steuern. Um es wieder zu nutzen, scanne einen neuen Code.
+Ya no podrá controlar tus servidores. Para volver a usarlo, escanea un código nuevo.
+Il ne pourra plus contrôler tes serveurs. Pour le réutiliser, scanne un nouveau code.
+Ele não poderá mais controlar seus servidores. Para usá-lo de novo, escaneie um novo código.
+Оно больше не сможет управлять серверами. Чтобы снова его использовать, отсканируй новый код.
+它将无法再控制你的服务器。要重新使用，请扫描新的二维码。
+
+That does not look like an address. It is something like name.playit.gg:12345.
+Das sieht nicht wie eine Adresse aus. Sie lautet etwa name.playit.gg:12345.
+Eso no parece una dirección. Es algo como name.playit.gg:12345.
+Cela ne ressemble pas à une adresse. Elle est du genre name.playit.gg:12345.
+Isso não parece um endereço. É algo como name.playit.gg:12345.
+Это не похоже на адрес. Он выглядит как name.playit.gg:12345.
+这看起来不像地址。地址类似于 name.playit.gg:12345。
+
+Saved. A paired phone learns the address the next time it connects at home.
+Gespeichert. Ein gekoppeltes Handy erfährt die Adresse, wenn es sich das nächste Mal zu Hause verbindet.
+Guardado. Un teléfono vinculado aprende la dirección la próxima vez que se conecte en casa.
+Enregistré. Un téléphone associé apprendra l’adresse à sa prochaine connexion à la maison.
+Salvo. Um celular pareado aprende o endereço na próxima vez que se conectar em casa.
+Сохранено. Подключённый телефон узнает адрес при следующем соединении дома.
+已保存。已配对的手机下次在家连接时会获知该地址。
+
+Listens for your phone
+Wartet auf dein Handy
+Espera a tu teléfono
+Attend ton téléphone
+Aguarda seu celular
+Ждёт твой телефон
+等待手机连接
 """

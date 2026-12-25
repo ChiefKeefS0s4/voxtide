@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw
 
 TARGET = Path(__file__).resolve().parent.parent / "src/design/rendered/icons/light"
 SIZE, FINE = 48, 8
+SMALL = {"smartphone"}  # With the same margin as the older icons of the menu on the left.
 ICONS = {
     "house": ["M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8", "M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"],
     "compass": ["circle 12 12 10", "M16.24 7.76l-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"],
@@ -23,6 +24,7 @@ ICONS = {
                  "M20 3v4", "M22 5h-4", "M4 17v2", "M5 18H3"],
     "clock": ["circle 12 12 10", "M12 6v6l4 2"],
     "heart": ["M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"],
+    "smartphone": ["M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z", "M12 18h.01"],
     "message": ["M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"],
 }
 TOKEN = re.compile(r"[A-Za-z]|-?(?:\d+\.\d+|\.\d+|\d+)")
@@ -97,16 +99,16 @@ def lines(shape):
     return strokes
 
 
-def draw(shapes):
-    scale = SIZE * FINE / 24
+def draw(shapes, small=False):
+    scale, edge = SIZE * FINE / 24 * (.64 if small else 1), SIZE * FINE * .18 if small else 0
     mask = Image.new("L", (SIZE * FINE, SIZE * FINE))
     pen = ImageDraw.Draw(mask)
     for shape in shapes:
         for stroke in lines(shape):
             for (x1, y1), (x2, y2) in zip(stroke, stroke[1:]):
-                pen.line([x1 * scale, y1 * scale, x2 * scale, y2 * scale], fill=255, width=round(2 * scale))
+                pen.line([edge + x1 * scale, edge + y1 * scale, edge + x2 * scale, edge + y2 * scale], fill=255, width=round(2 * scale))
             for x, y in stroke:
-                pen.ellipse([(x - 1) * scale, (y - 1) * scale, (x + 1) * scale, (y + 1) * scale], fill=255)
+                pen.ellipse([edge + (x - 1) * scale, edge + (y - 1) * scale, edge + (x + 1) * scale, edge + (y + 1) * scale], fill=255)
     icon = Image.new("RGBA", (SIZE, SIZE), "white")
     icon.putalpha(mask.resize((SIZE, SIZE), Image.LANCZOS))
     return icon
@@ -114,5 +116,5 @@ def draw(shapes):
 
 if __name__ == "__main__":
     for name, shapes in ICONS.items():
-        draw(shapes).save(TARGET / f"{name}.png", optimize=True)
+        draw(shapes, name in SMALL).save(TARGET / f"{name}.png", optimize=True)
     print(f"{len(ICONS)} icons drawn")

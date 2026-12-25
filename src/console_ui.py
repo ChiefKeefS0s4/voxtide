@@ -28,6 +28,7 @@ import modinfo
 import frame
 import neon
 import packs_page
+import phone_page
 import players
 import provision
 import quick
@@ -61,7 +62,7 @@ STATES = {
 GAMES = ["1.21.1", "1.20.1", "1.19.2", "1.18.2", "1.16.5", "1.12.2", "1.7.10"]  # Until the full list has arrived.
 
 
-class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, packs_page.PacksPage, export_page.ExportPage, commands_page.CommandsPage, update_page.UpdatePage, drops.Drops):
+class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, packs_page.PacksPage, export_page.ExportPage, commands_page.CommandsPage, phone_page.PhoneConsole, update_page.UpdatePage, drops.Drops):
     """Mixed into MinecraftLauncherApp."""
 
     @property
@@ -92,6 +93,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
         for name, _ in PAGES:
             self.stage.add(name)
         self.stage.add("Updates")
+        self.stage.add("Phone")
         self.build_page("Home")
         self.build_page("Console")  # Always exists, so output has somewhere to go.
         self.rail.choice = page
@@ -115,7 +117,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
 
     def build_early(self, name):
         """In a quiet moment, before anyone opens the page. Not when that would search the internet."""
-        if name not in self.built and name != "Updates" and not (name == "Mods" and self.mod_tab == "Get mods"):
+        if name not in self.built and name not in ("Updates", "Phone") and not (name == "Mods" and self.mod_tab == "Get mods"):
             self.build_page(name)
             self.early[name] = self.stamp()
 
@@ -511,6 +513,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
 
     def write_console(self, lines, fresh=False):
         """Add lines. The view stays put while the host reads further up."""
+        self.pass_lines(lines, fresh)
         follow = fresh or self.console.yview()[1] > .999
         self.console.configure(state="normal")
         if fresh:
@@ -1099,6 +1102,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
         neon.push(line, "Save", lambda: self.persist_config() and self.say("Saved", neon.LIME), "secondary", 80, 40).pack(side="left")
         line = tk.Frame(page, bg=neon.BG)
         line.grid(row=7, column=0, sticky="w", padx=8, pady=(20, 10))
+        neon.push(line, "Your phone", self.open_phone, "secondary", 116).pack(side="left", padx=(0, 8))
         neon.push(line, "CurseForge key", self.curseforge_key, "secondary", 130).pack(side="left", padx=(0, 8))
         neon.push(line, "Open server folder", self.choose_server_dir, "secondary", 150).pack(side="left", padx=(0, 8))
         neon.push(line, "Force stop server", self.kill_server, "danger", 150).pack(side="left", padx=(0, 8))

@@ -1,5 +1,6 @@
 """Helpers around the computer that hosts: Java, ports, memory, consoles, backups. No local paths or settings enter a setup export."""
 import ctypes
+import errno
 import hashlib
 import json
 import os
@@ -102,7 +103,7 @@ def free_port(port):
                     sock.bind((address, port))
             with socket.socket() as sock:
                 sock.settimeout(.3)
-                return sock.connect_ex(("127.0.0.1", port)) != 0
+                return sock.connect_ex(("127.0.0.1", port)) == errno.ECONNREFUSED  # Someone too busy to answer is there as well.
         except (OSError, OverflowError):
             return False
     try:
@@ -312,9 +313,8 @@ def update_console(exe):
         missing = not exe.is_file()  # The server comes from a copy that works without this file.
         built = int(note.read_text()) if note.is_file() and not missing else 0
         if getattr(sys, "frozen", False) and built < BUILD:
-            partial = exe.with_suffix(".new")
-            shutil.copyfile(sys.executable, partial)
-            partial.replace(exe)
+            import update
+            update.swap(sys.executable, exe)  # The service for phones may run from this file.
             note.write_text(str(BUILD))
             if missing:
                 system.write_opener(exe.parent.parent)

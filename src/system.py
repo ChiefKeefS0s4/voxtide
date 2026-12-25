@@ -115,7 +115,7 @@ def other_windows():
     inside, found = f"{bundle()}/Contents/MacOS/", 0
     for line in ask("/bin/ps", "-axww", "-o", "pid=,command=").splitlines():
         number, _, command = line.strip().partition(" ")
-        found += command.startswith(inside) and "--relay" not in command and number != str(os.getpid())
+        found += command.startswith(inside) and "--relay" not in command and "--phone" not in command and number != str(os.getpid())
     return found > 0
 
 
@@ -138,6 +138,24 @@ def memory():
     stats = Memory()
     stats.length = ctypes.sizeof(stats)
     return (stats.total, stats.available) if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stats)) else None
+
+
+def used_by(process):
+    """How much memory a program takes, in MB. 0 if that is not known, or if it only starts another one."""
+    import ctypes
+    try:
+        if MAC:
+            found = (ctypes.c_uint64 * 32)()
+            size = found[9] if ctypes.CDLL("/usr/lib/libproc.dylib").proc_pid_rusage(process.pid, 2, ctypes.byref(found)) == 0 else 0
+        else:
+            found = (ctypes.c_size_t * 12)()  # Two short numbers, then sizes. The second size is what it takes now.
+            found[0] = 10 * ctypes.sizeof(ctypes.c_size_t)
+            call = ctypes.windll.kernel32.K32GetProcessMemoryInfo
+            call.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32]
+            size = found[2] if call(int(process._handle), ctypes.byref(found), int(found[0])) else 0
+    except (AttributeError, OSError, TypeError, ValueError):
+        return 0
+    return size // 2 ** 20 if size > 60 * 2 ** 20 else 0
 
 
 def linked(path):
@@ -207,7 +225,16 @@ def tie(process):
 
 
 def stay_awake(process):
-    """A Mac that falls asleep would throw all players out. This holds as long as the server runs."""
+    """A computer that falls asleep would throw all players out. This holds as long as the server runs. The screen may still turn off."""
     if MAC:
         helper = subprocess.Popen(["/usr/bin/caffeinate", "-i", "-w", str(process.pid)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         threading.Thread(target=helper.wait, daemon=True).start()
+        return
+
+    def hold():  # Windows remembers this for the thread that asks, so the thread waits until the server ends.
+        import ctypes
+        need = ctypes.windll.kernel32.SetThreadExecutionState
+        need(ctypes.c_uint32(0x80000001))
+        process.wait()
+        need(ctypes.c_uint32(0x80000000))
+    threading.Thread(target=hold, daemon=True).start()

@@ -1,0 +1,161 @@
+import XCTest
+
+/// A walk through the whole app with a real Voxtide on the other side.
+///
+/// It needs a running Voxtide and a fresh pairing link ("Copy as link" on the page Phone):
+///
+///     TEST_RUNNER_PAIR_LINK="voxtide://pair?…" xcodebuild test -project Voxtide.xcodeproj -scheme Voxtide -destination "platform=iOS Simulator,name=iPhone 17"
+///
+/// The server should be a pretend one, because the tour starts and stops it, makes a player operator and says a few words.
+final class Tour: XCTestCase {
+    private let app = XCUIApplication()
+    private let given = ProcessInfo.processInfo.environment
+    private var step = 0
+
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
+    func testTour() throws {
+        guard let link = given["PAIR_LINK"], let url = URL(string: link) else { throw XCTSkip("No PAIR_LINK was given.") }
+        let language = given["TOUR_LANGUAGE"] ?? "en"
+        app.launchArguments = ["-calm", "<true/>", "-look", given["TOUR_LOOK"] ?? "Neon", "-AppleLanguages", "(\(language))", "-AppleLocale", language]
+        app.launch()
+
+        // Nothing is paired yet.
+        see(app.buttons["scan"], "the first page")
+        shot("welcome")
+        app.buttons["scan"].tap()
+        shot("scan")
+        app.swipeDown(velocity: .fast)
+
+        // A wrong code, then the right one.
+        app.open(URL(string: "voxtide://pair?k=nonsense")!)
+        see(toast, "words about the wrong code")
+        app.open(url)
+        see(app.buttons["connect"], "the question before pairing", 20)
+        shot("pair")
+        app.buttons["connect"].tap()
+        let card = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'server-'")).firstMatch
+        see(card, "the server of the computer", 40)
+        gone(app.buttons["connect"], "the sheet")
+        shot("servers")
+
+        // The license is for the computer, and the phone says so.
+        card.tap()
+        see(orb, "the server page")
+        until("connected") { self.orb.isEnabled }
+        orb.tap()
+        see(toast, "words about the license")
+        shot("license")
+
+        // Start, and wait for the players.
+        until("free again") { self.orb.isEnabled }
+        orb.tap()
+        until("the restart button wakes up when the server is online", 60) { self.app.buttons["restart"].isEnabled }
+        shot("online")
+
+        // The console.
+        let tabs = app.buttons["tab-console"].exists
+        XCTAssert(tabs, "There is no console")
+        app.buttons["tab-console"].tap()
+        see(words("Steve joined the game"), "a line of the console")
+        shot("console")
+        let field = app.textFields["command"]
+        field.tap()
+        field.typeText("say Hello from the phone\n")
+        see(words("[Server] Hello from the phone"), "the answer of the server")
+        shot("command")
+
+        // The players.
+        if !app.buttons["tab-players"].isHittable { app.swipeDown() }
+        until("the pages are back") { self.app.buttons["tab-players"].isHittable }
+        app.buttons["tab-players"].tap()
+        let steve = app.buttons["player-Steve"]
+        see(steve, "a player")
+        shot("players")
+        steve.tap()
+        see(app.buttons["do-op"], "what can be done with a player")
+        shot("player")
+        app.buttons["do-op"].tap()
+        until("operator", 20) { !self.app.buttons["do-op"].exists }
+        until("the list shows the new right", 20) { steve.label != "" && steve.staticTexts.count + steve.label.split(separator: ",").count > 2 }
+        shot("operator")
+
+        // Stop. Somebody is playing, so the app asks first.
+        if app.buttons["tab-home"].exists { app.buttons["tab-home"].tap() }
+        see(orb, "the orb")
+        orb.tap()
+        see(app.buttons["answer"], "the question before stopping")
+        shot("question")
+        app.buttons["answer"].tap()
+        until("the server is off", 40) { !self.app.buttons["restart"].isEnabled && self.orb.isEnabled }
+        shot("off")
+
+        // The backup.
+        app.buttons["backup"].tap()
+        see(toast, "words about the backup")
+
+        // A new start of the app needs no code.
+        app.terminate()
+        app.launch()
+        see(card, "the server after a new start", 40)
+        until("connected again", 40) { card.isEnabled }
+        app.buttons["look"].tap()
+        shot("look")
+        app.swipeDown(velocity: .fast)
+
+        // The computer removes this device. The script does that when it reads these words.
+        until("the card can be tapped") { card.isHittable }
+        card.tap()
+        until("connected") { self.orb.isEnabled }
+        orb.tap()
+        until("online again", 60) { self.app.buttons["restart"].isEnabled }
+        app.buttons["tab-console"].tap()
+        field.tap()
+        field.typeText("say forget me\n")
+        see(app.buttons["scan"], "the first page again", 30)
+        shot("removed")
+    }
+
+    private var orb: XCUIElement { app.buttons["orb"] }
+    private var toast: XCUIElement { app.staticTexts["toast"] }
+
+    private func words(_ text: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    }
+
+    private func see(_ element: XCUIElement, _ what: String, _ seconds: TimeInterval = 15) {
+        if !element.waitForExistence(timeout: seconds) {
+            shot("missing")
+            XCTFail("Not there: \(what)\n\(app.debugDescription)")
+        }
+    }
+
+    private func gone(_ element: XCUIElement, _ what: String) {
+        until("\(what) is gone") { !element.exists }
+    }
+
+    private func until(_ what: String, _ seconds: TimeInterval = 15, _ good: () -> Bool) {
+        let end = Date.now.addingTimeInterval(seconds)
+        while Date.now < end {
+            if good() { return }
+            RunLoop.current.run(until: .now.addingTimeInterval(0.2))
+        }
+        shot("waiting")
+        XCTFail("Did not happen: \(what)\n\(app.debugDescription)")
+    }
+
+    private func shot(_ name: String) {
+        step += 1
+        RunLoop.current.run(until: .now.addingTimeInterval(0.8))
+        let picture = XCUIScreen.main.screenshot()
+        let kept = XCTAttachment(screenshot: picture)
+        kept.name = name
+        kept.lifetime = .keepAlways
+        add(kept)
+        if let folder = given["SHOTS"] {
+            try? picture.pngRepresentation.write(to: URL(fileURLWithPath: folder).appendingPathComponent(String(format: "%02d-%@.png", step, name)))
+        }
+    }
+}
