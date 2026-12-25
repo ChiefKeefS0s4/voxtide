@@ -1,0 +1,443 @@
+"""Search, details and install for mods and modpacks, all in the launcher's own look.
+
+CurseForge only answers searches that carry the host's own API key. Connecting takes one copied key. Without one, its
+website opens in the normal browser and the launcher takes the files from the Downloads folder.
+"""
+import os
+import re
+import threading
+import time
+import tkinter as tk
+import urllib.parse
+import webbrowser
+import winreg
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import article
+import catalog
+import hosting
+import neon
+import trust
+from lang import t
+
+PICTURES = {}
+LOADERS = ThreadPoolExecutor(max_workers=4)
+KEY = re.compile(r"\$2[aby]\$\d\d\$[./A-Za-z0-9]{53}")
+CONSOLE = "https://console.curseforge.com/"
+
+
+def downloads_folder():
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders") as key:
+            return Path(os.path.expandvars(winreg.QueryValueEx(key, "{374DE290-123F-4565-9164-39C4925E467B}")[0]))
+    except OSError:
+        return Path.home() / "Downloads"
+
+
+class Watch:
+    """Report files that finish downloading after the host opened the website. Older files are never touched."""
+
+    def __init__(self, root, endings, found, minutes=30):
+        self.root, self.endings, self.found = root, endings, found
+        self.folder, self.until = downloads_folder(), time.time() + minutes * 60
+        self.sizes, self.known = {}, set(self.files())
+        self.job = root.after(1000, self.look)
+
+    def files(self):
+        try:
+            return [p for p in self.folder.iterdir() if p.suffix.lower() in self.endings]
+        except OSError:
+            return []
+
+    def look(self):
+        for path in self.files():
+            if path in self.known:
+                continue
+            try:
+                size = path.stat().st_size
+            except OSError:
+                continue
+            if size and self.sizes.get(path) == size:
+                self.known.add(path)
+                self.found(path)
+            self.sizes[path] = size
+        self.job = self.root.after(1000, self.look) if time.time() < self.until else None
+
+    def stop(self):
+        if self.job:
+            self.root.after_cancel(self.job)
+            self.job = None
+
+
+def downloads(project):
+    return t("{} downloads").format(f"{project.downloads:,}") if project.downloads else ""
+
+
+def website(kind, query="", game="", loader=""):
+    params = {"class": kind, "search": query, "version": game, "gameVersionTypeId": catalog.LOADERS.get(loader, "")}
+    return "https://www.curseforge.com/minecraft/search?" + urllib.parse.urlencode({k: v for k, v in params.items() if v})
+
+
+def try_key(widget, key, say, done):
+    """Ask CurseForge whether the key works, without freezing the window. done(good) runs afterwards."""
+    result = []
+
+    def work():
+        try:
+            catalog.api(catalog.CF, "/mods/search", dict(gameId=432, classId=6, pageSize=1), key)
+            hosting.save_key(key)
+            result.append("")
+        except Exception as exc:
+            result.append(trust.explain(exc))
+
+    def wait():
+        if not result:
+            widget.after(80, wait)
+            return
+        say(result[0] or "CurseForge is connected.", neon.RED if result[0] else neon.LIME)
+        done(not result[0])
+    threading.Thread(target=work, daemon=True).start()
+    wait()
+
+
+def paste_key(widget, say, done):
+    answer = neon.ask(widget, "Paste your key", "It stays on this PC, encrypted for your Windows account.", ("Connect", "Cancel"), entry="", secret=True)
+    if answer and answer[0] == 0 and answer[1].strip():
+        try_key(widget, answer[1].strip(), say, done)
+
+
+def sign_in(widget, say, done=None):
+    """CurseForge opens in the normal browser. The copied key is noticed and saved by itself."""
+    root = widget.winfo_toplevel()
+    copied = lambda: clipboard(root)
+    seen = [copied()]
+    cover = neon.Cover(root, neon.CYAN)
+    card = tk.Frame(cover, bg=neon.CARD)
+    neon.words(card, "Connect CurseForge", 24, bold=True).pack(anchor="w", padx=12, pady=(8, 10))
+    for number, text in enumerate(("Sign in on the page that just opened in your browser. A free account is enough.",
+                                   "Open API keys there and copy your key.", "Done. The launcher notices the key by itself."), 1):
+        line = tk.Frame(card, bg=neon.CARD)
+        line.pack(fill="x", padx=12, pady=5)
+        neon.words(line, str(number), 24, neon.MAGENTA, True).pack(side="left", padx=(0, 14))
+        neon.words(line, text, 15, wrap=0).pack(side="left")
+    state = tk.StringVar(root, value="Waiting for your key…")
+    neon.words(card, var=state, size=14, color=neon.CYAN).pack(anchor="w", padx=12, pady=(14, 0))
+    row = tk.Frame(card, bg=neon.CARD)
+    row.pack(fill="x", padx=8, pady=(20, 6))
+    close = lambda: cover.winfo_exists() and cover.destroy()
+    neon.push(row, "Paste a key", lambda: paste_key(root, say, ended), "secondary", 110).pack(side="right", padx=(8, 0))
+    neon.push(row, "Open the page again", lambda: webbrowser.open(CONSOLE), "secondary", 150).pack(side="right", padx=(8, 0))
+    neon.push(row, "Close", close, "quiet", 80).pack(side="right")
+
+    def ended(good):
+        if good:
+            close()
+            if done:
+                done()
+        elif cover.winfo_exists():
+            state.set("CurseForge did not accept that key. Copy it again.")
+            cover.after(700, look)
+
+    def look():
+        if not cover.winfo_exists():
+            return
+        text = copied()
+        if text != seen[0]:
+            seen[0] = text
+            if KEY.fullmatch(text):
+                state.set("Key found. Checking it…")
+                try_key(root, text, say, ended)
+                return
+        cover.after(700, look)
+    cover.show(card)
+    cover.bind("<Escape>", lambda event: close())
+    cover.focus_set()
+    webbrowser.open(CONSOLE)
+    look()
+    return cover
+
+
+def clipboard(root):
+    try:
+        return root.clipboard_get().strip()
+    except tk.TclError:
+        return ""
+
+
+class Market(tk.Frame):
+    """memory keeps the search across rebuilds. look(project) gives a row's button, badge and kind."""
+
+    def __init__(self, master, memory, sources, finder, look, install, post, say, opened=None, outside=None,
+                 filters=(), hint="Search"):
+        super().__init__(master, bg=neon.BG)
+        self.memory, self.finder, self.look, self.post, self.say = memory, finder, look, post, say
+        self.outside = outside
+        self.install, self.open_project = install, opened or self.open
+        self.number, self.timer, self.projects, self.total = 0, None, [], 0
+        self.project = self.leave = None
+        for name, value in (("source", sources[0]), ("query", ""), ("found", {})):
+            memory.setdefault(name, value)
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_rowconfigure(1, weight=1)
+        bar = tk.Frame(self, bg=neon.BG)
+        bar.grid(row=0, column=0, sticky="ew", pady=(0, 10))
+        self.entry = neon.field(bar, hint=hint, size=16, height=44)
+        self.entry.pack(side="left", fill="x", expand=True, padx=(4, 10))
+        if memory["query"]:
+            self.entry.insert(0, memory["query"])
+        self.entry.bind("<KeyRelease>", self.typed)
+        self.entry.bind("<Return>", lambda event: self.search())
+        self.filters = {}
+        for name, values in filters:
+            memory.setdefault(name, values[0])
+            menu = neon.Picker(bar, values, lambda value, name=name: (memory.__setitem__(name, value), self.search()), memory[name], 146)
+            menu.pack(side="left", padx=(0, 8))
+            self.filters[name] = menu
+        self.tabs = neon.LiquidNav(bar, sources, command=self.switch)
+        self.tabs.pack(side="left")
+        self.stage = neon.Stage(self)
+        self.stage.grid(row=1, column=0, sticky="nsew")
+        listing, self.detail, self.gate = self.stage.add("List"), self.stage.add("Detail"), self.stage.add("Gate")
+        self.rows = neon.Rows(listing, on_button=self.pressed, on_open=self.opened, height=76, raw=True)
+        self.rows.pack(fill="both", expand=True)
+        if memory["source"] != sources[0]:
+            self.tabs.pick(memory["source"])
+        else:
+            self.search()
+
+    # Search
+
+    def typed(self, event):
+        if event.keysym == "Return" or self.entry.get().strip() == self.memory["query"]:
+            return
+        if self.timer:
+            self.after_cancel(self.timer)
+        self.timer = self.after(420, self.search)
+
+    def switch(self, source):
+        self.memory["source"] = source
+        self.search()
+
+    def locked(self):
+        """CurseForge needs the host's own key."""
+        return self.memory["source"] == catalog.CF and not hosting.load_key()
+
+    def connect(self):
+        sign_in(self, self.say, self.search)
+
+    def values(self, offset=0):
+        chosen = [self.memory[name] if not self.memory[name].startswith("Any") else "" for name in self.filters]
+        return (self.memory["source"], self.memory["query"], offset, *chosen)
+
+    def search(self, more=False):
+        if self.timer:
+            self.after_cancel(self.timer)
+            self.timer = None
+        self.memory["query"] = self.entry.get().strip()
+        source = self.memory["source"]
+        self.number += 1
+        number = self.number
+        self.project = None
+        if self.locked():
+            self.projects = []
+            self.show_gate()
+            return
+        self.stage.show("List")
+        key = hosting.load_key() if source == catalog.CF else ""
+        if not more:
+            self.projects = []
+        params = self.values(len(self.projects))
+        if params in self.memory["found"]:
+            self.show(*self.memory["found"][params], number)
+            return
+        if not more:
+            self.rows.empty = f"Searching {source}…"
+            self.rows.set([])
+
+        def work():
+            try:
+                found = self.finder(*params, key=key)
+            except Exception as exc:
+                self.post(lambda message=trust.explain(exc): self.failed(message, number))
+            else:
+                self.memory["found"][params] = found
+                self.post(lambda: self.show(*found, number))
+        threading.Thread(target=work, daemon=True).start()
+
+    def failed(self, message, number):
+        if not self.winfo_exists() or number != self.number:
+            return
+        self.rows.empty = message
+        if self.projects:
+            self.say(message, neon.RED)
+        else:
+            self.rows.set([])
+        if "rejected the key" in message:
+            hosting.save_key("")
+            self.say(message, neon.RED)
+            self.search()
+
+    def show(self, projects, total, number):
+        if not self.winfo_exists() or number != self.number:
+            return
+        fresh = not self.projects
+        self.projects = self.projects + list(projects)
+        self.total = total
+        self.rows.empty = "Nothing found. Try another word."
+        self.refresh(keep=not fresh)
+        for project in projects:
+            if project.icon and project.icon not in PICTURES:
+                LOADERS.submit(self.picture, project.icon)
+
+    def picture(self, address):
+        if address in PICTURES or not self.alive:
+            return
+        try:
+            image = catalog.image(address)
+        except Exception:
+            image = None
+        if len(PICTURES) > 400:
+            PICTURES.clear()
+        PICTURES[address] = image
+        if image is not None:
+            self.post(lambda: self.arrived(address))
+
+    alive = True
+
+    def destroy(self):
+        self.alive = False
+        super().destroy()
+
+    def arrived(self, address):
+        if self.winfo_exists():
+            for row in self.rows.rows:
+                if row.data is not None and row.data.icon == address:
+                    row.art = PICTURES.get(address)
+                    self.rows.redraw()
+
+    def refresh(self, keep=True):
+        """Redraw every row from the current install states."""
+        rows = []
+        for project in self.projects:
+            count = downloads(project)
+            note = "  ·  ".join(part for part in (project.author, count, project.description) if part)
+            row = neon.Row(project.title, note, art=PICTURES.get(project.icon), symbol="package", data=project)
+            for name, value in self.look(project).items():
+                setattr(row, name, value)
+            rows.append(row)
+        if self.projects and len(self.projects) < self.total:
+            rows.append(neon.Row(t("More results"), symbol="search", button="Show more", kind="secondary"))
+        old = {id(row.data): row.photo for row in self.rows.rows if row.data is not None and row.art is not None}
+        for row in rows:
+            if row.art is not None:
+                row.photo = old.get(id(row.data))
+        self.rows.set(rows, keep)
+        if self.project is not None:
+            self.dress_button()
+
+    def pressed(self, row):
+        if row.data is None:
+            self.search(more=True)
+        else:
+            self.install(row.data)
+
+    def opened(self, row):
+        if row.data is not None:
+            self.open_project(row.data)
+
+    # One project
+
+    def open(self, project, back=None):
+        """Pictures and description, with Install above them."""
+        self.leave = back
+        self.project = project
+        for child in self.detail.winfo_children():
+            child.destroy()
+        head = tk.Frame(self.detail, bg=neon.BG)
+        head.pack(fill="x", pady=(0, 12))
+        neon.push(head, "Back", self.step_back, "secondary", 76).pack(side="left", padx=(4, 14))
+        self.detail_button = neon.push(head, "Install", lambda: self.install(self.project), "primary", 130, 42)
+        self.detail_button.pack(side="right", padx=4)
+        if project.link.startswith("https://"):
+            neon.push(head, "Open website", lambda: webbrowser.open(project.link), "quiet", 110).pack(side="right", padx=6)
+        portrait(head, project).pack(side="left", padx=(0, 14))
+        names = tk.Frame(head, bg=neon.BG)
+        names.pack(side="left", fill="x", expand=True)
+        neon.words(names, project.title, 24, bold=True, raw=True, fit=True).pack(fill="x")
+        neon.words(names, "  ·  ".join(part for part in (project.author, downloads(project)) if part), 13, neon.MUTED, raw=True).pack(anchor="w")
+        self.dress_button()
+        show_article(self.detail, project, self.post).pack(fill="both", expand=True, padx=4)
+        self.stage.show("Detail")
+
+    def look_up(self, name):
+        """Search for a file nobody recognized. It is more likely on CurseForge, if that is connected."""
+        self.entry.delete(0, "end")
+        self.entry.insert(0, name)
+        source = catalog.CF if hosting.load_key() else "Modrinth"
+        if self.memory["source"] == source:
+            self.search()
+        else:
+            self.tabs.pick(source)
+
+    def dress_button(self):
+        look = self.look(self.project)
+        ready = look.get("button") == "Install"
+        self.detail_button.configure(text=look.get("button") or look.get("badge") or "Install", state="normal" if ready else "disabled")
+
+    def step_back(self):
+        self.project, leave, self.leave = None, self.leave, None
+        if leave:
+            leave()
+        if self.locked():
+            self.show_gate()
+        else:
+            self.stage.show("List")
+            if not self.projects:
+                self.search()
+
+    def show_gate(self):
+        for child in self.gate.winfo_children():
+            child.destroy()
+        box = tk.Frame(self.gate, bg=neon.BG)
+        box.place(relx=.5, rely=.44, anchor="center")
+        neon.words(box, "Connect CurseForge once", 28, bold=True).pack()
+        neon.words(box, "Then you search and install from CurseForge right here, like from Modrinth. It is free and takes about a minute.",
+                   15, neon.TEXT_SOFT, wrap=500).pack(pady=(8, 20))
+        neon.push(box, "Connect", self.connect, "primary", 190, 48).pack()
+        neon.words(box, "Without connecting: open the website and press Download there. The launcher installs the file by itself.",
+                   13, neon.MUTED, wrap=440).pack(pady=(30, 10))
+        neon.push(box, "Open CurseForge", lambda: self.outside(self.memory["query"]), "secondary", 170).pack()
+        self.stage.show("Gate")
+
+
+def portrait(parent, project, side=64):
+    """The project's picture with round corners, or a box symbol."""
+    side = round(side * neon.scale_of(parent))
+    label = tk.Label(parent, bg=neon.ground(parent), bd=0)
+    art = PICTURES.get(project.icon)
+    if art is None:
+        label.photo = neon.icon("package", neon.CYAN, side * .6)
+    else:
+        art = art.convert("RGBA").resize((side, side), neon.Image.LANCZOS)
+        art.putalpha(neon.ImageChops.multiply(art.getchannel("A"), neon.Pane(side, side, "#000000", "#000000").shape))
+        label.photo = neon.ImageTk.PhotoImage(art)
+    label.configure(image=label.photo)
+    return label
+
+
+def show_article(parent, project, post):
+    """The description, filled in as soon as it arrived."""
+    view, key = article.Article(parent, post, LOADERS.submit), hosting.load_key()
+    view.note("Loading…")
+
+    def work():
+        try:
+            body, html, pictures = catalog.details(project, key)
+            show = lambda: view.show(body, html, pictures)
+        except Exception as exc:
+            message = trust.explain(exc)
+            show = lambda: view.show(project.description + "\n\n" + t(message))
+        post(lambda: view.winfo_exists() and show())
+    threading.Thread(target=work, daemon=True).start()
+    return view

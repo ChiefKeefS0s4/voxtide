@@ -1,0 +1,731 @@
+"""The launcher: your servers, a new server in one press, and modpacks."""
+import json
+import os
+import queue
+import sys
+import tempfile
+import threading
+import tkinter as tk
+import webbrowser
+import zipfile
+from pathlib import Path
+from tkinter import filedialog
+
+from PIL import Image
+
+import catalog
+import cursepack
+import hosting
+import market
+import modrinth_pack
+import frame
+import installer
+import neon
+import provision
+import studio
+import trust
+import update
+import update_page
+import version
+from lang import t
+
+EXE = Path(sys.executable).resolve()
+BASE = EXE.parent if getattr(sys, "frozen", False) else Path(__file__).parent
+DOCS = Path(getattr(sys, "_MEIPASS", BASE))
+PAGES = [("My servers", "server"), ("New server", "play"), ("Modpacks", "package"), ("Launcher", "wrench")]
+KINDS = {"No mods": "Vanilla", "Fabric": "Fabric", "Forge": "Forge", "NeoForge": "NeoForge", "Quilt": "Quilt"}
+NOTES = {"Vanilla": "Plain Minecraft. Friends join with the normal game.",
+         "Fabric": "Light and fast. Has most newer mods.",
+         "Forge": "The classic. Best for older and bigger mods.",
+         "NeoForge": "Forge's successor, for Minecraft 1.20.2 and newer.",
+         "Quilt": "Runs Quilt mods and most Fabric mods.",
+         "Custom": "Runs the server JAR you chose."}
+MODDED = "1.20.1"  # The version most mods exist for.
+SHORT = ["1.21.1", "1.20.1", "1.19.2", "1.16.5"]
+
+
+class Setup(update_page.UpdatePage):
+    def __init__(self, root):
+        self.root = root
+        root.title("Voxtide")
+        root.geometry(f"{min(1120, max(980, root.winfo_screenwidth() - 60))}x{min(740, max(600, root.winfo_screenheight() - 95))}")
+        root.minsize(980, 600)
+        root.protocol("WM_DELETE_WINDOW", self.close)
+        neon.guard(root)
+        self.events = queue.Queue()
+        self.busy = self.closed = False
+        file = BASE / "preset.json"
+        data = json.loads(file.read_text(encoding="utf-8-sig")) if file.exists() else {}
+        self.memory = hosting.memory_gb()
+        self.saved = hosting.recent_servers()
+        self.seed_port, self.avoid_ports = int(data.get("port", 25565)), set()
+        for folder in self.saved:
+            try:
+                lines = (folder / "server.properties").read_text(errors="ignore").splitlines()
+                self.avoid_ports.update(int(line.split("=", 1)[1]) for line in lines if line.startswith("server-port="))
+            except (OSError, ValueError):
+                continue
+        self.root_folder = tk.StringVar(value=str(installer.SERVERS if installer.installed() else BASE))
+        self.name = tk.StringVar(value=data.get("server_name") or t("My Server"))
+        self.name.set(self.free_name(self.name.get()))
+        self.loader = data.get("loader", "Vanilla")
+        self.releases = []
+        self.game = data.get("minecraft_version", "")  # Empty means the newest release.
+        self.jar = str(BASE / "loader.jar") if data.get("local_jar") else ""
+        self.java = tk.StringVar()
+        self.auto_ram = tk.BooleanVar(value=data.get("auto_ram", "max_ram_gb" not in data))
+        self.auto_port = data.get("auto_port", "port" not in data)
+        self.ram = tk.StringVar(value=str(data.get("max_ram_gb", 4)))
+        self.port = tk.StringVar(value=str(self.seed_port))
+        self.launch = tk.BooleanVar(value=True)
+        self.pack = self.pack_temp = self.watch = None
+        self.pack_profile = ""
+        self.directory = None
+        self.pack_memory = {}
+        self.page = "My servers" if self.saved else "New server"
+        self.pick_port()
+        if data.get("modrinth") or data.get("curseforge"):
+            self.page = "New server"
+            root.after(200, lambda: self.load_pack(BASE / ("modrinth.mrpack" if data.get("modrinth") else "curseforge.zip"), shared=True))
+        self.build()
+        installer.refresh()
+        self.watch_updates()
+        threading.Thread(target=self.find_releases, daemon=True).start()
+        frame.accept_files(root)
+        root.after(100, self.poll)
+
+    # Window
+
+    def build(self, keep=None):
+        for child in self.root.winfo_children():
+            if child is not keep:
+                child.destroy()
+        neon.setup(self.root)
+        self.root.configure(fg_color=neon.BG)
+        self.rail = neon.LiquidRail(self.root, "Voxtide", "Minecraft servers", PAGES, self.show_page)
+        self.rail.pack(side="left", fill="y")
+        self.mark_version()
+        frame.Bar(self.root).pack(fill="x")
+        self.stage = neon.Stage(self.root)
+        self.stage.pack(fill="both", expand=True)
+        self.toast = neon.Toast(self.stage)
+        self.built = set()
+        for name in [name for name, _ in PAGES] + ["Options", "Pack", "Updates", "Working"]:
+            self.stage.add(name)
+        self.rail.choice = self.page
+        self.show_page(self.page)
+
+    def recolor(self):
+        neon.repaint(self.root, self.build)
+
+    def fresh(self, name):
+        """An empty page to draw on."""
+        page = self.stage.pages[name]
+        for child in page.winfo_children():
+            child.destroy()
+        inner = tk.Frame(page, bg=neon.BG)
+        inner.pack(fill="both", expand=True, padx=(22, 20), pady=(6, 14))
+        return inner
+
+    def show_page(self, name):
+        self.page = name
+        draw = {"My servers": self.draw_library, "New server": self.draw_new, "Modpacks": self.draw_packs, "Launcher": self.draw_launcher}[name]
+        if name not in self.built or name in ("My servers", "New server"):
+            self.built.add(name)
+            draw(self.fresh(name))
+        self.stage.show(name)
+
+    def go(self, name):
+        if self.page == name:
+            self.show_page(name)  # Back from a page that is not on the rail.
+        else:
+            self.rail.pick(name)
+
+    def say(self, text, color=None, action=None, command=None, seconds=5):
+        self.last_message = text
+        self.toast.say(text, color, action, command, seconds)
+
+    def post(self, callback):
+        self.events.put(callback)
+
+    def poll(self):
+        while not self.events.empty() and not self.closed:
+            self.events.get()()
+        files = [] if self.closed else frame.dropped(self.root)
+        if files and not self.busy and not self.root.grab_current():
+            if Path(files[0]).suffix.lower() in (".zip", ".mrpack"):
+                self.root.after_idle(lambda: self.load_pack(Path(files[0])))
+            else:
+                self.say("Drop a modpack here, a ZIP or MRPACK file.", neon.AMBER)
+        if not self.closed:
+            self.root.after(50, self.poll)
+
+    # My servers
+
+    def draw_library(self, page):
+        page.grid_columnconfigure(0, weight=1)
+        page.grid_rowconfigure(1, weight=1)
+        top = tk.Frame(page, bg=neon.BG)
+        top.grid(row=0, column=0, sticky="ew", pady=(0, 12))
+        neon.words(top, "My servers", 28, bold=True).pack(side="left", padx=8)
+        neon.push(top, "Add a server folder", self.choose_folder, "quiet", 150).pack(side="right")
+        rows = []
+        for folder in self.saved:
+            row = neon.Row(folder.name, "", symbol="server", button="Start", extra="folder-open", data=folder)
+            try:
+                info = json.loads((folder / "server-preset.json").read_text(encoding="utf-8-sig"))
+                row.note = f"{'Minecraft' if info['loader'] == 'Vanilla' else info['loader']} {info['minecraft_version']}   ·   {folder.parent}"
+            except (KeyError, ValueError, OSError):
+                row.note, row.button, row.extra = t(f"Not found at {folder}"), "", ""
+            try:
+                with Image.open(folder / "server-icon.png") as image:
+                    row.art = image.convert("RGBA")
+            except (OSError, ValueError):
+                pass
+            rows.append(row)
+        self.server_rows = neon.Rows(page, on_button=lambda row: self.open_server(row.data, True), on_open=lambda row: self.open_server(row.data),
+                                     on_extra=lambda row: os.startfile(str(row.data)), height=84, raw=True,
+                                     empty="No servers yet. Open New server and press Create.")
+        self.server_rows.grid(row=1, column=0, sticky="nsew")
+        self.server_rows.set(rows)
+
+    def choose_folder(self):
+        path = filedialog.askdirectory(parent=self.root, title=t("Choose the folder with Open Console.bat in it"))
+        if path:
+            self.open_server(Path(path))
+
+    def open_server(self, folder, start=False):
+        try:
+            hosting.open_console(folder, start)
+        except (ValueError, OSError) as exc:
+            self.say(trust.explain(exc), neon.RED)
+            return False
+        self.shut()
+        return True
+
+    # New server
+
+    def newest(self):
+        return self.releases[0] if self.releases else "1.21.1"
+
+    def wanted_game(self):
+        if self.pack and self.pack.manifest:
+            return self.pack.game
+        return self.game or (self.newest() if self.loader == "Vanilla" else MODDED)
+
+    def draw_new(self, page):
+        page.grid_columnconfigure(0, weight=1)
+        page.grid_rowconfigure(0, weight=1)
+        left = tk.Frame(page, bg=neon.BG)
+        left.grid(row=0, column=0, sticky="ew")
+        neon.words(left, "New server", 30, bold=True).pack(anchor="w", padx=8)
+        entry = neon.field(left, self.name, size=20, height=54)
+        entry.pack(fill="x", padx=6, pady=(16, 18))
+        entry.bind("<Return>", lambda event: self.submit())
+        if self.pack:
+            card = neon.Panel(left, neon.mix(neon.CARD, neon.MAGENTA, .16))
+            card.pack(fill="x", padx=6, pady=(0, 14))
+            neon.push(card, "Remove", self.remove_pack, "secondary", 90).pack(side="right", padx=16)
+            text = f"{self.pack.loader} {self.pack.game}" if self.pack.manifest else "Choose the version and loader its author names."
+            neon.words(card, self.pack.name, 17, bold=True, fit=True, raw=True).pack(fill="x", padx=20, pady=(16, 0))
+            neon.words(card, text, 13, neon.TEXT_SOFT, fit=True).pack(fill="x", padx=20, pady=(2, 16))
+        if not (self.pack and self.pack.manifest):
+            words = {value: key for key, value in KINDS.items()}
+            neon.words(left, "Mods", 16, bold=True).pack(anchor="w", padx=8)
+            if self.loader in words:
+                neon.LiquidNav(left, list(KINDS), self.choose_loader, start=words[self.loader]).pack(anchor="w", pady=(6, 2))
+            self.loader_note = tk.StringVar(value=NOTES[self.loader])
+            neon.words(left, var=self.loader_note, size=13, color=neon.TEXT_SOFT).pack(anchor="w", padx=9, pady=(0, 16))
+            neon.words(left, "Minecraft version", 16, bold=True).pack(anchor="w", padx=8)
+            self.version_line = tk.Frame(left, bg=neon.BG)
+            self.version_line.pack(anchor="w", pady=(6, 0))
+            self.draw_versions()
+            neon.words(left, "Pick the version you and your friends play.", 13, neon.TEXT_SOFT).pack(anchor="w", padx=9)
+        right = tk.Frame(page, bg=neon.BG)
+        right.grid(row=0, column=1, padx=(26, 0))
+        self.orb = neon.LiquidOrb(right, 270, command=self.submit)
+        self.orb.pack()
+        self.orb.show("play", "CREATE", (neon.CYAN, neon.MAGENTA), .42)
+        self.summary = tk.StringVar()
+        neon.words(right, var=self.summary, size=13, color=neon.TEXT_SOFT, wrap=250).pack(pady=(2, 10))
+        neon.push(right, "Options", self.show_options, "quiet", 110).pack()
+        self.sum_up()
+
+    def draw_versions(self):
+        for child in self.version_line.winfo_children():
+            child.destroy()
+        game = self.wanted_game()
+        values = list(dict.fromkeys([self.newest()] + SHORT))
+        if game not in values:
+            values = [game] + values[:-1]
+        self.version_nav = neon.LiquidNav(self.version_line, values + ["Other"], self.choose_version, start=game)
+        self.version_nav.pack()
+
+    def choose_loader(self, name):
+        self.loader, self.jar = KINDS[name], ""
+        self.loader_note.set(NOTES[self.loader])
+        self.draw_versions()
+        self.sum_up()
+
+    def choose_version(self, version):
+        if version == "Other":
+            answer = neon.ask(self.root, "Minecraft version", "Type any release, for example 1.18.2.", ("Use it", "Cancel"), entry="")
+            typed = answer[1].strip() if answer and answer[0] == 0 else ""
+            if typed and self.releases and typed not in self.releases:
+                self.say(f"Minecraft {typed} does not exist as a release. Check the number, for example 1.21.1.", neon.RED)
+            elif typed:
+                self.game = typed
+            self.root.after_idle(self.draw_versions)
+        else:
+            self.game = version
+        self.sum_up()
+
+    def find_releases(self):
+        try:
+            found = list(provision.releases())
+        except Exception:
+            return  # The common versions are offered anyway.
+
+        def arrived():
+            self.releases = found
+            if self.page == "New server" and self.stage.current == "New server" and not (self.pack and self.pack.manifest):
+                self.draw_versions()
+                self.sum_up()
+        self.post(arrived)
+
+    def sum_up(self):
+        if self.auto_ram.get():
+            self.ram.set(str(hosting.suggested_ram(self.loader, self.memory)))
+        java = hosting.java_target(self.wanted_game())
+        text = f"{'Java ' + str(java) if java else 'Java'}, {self.ram.get()} GB memory and port {self.port.get()} are set up for you."
+        if hasattr(self, "summary"):
+            self.summary.set(text)
+
+    def free_name(self, name):
+        result, number = name, 2
+        while (Path(self.root_folder.get()) / result).exists() and number < 1000:
+            result, number = f"{name} {number}", number + 1
+        return result
+
+    def pick_port(self):
+        if self.auto_port:
+            try:
+                self.port.set(str(hosting.suggest_port(self.seed_port, self.avoid_ports)))
+            except ValueError:
+                self.auto_port = False
+
+    # Options
+
+    def show_options(self):
+        page = neon.scroller(self.fresh("Options"))
+        page.grid_columnconfigure(0, weight=1)
+        line = tk.Frame(page, bg=neon.BG)
+        line.grid(row=0, column=0, sticky="ew", pady=(0, 14))
+        neon.words(line, "Options", 28, bold=True).pack(side="left", padx=8)
+        neon.push(line, "Done", lambda: self.go("New server"), "primary", 100).pack(side="right", padx=6)
+        neon.LitTile(page, "Choose memory for me", "Leaves enough for Windows and your own game.", self.auto_ram, self.show_options).grid(row=1, column=0, sticky="ew")
+        if not self.auto_ram.get():
+            neon.LiquidSlider(page, "Memory for Minecraft", f"This PC has {self.memory[0]} GB.", self.ram, 1, max(2, self.memory[0] - 2), unit=" GB").grid(
+                row=2, column=0, sticky="ew", pady=(8, 4))
+        neon.LitTile(page, "Start it right away", "Opens the console and starts Minecraft after setup.", self.launch).grid(row=3, column=0, sticky="ew")
+        rows = [("root", "Save in", self.root_folder.get(), "Change"),
+                ("port", "Port", t(self.port.get() + "  (chosen for you)") if self.auto_port else self.port.get(), "Change"),
+                ("java", "Java", self.java.get() or "Found or downloaded for you", "Change"),
+                ("jar", "Server file", self.jar or "Downloaded from the official source", "Change")]
+        if self.pack and self.pack.manifest and not isinstance(self.pack, modrinth_pack.Pack):
+            rows.append(("profile", "CurseForge profile", self.pack_profile or "Matched for you when the pack is installed on this PC", "Change"))
+        table = neon.Rows(page, on_button=self.change_option, height=68)
+        table.configure(height=round((68 * len(rows) + 2) * neon.scale_of(self.root)))
+        table.grid(row=4, column=0, sticky="ew", pady=(10, 0))
+        table.set([neon.Row(title, note, symbol={"root": "folder-open", "port": "network", "java": "terminal", "jar": "file-text", "profile": "package"}[key],
+                            button=button, kind="secondary", data=key) for key, title, note, button in rows])
+        neon.push(page, "Make a setup ZIP for a friend instead", lambda: self.submit(True), "pink", 280, 42).grid(row=5, column=0, sticky="w", padx=6, pady=(16, 4))
+        self.stage.show("Options")
+
+    def change_option(self, row):
+        key = row.data
+        if key == "root":
+            path = filedialog.askdirectory(parent=self.root, mustexist=True)
+            if path:
+                self.root_folder.set(path)
+                self.name.set(self.free_name(self.name.get()))
+        elif key == "port":
+            answer = neon.ask(self.root, "Server port", "25565 is the normal one.", ("Save", "Choose for me", "Cancel"), entry=self.port.get())
+            if answer and answer[0] == 1:
+                self.auto_port = True
+                self.pick_port()
+            elif answer and answer[0] == 0:
+                if not answer[1].strip().isdigit() or not 1 <= int(answer[1]) <= 65535:
+                    self.say("Use a number from 1 to 65535.", neon.RED)
+                    return
+                self.auto_port = False
+                self.port.set(str(int(answer[1])))
+        elif key == "java":
+            self.java.set(filedialog.askopenfilename(parent=self.root, title=t("Choose java.exe, or cancel for automatic"), filetypes=[("Java", "java.exe")]))
+        elif key == "profile":
+            path = filedialog.askdirectory(parent=self.root, title=t("Choose the profile folder with minecraftinstance.json"), mustexist=True)
+            if path and not (Path(path) / "minecraftinstance.json").is_file():
+                self.say("That folder is not a CurseForge profile. A profile contains a file named minecraftinstance.json.", neon.RED)
+                return
+            self.pack_profile = path or ""
+        elif self.pack and self.pack.manifest:
+            self.say("The modpack decides this.", neon.AMBER)
+            return
+        else:
+            path = filedialog.askopenfilename(parent=self.root, title=t("Choose a server JAR, or cancel for automatic"), filetypes=[("Server JAR", "*.jar")])
+            self.jar = path or ""
+        self.show_options()
+
+    # Modpacks
+
+    def draw_packs(self, page):
+        page.grid_columnconfigure(0, weight=1)
+        page.grid_rowconfigure(1, weight=1)
+        top = tk.Frame(page, bg=neon.BG)
+        top.grid(row=0, column=0, sticky="ew", pady=(0, 12))
+        neon.words(top, "Modpacks", 28, bold=True).pack(side="left", padx=8)
+        neon.words(top, "Install makes a finished server.", 14, neon.TEXT_SOFT).pack(side="left", padx=10, pady=(8, 0))
+        neon.push(top, "Import a file", self.pick_pack, "secondary", 116).pack(side="right")
+        games = ["Any version"] + list(dict.fromkeys(["1.21.1", "1.20.1", "1.19.2", "1.18.2", "1.16.5", "1.12.2", "1.7.10"]))
+        self.market = market.Market(page, self.pack_memory, [catalog.MR, catalog.CF, catalog.LOCAL], self.find_packs, lambda project: dict(button="Install", kind="primary"),
+                                    self.install_pack, self.post, self.say, opened=self.show_pack, outside=self.browse_curseforge,
+                                    filters=(("game", games), ("kind", ["Any loader"] + list(catalog.LOADERS))), hint="Search modpacks")
+        self.market.grid(row=1, column=0, sticky="nsew")
+
+    def find_packs(self, provider, query, offset, game, loader, key=""):
+        if provider == catalog.LOCAL and not (self.directory or cursepack.INSTANCES).is_dir():
+            raise ValueError("The CurseForge app was not found here. Choose its Instances folder under Launcher, or use Import a file.")
+        return catalog.search(provider, query, game, loader, "Relevance" if query else "Popular", offset, key, self.directory)
+
+    def chosen_filters(self):
+        return [value if value and not value.startswith("Any") else "" for value in (self.pack_memory.get("game"), self.pack_memory.get("kind"))]
+
+    def install_pack(self, project, version=None):
+        """One press: newest matching version, download, server."""
+        if self.busy:
+            return
+        temp, key = tempfile.TemporaryDirectory(prefix="VoxtidePack-"), hosting.load_key()
+        game, loader = self.chosen_filters()
+        self.set_busy(project.title, "Getting the newest version" if version is None else "Getting the pack")
+
+        def work():
+            try:
+                chosen = version or catalog.versions(project, game, loader, key)[0]
+                pack = catalog.obtain(project, chosen, Path(temp.name), key, self.tell)
+            except Exception as exc:
+                temp.cleanup()
+                self.post(lambda message=trust.explain(exc): self.pack_failed(project, message))
+            else:
+                self.post(lambda: self.pack_ready(pack, temp))
+        threading.Thread(target=work, daemon=True).start()
+
+    def pack_ready(self, pack, temp):
+        self.busy = False
+        self.use_pack(pack, temp=temp)
+        if pack.manifest:
+            self.submit()
+        else:
+            self.set_free("New server")
+            self.say("This pack does not name its version. Choose it, then press Create.", neon.AMBER)
+
+    def pack_failed(self, project, message):
+        self.set_free("Modpacks")
+        if project.provider == catalog.CF and "unavailable to third-party" in message and project.link.startswith("https://www.curseforge.com/"):
+            if neon.ask(self.root, "One more click on CurseForge", "The author only allows downloads from the website. Download the pack there, and the launcher picks it up by itself.",
+                        ("Open the page", "Cancel")) == 0:
+                webbrowser.open(project.link + "/files")
+                self.watch_downloads()
+            return
+        self.say(message, neon.RED)
+
+    def show_pack(self, project):
+        """All versions of one pack."""
+        page = self.fresh("Pack")
+        page.grid_columnconfigure(1, weight=1)
+        page.grid_rowconfigure(3, weight=1)
+        line = tk.Frame(page, bg=neon.BG)
+        line.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 14))
+        neon.push(line, "Back", lambda: self.go("Modpacks"), "quiet", 80).pack(side="left")
+        if project.link.startswith("https://"):
+            neon.push(line, "Open website", lambda: webbrowser.open(project.link), "quiet", 120).pack(side="right")
+        market.portrait(page, project, 92).grid(row=1, column=0, padx=(8, 18), sticky="n")
+        text = tk.Frame(page, bg=neon.BG)
+        text.grid(row=1, column=1, sticky="ew")
+        neon.push(text, "Install", lambda: self.install_pack(project), "primary", 140, 46).pack(side="right", padx=(12, 6))
+        neon.words(text, project.title, 26, bold=True, fit=True, raw=True).pack(fill="x")
+        neon.words(text, "  ·  ".join(part for part in (project.author, market.downloads(project)) if part), 13, neon.MUTED, raw=True).pack(anchor="w", pady=2)
+        neon.words(text, project.description, 14, neon.TEXT_SOFT, fit=True, raw=True).pack(fill="x")
+        nav = neon.LiquidNav(page, ["About", "Versions"], lambda name: stage.show(name))
+        nav.grid(row=2, column=0, columnspan=2, sticky="w", pady=(14, 8))
+        stage = self.pack_stage = neon.Stage(page)
+        stage.grid(row=3, column=0, columnspan=2, sticky="nsew")
+        market.show_article(stage.add("About"), project, self.post).pack(fill="both", expand=True, padx=4)
+        stage.show("About")
+        rows = neon.Rows(stage.add("Versions"), on_button=lambda row: self.install_pack(project, row.data), height=62, empty="Loading versions…", raw=True)
+        rows.pack(fill="both", expand=True)
+        rows.set([])
+        self.version_rows = rows
+        self.stage.show("Pack")
+        key, (game, loader) = hosting.load_key(), self.chosen_filters()
+
+        def work():
+            try:
+                found = catalog.versions(project, game, loader, key)
+                show = lambda: rows.set([neon.Row(item.label, symbol="package", button="Install", data=item) for item in found])
+            except Exception as exc:
+                message = trust.explain(exc)
+
+                def show():
+                    rows.empty = message
+                    rows.set([])
+            self.post(lambda: show() if rows.winfo_exists() else None)
+        threading.Thread(target=work, daemon=True).start()
+
+    def curseforge_site(self, query=""):
+        return market.website("modpacks", query, *self.chosen_filters())
+
+    def got_pack(self, path):
+        """A pack arrived from a website."""
+        try:
+            pack = self.read_pack(path)
+        except Exception as exc:
+            self.say(trust.explain(exc, path.name), neon.RED)
+            return
+        if self.busy:
+            return
+        player = pack.manifest and pack.required and not isinstance(pack, modrinth_pack.Pack)
+        if player and not hosting.load_key() and len(cursepack.local_files(set(pack.required), None)) < len(pack.required):
+            choice = neon.ask(self.root, "This is the player version", "It only lists its mods. The Server Pack of the same version has them inside. "
+                              "Or connect CurseForge once, then every version works.", ("Connect CurseForge", "Find the Server Pack", "Cancel"))
+            if choice == 1:
+                self.browse_curseforge(pack.name)
+            elif choice == 0:
+                market.sign_in(self.root, self.say, lambda: self.pack_ready(pack, None))
+            return
+        if neon.ask(self.root, "Make a server from this pack?", pack.name, ("Create server", "Not now")) == 0:
+            self.pack_ready(pack, None)
+
+    def browse_curseforge(self, query=""):
+        webbrowser.open(self.curseforge_site(query))
+        self.watch_downloads()
+        self.say("Open a pack, then Files, and download its Server Pack if it has one. The launcher picks the file up by itself.")
+
+    def watch_downloads(self):
+        if self.watch:
+            self.watch.stop()
+
+        def found(path):
+            try:
+                self.read_pack(path)
+            except Exception:
+                return  # Some other ZIP.
+            self.got_pack(path)
+        self.watch = market.Watch(self.root, (".zip", ".mrpack"), found)
+
+    @staticmethod
+    def read_pack(path):
+        try:
+            return (modrinth_pack if path.suffix.lower() == ".mrpack" else cursepack).inspect(path)
+        except zipfile.BadZipFile:
+            raise ValueError(trust.PACK)
+
+    def pick_pack(self):
+        path = filedialog.askopenfilename(parent=self.root, title=t("Choose a modpack"), filetypes=[("Modpacks", "*.zip *.mrpack")])
+        if path:
+            self.load_pack(Path(path))
+
+    def load_pack(self, path, shared=False):
+        try:
+            pack = self.read_pack(path)
+        except Exception as exc:
+            self.say("The pack is missing or damaged. Extract the whole ZIP first." if shared else trust.explain(exc), neon.RED)
+            return
+        self.use_pack(pack, shared)
+        self.go("New server")
+
+    def use_pack(self, pack, shared=False, temp=None):
+        if self.pack is None:
+            self.before = (self.name.get(), self.loader, self.game)
+        self.cleanup_pack()
+        self.pack, self.pack_temp, self.pack_profile = pack, temp, ""
+        if not shared:
+            self.name.set(self.free_name(pack.name))
+        if pack.manifest:
+            self.loader, self.game, self.jar = pack.loader, pack.game, ""
+
+    def remove_pack(self):
+        self.cleanup_pack()
+        self.pack = None
+        name, self.loader, self.game = self.before
+        self.name.set(self.free_name(name))
+        self.show_page("New server")
+
+    def cleanup_pack(self):
+        if self.pack_temp:
+            self.pack_temp.cleanup()
+            self.pack_temp = None
+
+    # Launcher
+
+    def draw_launcher(self, page):
+        page = neon.scroller(page)
+        page.grid_columnconfigure(0, weight=1)
+        neon.words(page, "Colors", 28, bold=True).grid(row=0, column=0, sticky="w", padx=8)
+        neon.words(page, "Used here and in every server console.", 14, neon.TEXT_SOFT).grid(row=1, column=0, sticky="w", padx=8, pady=(2, 10))
+        studio.ColorCards(page, self.recolor).grid(row=2, column=0, sticky="ew")
+        neon.LanguageCard(page, self.recolor).grid(row=4, column=0, sticky="ew", pady=(18, 0))
+        connected = bool(hosting.load_key())
+        table = neon.Rows(page, on_button=self.change_launcher, height=68)
+        table.configure(height=round((68 * 3 + 2) * neon.scale_of(self.root)))
+        table.grid(row=3, column=0, sticky="ew", pady=(18, 0))
+        table.set([neon.Row("CurseForge search", "Connected" if connected else "Optional. Lets the launcher search CurseForge by itself. Sign in once.", symbol="search",
+                            button="Forget key" if connected else "Connect", kind="secondary", data="key"),
+                   neon.Row("CurseForge app folder", str(self.directory or cursepack.INSTANCES), symbol="folder-open", button="Change", kind="secondary", data="folder"),
+                   neon.Row(f"Version {version.VERSION}", f"Version {self.fresh_release.version} is ready." if self.fresh_release else "Looks for new versions by itself.", symbol="refresh-cw",
+                            button="What's new", kind="primary" if self.fresh_release else "secondary", data="version")])
+
+    def change_launcher(self, row):
+        if row.data == "version":
+            self.open_updates()
+            return
+        if row.data == "key":
+            if hosting.load_key():
+                hosting.save_key("")
+                self.say("The key is forgotten.")
+            else:
+                market.sign_in(self.root, self.say, self.launcher_changed)
+        else:
+            path = filedialog.askdirectory(parent=self.root, title=t("Choose the CurseForge Instances folder"))
+            if not path:
+                return
+            self.directory = Path(path)
+        self.launcher_changed()
+
+    def launcher_changed(self):
+        self.pack_memory.get("found", {}).clear()
+        self.built.discard("Modpacks")
+        self.built.discard("Launcher")
+        self.show_page("Launcher")
+
+    # Creating
+
+    def tell(self, text):
+        self.post(lambda: self.progress.set(text) if self.busy else None)
+
+    def set_busy(self, title, text):
+        self.busy = True
+        self.rail.enabled = False
+        if self.stage.current != "Working":
+            page = self.fresh("Working")
+            box = tk.Frame(page, bg=neon.BG)
+            box.place(relx=.5, rely=.47, anchor="center")
+            neon.LiquidOrb(box, 250).pack()
+            self.working = tk.StringVar()
+            self.progress = tk.StringVar()
+            neon.words(box, var=self.working, size=27, bold=True, wrap=620).pack(pady=(12, 4))
+            neon.words(box, var=self.progress, size=15, color=neon.TEXT_SOFT, wrap=620).pack()
+        self.working.set(title)
+        self.progress.set(text)
+        self.stage.show("Working")
+
+    def set_free(self, page):
+        self.busy = False
+        self.rail.enabled = True
+        self.go(page)
+
+    def submit(self, share=False):
+        if self.busy:
+            return
+        try:
+            name = self.name.get().strip()
+            if not share:
+                name = self.free_name(name)
+                self.name.set(name)
+                if self.auto_port:
+                    self.pick_port()
+            self.sum_up()
+            preset = provision.validate(name, self.wanted_game(), self.loader, self.port.get(), self.ram.get())
+            preset.update(auto_ram=self.auto_ram.get(), auto_port=self.auto_port)
+            pack, profile = self.pack, Path(self.pack_profile) if self.pack_profile else None
+            if pack:
+                pack.check(preset)
+            source = Path(self.jar) if self.jar else None
+            if source:
+                provision.inspect_jar(source, preset["minecraft_version"], preset["loader"])
+            elif self.loader == "Custom":
+                raise ValueError("Choose the server file under Options.")
+            if share:
+                if pack and neon.ask(self.root, "Include the modpack?", "The ZIP contains the pack's settings, scripts and bundled mods. Only share what its author allows, "
+                                     "and check that no private settings are inside.", ("Include it", "Cancel")) != 0:
+                    return
+                if self.auto_port:
+                    preset["port"] = 25565
+                if self.auto_ram.get():
+                    preset["max_ram_gb"] = 4
+                path = filedialog.asksaveasfilename(parent=self.root, defaultextension=".zip", initialfile=name + " - Setup.zip", filetypes=[("ZIP", "*.zip")])
+                if not path:
+                    return
+            else:
+                if installer.installed() and self.root_folder.get() == str(installer.SERVERS):
+                    installer.SERVERS.mkdir(parents=True, exist_ok=True)
+                if not Path(self.root_folder.get()).is_dir():
+                    raise ValueError("Choose an existing folder under Options.")
+                if not hosting.free_port(preset["port"]):
+                    raise ValueError(f"Port {preset['port']} is in use. Choose another one under Options.")
+                if preset["max_ram_gb"] >= self.memory[0]:
+                    raise ValueError(f"This PC has {self.memory[0]} GB memory. Choose less under Options.")
+        except Exception as exc:
+            if self.stage.current == "Working":
+                self.set_free("New server")
+            self.say(trust.explain(exc), neon.RED)
+            return
+        self.set_busy(name, "Building your ZIP" if share else "Getting everything ready")
+        java_choice, root, start, key = self.java.get(), Path(self.root_folder.get()), self.launch.get(), hosting.load_key()
+
+        def work():
+            try:
+                if share:
+                    provision.export(Path(path), preset, source, EXE, DOCS, pack)
+                    self.post(lambda: self.exported(path))
+                else:
+                    java = hosting.resolve_java(preset["minecraft_version"], java_choice, self.tell)
+                    folder = provision.create(root, preset, source, java, "", "", EXE, self.tell, pack, profile, key)
+                    self.post(lambda: self.created(folder, start))
+            except Exception as exc:
+                self.post(lambda message=trust.explain(exc): self.failed(message))
+        threading.Thread(target=work, daemon=True).start()
+
+    def exported(self, path):
+        self.set_free("New server")
+        self.say("The ZIP is ready. Your friend extracts it and opens Voxtide.", neon.LIME, "Show it", lambda: os.startfile(str(Path(path).parent)))
+
+    def created(self, folder, start):
+        self.set_free("New server")
+        self.open_server(folder, start)
+
+    def failed(self, message):
+        self.set_free("New server")
+        neon.ask(self.root, "That did not work", message, kind="danger")
+
+    # Closing
+
+    def shut(self):
+        self.closed = True
+        if self.watch:
+            self.watch.stop()
+        self.cleanup_pack()
+        self.root.destroy()
+
+    def finish_update(self, file):
+        try:
+            update.replace(file, "--updated")
+        except OSError as error:
+            self.update_failed(error)
+            return
+        self.shut()
+
+    def close(self):
+        if self.busy:
+            self.say("Setup is still working. Wait until it is done.", neon.AMBER)
+        else:
+            self.shut()

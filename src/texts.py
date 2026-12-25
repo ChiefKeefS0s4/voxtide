@@ -1,0 +1,6530 @@
+"""Every text in English, German, Spanish, French, Portuguese, Russian and Chinese, one per line in that order."""
+TEXTS = r"""
+Language
+Sprache
+Idioma
+Langue
+Idioma
+Язык
+语言
+
+Neon
+Neon
+Neón
+Néon
+Neon
+Неон
+霓虹
+
+Toxic
+Giftgrün
+Tóxico
+Toxique
+Tóxico
+Токсик
+剧毒
+
+Inferno
+Inferno
+Infierno
+Brasier
+Inferno
+Инферно
+烈焰
+
+Ultraviolet
+Ultraviolett
+Ultravioleta
+Ultraviolet
+Ultravioleta
+Ультрафиолет
+紫外线
+
+Deep sea
+Tiefsee
+Mar profundo
+Abysses
+Mar profundo
+Глубина
+深海
+
+Gold
+Gold
+Oro
+Or
+Ouro
+Золото
+黄金
+
+Ghost
+Geist
+Fantasma
+Fantôme
+Fantasma
+Призрак
+幽灵
+
+Your own
+Eigene
+Propio
+Le tien
+Personalizado
+Свой
+自定义
+
+Main
+Haupt
+Principal
+Principale
+Principal
+Основной
+主色
+
+Second
+Zweite
+Segundo
+Seconde
+Segunda
+Второй
+次色
+
+Accent
+Akzent
+Acento
+Accent
+Destaque
+Акцент
+强调色
+
+Colors
+Farben
+Colores
+Couleurs
+Cores
+Цвета
+颜色
+
+Yes
+Ja
+Sí
+Oui
+Sim
+Да
+是
+
+No
+Nein
+No
+Non
+Não
+Нет
+否
+
+OK
+OK
+Aceptar
+OK
+OK
+ОК
+好
+
+Cancel
+Abbrechen
+Cancelar
+Annuler
+Cancelar
+Отмена
+取消
+
+Close
+Schließen
+Cerrar
+Fermer
+Fechar
+Закрыть
+关闭
+
+Back
+Zurück
+Atrás
+Retour
+Voltar
+Назад
+返回
+
+Done
+Fertig
+Listo
+Terminé
+Pronto
+Готово
+完成
+
+Save
+Speichern
+Guardar
+Enregistrer
+Salvar
+Сохранить
+保存
+
+Set
+Setzen
+Fijar
+Définir
+Definir
+Задать
+设置
+
+On
+An
+Activo
+Actif
+Ativo
+Вкл.
+已启用
+
+Change
+Ändern
+Cambiar
+Modifier
+Alterar
+Изменить
+更改
+
+Remove
+Entfernen
+Quitar
+Retirer
+Remover
+Убрать
+移除
+
+Delete
+Löschen
+Eliminar
+Supprimer
+Excluir
+Удалить
+删除
+
+Copy
+Kopieren
+Copiar
+Copier
+Copiar
+Копировать
+复制
+
+Undo
+Rückgängig
+Deshacer
+Annuler
+Desfazer
+Отменить
+撤销
+
+Use it
+Übernehmen
+Usar
+Utiliser
+Usar
+Выбрать
+使用
+
+Copy details
+Details kopieren
+Copiar detalles
+Copier les détails
+Copiar detalhes
+Скопировать детали
+复制详情
+
+That did not work
+Das hat nicht geklappt
+No ha funcionado
+Ça n'a pas marché
+Não funcionou
+Не получилось
+操作失败
+
+Type a number from {} to {}.
+Gib eine Zahl von {} bis {} ein.
+Escribe un número del {} al {}.
+Entre un nombre de {} à {}.
+Digite um número de {} a {}.
+Введите число от {} до {}.
+请输入 {} 到 {} 之间的数字。
+
+Search
+Suchen
+Buscar
+Rechercher
+Buscar
+Поиск
+搜索
+
+Searching {}…
+{} wird durchsucht…
+Buscando en {}…
+Recherche sur {}…
+Buscando em {}…
+Поиск на {}…
+正在搜索 {}…
+
+Nothing found. Try another word.
+Nichts gefunden. Probier ein anderes Wort.
+Sin resultados. Prueba otra palabra.
+Aucun résultat. Essaie un autre mot.
+Nada encontrado. Tente outra palavra.
+Ничего не найдено. Попробуйте другое слово.
+没有找到，换个词试试。
+
+More results
+Mehr Ergebnisse
+Más resultados
+Plus de résultats
+Mais resultados
+Ещё результаты
+更多结果
+
+Show more
+Mehr zeigen
+Mostrar más
+Voir plus
+Mostrar mais
+Показать ещё
+显示更多
+
+{} downloads
+{} Downloads
+{} descargas
+{} téléchargements
+{} downloads
+Загрузок: {}
+{} 次下载
+
+Loading…
+Wird geladen…
+Cargando…
+Chargement…
+Carregando…
+Загрузка…
+加载中…
+
+Install
+Installieren
+Instalar
+Installer
+Instalar
+Установить
+安装
+
+Installing
+Installiert…
+Instalando
+Installation
+Instalando
+Установка
+安装中
+
+Waiting
+Wartet
+En espera
+En attente
+Na fila
+В очереди
+等待中
+
+Installed
+Installiert
+Instalados
+Installés
+Instalados
+Установлено
+已安装
+
+Open website
+Webseite öffnen
+Abrir la web
+Ouvrir le site
+Abrir o site
+Открыть сайт
+打开网站
+
+About
+Beschreibung
+Descripción
+Description
+Descrição
+Описание
+介绍
+
+Versions
+Versionen
+Versiones
+Versions
+Versões
+Версии
+版本
+
+Connect
+Verbinden
+Conectar
+Connecter
+Conectar
+Подключить
+连接
+
+Connected
+Verbunden
+Conectado
+Connecté
+Conectado
+Подключено
+已连接
+
+Connect CurseForge
+CurseForge verbinden
+Conectar CurseForge
+Connecter CurseForge
+Conectar o CurseForge
+Подключить CurseForge
+连接 CurseForge
+
+Connect CurseForge once
+CurseForge einmal verbinden
+Conecta CurseForge una vez
+Connecte CurseForge une fois
+Conecte o CurseForge uma vez
+Подключите CurseForge один раз
+连接一次 CurseForge
+
+Then you search and install from CurseForge right here, like from Modrinth. It is free and takes about a minute.
+Danach suchst und installierst du von CurseForge direkt hier, genau wie bei Modrinth. Das ist kostenlos und dauert etwa eine Minute.
+Después buscas e instalas desde CurseForge aquí mismo, igual que con Modrinth. Es gratis y tarda un minuto.
+Ensuite, tu cherches et installes depuis CurseForge ici même, comme avec Modrinth. C'est gratuit et ça prend une minute.
+Depois você busca e instala do CurseForge aqui mesmo, como no Modrinth. É grátis e leva cerca de um minuto.
+После этого поиск и установка с CurseForge работают прямо здесь, как с Modrinth. Это бесплатно и занимает около минуты.
+之后就能像 Modrinth 一样直接在这里搜索和安装 CurseForge 的内容。免费，大约一分钟。
+
+Without connecting: open the website and press Download there. The launcher installs the file by itself.
+Ohne Verbindung: Öffne die Webseite und klick dort auf Download. Der Launcher installiert die Datei von selbst.
+Sin conectar: abre la web y pulsa Download allí. El launcher instala el archivo solo.
+Sans connexion : ouvre le site et clique sur Download. Le launcher installe le fichier tout seul.
+Sem conectar: abra o site e clique em Download. O launcher instala o arquivo sozinho.
+Без подключения: откройте сайт и нажмите там Download. Лаунчер сам установит файл.
+不连接也可以：打开网站并点击 Download，启动器会自动安装文件。
+
+Open CurseForge
+CurseForge öffnen
+Abrir CurseForge
+Ouvrir CurseForge
+Abrir o CurseForge
+Открыть CurseForge
+打开 CurseForge
+
+Sign in on the page that just opened in your browser. A free account is enough.
+Melde dich auf der Seite an, die gerade im Browser aufging. Ein kostenloses Konto reicht.
+Inicia sesión en la página que se abrió en tu navegador. Basta una cuenta gratuita.
+Connecte-toi sur la page qui vient de s'ouvrir. Un compte gratuit suffit.
+Entre na página que abriu no navegador. Uma conta grátis basta.
+Войдите на странице, открывшейся в браузере. Хватит бесплатного аккаунта.
+在刚打开的浏览器页面登录，免费账号即可。
+
+Open API keys there and copy your key.
+Öffne dort „API keys“ und kopiere deinen Schlüssel.
+Abre allí «API keys» y copia tu clave.
+Ouvre « API keys » et copie ta clé.
+Abra "API keys" lá e copie sua chave.
+Откройте там «API keys» и скопируйте ключ.
+打开那里的 API keys 并复制你的密钥。
+
+Done. The launcher notices the key by itself.
+Fertig. Der Launcher erkennt den Schlüssel von selbst.
+Listo. El launcher detecta la clave solo.
+C'est tout. Le launcher détecte la clé tout seul.
+Pronto. O launcher percebe a chave sozinho.
+Готово. Лаунчер сам заметит ключ.
+完成。启动器会自动识别密钥。
+
+Waiting for your key…
+Warte auf deinen Schlüssel…
+Esperando tu clave…
+En attente de ta clé…
+Aguardando sua chave…
+Ожидание ключа…
+正在等待密钥…
+
+Open the page again
+Seite nochmal öffnen
+Abrir la página otra vez
+Rouvrir la page
+Abrir a página de novo
+Открыть страницу снова
+再次打开页面
+
+Paste a key
+Schlüssel einfügen
+Pegar una clave
+Coller une clé
+Colar uma chave
+Вставить ключ
+粘贴密钥
+
+Paste your key
+Schlüssel einfügen
+Pega tu clave
+Colle ta clé
+Cole sua chave
+Вставьте ключ
+粘贴你的密钥
+
+It stays on this PC, encrypted for your Windows account.
+Er bleibt auf diesem PC, verschlüsselt für dein Windows-Konto.
+Se queda en este PC, cifrada para tu cuenta de Windows.
+Elle reste sur ce PC, chiffrée pour ton compte Windows.
+Ela fica neste PC, criptografada para sua conta do Windows.
+Он остаётся на этом ПК, зашифрованный для вашей учётной записи Windows.
+密钥只保存在这台电脑上，并为你的 Windows 账户加密。
+
+CurseForge did not accept that key. Copy it again.
+CurseForge hat den Schlüssel nicht angenommen. Kopiere ihn nochmal.
+CurseForge no aceptó esa clave. Cópiala de nuevo.
+CurseForge a refusé cette clé. Copie-la à nouveau.
+O CurseForge não aceitou a chave. Copie de novo.
+CurseForge не принял ключ. Скопируйте его ещё раз.
+CurseForge 不接受该密钥，请重新复制。
+
+Key found. Checking it…
+Schlüssel gefunden. Wird geprüft…
+Clave encontrada. Comprobando…
+Clé trouvée. Vérification…
+Chave encontrada. Verificando…
+Ключ найден. Проверка…
+已找到密钥，正在检查…
+
+CurseForge is connected.
+CurseForge ist verbunden.
+CurseForge está conectado.
+CurseForge est connecté.
+CurseForge está conectado.
+CurseForge подключён.
+CurseForge 已连接。
+
+CurseForge is connected
+CurseForge ist verbunden
+CurseForge está conectado
+CurseForge est connecté
+CurseForge está conectado
+CurseForge подключён
+CurseForge 已连接
+
+Your key is saved encrypted for this Windows account.
+Dein Schlüssel ist verschlüsselt für dieses Windows-Konto gespeichert.
+Tu clave está guardada y cifrada para esta cuenta de Windows.
+Ta clé est enregistrée et chiffrée pour ce compte Windows.
+Sua chave está salva e criptografada para esta conta do Windows.
+Ключ сохранён и зашифрован для этой учётной записи Windows.
+密钥已为此 Windows 账户加密保存。
+
+Keep it
+Behalten
+Conservar
+Garder
+Manter
+Оставить
+保留
+
+Forget the key
+Schlüssel löschen
+Olvidar la clave
+Oublier la clé
+Esquecer a chave
+Забыть ключ
+删除密钥
+
+Forget key
+Schlüssel löschen
+Olvidar clave
+Oublier la clé
+Esquecer chave
+Забыть ключ
+删除密钥
+
+The key is forgotten.
+Der Schlüssel ist gelöscht.
+Clave olvidada.
+La clé est oubliée.
+A chave foi esquecida.
+Ключ удалён.
+密钥已删除。
+
+CurseForge rejected the key. Check it and try again.
+CurseForge hat den Schlüssel abgelehnt. Prüfe ihn und versuch es nochmal.
+CurseForge rechazó la clave. Revísala e inténtalo de nuevo.
+CurseForge a rejeté la clé. Vérifie-la et réessaie.
+O CurseForge rejeitou a chave. Confira e tente de novo.
+CurseForge отклонил ключ. Проверьте его и попробуйте снова.
+CurseForge 拒绝了该密钥，请检查后重试。
+
+Home
+Start
+Inicio
+Accueil
+Início
+Главная
+主页
+
+Console
+Konsole
+Consola
+Console
+Console
+Консоль
+控制台
+
+Players
+Spieler
+Jugadores
+Joueurs
+Jogadores
+Игроки
+玩家
+
+Mods
+Mods
+Mods
+Mods
+Mods
+Моды
+模组
+
+Rules
+Regeln
+Reglas
+Règles
+Regras
+Правила
+规则
+
+Server list
+Serverliste
+Lista
+Liste serveurs
+Lista
+Список серверов
+服务器列表
+
+Friends
+Freunde
+Amigos
+Amis
+Amigos
+Друзья
+好友
+
+Backups
+Backups
+Copias
+Sauvegardes
+Backups
+Копии
+备份
+
+Launcher
+Launcher
+Launcher
+Launcher
+Launcher
+Лаунчер
+启动器
+
+Off
+Aus
+Apagado
+Éteint
+Desligado
+Выключен
+已关闭
+
+Starting
+Startet
+Iniciando
+Démarrage
+Iniciando
+Запуск
+启动中
+
+Online
+Online
+En línea
+En ligne
+Online
+Онлайн
+在线
+
+Saving
+Speichert
+Guardando
+Sauvegarde
+Salvando
+Сохранение
+保存中
+
+Force stopping
+Wird beendet
+Forzando cierre
+Arrêt forcé
+Forçando parada
+Принуд. остановка
+强制停止中
+
+Crashed
+Abgestürzt
+Falló
+Planté
+Travou
+Сбой
+已崩溃
+
+Port in use
+Port belegt
+Puerto en uso
+Port occupé
+Porta em uso
+Порт занят
+端口被占用
+
+START
+STARTEN
+INICIAR
+LANCER
+INICIAR
+СТАРТ
+启动
+
+STARTING
+STARTET
+INICIANDO
+DÉMARRE
+INICIANDO
+ЗАПУСК
+启动中
+
+STOP
+STOPPEN
+PARAR
+ARRÊTER
+PARAR
+СТОП
+停止
+
+SAVING
+SPEICHERT
+GUARDANDO
+SAUVEGARDE
+SALVANDO
+СОХРАНЕНИЕ
+保存中
+
+STOPPING
+STOPPT
+PARANDO
+ARRÊT
+PARANDO
+ОСТАНОВКА
+停止中
+
+TRY AGAIN
+NOCHMAL
+REINTENTAR
+RÉESSAYER
+DE NOVO
+ЕЩЁ РАЗ
+重试
+
+WAIT
+WARTEN
+ESPERA
+ATTENDS
+AGUARDE
+ЖДИТЕ
+请稍候
+
+CREATE
+ERSTELLEN
+CREAR
+CRÉER
+CRIAR
+СОЗДАТЬ
+创建
+
+Start
+Starten
+Iniciar
+Lancer
+Iniciar
+Запустить
+启动
+
+Restart
+Neu starten
+Reiniciar
+Redémarrer
+Reiniciar
+Перезапуск
+重启
+
+Restart now
+Jetzt neu starten
+Reiniciar ahora
+Redémarrer
+Reiniciar agora
+Перезапустить
+立即重启
+
+Force stop
+Beenden erzwingen
+Forzar cierre
+Forcer l'arrêt
+Forçar parada
+Остановить силой
+强制停止
+
+Ready when you are
+Bereit, wenn du es bist
+Listo cuando quieras
+Prêt quand tu l'es
+Pronto quando você estiver
+Всё готово
+随时可以开始
+
+Your server is online
+Dein Server ist online
+Tu servidor está en línea
+Ton serveur est en ligne
+Seu servidor está online
+Сервер работает
+服务器已上线
+
+Your server is online. Copy an address and join.
+Dein Server ist online. Kopiere eine Adresse und tritt bei.
+Tu servidor está en línea. Copia una dirección y entra.
+Ton serveur est en ligne. Copie une adresse et rejoins-le.
+Seu servidor está online. Copie um endereço e entre.
+Сервер работает. Скопируйте адрес и заходите.
+服务器已上线。复制地址即可加入。
+
+Waking up Minecraft
+Minecraft wacht auf
+Despertando Minecraft
+Minecraft se réveille
+Acordando o Minecraft
+Minecraft запускается
+正在唤醒 Minecraft
+
+Up to {} GB memory
+Bis zu {} GB Speicher
+Hasta {} GB de memoria
+Jusqu'à {} Go de mémoire
+Até {} GB de memória
+До {} ГБ памяти
+最多 {} GB 内存
+
+Port {}
+Port {}
+Puerto {}
+Port {}
+Porta {}
+Порт {}
+端口 {}
+
+The first start can take a few minutes
+Der erste Start kann ein paar Minuten dauern
+El primer inicio puede tardar unos minutos
+Le premier démarrage peut prendre quelques minutes
+A primeira inicialização pode levar alguns minutos
+Первый запуск может занять несколько минут
+首次启动可能需要几分钟
+
+Nobody is playing yet
+Noch spielt niemand
+Aún no juega nadie
+Personne ne joue pour l'instant
+Ninguém está jogando ainda
+Пока никто не играет
+还没有人在玩
+
+{} playing: {}
+{} spielen: {}
+{} jugando: {}
+{} en jeu : {}
+{} jogando: {}
+Играют {}: {}
+{} 人在玩：{}
+
+{} playing: {} and more
+{} spielen: {} und mehr
+{} jugando: {} y más
+{} en jeu : {} et d'autres
+{} jogando: {} e mais
+Играют {}: {} и другие
+{} 人在玩：{} 等
+
+Everything is saved
+Alles ist gespeichert
+Todo está guardado
+Tout est sauvegardé
+Tudo está salvo
+Всё сохранено
+一切已保存
+
+The server was forced to stop
+Der Server wurde zwangsweise beendet
+Se forzó el cierre del servidor
+Le serveur a été arrêté de force
+O servidor foi parado à força
+Сервер остановлен принудительно
+服务器已被强制停止
+
+Minecraft crashed
+Minecraft ist abgestürzt
+Minecraft se ha cerrado por un error
+Minecraft a planté
+O Minecraft travou
+Minecraft аварийно завершился
+Minecraft 崩溃了
+
+Minecraft stopped before it was ready
+Minecraft hat aufgehört, bevor es fertig war
+Minecraft se detuvo antes de estar listo
+Minecraft s'est arrêté avant d'être prêt
+O Minecraft parou antes de ficar pronto
+Minecraft остановился до готовности
+Minecraft 在就绪前停止了
+
+Another program uses this server's port
+Ein anderes Programm nutzt den Port dieses Servers
+Otro programa usa el puerto de este servidor
+Un autre programme utilise le port de ce serveur
+Outro programa usa a porta deste servidor
+Порт сервера занят другой программой
+另一个程序占用了此服务器的端口
+
+Join with this address
+Mit dieser Adresse beitreten
+Entra con esta dirección
+Rejoindre avec cette adresse
+Entre com este endereço
+Адрес для входа
+用此地址加入
+
+For you, on this PC
+Für dich, an diesem PC
+Para ti, en este PC
+Pour toi, sur ce PC
+Para você, neste PC
+Для вас, на этом ПК
+你自己，在这台电脑上
+
+For friends on your Wi-Fi
+Für Freunde in deinem WLAN
+Para amigos en tu Wi-Fi
+Pour les amis sur ton Wi-Fi
+Para amigos no seu Wi-Fi
+Для друзей в вашей сети Wi-Fi
+同一 Wi-Fi 下的好友
+
+Friends far away
+Freunde von woanders
+Amigos lejos
+Amis à distance
+Amigos distantes
+Друзья издалека
+远方的好友
+
+For friends anywhere
+Für Freunde überall
+Para amigos en cualquier lugar
+Pour les amis où qu'ils soient
+Para amigos em qualquer lugar
+Для друзей где угодно
+任何地方的好友
+
+Get an address that works over the internet
+Hol dir eine Adresse, die übers Internet geht
+Consigue una dirección que funcione por internet
+Obtiens une adresse accessible par internet
+Consiga um endereço que funcione pela internet
+Получите адрес, доступный через интернет
+获取可通过互联网访问的地址
+
+Set up
+Einrichten
+Configurar
+Configurer
+Configurar
+Настроить
+设置
+
+Back up world
+Welt sichern
+Guardar copia
+Sauvegarder le monde
+Salvar o mundo
+Копия мира
+备份世界
+
+Open folder
+Ordner öffnen
+Abrir carpeta
+Ouvrir le dossier
+Abrir pasta
+Открыть папку
+打开文件夹
+
+Copied {}
+{} kopiert
+{} copiado
+{} copié
+{} copiado
+Скопировано: {}
+已复制 {}
+
+Copied {}. Friends paste it under Multiplayer, Direct Connection.
+{} kopiert. Freunde fügen es unter Mehrspieler, Direkte Verbindung ein.
+{} copiado. Tus amigos lo pegan en Multijugador, Conexión directa.
+{} copié. Tes amis le collent dans Multijoueur, Connexion directe.
+{} copiado. Os amigos colam em Multijogador, Conexão direta.
+{} скопировано. Друзья вставляют это в «Сетевая игра», «Прямое подключение».
+已复制 {}。好友在“多人游戏 - 直接连接”中粘贴即可。
+
+No known cause found. The console shows Minecraft's last words.
+Keine bekannte Ursache gefunden. In der Konsole steht, was Minecraft zuletzt gemeldet hat.
+No se encontró una causa conocida. La consola muestra lo último que dijo Minecraft.
+Aucune cause connue. La console montre les derniers messages de Minecraft.
+Nenhuma causa conhecida. O console mostra as últimas mensagens do Minecraft.
+Известная причина не найдена. Последние сообщения Minecraft есть в консоли.
+未找到已知原因。控制台里有 Minecraft 最后的输出。
+
+{} only works in the player's game, not on a server. Your friends can keep it.
+{} läuft nur im Spiel der Spieler, nicht auf einem Server. Deine Freunde können ihn behalten.
+{} solo funciona en el juego del jugador, no en un servidor. Tus amigos pueden conservarlo.
+{} ne marche que dans le jeu du joueur, pas sur un serveur. Tes amis peuvent le garder.
+{} só funciona no jogo do jogador, não em um servidor. Seus amigos podem mantê-lo.
+{} работает только в игре игрока, а не на сервере. Друзья могут его оставить.
+{} 只能在玩家的游戏中运行，不能在服务器上运行。你的好友可以保留它。
+
+One of the mods only works in the player's game, not on a server. Use the Server Files of the pack's author.
+Eine der Mods läuft nur im Spiel der Spieler, nicht auf einem Server. Nimm die Server Files vom Autor des Modpacks.
+Uno de los mods solo funciona en el juego del jugador, no en un servidor. Usa los Server Files del autor del pack.
+Un des mods ne marche que dans le jeu du joueur, pas sur un serveur. Utilise les Server Files de l'auteur du pack.
+Um dos mods só funciona no jogo do jogador, não em um servidor. Use os Server Files do autor do pacote.
+Один из модов работает только в игре игрока, а не на сервере. Возьмите Server Files от автора сборки.
+其中一个模组只能在玩家的游戏中运行。请使用整合包作者提供的 Server Files。
+
+{} crashed while loading. Update it or turn it off.
+{} ist beim Laden abgestürzt. Aktualisiere ihn oder schalte ihn aus.
+{} falló al cargar. Actualízalo o desactívalo.
+{} a planté au chargement. Mets-le à jour ou désactive-le.
+{} travou ao carregar. Atualize ou desative.
+{} дал сбой при загрузке. Обновите или выключите его.
+{} 加载时崩溃。请更新或关闭它。
+
+{} crashed while loading. Disable {}.
+{} ist beim Laden abgestürzt. Schalte {} aus.
+{} falló al cargar. Desactiva {}.
+{} a planté au chargement. Désactive {}.
+{} travou ao carregar. Desative {}.
+{} дал сбой при загрузке. Выключите {}.
+{} 加载时崩溃。请关闭 {}。
+
+{} needs {}. Install it, or disable {}.
+{} braucht {}. Installiere es oder schalte {} aus.
+{} necesita {}. Instálalo o desactiva {}.
+{} a besoin de {}. Installe-le ou désactive {}.
+{} precisa de {}. Instale ou desative {}.
+{} требует {}. Установите его или выключите {}.
+{} 需要 {}。请安装它，或关闭 {}。
+
+{} needs {}, which {}. Install a matching version, or disable {}.
+{} braucht {}. Das {}. Installiere eine passende Version oder schalte {} aus.
+{} necesita {}, que {}. Instala una versión compatible o desactiva {}.
+{} a besoin de {}, qui {}. Installe une version compatible ou désactive {}.
+{} precisa de {}, que {}. Instale uma versão compatível ou desative {}.
+{} требует {}: {}. Установите подходящую версию или выключите {}.
+{} 需要 {}，但{}。请安装匹配的版本，或关闭 {}。
+
+is missing
+fehlt
+falta
+manque
+está faltando
+отсутствует
+缺失
+
+has the wrong version ({})
+hat die falsche Version ({})
+tiene la versión equivocada ({})
+a la mauvaise version ({})
+está na versão errada ({})
+неверная версия ({})
+版本不对（{}）
+
+A mod or the server needs a newer Java version than the one selected for this server.
+Eine Mod oder der Server braucht eine neuere Java-Version als die für diesen Server gewählte.
+Un mod o el servidor necesita una versión de Java más nueva que la elegida.
+Un mod ou le serveur a besoin d'une version de Java plus récente.
+Um mod ou o servidor precisa de uma versão mais nova do Java.
+Моду или серверу нужна более новая версия Java, чем выбранная.
+某个模组或服务器需要比当前更新的 Java 版本。
+
+Minecraft ran out of memory. Close other programs or change the memory under Launcher.
+Minecraft ist der Speicher ausgegangen. Schließe andere Programme oder ändere den Speicher unter Launcher.
+Minecraft se quedó sin memoria. Cierra otros programas o cambia la memoria en Launcher.
+Minecraft n'a plus de mémoire. Ferme d'autres programmes ou change la mémoire dans Launcher.
+O Minecraft ficou sem memória. Feche outros programas ou altere a memória em Launcher.
+Minecraft не хватило памяти. Закройте другие программы или измените память в разделе «Лаунчер».
+Minecraft 内存不足。请关闭其他程序，或在“启动器”中调整内存。
+
+Another program is using the server port. Close it or change the port under Rules, Access.
+Ein anderes Programm nutzt den Server-Port. Schließe es oder ändere den Port unter Regeln, Zugang.
+Otro programa usa el puerto del servidor. Ciérralo o cambia el puerto en Reglas, Acceso.
+Un autre programme utilise le port. Ferme-le ou change le port dans Règles, Accès.
+Outro programa usa a porta do servidor. Feche-o ou altere a porta em Regras, Acesso.
+Порт сервера занят. Закройте другую программу или измените порт в «Правила», «Доступ».
+另一个程序占用了服务器端口。请关闭它，或在“规则 - 访问”中更改端口。
+
+Turn it off and start
+Ausschalten und starten
+Desactivar e iniciar
+Désactiver et lancer
+Desativar e iniciar
+Выключить и запустить
+关闭并启动
+
+Turn it off
+Ausschalten
+Desactivar
+Désactiver
+Desativar
+Выключить
+关闭
+
+Turn them all off and start
+Alle ausschalten und starten
+Desactivar todos e iniciar
+Tout désactiver et lancer
+Desativar todos e iniciar
+Выключить все и запустить
+全部关闭并启动
+
+Find it
+Suchen
+Buscarlo
+Le trouver
+Encontrar
+Найти
+查找
+
+Change memory
+Speicher ändern
+Cambiar memoria
+Modifier la mémoire
+Alterar memória
+Изменить память
+调整内存
+
+Show console
+Konsole zeigen
+Ver consola
+Voir la console
+Ver console
+Открыть консоль
+查看控制台
+
+Everything
+Alles
+Todo
+Tout
+Tudo
+Всё
+全部
+
+Problems
+Probleme
+Problemas
+Problèmes
+Problemas
+Проблемы
+问题
+
+Chat
+Chat
+Chat
+Chat
+Chat
+Чат
+聊天
+
+Clear
+Leeren
+Limpiar
+Effacer
+Limpar
+Очистить
+清空
+
+Last log
+Letztes Log
+Último registro
+Dernier journal
+Último log
+Последний лог
+上次日志
+
+Copy all
+Alles kopieren
+Copiar todo
+Tout copier
+Copiar tudo
+Копировать всё
+全部复制
+
+Find in console
+In der Konsole suchen
+Buscar en la consola
+Chercher dans la console
+Buscar no console
+Поиск в консоли
+在控制台中查找
+
+Type a command, for example: say Hello
+Gib einen Befehl ein, zum Beispiel: say Hallo
+Escribe un comando, por ejemplo: say Hola
+Entre une commande, par exemple : say Salut
+Digite um comando, por exemplo: say Olá
+Введите команду, например: say Привет
+输入命令，例如：say 你好
+
+Send
+Senden
+Enviar
+Envoyer
+Enviar
+Отправить
+发送
+
+Who is online
+Wer ist online
+Quién está en línea
+Qui est en ligne
+Quem está online
+Кто онлайн
+谁在线
+
+Save world
+Welt speichern
+Guardar mundo
+Sauver le monde
+Salvar mundo
+Сохранить мир
+保存世界
+
+Make it day
+Tag machen
+Hacer de día
+Mettre le jour
+Fazer dia
+Сделать день
+变为白天
+
+Clear weather
+Gutes Wetter
+Buen tiempo
+Beau temps
+Tempo limpo
+Ясная погода
+晴天
+
+Keep items on death
+Items beim Tod behalten
+Conservar objetos al morir
+Garder l'inventaire à la mort
+Manter itens ao morrer
+Сохранять вещи при смерти
+死亡不掉落
+
+Copied the console text.
+Konsolentext kopiert.
+Texto de la consola copiado.
+Texte de la console copié.
+Texto do console copiado.
+Текст консоли скопирован.
+已复制控制台文本。
+
+There is no log yet. Start the server once.
+Es gibt noch kein Log. Starte den Server einmal.
+Aún no hay registro. Inicia el servidor una vez.
+Pas encore de journal. Lance le serveur une fois.
+Ainda não há log. Inicie o servidor uma vez.
+Лога ещё нет. Запустите сервер один раз.
+还没有日志，请先启动一次服务器。
+
+Press Start on Home. Everything the server says appears here.
+Drück auf der Startseite auf Starten. Hier erscheint alles, was der Server meldet.
+Pulsa Iniciar en Inicio. Aquí aparece todo lo que dice el servidor.
+Appuie sur Lancer dans Accueil. Tout ce que dit le serveur s'affiche ici.
+Clique em Iniciar no Início. Tudo que o servidor diz aparece aqui.
+Нажмите «Старт» на главной. Здесь появится всё, что пишет сервер.
+在主页点击启动。服务器的所有输出都会显示在这里。
+
+Invite only
+Nur mit Einladung
+Solo con invitación
+Sur invitation
+Só convidados
+Только по приглашению
+仅限邀请
+
+Only players you allow can join.
+Nur Spieler, die du erlaubst, können beitreten.
+Solo entran los jugadores que permitas.
+Seuls les joueurs autorisés peuvent entrer.
+Só entram os jogadores que você permitir.
+Войти могут только разрешённые игроки.
+只有你允许的玩家可以加入。
+
+Minecraft name of a friend
+Minecraft-Name eines Freundes
+Nombre de Minecraft de un amigo
+Pseudo Minecraft d'un ami
+Nome de um amigo no Minecraft
+Ник друга в Minecraft
+好友的 Minecraft 名称
+
+Allow
+Erlauben
+Permitir
+Autoriser
+Permitir
+Разрешить
+允许
+
+Nobody has joined yet. Add friends by name, or share your address.
+Noch war niemand da. Füge Freunde mit Namen hinzu oder teile deine Adresse.
+Aún no ha entrado nadie. Añade amigos por nombre o comparte tu dirección.
+Personne n'est encore venu. Ajoute des amis par pseudo ou partage ton adresse.
+Ninguém entrou ainda. Adicione amigos pelo nome ou compartilhe o endereço.
+Пока никто не заходил. Добавьте друзей по нику или поделитесь адресом.
+还没有人加入。按名称添加好友，或分享你的地址。
+
+Operator
+Operator
+Operador
+Opérateur
+Operador
+Оператор
+管理员
+
+Can use every command.
+Darf jeden Befehl benutzen.
+Puede usar todos los comandos.
+Peut utiliser toutes les commandes.
+Pode usar todos os comandos.
+Может использовать все команды.
+可以使用所有命令。
+
+Allowed
+Erlaubt
+Permitido
+Autorisé
+Permitido
+Разрешён
+已允许
+
+Allowed in
+Darf rein
+Puede entrar
+Peut entrer
+Pode entrar
+Может войти
+允许加入
+
+Can join while the server is invite only.
+Kann beitreten, auch wenn nur Eingeladene rein dürfen.
+Puede entrar aunque sea solo con invitación.
+Peut entrer même sur invitation.
+Pode entrar mesmo só com convite.
+Может войти в режиме «по приглашению».
+在仅限邀请时也能加入。
+
+Banned
+Gebannt
+Bloqueado
+Banni
+Banido
+Забанен
+已封禁
+
+Cannot join.
+Kann nicht beitreten.
+No puede entrar.
+Ne peut pas entrer.
+Não pode entrar.
+Не может войти.
+无法加入。
+
+Has played here
+Hat hier gespielt
+Ha jugado aquí
+A déjà joué ici
+Já jogou aqui
+Играл здесь
+曾在此游玩
+
+Kick
+Kicken
+Expulsar
+Expulser
+Expulsar
+Кикнуть
+踢出
+
+Ban
+Bannen
+Bloquear
+Bannir
+Banir
+Забанить
+封禁
+
+Ban for a while
+Zeitlich bannen
+Bloqueo temporal
+Bannir un temps
+Banir por um tempo
+Временный бан
+临时封禁
+
+Creative
+Kreativ
+Creativo
+Créatif
+Criativo
+Творчество
+创造
+
+Survival
+Überleben
+Supervivencia
+Survie
+Sobrevivência
+Выживание
+生存
+
+Adventure
+Abenteuer
+Aventura
+Aventure
+Aventura
+Приключение
+冒险
+
+Spectator
+Zuschauer
+Espectador
+Spectateur
+Espectador
+Наблюдатель
+旁观
+
+Empty inventory
+Inventar leeren
+Vaciar inventario
+Vider l'inventaire
+Esvaziar inventário
+Очистить инвентарь
+清空物品栏
+
+Ban their network
+Netzwerk bannen
+Bloquear su red
+Bannir son réseau
+Banir a rede
+Забанить сеть
+封禁其网络
+
+Ban network
+Netzwerk bannen
+Bloquear red
+Bannir le réseau
+Banir rede
+Забанить сеть
+封禁网络
+
+Operator level
+Operator-Stufe
+Nivel de operador
+Niveau d'opérateur
+Nível de operador
+Уровень оператора
+管理员等级
+
+{} is an operator.
+{} ist Operator.
+{} es operador.
+{} est opérateur.
+{} é operador.
+{} теперь оператор.
+{} 已是管理员。
+
+{} is no longer an operator.
+{} ist kein Operator mehr.
+{} ya no es operador.
+{} n'est plus opérateur.
+{} não é mais operador.
+{} больше не оператор.
+{} 不再是管理员。
+
+{} can join.
+{} kann beitreten.
+{} puede entrar.
+{} peut entrer.
+{} pode entrar.
+{} может войти.
+{} 可以加入。
+
+{} is off the invite list.
+{} ist nicht mehr eingeladen.
+{} ya no está invitado.
+{} n'est plus invité.
+{} saiu da lista de convidados.
+{} убран из списка приглашённых.
+{} 已移出邀请名单。
+
+{} is banned.
+{} ist gebannt.
+{} está bloqueado.
+{} est banni.
+{} está banido.
+{} забанен.
+{} 已被封禁。
+
+{} can join again.
+{} kann wieder beitreten.
+{} puede volver a entrar.
+{} peut revenir.
+{} pode entrar de novo.
+{} снова может войти.
+{} 可以重新加入。
+
+{} is banned for {} hours.
+{} ist für {} Stunden gebannt.
+{} está bloqueado durante {} horas.
+{} est banni pour {} heures.
+{} está banido por {} horas.
+{} забанен на {} ч.
+{} 已被封禁 {} 小时。
+
+{}'s ban is over.
+Der Bann von {} ist vorbei.
+El bloqueo de {} terminó.
+Le ban de {} est terminé.
+O banimento de {} acabou.
+Бан {} закончился.
+{} 的封禁已结束。
+
+{} is in Creative.
+{} ist im Kreativmodus.
+{} está en Creativo.
+{} est en Créatif.
+{} está no Criativo.
+{} в режиме творчества.
+{} 已进入创造模式。
+
+{} is in Survival.
+{} ist im Überlebensmodus.
+{} está en Supervivencia.
+{} est en Survie.
+{} está na Sobrevivência.
+{} в режиме выживания.
+{} 已进入生存模式。
+
+{}'s inventory is empty.
+Das Inventar von {} ist leer.
+El inventario de {} está vacío.
+L'inventaire de {} est vide.
+O inventário de {} está vazio.
+Инвентарь {} пуст.
+{} 的物品栏已清空。
+
+Empty {}'s inventory?
+Inventar von {} leeren?
+¿Vaciar el inventario de {}?
+Vider l'inventaire de {} ?
+Esvaziar o inventário de {}?
+Очистить инвентарь {}?
+清空 {} 的物品栏？
+
+Every item they carry is deleted. This cannot be undone.
+Alle getragenen Items werden gelöscht. Das geht nicht rückgängig.
+Se borran todos los objetos que lleva. No se puede deshacer.
+Tous les objets portés sont supprimés. C'est irréversible.
+Todos os itens carregados são apagados. Não dá para desfazer.
+Все предметы будут удалены. Отменить нельзя.
+其携带的所有物品都会被删除，且无法撤销。
+
+Empty it
+Leeren
+Vaciar
+Vider
+Esvaziar
+Очистить
+清空
+
+Reason, if you want to give one.
+Grund, wenn du einen nennen willst.
+Motivo, si quieres dar uno.
+Raison, si tu veux en donner une.
+Motivo, se quiser dar um.
+Причина, если хотите указать.
+原因（可选）。
+
+{} sent for {}.
+{} für {} gesendet.
+{} enviado para {}.
+{} envoyé pour {}.
+{} enviado para {}.
+{}: отправлено для {}.
+{} 已对 {} 执行。
+
+{}: {}
+{}: {}
+{}: {}
+{} : {}
+{}: {}
+{}: {}
+{}：{}
+
+Ban {} for a while
+{} zeitlich bannen
+Bloquear a {} un tiempo
+Bannir {} un temps
+Banir {} por um tempo
+Временно забанить {}
+临时封禁 {}
+
+How many hours? The ban ends by itself while the server runs, or the next time it starts.
+Wie viele Stunden? Der Bann endet von selbst, während der Server läuft, oder beim nächsten Start.
+¿Cuántas horas? El bloqueo termina solo mientras el servidor funciona o en el siguiente inicio.
+Combien d'heures ? Le ban se termine tout seul quand le serveur tourne, ou au prochain démarrage.
+Quantas horas? O banimento termina sozinho com o servidor ligado ou na próxima inicialização.
+Сколько часов? Бан закончится сам, пока сервер работает, или при следующем запуске.
+多少小时？服务器运行时封禁会自动结束，或在下次启动时结束。
+
+Enter whole hours, such as 24.
+Gib ganze Stunden ein, zum Beispiel 24.
+Escribe horas enteras, como 24.
+Entre des heures entières, comme 24.
+Digite horas inteiras, como 24.
+Введите целое число часов, например 24.
+请输入整数小时，例如 24。
+
+Stop the server first to change this level.
+Stopp erst den Server, um diese Stufe zu ändern.
+Detén el servidor para cambiar este nivel.
+Arrête d'abord le serveur pour changer ce niveau.
+Pare o servidor para mudar este nível.
+Сначала остановите сервер, чтобы изменить уровень.
+请先停止服务器再更改等级。
+
+Wait until the server is online.
+Warte, bis der Server online ist.
+Espera a que el servidor esté en línea.
+Attends que le serveur soit en ligne.
+Espere o servidor ficar online.
+Дождитесь запуска сервера.
+请等待服务器上线。
+
+Start the server first.
+Starte zuerst den Server.
+Inicia primero el servidor.
+Lance d'abord le serveur.
+Inicie o servidor primeiro.
+Сначала запустите сервер.
+请先启动服务器。
+
+Minecraft names use 2 to 16 letters, numbers and underscores.
+Minecraft-Namen haben 2 bis 16 Buchstaben, Zahlen und Unterstriche.
+Los nombres de Minecraft usan de 2 a 16 letras, números y guiones bajos.
+Les pseudos Minecraft ont 2 à 16 lettres, chiffres et tirets bas.
+Nomes do Minecraft usam de 2 a 16 letras, números e sublinhados.
+Ники Minecraft: от 2 до 16 букв, цифр и подчёркиваний.
+Minecraft 名称由 2 到 16 个字母、数字和下划线组成。
+
+There is no Minecraft account called {}.
+Es gibt kein Minecraft-Konto namens {}.
+No existe ninguna cuenta de Minecraft llamada {}.
+Aucun compte Minecraft ne s'appelle {}.
+Não existe conta do Minecraft chamada {}.
+Нет аккаунта Minecraft с ником {}.
+没有名为 {} 的 Minecraft 账号。
+
+Minecraft's account service is not answering. Try again shortly.
+Der Kontodienst von Minecraft antwortet nicht. Versuch es gleich nochmal.
+El servicio de cuentas de Minecraft no responde. Inténtalo en un momento.
+Le service de comptes de Minecraft ne répond pas. Réessaie bientôt.
+O serviço de contas do Minecraft não responde. Tente em instantes.
+Сервис аккаунтов Minecraft не отвечает. Попробуйте чуть позже.
+Minecraft 账号服务没有响应，请稍后再试。
+
+Get mods
+Mods holen
+Obtener mods
+Trouver des mods
+Obter mods
+Найти моды
+获取模组
+
+Add a file
+Datei hinzufügen
+Añadir archivo
+Ajouter un fichier
+Adicionar arquivo
+Добавить файл
+添加文件
+
+Find an installed mod
+Installierte Mod suchen
+Buscar un mod instalado
+Chercher un mod installé
+Buscar um mod instalado
+Найти установленный мод
+查找已安装的模组
+
+Search mods for {} {}
+Mods für {} {} suchen
+Buscar mods para {} {}
+Chercher des mods pour {} {}
+Buscar mods para {} {}
+Поиск модов для {} {}
+搜索 {} {} 的模组
+
+No installed mod matches.
+Keine installierte Mod passt dazu.
+Ningún mod instalado coincide.
+Aucun mod installé ne correspond.
+Nenhum mod instalado corresponde.
+Нет подходящих установленных модов.
+没有匹配的已安装模组。
+
+No mods yet. Open Get mods and press Install on anything you like.
+Noch keine Mods. Öffne „Mods holen“ und klick bei allem, was dir gefällt, auf Installieren.
+Aún no hay mods. Abre Obtener mods y pulsa Instalar en lo que te guste.
+Pas encore de mods. Ouvre Trouver des mods et installe ce qui te plaît.
+Nenhum mod ainda. Abra Obter mods e instale o que quiser.
+Модов пока нет. Откройте «Найти моды» и установите что понравится.
+还没有模组。打开“获取模组”，安装你喜欢的内容。
+
+This server runs without mods
+Dieser Server läuft ohne Mods
+Este servidor funciona sin mods
+Ce serveur tourne sans mods
+Este servidor roda sem mods
+Этот сервер работает без модов
+此服务器不使用模组
+
+Make a Fabric, Forge, NeoForge or Quilt server in Voxtide to add mods.
+Erstelle in Voxtide einen Server mit Fabric, Forge, NeoForge oder Quilt, um Mods hinzuzufügen.
+Crea un servidor Fabric, Forge, NeoForge o Quilt en Voxtide para añadir mods.
+Crée un serveur Fabric, Forge, NeoForge ou Quilt dans Voxtide pour ajouter des mods.
+Crie um servidor Fabric, Forge, NeoForge ou Quilt no Voxtide para adicionar mods.
+Чтобы добавлять моды, создайте в Voxtide сервер Fabric, Forge, NeoForge или Quilt.
+请在 Voxtide 中创建 Fabric、Forge、NeoForge 或 Quilt 服务器来添加模组。
+
+Getting {}
+{} wird geholt
+Obteniendo {}
+Récupération de {}
+Obtendo {}
+Загрузка {}
+正在获取 {}
+
+{} is installed.
+{} ist installiert.
+{} está instalado.
+{} est installé.
+{} está instalado.
+{} установлен.
+{} 已安装。
+
+{} is installed, plus {} it needs.
+{} ist installiert, dazu {} weitere, die gebraucht werden.
+{} está instalado, más {} que necesita.
+{} est installé, avec {} mods requis.
+{} está instalado, mais {} de que precisa.
+{} установлен, а также нужные ему моды: {}.
+{} 已安装，并附带 {} 个所需模组。
+
+Added {}
+{} hinzugefügt
+{} añadido
+{} ajouté
+{} adicionado
+Добавлено: {}
+已添加 {}
+
+Removed {}
+{} entfernt
+{} eliminado
+{} retiré
+{} removido
+Удалено: {}
+已移除 {}
+
+Could not change {}. {}
+{} konnte nicht geändert werden. {}
+No se pudo cambiar {}. {}
+Impossible de modifier {}. {}
+Não foi possível alterar {}. {}
+Не удалось изменить {}. {}
+无法更改 {}。{}
+
+Could not remove {}. {}
+{} konnte nicht entfernt werden. {}
+No se pudo quitar {}. {}
+Impossible de retirer {}. {}
+Não foi possível remover {}. {}
+Не удалось удалить {}. {}
+无法移除 {}。{}
+
+Change this mod?
+Diese Mod ändern?
+¿Cambiar este mod?
+Modifier ce mod ?
+Alterar este mod?
+Изменить этот мод?
+更改此模组？
+
+The server restarts so the change can take effect.
+Der Server startet neu, damit die Änderung wirkt.
+El servidor se reinicia para aplicar el cambio.
+Le serveur redémarre pour appliquer le changement.
+O servidor reinicia para aplicar a mudança.
+Сервер перезапустится, чтобы применить изменение.
+服务器将重启以使更改生效。
+
+Remove this mod?
+Diese Mod entfernen?
+¿Quitar este mod?
+Retirer ce mod ?
+Remover este mod?
+Удалить этот мод?
+移除此模组？
+
+The server restarts without it.
+Der Server startet ohne sie neu.
+El servidor se reinicia sin él.
+Le serveur redémarre sans lui.
+O servidor reinicia sem ele.
+Сервер перезапустится без него.
+服务器将在没有它的情况下重启。
+
+Add mods now?
+Mods jetzt hinzufügen?
+¿Añadir mods ahora?
+Ajouter les mods maintenant ?
+Adicionar mods agora?
+Добавить моды сейчас?
+现在添加模组？
+
+The server saves the world, installs the mod and starts again.
+Der Server speichert die Welt, installiert die Mod und startet neu.
+El servidor guarda el mundo, instala el mod y vuelve a iniciar.
+Le serveur sauvegarde le monde, installe le mod et redémarre.
+O servidor salva o mundo, instala o mod e reinicia.
+Сервер сохранит мир, установит мод и запустится снова.
+服务器会保存世界、安装模组并重新启动。
+
+Restart and install
+Neu starten und installieren
+Reiniciar e instalar
+Redémarrer et installer
+Reiniciar e instalar
+Перезапустить и установить
+重启并安装
+
+One more click on CurseForge
+Noch ein Klick auf CurseForge
+Un clic más en CurseForge
+Encore un clic sur CurseForge
+Mais um clique no CurseForge
+Ещё один клик на CurseForge
+还需在 CurseForge 上点击一次
+
+The authors only allow downloads from the website: {}.\n\nPress Download on the page that opens. The launcher adds the file by itself.
+Die Autoren erlauben den Download nur auf der Webseite: {}.\n\nKlick auf der Seite, die sich öffnet, auf Download. Der Launcher fügt die Datei von selbst hinzu.
+Los autores solo permiten descargar desde la web: {}.\n\nPulsa Download en la página que se abre. El launcher añade el archivo solo.
+Les auteurs n'autorisent le téléchargement que sur le site : {}.\n\nClique sur Download sur la page qui s'ouvre. Le launcher ajoute le fichier tout seul.
+Os autores só permitem baixar pelo site: {}.\n\nClique em Download na página que abrir. O launcher adiciona o arquivo sozinho.
+Авторы разрешают скачивать только с сайта: {}.\n\nНажмите Download на открывшейся странице. Лаунчер сам добавит файл.
+作者只允许从网站下载：{}。\n\n在打开的页面点击 Download，启动器会自动添加文件。
+
+The author only allows downloads from the website. Download the pack there, and the launcher picks it up by itself.
+Der Autor erlaubt den Download nur auf der Webseite. Lade das Modpack dort herunter, der Launcher übernimmt es von selbst.
+El autor solo permite descargar desde la web. Descarga el pack allí y el launcher lo recoge solo.
+L'auteur n'autorise le téléchargement que sur le site. Télécharge le pack là-bas, le launcher le récupère tout seul.
+O autor só permite baixar pelo site. Baixe o pacote lá e o launcher o pega sozinho.
+Автор разрешает скачивать только с сайта. Скачайте сборку там, лаунчер сам её подхватит.
+作者只允许从网站下载。在那里下载整合包，启动器会自动接收。
+
+Open the page
+Seite öffnen
+Abrir la página
+Ouvrir la page
+Abrir a página
+Открыть страницу
+打开页面
+
+Press Download on the page in your browser. The launcher does the rest.
+Klick auf der Seite im Browser auf Download. Den Rest macht der Launcher.
+Pulsa Download en la página del navegador. El launcher hace el resto.
+Clique sur Download dans ton navigateur. Le launcher fait le reste.
+Clique em Download na página do navegador. O launcher faz o resto.
+Нажмите Download на странице в браузере. Остальное сделает лаунчер.
+在浏览器页面点击 Download，其余交给启动器。
+
+Press Download on the website. New mod files are added by themselves for the next 30 minutes.
+Klick auf der Webseite auf Download. Neue Mod-Dateien werden die nächsten 30 Minuten von selbst hinzugefügt.
+Pulsa Download en la web. Los mods nuevos se añaden solos durante 30 minutos.
+Clique sur Download sur le site. Les nouveaux mods sont ajoutés tout seuls pendant 30 minutes.
+Clique em Download no site. Novos mods são adicionados sozinhos por 30 minutos.
+Нажмите Download на сайте. Новые моды будут добавляться сами в течение 30 минут.
+在网站点击 Download。接下来 30 分钟内，新模组文件会自动添加。
+
+{} is a client-only mod and cannot run on a server.
+{} läuft nur im Spiel der Spieler und nicht auf einem Server.
+{} es solo para el jugador y no funciona en un servidor.
+{} est réservé au jeu du joueur et ne marche pas sur un serveur.
+{} é só para o jogador e não roda em um servidor.
+{} — клиентский мод и не работает на сервере.
+{} 是仅限客户端的模组，无法在服务器上运行。
+
+{} is not a complete mod file. Download it again.
+{} ist keine vollständige Mod-Datei. Lade sie nochmal herunter.
+{} no es un mod completo. Descárgalo de nuevo.
+{} n'est pas un fichier de mod complet. Télécharge-le à nouveau.
+{} não é um arquivo de mod completo. Baixe de novo.
+{} — неполный файл мода. Скачайте его ещё раз.
+{} 不是完整的模组文件，请重新下载。
+
+No {} {} version exists for {}.
+Für {2} gibt es keine Version für {0} {1}.
+No existe versión de {2} para {0} {1}.
+Il n'y a pas de version de {2} pour {0} {1}.
+Não existe versão de {2} para {0} {1}.
+Нет версии {2} для {0} {1}.
+{2} 没有适用于 {0} {1} 的版本。
+
+Required dependency {} does not support {} {}.
+Die benötigte Mod {} unterstützt {} {} nicht.
+La dependencia {} no es compatible con {} {}.
+La dépendance {} ne prend pas en charge {} {}.
+A dependência {} não suporta {} {}.
+Нужный мод {} не поддерживает {} {}.
+所需依赖 {} 不支持 {} {}。
+
+Play
+Spiel
+Juego
+Jeu
+Jogo
+Игра
+游戏
+
+World
+Welt
+Mundo
+Monde
+Mundo
+Мир
+世界
+
+Access
+Zugang
+Acceso
+Accès
+Acesso
+Доступ
+访问
+
+Game mode
+Spielmodus
+Modo de juego
+Mode de jeu
+Modo de jogo
+Режим игры
+游戏模式
+
+Difficulty
+Schwierigkeit
+Dificultad
+Difficulté
+Dificuldade
+Сложность
+难度
+
+Peaceful
+Friedlich
+Pacífico
+Paisible
+Pacífico
+Мирная
+和平
+
+Easy
+Einfach
+Fácil
+Facile
+Fácil
+Лёгкая
+简单
+
+Normal
+Normal
+Normal
+Normal
+Normal
+Нормальная
+普通
+
+Hard
+Schwer
+Difícil
+Difficile
+Difícil
+Сложная
+困难
+
+Player fights
+Spieler gegen Spieler
+Jugador contra jugador
+Joueur contre joueur
+Jogador contra jogador
+Бои между игроками
+玩家对战
+
+Players can hurt each other.
+Spieler können sich gegenseitig verletzen.
+Los jugadores pueden hacerse daño.
+Les joueurs peuvent se blesser.
+Jogadores podem se ferir.
+Игроки могут ранить друг друга.
+玩家可以互相伤害。
+
+Hardcore
+Hardcore
+Extremo
+Hardcore
+Hardcore
+Хардкор
+极限模式
+
+One life. Dead players can only watch.
+Ein Leben. Tote Spieler können nur zuschauen.
+Una vida. Los muertos solo pueden mirar.
+Une seule vie. Les morts ne peuvent que regarder.
+Uma vida. Mortos só podem assistir.
+Одна жизнь. Погибшие только наблюдают.
+只有一条命，死后只能旁观。
+
+Allow flying
+Fliegen erlauben
+Permitir volar
+Autoriser le vol
+Permitir voar
+Разрешить полёт
+允许飞行
+
+Turn on if mods or jetpacks get players kicked.
+Einschalten, wenn Spieler wegen Mods oder Jetpacks gekickt werden.
+Actívalo si los mods o jetpacks expulsan a jugadores.
+Active-le si des mods ou jetpacks font expulser des joueurs.
+Ative se mods ou jetpacks expulsam jogadores.
+Включите, если игроков кикает из-за модов или джетпаков.
+如果玩家因模组或喷气背包被踢，请开启。
+
+Reset game mode
+Spielmodus zurücksetzen
+Restablecer modo de juego
+Réinitialiser le mode de jeu
+Redefinir modo de jogo
+Сбрасывать режим
+重置游戏模式
+
+Everyone gets the default mode when they join.
+Beim Beitreten bekommt jeder den Standardmodus.
+Todos reciben el modo por defecto al entrar.
+Chacun reçoit le mode par défaut en entrant.
+Todos recebem o modo padrão ao entrar.
+При входе всем ставится режим по умолчанию.
+每个人加入时都会变为默认模式。
+
+Monsters
+Monster
+Monstruos
+Monstres
+Monstros
+Монстры
+怪物
+
+Zombies, creepers and friends appear.
+Zombies, Creeper und Co. erscheinen.
+Aparecen zombis, creepers y compañía.
+Zombies, creepers et compagnie apparaissent.
+Zumbis, creepers e companhia aparecem.
+Появляются зомби, криперы и другие.
+会出现僵尸、苦力怕等。
+
+Animals
+Tiere
+Animales
+Animaux
+Animais
+Животные
+动物
+
+Cows, sheep and pigs appear.
+Kühe, Schafe und Schweine erscheinen.
+Aparecen vacas, ovejas y cerdos.
+Vaches, moutons et cochons apparaissent.
+Vacas, ovelhas e porcos aparecem.
+Появляются коровы, овцы и свиньи.
+会出现牛、羊和猪。
+
+Villagers
+Dorfbewohner
+Aldeanos
+Villageois
+Aldeões
+Жители
+村民
+
+Villages have people in them.
+In Dörfern leben Bewohner.
+Las aldeas tienen habitantes.
+Les villages sont habités.
+As vilas têm moradores.
+В деревнях есть жители.
+村庄里有居民。
+
+Nether
+Nether
+Nether
+Nether
+Nether
+Незер
+下界
+
+Portals to the Nether work.
+Portale in den Nether funktionieren.
+Los portales al Nether funcionan.
+Les portails du Nether fonctionnent.
+Os portais do Nether funcionam.
+Порталы в Незер работают.
+下界传送门可用。
+
+Command blocks
+Befehlsblöcke
+Bloques de comandos
+Blocs de commande
+Blocos de comando
+Командные блоки
+命令方块
+
+Needed by many adventure maps.
+Viele Abenteuerkarten brauchen sie.
+Los usan muchos mapas de aventura.
+Nécessaires à beaucoup de cartes aventure.
+Usados por muitos mapas de aventura.
+Нужны многим приключенческим картам.
+许多冒险地图需要它。
+
+Check accounts
+Konten prüfen
+Comprobar cuentas
+Vérifier les comptes
+Verificar contas
+Проверять аккаунты
+验证账号
+
+Only real Minecraft accounts can join. Keep this on.
+Nur echte Minecraft-Konten können beitreten. Lass das an.
+Solo entran cuentas reales de Minecraft. Déjalo activado.
+Seuls les vrais comptes Minecraft peuvent entrer. Laisse activé.
+Só contas reais do Minecraft entram. Deixe ligado.
+Войти могут только настоящие аккаунты. Не выключайте.
+只有正版 Minecraft 账号可以加入。请保持开启。
+
+Hide who is online
+Verbergen, wer online ist
+Ocultar quién está en línea
+Masquer qui est en ligne
+Ocultar quem está online
+Скрывать, кто онлайн
+隐藏在线玩家
+
+The server list shows no names.
+Die Serverliste zeigt keine Namen.
+La lista de servidores no muestra nombres.
+La liste des serveurs n'affiche aucun nom.
+A lista de servidores não mostra nomes.
+В списке серверов нет имён.
+服务器列表不显示名称。
+
+Show in server list
+In der Serverliste zeigen
+Mostrar en la lista de servidores
+Afficher dans la liste des serveurs
+Mostrar na lista de servidores
+Показывать в списке серверов
+在服务器列表中显示
+
+Friends see the server as online.
+Freunde sehen den Server als online.
+Tus amigos ven el servidor en línea.
+Tes amis voient le serveur en ligne.
+Os amigos veem o servidor online.
+Друзья видят, что сервер онлайн.
+好友能看到服务器在线。
+
+Player limit
+Spielerlimit
+Límite de jugadores
+Limite de joueurs
+Limite de jogadores
+Лимит игроков
+玩家上限
+
+How many can be online at once.
+Wie viele gleichzeitig online sein können.
+Cuántos pueden estar en línea a la vez.
+Combien peuvent être en ligne en même temps.
+Quantos podem estar online ao mesmo tempo.
+Сколько игроков может быть онлайн сразу.
+同时在线的最大人数。
+
+Protected spawn
+Geschützter Startbereich
+Zona inicial protegida
+Zone de départ protégée
+Área inicial protegida
+Защита спавна
+出生点保护
+
+Blocks around the spawn that only operators can change. 0 turns it off.
+Blöcke um den Startpunkt, die nur Operatoren ändern können. 0 schaltet es aus.
+Bloques alrededor del inicio que solo cambian los operadores. 0 lo desactiva.
+Blocs autour du départ que seuls les opérateurs modifient. 0 désactive.
+Blocos ao redor do início que só operadores alteram. 0 desativa.
+Блоки вокруг спавна, которые меняют только операторы. 0 выключает.
+出生点周围只有管理员能改动的方块数。0 为关闭。
+
+Kick when away
+Bei Abwesenheit kicken
+Expulsar inactivos
+Expulser les inactifs
+Expulsar ausentes
+Кикать за бездействие
+挂机踢出
+
+Minutes without moving. 0 never kicks.
+Minuten ohne Bewegung. Bei 0 wird nie gekickt.
+Minutos sin moverse. 0 nunca expulsa.
+Minutes sans bouger. 0 n'expulse jamais.
+Minutos sem se mover. 0 nunca expulsa.
+Минуты без движения. 0 — никогда.
+不动的分钟数。0 表示从不踢出。
+
+View distance
+Sichtweite
+Distancia de visión
+Distance de vue
+Distância de visão
+Дальность обзора
+视距
+
+Chunks players can see. Lower it if the server lags.
+Chunks, die Spieler sehen. Stell es niedriger, wenn der Server ruckelt.
+Chunks que ven los jugadores. Bájalo si el servidor va lento.
+Chunks visibles par les joueurs. Baisse si le serveur rame.
+Chunks que os jogadores veem. Diminua se houver lag.
+Сколько чанков видно. Уменьшите, если сервер лагает.
+玩家能看到的区块数。卡顿时请调低。
+
+Active distance
+Aktive Weite
+Distancia activa
+Distance active
+Distância ativa
+Активная дальность
+模拟距离
+
+Chunks where mobs move and crops grow.
+Chunks, in denen sich Mobs bewegen und Pflanzen wachsen.
+Chunks donde se mueven las criaturas y crecen los cultivos.
+Chunks où les créatures bougent et les cultures poussent.
+Chunks onde criaturas se movem e plantações crescem.
+Чанки, где двигаются мобы и растут посевы.
+生物活动和作物生长的区块数。
+
+Find any setting
+Einstellung suchen
+Buscar un ajuste
+Chercher un réglage
+Buscar um ajuste
+Найти настройку
+查找任意设置
+
+Start the server once. Minecraft then writes all its settings here.
+Starte den Server einmal. Dann schreibt Minecraft alle Einstellungen hierher.
+Inicia el servidor una vez. Minecraft escribirá aquí todos sus ajustes.
+Lance le serveur une fois. Minecraft écrira ici tous ses réglages.
+Inicie o servidor uma vez. O Minecraft grava aqui todos os ajustes.
+Запустите сервер один раз. Minecraft запишет сюда все настройки.
+先启动一次服务器，Minecraft 会把所有设置写到这里。
+
+Empty
+Leer
+Vacío
+Vide
+Vazio
+Пусто
+空
+
+Change port
+Port ändern
+Cambiar puerto
+Changer le port
+Alterar porta
+Изменить порт
+更改端口
+
+Server port
+Server-Port
+Puerto del servidor
+Port du serveur
+Porta do servidor
+Порт сервера
+服务器端口
+
+25565 is the normal one. If you use Playit, change the tunnel to match.
+25565 ist der normale. Wenn du Playit nutzt, passe den Tunnel an.
+25565 es el normal. Si usas Playit, cambia también el túnel.
+25565 est le port normal. Si tu utilises Playit, adapte le tunnel.
+25565 é a normal. Se usa Playit, ajuste o túnel também.
+Обычный порт — 25565. Если есть Playit, измените и туннель.
+默认是 25565。如果使用 Playit，请同步修改隧道。
+
+25565 is the normal one.
+25565 ist der normale.
+25565 es el normal.
+25565 est le port normal.
+25565 é a normal.
+Обычный порт — 25565.
+默认是 25565。
+
+Use a number from 1 to 65535.
+Nimm eine Zahl von 1 bis 65535.
+Usa un número del 1 al 65535.
+Utilise un nombre de 1 à 65535.
+Use um número de 1 a 65535.
+Введите число от 1 до 65535.
+请使用 1 到 65535 之间的数字。
+
+Let unchecked accounts in?
+Ungeprüfte Konten reinlassen?
+¿Dejar entrar cuentas sin comprobar?
+Laisser entrer des comptes non vérifiés ?
+Deixar entrar contas não verificadas?
+Пускать непроверенные аккаунты?
+允许未验证的账号加入？
+
+Anyone could join under any name, including yours. Operators are not safe either. Only do this for a server on your own network.
+Jeder könnte unter jedem Namen beitreten, auch unter deinem. Auch Operatoren sind dann nicht sicher. Mach das nur für einen Server im eigenen Netzwerk.
+Cualquiera podría entrar con cualquier nombre, incluso el tuyo. Los operadores tampoco están a salvo. Hazlo solo en tu propia red.
+N'importe qui pourrait entrer sous n'importe quel nom, même le tien. Les opérateurs ne sont pas protégés non plus. À réserver à ton propre réseau.
+Qualquer um poderia entrar com qualquer nome, até o seu. Operadores também não ficam seguros. Só faça isso na sua própria rede.
+Любой сможет войти под любым ником, даже вашим. Операторы тоже не защищены. Делайте это только в своей сети.
+任何人都能用任何名字加入，包括你的名字，管理员也不安全。仅限在自己的局域网中使用。
+
+Turn off checks
+Prüfung ausschalten
+Desactivar comprobación
+Désactiver la vérification
+Desativar verificação
+Выключить проверку
+关闭验证
+
+Keep checking
+Weiter prüfen
+Seguir comprobando
+Continuer à vérifier
+Continuar verificando
+Оставить проверку
+保持验证
+
+Saved
+Gespeichert
+Guardado
+Enregistré
+Salvo
+Сохранено
+已保存
+
+Saved. The server uses it after a restart.
+Gespeichert. Der Server nutzt es nach einem Neustart.
+Guardado. El servidor lo usa tras reiniciar.
+Enregistré. Pris en compte après un redémarrage.
+Salvo. O servidor usa após reiniciar.
+Сохранено. Вступит в силу после перезапуска.
+已保存。重启后生效。
+
+Changed. It already counts.
+Geändert. Es gilt schon.
+Cambiado. Ya está activo.
+Modifié. C'est déjà actif.
+Alterado. Já está valendo.
+Изменено. Уже действует.
+已更改，立即生效。
+
+Could not save. {}
+Konnte nicht gespeichert werden. {}
+No se pudo guardar. {}
+Impossible d'enregistrer. {}
+Não foi possível salvar. {}
+Не удалось сохранить. {}
+无法保存。{}
+
+Could not save the settings. {}
+Die Einstellungen konnten nicht gespeichert werden. {}
+No se pudieron guardar los ajustes. {}
+Impossible d'enregistrer les réglages. {}
+Não foi possível salvar os ajustes. {}
+Не удалось сохранить настройки. {}
+无法保存设置。{}
+
+This is how friends see your server
+So sehen Freunde deinen Server
+Así ven tus amigos el servidor
+Voici comment tes amis voient ton serveur
+É assim que os amigos veem seu servidor
+Так друзья видят ваш сервер
+好友看到的服务器样子
+
+Bold
+Fett
+Negrita
+Gras
+Negrito
+Жирный
+粗体
+
+Italic
+Kursiv
+Cursiva
+Italique
+Itálico
+Курсив
+斜体
+
+Underline
+Unterstrichen
+Subrayado
+Souligné
+Sublinhado
+Подчёркнутый
+下划线
+
+Plain
+Normal
+Sin estilo
+Simple
+Simples
+Обычный
+普通
+
+Picture saved.
+Bild gespeichert.
+Imagen guardada.
+Image enregistrée.
+Imagem salva.
+Картинка сохранена.
+图片已保存。
+
+Picture saved. Friends see it after a restart.
+Bild gespeichert. Freunde sehen es nach einem Neustart.
+Imagen guardada. Tus amigos la verán tras reiniciar.
+Image enregistrée. Visible après un redémarrage.
+Imagem salva. Os amigos veem após reiniciar.
+Картинка сохранена. Друзья увидят её после перезапуска.
+图片已保存，重启后好友可见。
+
+That picture could not be opened. Try a PNG or JPG.
+Das Bild ließ sich nicht öffnen. Probier ein PNG oder JPG.
+No se pudo abrir la imagen. Prueba con PNG o JPG.
+Impossible d'ouvrir l'image. Essaie un PNG ou un JPG.
+Não foi possível abrir a imagem. Tente PNG ou JPG.
+Не удалось открыть картинку. Попробуйте PNG или JPG.
+无法打开该图片，请尝试 PNG 或 JPG。
+
+Friends on your Wi-Fi
+Freunde in deinem WLAN
+Amigos en tu Wi-Fi
+Amis sur ton Wi-Fi
+Amigos no seu Wi-Fi
+Друзья в вашей сети Wi-Fi
+同一 Wi-Fi 的好友
+
+Friends anywhere
+Freunde überall
+Amigos en cualquier lugar
+Amis partout
+Amigos em qualquer lugar
+Друзья где угодно
+任何地方的好友
+
+Playit is a free service that gives your PC a public address. You do this once.
+Playit ist ein kostenloser Dienst, der deinem PC eine öffentliche Adresse gibt. Das machst du nur einmal.
+Playit es un servicio gratuito que da a tu PC una dirección pública. Solo se hace una vez.
+Playit est un service gratuit qui donne une adresse publique à ton PC. À faire une seule fois.
+Playit é um serviço grátis que dá um endereço público ao seu PC. Você faz isso uma vez.
+Playit — бесплатный сервис, который даёт вашему ПК публичный адрес. Настраивается один раз.
+Playit 是免费服务，可为你的电脑提供公网地址。只需设置一次。
+
+Install Playit and link it to your free account.
+Installiere Playit und verbinde es mit deinem kostenlosen Konto.
+Instala Playit y vincúlalo a tu cuenta gratuita.
+Installe Playit et relie-le à ton compte gratuit.
+Instale o Playit e vincule à sua conta grátis.
+Установите Playit и привяжите его к бесплатному аккаунту.
+安装 Playit 并关联你的免费账号。
+
+Make a Minecraft Java tunnel to 127.0.0.1:{}, then paste the address Playit gives you.
+Erstelle einen Minecraft-Java-Tunnel zu 127.0.0.1:{} und füge dann die Adresse von Playit ein.
+Crea un túnel Minecraft Java a 127.0.0.1:{} y pega la dirección que te da Playit.
+Crée un tunnel Minecraft Java vers 127.0.0.1:{}, puis colle l'adresse donnée par Playit.
+Crie um túnel Minecraft Java para 127.0.0.1:{} e cole o endereço que o Playit der.
+Создайте туннель Minecraft Java на 127.0.0.1:{} и вставьте адрес от Playit.
+创建指向 127.0.0.1:{} 的 Minecraft Java 隧道，然后粘贴 Playit 给出的地址。
+
+Get Playit
+Playit holen
+Obtener Playit
+Obtenir Playit
+Obter Playit
+Скачать Playit
+获取 Playit
+
+Copy target
+Ziel kopieren
+Copiar destino
+Copier la cible
+Copiar destino
+Копировать цель
+复制目标
+
+Open tunnels
+Tunnel öffnen
+Abrir túneles
+Ouvrir les tunnels
+Abrir túneis
+Открыть туннели
+打开隧道
+
+Paste the public address here
+Öffentliche Adresse hier einfügen
+Pega aquí la dirección pública
+Colle l'adresse publique ici
+Cole o endereço público aqui
+Вставьте публичный адрес
+在此粘贴公网地址
+
+Copy invitation
+Einladung kopieren
+Copiar invitación
+Copier l'invitation
+Copiar convite
+Копировать приглашение
+复制邀请
+
+Copied a message with the address and version.
+Nachricht mit Adresse und Version kopiert.
+Mensaje copiado con dirección y versión.
+Message copié avec l'adresse et la version.
+Mensagem copiada com endereço e versão.
+Скопировано сообщение с адресом и версией.
+已复制包含地址和版本的消息。
+
+Join my Minecraft server: {}
+Komm auf meinen Minecraft-Server: {}
+Únete a mi servidor de Minecraft: {}
+Rejoins mon serveur Minecraft : {}
+Entre no meu servidor de Minecraft: {}
+Заходи на мой сервер Minecraft: {}
+加入我的 Minecraft 服务器：{}
+
+Start Playit with the server
+Playit mit dem Server starten
+Iniciar Playit con el servidor
+Lancer Playit avec le serveur
+Iniciar o Playit com o servidor
+Запускать Playit вместе с сервером
+随服务器启动 Playit
+
+Turn this on if Playit does not already start with Windows.
+Einschalten, wenn Playit nicht schon mit Windows startet.
+Actívalo si Playit no arranca ya con Windows.
+Active si Playit ne démarre pas déjà avec Windows.
+Ative se o Playit não inicia com o Windows.
+Включите, если Playit не запускается с Windows.
+如果 Playit 没有随 Windows 启动，请开启。
+
+That does not look like an address. It is something like name.playit.gg.
+Das sieht nicht nach einer Adresse aus. Sie sieht etwa so aus: name.playit.gg.
+Eso no parece una dirección. Es algo como name.playit.gg.
+Ça ne ressemble pas à une adresse. C'est du genre name.playit.gg.
+Isso não parece um endereço. É algo como name.playit.gg.
+Это не похоже на адрес. Он выглядит как name.playit.gg.
+这不像地址。格式类似 name.playit.gg。
+
+Saved. Send it to your friends.
+Gespeichert. Schick sie deinen Freunden.
+Guardada. Envíasela a tus amigos.
+Enregistrée. Envoie-la à tes amis.
+Salvo. Envie aos seus amigos.
+Сохранено. Отправьте друзьям.
+已保存，发给你的好友吧。
+
+Address removed.
+Adresse entfernt.
+Dirección eliminada.
+Adresse retirée.
+Endereço removido.
+Адрес удалён.
+地址已移除。
+
+Save your public address first.
+Speichere zuerst deine öffentliche Adresse.
+Guarda primero tu dirección pública.
+Enregistre d'abord ton adresse publique.
+Salve primeiro o endereço público.
+Сначала сохраните публичный адрес.
+请先保存公网地址。
+
+Install Playit first.
+Installiere zuerst Playit.
+Instala Playit primero.
+Installe d'abord Playit.
+Instale o Playit primeiro.
+Сначала установите Playit.
+请先安装 Playit。
+
+Where is playit.exe?
+Wo ist playit.exe?
+¿Dónde está playit.exe?
+Où est playit.exe ?
+Onde está o playit.exe?
+Где находится playit.exe?
+playit.exe 在哪里？
+
+Playit was not found. Turn it on again under Friends.
+Playit wurde nicht gefunden. Schalte es unter Freunde neu ein.
+No se encontró Playit. Vuelve a activarlo en Amigos.
+Playit est introuvable. Réactive-le dans Amis.
+Playit não encontrado. Ative de novo em Amigos.
+Playit не найден. Включите его снова в разделе «Друзья».
+未找到 Playit，请在“好友”中重新开启。
+
+Back up after every session
+Nach jeder Sitzung sichern
+Copia tras cada sesión
+Sauvegarder après chaque session
+Backup após cada sessão
+Копия после каждой сессии
+每次结束后备份
+
+A copy is made each time the server stops.
+Jedes Mal, wenn der Server stoppt, wird eine Kopie gemacht.
+Se hace una copia cada vez que se detiene el servidor.
+Une copie est faite à chaque arrêt du serveur.
+Uma cópia é feita sempre que o servidor para.
+Копия создаётся при каждой остановке сервера.
+每次服务器停止时都会创建备份。
+
+Back up now
+Jetzt sichern
+Hacer copia
+Sauvegarder
+Fazer backup
+Создать копию
+立即备份
+
+No backups yet. Press Back up now to save a copy of your world.
+Noch keine Backups. Klick auf „Jetzt sichern“, um deine Welt zu sichern.
+Aún no hay copias. Pulsa Hacer copia para guardar tu mundo.
+Pas encore de sauvegarde. Appuie sur Sauvegarder pour copier ton monde.
+Nenhum backup ainda. Clique em Fazer backup para salvar seu mundo.
+Копий пока нет. Нажмите «Создать копию», чтобы сохранить мир.
+还没有备份。点击“立即备份”保存你的世界。
+
+Restore
+Zurückholen
+Restaurar
+Restaurer
+Restaurar
+Восстановить
+恢复
+
+Back up now?
+Jetzt sichern?
+¿Hacer copia ahora?
+Sauvegarder maintenant ?
+Fazer backup agora?
+Создать копию сейчас?
+现在备份？
+
+The server saves the world, makes the copy and starts again.
+Der Server speichert die Welt, macht die Kopie und startet neu.
+El servidor guarda el mundo, hace la copia y vuelve a iniciar.
+Le serveur sauvegarde le monde, fait la copie et redémarre.
+O servidor salva o mundo, faz a cópia e reinicia.
+Сервер сохранит мир, создаст копию и запустится снова.
+服务器会保存世界、创建备份并重新启动。
+
+Restart and back up
+Neu starten und sichern
+Reiniciar y copiar
+Redémarrer et sauvegarder
+Reiniciar e salvar
+Перезапустить и сохранить
+重启并备份
+
+Go back to this backup?
+Zu diesem Backup zurück?
+¿Volver a esta copia?
+Revenir à cette sauvegarde ?
+Voltar a este backup?
+Вернуться к этой копии?
+恢复到此备份？
+
+{}\n\nYour current world is moved to the backups folder, not deleted.
+{}\n\nDeine jetzige Welt wird in den Backup-Ordner verschoben, nicht gelöscht.
+{}\n\nTu mundo actual se mueve a la carpeta de copias, no se borra.
+{}\n\nTon monde actuel est déplacé dans le dossier des sauvegardes, pas supprimé.
+{}\n\nSeu mundo atual vai para a pasta de backups, não é apagado.
+{}\n\nТекущий мир будет перемещён в папку копий, а не удалён.
+{}\n\n当前世界会移到备份文件夹，不会被删除。
+
+Restore now?
+Jetzt zurückholen?
+¿Restaurar ahora?
+Restaurer maintenant ?
+Restaurar agora?
+Восстановить сейчас?
+现在恢复？
+
+The server has to stop for this and starts again afterwards.
+Der Server muss dafür stoppen und startet danach wieder.
+El servidor debe detenerse y luego vuelve a iniciar.
+Le serveur doit s'arrêter, puis redémarre.
+O servidor precisa parar e depois reinicia.
+Для этого сервер остановится и потом запустится снова.
+服务器需要停止，之后会重新启动。
+
+Restart and restore
+Neu starten und zurückholen
+Reiniciar y restaurar
+Redémarrer et restaurer
+Reiniciar e restaurar
+Перезапустить и восстановить
+重启并恢复
+
+Delete this backup?
+Dieses Backup löschen?
+¿Eliminar esta copia?
+Supprimer cette sauvegarde ?
+Excluir este backup?
+Удалить эту копию?
+删除此备份？
+
+{}\n\nThis cannot be undone.
+{}\n\nDas geht nicht rückgängig.
+{}\n\nNo se puede deshacer.
+{}\n\nC'est irréversible.
+{}\n\nNão dá para desfazer.
+{}\n\nОтменить нельзя.
+{}\n\n此操作无法撤销。
+
+Could not delete it. {}
+Konnte nicht gelöscht werden. {}
+No se pudo eliminar. {}
+Impossible de supprimer. {}
+Não foi possível excluir. {}
+Не удалось удалить. {}
+无法删除。{}
+
+Backing up your world…
+Deine Welt wird gesichert…
+Haciendo copia de tu mundo…
+Sauvegarde de ton monde…
+Salvando seu mundo…
+Создание копии мира…
+正在备份世界…
+
+Checking the backup…
+Backup wird geprüft…
+Comprobando la copia…
+Vérification de la sauvegarde…
+Verificando o backup…
+Проверка копии…
+正在检查备份…
+
+Backup made and checked.
+Backup erstellt und geprüft.
+Copia creada y comprobada.
+Sauvegarde faite et vérifiée.
+Backup feito e verificado.
+Копия создана и проверена.
+备份已创建并检查。
+
+Restoring the backup…
+Backup wird zurückgeholt…
+Restaurando la copia…
+Restauration…
+Restaurando o backup…
+Восстановление…
+正在恢复备份…
+
+Unpacking the backup…
+Backup wird entpackt…
+Extrayendo la copia…
+Extraction de la sauvegarde…
+Extraindo o backup…
+Распаковка копии…
+正在解压备份…
+
+World restored.
+Welt zurückgeholt.
+Mundo restaurado.
+Monde restauré.
+Mundo restaurado.
+Мир восстановлен.
+世界已恢复。
+
+This backup is damaged or is not a world.
+Dieses Backup ist beschädigt oder keine Welt.
+Esta copia está dañada o no es un mundo.
+Cette sauvegarde est abîmée ou n'est pas un monde.
+Este backup está danificado ou não é um mundo.
+Копия повреждена или это не мир.
+此备份已损坏或不是世界。
+
+No saved world found. Start Minecraft and let it finish preparing the world first.
+Keine gespeicherte Welt gefunden. Starte Minecraft und lass die Welt erst fertig vorbereiten.
+No hay ningún mundo guardado. Inicia Minecraft y deja que prepare el mundo.
+Aucun monde trouvé. Lance Minecraft et laisse-le préparer le monde.
+Nenhum mundo salvo. Inicie o Minecraft e deixe-o preparar o mundo.
+Мир не найден. Запустите Minecraft и дождитесь его подготовки.
+未找到世界存档。请先启动 Minecraft 并等待世界生成完成。
+
+Memory for Minecraft
+Speicher für Minecraft
+Memoria para Minecraft
+Mémoire pour Minecraft
+Memória para o Minecraft
+Память для Minecraft
+Minecraft 内存
+
+This PC has {} GB. Leave some for Windows and your own game.
+Dieser PC hat {} GB. Lass etwas für Windows und dein eigenes Spiel übrig.
+Este PC tiene {} GB. Deja algo para Windows y tu propio juego.
+Ce PC a {} Go. Gardes-en pour Windows et ton propre jeu.
+Este PC tem {} GB. Deixe um pouco para o Windows e o seu jogo.
+На этом ПК {} ГБ. Оставьте часть для Windows и своей игры.
+此电脑有 {} GB。请为 Windows 和你自己的游戏留一些。
+
+This PC has {} GB.
+Dieser PC hat {} GB.
+Este PC tiene {} GB.
+Ce PC a {} Go.
+Este PC tem {} GB.
+На этом ПК {} ГБ.
+此电脑有 {} GB。
+
+Start command
+Startbefehl
+Comando de inicio
+Commande de lancement
+Comando de início
+Команда запуска
+启动命令
+
+Only change this if you know Java options.
+Ändere das nur, wenn du dich mit Java-Optionen auskennst.
+Cámbialo solo si conoces las opciones de Java.
+À modifier seulement si tu connais les options Java.
+Mude só se conhece as opções do Java.
+Меняйте, только если разбираетесь в параметрах Java.
+仅在了解 Java 参数时更改。
+
+CurseForge key
+CurseForge-Schlüssel
+Clave de CurseForge
+Clé CurseForge
+Chave do CurseForge
+Ключ CurseForge
+CurseForge 密钥
+
+Open server folder
+Serverordner öffnen
+Abrir carpeta del servidor
+Ouvrir le dossier du serveur
+Abrir pasta do servidor
+Открыть папку сервера
+打开服务器文件夹
+
+Force stop server
+Server zwangsweise beenden
+Forzar cierre del servidor
+Forcer l'arrêt du serveur
+Forçar parada do servidor
+Остановить сервер силой
+强制停止服务器
+
+My servers
+Meine Server
+Mis servidores
+Mes serveurs
+Meus servidores
+Мои серверы
+我的服务器
+
+New server
+Neuer Server
+Nuevo servidor
+Nouveau serveur
+Novo servidor
+Новый сервер
+新建服务器
+
+Modpacks
+Modpacks
+Modpacks
+Modpacks
+Modpacks
+Сборки
+整合包
+
+Minecraft servers
+Minecraft-Server
+Servidores de Minecraft
+Serveurs Minecraft
+Servidores de Minecraft
+Серверы Minecraft
+Minecraft 服务器
+
+Plain Minecraft
+Normales Minecraft
+Minecraft normal
+Minecraft normal
+Minecraft puro
+Обычный Minecraft
+原版 Minecraft
+
+Not found at {}
+Nicht gefunden unter {}
+No encontrado en {}
+Introuvable dans {}
+Não encontrado em {}
+Не найдено: {}
+未找到：{}
+
+No servers yet. Open New server and press Create.
+Noch keine Server. Öffne „Neuer Server“ und klick auf Erstellen.
+Aún no hay servidores. Abre Nuevo servidor y pulsa Crear.
+Pas encore de serveur. Ouvre Nouveau serveur et appuie sur Créer.
+Nenhum servidor ainda. Abra Novo servidor e clique em Criar.
+Серверов пока нет. Откройте «Новый сервер» и нажмите «Создать».
+还没有服务器。打开“新建服务器”并点击创建。
+
+Add a server folder
+Serverordner hinzufügen
+Añadir carpeta de servidor
+Ajouter un dossier serveur
+Adicionar pasta de servidor
+Добавить папку сервера
+添加服务器文件夹
+
+Choose the folder with Open Console.bat in it
+Wähle den Ordner, in dem Open Console.bat liegt
+Elige la carpeta que contiene Open Console.bat
+Choisis le dossier contenant Open Console.bat
+Escolha a pasta com o Open Console.bat
+Выберите папку, где лежит Open Console.bat
+选择包含 Open Console.bat 的文件夹
+
+Choose a Voxtide server folder that contains Open Console.bat.
+Wähle einen Voxtide-Serverordner, in dem Open Console.bat liegt.
+Elige una carpeta de servidor Voxtide que contenga Open Console.bat.
+Choisis un dossier de serveur Voxtide contenant Open Console.bat.
+Escolha uma pasta de servidor Voxtide com Open Console.bat.
+Выберите папку сервера Voxtide с файлом Open Console.bat.
+请选择包含 Open Console.bat 的 Voxtide 服务器文件夹。
+
+No mods
+Ohne Mods
+Sin mods
+Sans mods
+Sem mods
+Без модов
+无模组
+
+Plain Minecraft. Friends join with the normal game.
+Normales Minecraft. Freunde kommen mit dem normalen Spiel rein.
+Minecraft normal. Tus amigos entran con el juego normal.
+Minecraft normal. Tes amis rejoignent avec le jeu normal.
+Minecraft puro. Os amigos entram com o jogo normal.
+Обычный Minecraft. Друзья заходят с обычной игрой.
+原版 Minecraft。好友用普通游戏即可加入。
+
+Light and fast. Has most newer mods.
+Leicht und schnell. Hat die meisten neueren Mods.
+Ligero y rápido. Tiene la mayoría de mods nuevos.
+Léger et rapide. Il a la plupart des mods récents.
+Leve e rápido. Tem a maioria dos mods novos.
+Лёгкий и быстрый. Больше всего новых модов.
+轻快，拥有大多数新模组。
+
+The classic. Best for older and bigger mods.
+Der Klassiker. Am besten für ältere und größere Mods.
+El clásico. Ideal para mods antiguos y grandes.
+Le classique. Idéal pour les mods anciens et volumineux.
+O clássico. Melhor para mods antigos e grandes.
+Классика. Лучше для старых и крупных модов.
+经典之选，适合较老和大型模组。
+
+Forge's successor, for Minecraft 1.20.2 and newer.
+Der Nachfolger von Forge, für Minecraft 1.20.2 und neuer.
+El sucesor de Forge, para Minecraft 1.20.2 y posteriores.
+Le successeur de Forge, pour Minecraft 1.20.2 et plus.
+O sucessor do Forge, para Minecraft 1.20.2 e mais novo.
+Преемник Forge для Minecraft 1.20.2 и новее.
+Forge 的继任者，适用于 1.20.2 及更新版本。
+
+Runs Quilt mods and most Fabric mods.
+Für Quilt-Mods und die meisten Fabric-Mods.
+Usa mods de Quilt y la mayoría de Fabric.
+Pour les mods Quilt et la plupart des mods Fabric.
+Roda mods de Quilt e a maioria de Fabric.
+Моды Quilt и большинство модов Fabric.
+支持 Quilt 模组和大多数 Fabric 模组。
+
+Runs the server JAR you chose.
+Nutzt die Server-JAR, die du gewählt hast.
+Usa el JAR de servidor que elegiste.
+Utilise le JAR serveur choisi.
+Usa o JAR de servidor escolhido.
+Запускает выбранный JAR сервера.
+运行你选择的服务器 JAR。
+
+Minecraft version
+Minecraft-Version
+Versión de Minecraft
+Version de Minecraft
+Versão do Minecraft
+Версия Minecraft
+Minecraft 版本
+
+Pick the version you and your friends play.
+Nimm die Version, die du und deine Freunde spielen.
+Elige la versión que jugáis tú y tus amigos.
+Choisis la version que toi et tes amis jouez.
+Escolha a versão que você e seus amigos jogam.
+Выберите версию, в которую играете вы и друзья.
+选择你和好友使用的版本。
+
+Other
+Andere
+Otra
+Autre
+Outra
+Другая
+其他
+
+Type any release, for example 1.18.2.
+Gib eine beliebige Version ein, zum Beispiel 1.18.2.
+Escribe cualquier versión, por ejemplo 1.18.2.
+Entre une version, par exemple 1.18.2.
+Digite qualquer versão, por exemplo 1.18.2.
+Введите любую версию, например 1.18.2.
+输入任意正式版，例如 1.18.2。
+
+Minecraft {} does not exist as a release.
+Minecraft {} gibt es nicht als Version.
+Minecraft {} no existe como versión.
+Minecraft {} n'existe pas.
+O Minecraft {} não existe como versão.
+Версии Minecraft {} не существует.
+Minecraft 没有 {} 这个正式版。
+
+{}, {} GB memory and port {} are set up for you.
+{}, {} GB Speicher und Port {} werden für dich eingerichtet.
+{}, {} GB de memoria y el puerto {} se configuran por ti.
+{}, {} Go de mémoire et le port {} sont configurés pour toi.
+{}, {} GB de memória e a porta {} são configurados para você.
+{}, {} ГБ памяти и порт {} настроятся сами.
+{}、{} GB 内存和端口 {} 会自动设置好。
+
+Options
+Optionen
+Opciones
+Options
+Opções
+Параметры
+选项
+
+Choose memory for me
+Speicher für mich wählen
+Elegir memoria por mí
+Choisir la mémoire pour moi
+Escolher memória por mim
+Подобрать память
+自动选择内存
+
+Leaves enough for Windows and your own game.
+Lässt genug für Windows und dein eigenes Spiel übrig.
+Deja suficiente para Windows y tu juego.
+Laisse assez pour Windows et ton jeu.
+Deixa o suficiente para o Windows e seu jogo.
+Оставляет достаточно для Windows и вашей игры.
+为 Windows 和你的游戏留足空间。
+
+Start it right away
+Sofort starten
+Iniciar enseguida
+Lancer tout de suite
+Iniciar logo em seguida
+Запустить сразу
+立即启动
+
+Opens the console and starts Minecraft after setup.
+Öffnet danach die Konsole und startet Minecraft.
+Abre la consola e inicia Minecraft al terminar.
+Ouvre la console et lance Minecraft ensuite.
+Abre o console e inicia o Minecraft depois.
+Откроет консоль и запустит Minecraft после установки.
+完成后打开控制台并启动 Minecraft。
+
+Save in
+Speichern in
+Guardar en
+Enregistrer dans
+Salvar em
+Папка
+保存到
+
+Port
+Port
+Puerto
+Port
+Porta
+Порт
+端口
+
+{}  (chosen for you)
+{}  (für dich gewählt)
+{}  (elegido por ti)
+{}  (choisi pour toi)
+{}  (escolhida para você)
+{}  (выбран автоматически)
+{}（自动选择）
+
+Found or downloaded for you
+Wird für dich gefunden oder heruntergeladen
+Se busca o se descarga por ti
+Trouvé ou téléchargé pour toi
+Encontrado ou baixado para você
+Найдётся или скачается само
+自动查找或下载
+
+Server file
+Serverdatei
+Archivo del servidor
+Fichier du serveur
+Arquivo do servidor
+Файл сервера
+服务器文件
+
+Downloaded from the official source
+Wird von der offiziellen Quelle geladen
+Se descarga de la fuente oficial
+Téléchargé depuis la source officielle
+Baixado da fonte oficial
+Скачается с официального источника
+从官方来源下载
+
+CurseForge profile
+CurseForge-Profil
+Perfil de CurseForge
+Profil CurseForge
+Perfil do CurseForge
+Профиль CurseForge
+CurseForge 配置
+
+Matched for you when the pack is installed on this PC
+Wird erkannt, wenn das Modpack auf diesem PC installiert ist
+Se detecta si el pack está instalado en este PC
+Détecté si le pack est installé sur ce PC
+Detectado se o pacote está instalado neste PC
+Определится, если сборка установлена на этом ПК
+若此电脑已安装该整合包则自动匹配
+
+Make a setup ZIP for a friend instead
+Lieber ein Setup-ZIP für einen Freund machen
+Crear un ZIP para un amigo
+Créer plutôt un ZIP pour un ami
+Criar um ZIP para um amigo
+Сделать ZIP для друга
+改为给好友制作安装 ZIP
+
+Choose for me
+Für mich wählen
+Elegir por mí
+Choisir pour moi
+Escolher por mim
+Выбрать за меня
+自动选择
+
+Choose java.exe, or cancel for automatic
+Wähle java.exe oder brich ab für automatisch
+Elige java.exe, o cancela para automático
+Choisis java.exe, ou annule pour l'automatique
+Escolha java.exe ou cancele para automático
+Выберите java.exe или отмените для автовыбора
+选择 java.exe，取消则自动
+
+Choose the profile folder with minecraftinstance.json
+Wähle den Profilordner mit minecraftinstance.json
+Elige la carpeta del perfil con minecraftinstance.json
+Choisis le dossier du profil avec minecraftinstance.json
+Escolha a pasta do perfil com minecraftinstance.json
+Выберите папку профиля с minecraftinstance.json
+选择包含 minecraftinstance.json 的配置文件夹
+
+Choose a server JAR, or cancel for automatic
+Wähle eine Server-JAR oder brich ab für automatisch
+Elige un JAR de servidor, o cancela para automático
+Choisis un JAR serveur, ou annule pour l'automatique
+Escolha um JAR de servidor ou cancele para automático
+Выберите JAR сервера или отмените для автовыбора
+选择服务器 JAR，取消则自动
+
+That folder is not a CurseForge profile.
+Der Ordner ist kein CurseForge-Profil.
+Esa carpeta no es un perfil de CurseForge.
+Ce dossier n'est pas un profil CurseForge.
+Essa pasta não é um perfil do CurseForge.
+Эта папка — не профиль CurseForge.
+该文件夹不是 CurseForge 配置。
+
+The modpack decides this.
+Das legt das Modpack fest.
+Esto lo decide el modpack.
+C'est le modpack qui décide.
+O modpack decide isso.
+Это определяет сборка.
+由整合包决定。
+
+Install makes a finished server.
+Installieren macht daraus einen fertigen Server.
+Instalar crea un servidor listo.
+Installer crée un serveur prêt à l'emploi.
+Instalar cria um servidor pronto.
+«Установить» создаёт готовый сервер.
+点击安装即可得到完整服务器。
+
+Import a file
+Datei importieren
+Importar archivo
+Importer un fichier
+Importar arquivo
+Импорт файла
+导入文件
+
+Search modpacks
+Modpacks suchen
+Buscar modpacks
+Chercher des modpacks
+Buscar modpacks
+Поиск сборок
+搜索整合包
+
+Any version
+Jede Version
+Cualquier versión
+Toute version
+Qualquer versão
+Любая версия
+任意版本
+
+Any loader
+Jeder Loader
+Cualquier loader
+Tout loader
+Qualquer loader
+Любой загрузчик
+任意加载器
+
+On this PC
+Auf diesem PC
+En este PC
+Sur ce PC
+Neste PC
+На этом ПК
+本机
+
+The CurseForge app was not found here. Choose its Instances folder under Launcher, or use Import a file.
+Die CurseForge-App wurde hier nicht gefunden. Wähle ihren Instances-Ordner unter Launcher oder importiere eine Datei.
+No se encontró la app de CurseForge. Elige su carpeta Instances en Launcher o importa un archivo.
+L'appli CurseForge est introuvable. Choisis son dossier Instances dans Launcher ou importe un fichier.
+O app do CurseForge não foi encontrado. Escolha a pasta Instances em Launcher ou importe um arquivo.
+Приложение CurseForge не найдено. Укажите папку Instances в разделе «Лаунчер» или импортируйте файл.
+未找到 CurseForge 应用。请在“启动器”中选择其 Instances 文件夹，或导入文件。
+
+{} enabled JARs on this PC. Includes server configs and scripts. Client packs may contain incompatible mods.
+{} aktive Mods auf diesem PC, mit Konfigurationen und Skripten.
+{} mods activos en este PC, con configuración y scripts.
+{} mods actifs sur ce PC, avec configurations et scripts.
+{} mods ativos neste PC, com configurações e scripts.
+Активных модов на этом ПК: {}, с настройками и скриптами.
+此电脑上有 {} 个已启用模组，包含配置和脚本。
+
+Loading versions…
+Versionen werden geladen…
+Cargando versiones…
+Chargement des versions…
+Carregando versões…
+Загрузка версий…
+正在加载版本…
+
+Installed profile
+Installiertes Profil
+Perfil instalado
+Profil installé
+Perfil instalado
+Установленный профиль
+已安装的配置
+
+No version fits. Try another Minecraft version or loader.
+Keine Version passt. Probier eine andere Minecraft-Version oder einen anderen Loader.
+Ninguna versión encaja. Prueba otra versión de Minecraft u otro loader.
+Aucune version ne convient. Essaie une autre version de Minecraft ou un autre loader.
+Nenhuma versão serve. Tente outra versão do Minecraft ou loader.
+Нет подходящей версии. Попробуйте другую версию Minecraft или загрузчик.
+没有合适的版本。请尝试其他 Minecraft 版本或加载器。
+
+Getting the newest version
+Neueste Version wird geholt
+Obteniendo la versión más nueva
+Récupération de la dernière version
+Obtendo a versão mais nova
+Загрузка новейшей версии
+正在获取最新版本
+
+Getting the pack
+Modpack wird geholt
+Obteniendo el pack
+Récupération du pack
+Obtendo o pacote
+Загрузка сборки
+正在获取整合包
+
+This pack does not name its version. Choose it, then press Create.
+Dieses Modpack nennt seine Version nicht. Wähle sie und klick dann auf Erstellen.
+Este pack no indica su versión. Elígela y pulsa Crear.
+Ce pack n'indique pas sa version. Choisis-la, puis appuie sur Créer.
+Este pacote não informa a versão. Escolha e clique em Criar.
+Сборка не указывает версию. Выберите её и нажмите «Создать».
+此整合包未标明版本。请选择版本后点击创建。
+
+Choose the version and loader its author names.
+Wähle die Version und den Loader, die der Autor nennt.
+Elige la versión y el loader que indica el autor.
+Choisis la version et le loader indiqués par l'auteur.
+Escolha a versão e o loader indicados pelo autor.
+Выберите версию и загрузчик, указанные автором.
+请选择作者注明的版本和加载器。
+
+This is the player version
+Das ist die Spieler-Version
+Esta es la versión para jugadores
+C'est la version pour joueurs
+Esta é a versão do jogador
+Это версия для игроков
+这是玩家版本
+
+It only lists its mods. The Server Pack of the same version has them inside. Or connect CurseForge once, then every version works.
+Sie listet ihre Mods nur auf. Im Server Pack derselben Version sind sie enthalten. Oder verbinde CurseForge einmal, dann geht jede Version.
+Solo enumera sus mods. El Server Pack de la misma versión los incluye. O conecta CurseForge una vez y funciona cualquier versión.
+Elle ne fait que lister ses mods. Le Server Pack de la même version les contient. Ou connecte CurseForge une fois, et toutes les versions marchent.
+Ela só lista os mods. O Server Pack da mesma versão os contém. Ou conecte o CurseForge uma vez e toda versão funciona.
+Она только перечисляет моды. В Server Pack той же версии они внутри. Или подключите CurseForge один раз, и подойдёт любая версия.
+它只列出了模组。同版本的 Server Pack 内含模组。或者连接一次 CurseForge，之后任何版本都能用。
+
+Find the Server Pack
+Server Pack suchen
+Buscar el Server Pack
+Trouver le Server Pack
+Achar o Server Pack
+Найти Server Pack
+查找 Server Pack
+
+Make a server from this pack?
+Aus diesem Modpack einen Server machen?
+¿Crear un servidor con este pack?
+Créer un serveur avec ce pack ?
+Criar um servidor com este pacote?
+Создать сервер из этой сборки?
+用此整合包创建服务器？
+
+Create server
+Server erstellen
+Crear servidor
+Créer le serveur
+Criar servidor
+Создать сервер
+创建服务器
+
+Not now
+Nicht jetzt
+Ahora no
+Pas maintenant
+Agora não
+Не сейчас
+暂不
+
+{} cannot become a server. {}
+Aus {} lässt sich kein Server machen. {}
+{} no puede ser un servidor. {}
+{} ne peut pas devenir un serveur. {}
+{} não pode virar um servidor. {}
+Из {} не получится сервер. {}
+{} 无法用于创建服务器。{}
+
+Open a pack, then Files, and download its Server Pack if it has one. The launcher picks the file up by itself.
+Öffne ein Modpack, dann Files, und lade das Server Pack, falls es eins gibt. Der Launcher übernimmt die Datei von selbst.
+Abre un pack, luego Files, y descarga su Server Pack si lo tiene. El launcher recoge el archivo solo.
+Ouvre un pack, puis Files, et télécharge son Server Pack s'il existe. Le launcher récupère le fichier tout seul.
+Abra um pacote, depois Files, e baixe o Server Pack se houver. O launcher pega o arquivo sozinho.
+Откройте сборку, затем Files, и скачайте Server Pack, если он есть. Лаунчер сам подхватит файл.
+打开整合包的 Files，如有 Server Pack 就下载它。启动器会自动接收文件。
+
+Choose a modpack
+Modpack auswählen
+Elige un modpack
+Choisis un modpack
+Escolha um modpack
+Выберите сборку
+选择整合包
+
+The pack is missing or damaged. Extract the whole ZIP first.
+Das Modpack fehlt oder ist beschädigt. Entpacke zuerst das ganze ZIP.
+Falta el pack o está dañado. Extrae primero todo el ZIP.
+Le pack manque ou est abîmé. Extrais d'abord tout le ZIP.
+O pacote falta ou está danificado. Extraia o ZIP inteiro primeiro.
+Сборка отсутствует или повреждена. Сначала распакуйте весь ZIP.
+整合包缺失或损坏。请先完整解压 ZIP。
+
+Used here and in every server console.
+Gilt hier und in jeder Serverkonsole.
+Se usa aquí y en cada consola.
+Utilisé ici et dans chaque console.
+Usado aqui e em cada console.
+Действует здесь и в консоли каждого сервера.
+在此处和每个服务器控制台中生效。
+
+CurseForge search
+CurseForge-Suche
+Búsqueda en CurseForge
+Recherche CurseForge
+Busca no CurseForge
+Поиск CurseForge
+CurseForge 搜索
+
+Optional. Lets the launcher search CurseForge by itself. Sign in once.
+Freiwillig. Damit durchsucht der Launcher CurseForge selbst. Einmal anmelden genügt.
+Opcional. Permite buscar en CurseForge desde aquí. Inicia sesión una vez.
+Facultatif. Permet de chercher sur CurseForge d'ici. Une seule connexion.
+Opcional. Permite buscar no CurseForge daqui. Entre uma vez.
+Необязательно. Позволяет искать на CurseForge прямо здесь. Войти нужно один раз.
+可选。让启动器直接搜索 CurseForge，只需登录一次。
+
+CurseForge app folder
+Ordner der CurseForge-App
+Carpeta de la app CurseForge
+Dossier de l'appli CurseForge
+Pasta do app CurseForge
+Папка приложения CurseForge
+CurseForge 应用文件夹
+
+Choose the CurseForge Instances folder
+Wähle den Instances-Ordner von CurseForge
+Elige la carpeta Instances de CurseForge
+Choisis le dossier Instances de CurseForge
+Escolha a pasta Instances do CurseForge
+Выберите папку Instances CurseForge
+选择 CurseForge 的 Instances 文件夹
+
+Getting everything ready
+Alles wird vorbereitet
+Preparando todo
+Préparation en cours
+Preparando tudo
+Подготовка
+正在准备
+
+Building your ZIP
+Dein ZIP wird erstellt
+Creando tu ZIP
+Création de ton ZIP
+Criando seu ZIP
+Создание ZIP
+正在制作 ZIP
+
+The ZIP is ready. Your friend extracts it and opens Voxtide.
+Das ZIP ist fertig. Dein Freund entpackt es und öffnet Voxtide.
+El ZIP está listo. Tu amigo lo extrae y abre Voxtide.
+Le ZIP est prêt. Ton ami l'extrait et ouvre Voxtide.
+O ZIP está pronto. Seu amigo extrai e abre o Voxtide.
+ZIP готов. Друг распаковывает его и открывает Voxtide.
+ZIP 已就绪。好友解压后打开 Voxtide 即可。
+
+Show it
+Zeigen
+Mostrar
+Afficher
+Mostrar
+Показать
+显示
+
+Include the modpack?
+Modpack mitgeben?
+¿Incluir el modpack?
+Inclure le modpack ?
+Incluir o modpack?
+Добавить сборку?
+包含整合包？
+
+The ZIP contains the pack's settings, scripts and bundled mods. Only share what its author allows, and check that no private settings are inside.
+Das ZIP enthält Einstellungen, Skripte und Mods des Modpacks. Teile nur, was der Autor erlaubt, und prüfe, dass keine privaten Einstellungen drin sind.
+El ZIP contiene ajustes, scripts y mods del pack. Comparte solo lo que permita el autor y revisa que no haya datos privados.
+Le ZIP contient les réglages, scripts et mods du pack. Ne partage que ce que l'auteur autorise, sans réglages privés.
+O ZIP contém ajustes, scripts e mods do pacote. Compartilhe só o que o autor permite e confira se não há dados privados.
+В ZIP входят настройки, скрипты и моды сборки. Делитесь только разрешённым автором и проверьте, нет ли там личных данных.
+ZIP 包含整合包的设置、脚本和模组。请只分享作者允许的内容，并确认没有私人设置。
+
+Include it
+Mitgeben
+Incluir
+Inclure
+Incluir
+Добавить
+包含
+
+Setup is still working. Wait until it is done.
+Das Setup arbeitet noch. Warte, bis es fertig ist.
+La instalación sigue en marcha. Espera a que termine.
+L'installation est en cours. Attends la fin.
+A instalação ainda está em andamento. Espere terminar.
+Установка ещё идёт. Дождитесь завершения.
+安装仍在进行，请等待完成。
+
+Choose an existing folder under Options.
+Wähle unter Optionen einen vorhandenen Ordner.
+Elige una carpeta existente en Opciones.
+Choisis un dossier existant dans Options.
+Escolha uma pasta existente em Opções.
+Выберите существующую папку в «Параметрах».
+请在“选项”中选择已存在的文件夹。
+
+Port {} is in use. Choose another one under Options.
+Port {} ist belegt. Wähle unter Optionen einen anderen.
+El puerto {} está en uso. Elige otro en Opciones.
+Le port {} est occupé. Choisis-en un autre dans Options.
+A porta {} está em uso. Escolha outra em Opções.
+Порт {} занят. Выберите другой в «Параметрах».
+端口 {} 已被占用，请在“选项”中另选。
+
+This PC has {} GB memory. Choose less under Options.
+Dieser PC hat {} GB Speicher. Wähle unter Optionen weniger.
+Este PC tiene {} GB de memoria. Elige menos en Opciones.
+Ce PC a {} Go de mémoire. Choisis moins dans Options.
+Este PC tem {} GB de memória. Escolha menos em Opções.
+На этом ПК {} ГБ памяти. Выберите меньше в «Параметрах».
+此电脑有 {} GB 内存，请在“选项”中选小一些。
+
+Choose the server file under Options.
+Wähle die Serverdatei unter Optionen.
+Elige el archivo del servidor en Opciones.
+Choisis le fichier du serveur dans Options.
+Escolha o arquivo do servidor em Opções.
+Выберите файл сервера в «Параметрах».
+请在“选项”中选择服务器文件。
+
+Choose a valid Windows folder name.
+Wähle einen gültigen Ordnernamen.
+Elige un nombre de carpeta válido.
+Choisis un nom de dossier valide.
+Escolha um nome de pasta válido.
+Выберите допустимое имя папки.
+请使用有效的文件夹名称。
+
+Choose another name. This folder already exists:\n{}
+Wähle einen anderen Namen. Diesen Ordner gibt es schon:\n{}
+Elige otro nombre. Esta carpeta ya existe:\n{}
+Choisis un autre nom. Ce dossier existe déjà :\n{}
+Escolha outro nome. Esta pasta já existe:\n{}
+Выберите другое имя. Папка уже существует:\n{}
+请换个名称，该文件夹已存在：\n{}
+
+Minecraft release not found. Check the version.
+Minecraft-Version nicht gefunden. Prüfe sie.
+Versión de Minecraft no encontrada. Revísala.
+Version de Minecraft introuvable. Vérifie-la.
+Versão do Minecraft não encontrada. Confira.
+Версия Minecraft не найдена. Проверьте её.
+未找到该 Minecraft 版本，请检查。
+
+{} {} is unavailable for Minecraft {}.
+{} {} gibt es nicht für Minecraft {}.
+{} {} no está disponible para Minecraft {}.
+{} {} n'existe pas pour Minecraft {}.
+{} {} não está disponível para Minecraft {}.
+{} {} недоступен для Minecraft {}.
+{} {} 不适用于 Minecraft {}。
+
+No automatic {} build found for {}. Select a local JAR or another version.
+Für {1} wurde keine Version von {0} gefunden. Wähle eine eigene JAR oder eine andere Version.
+No hay versión de {0} para {1}. Elige un JAR propio u otra versión.
+Aucune version de {0} pour {1}. Choisis un JAR local ou une autre version.
+Nenhuma versão de {0} para {1}. Escolha um JAR local ou outra versão.
+Нет сборки {0} для {1}. Выберите свой JAR или другую версию.
+没有适用于 {1} 的 {0}。请选择本地 JAR 或其他版本。
+
+Looking up {} for Minecraft {}…
+{} für Minecraft {} wird gesucht…
+Buscando {} para Minecraft {}…
+Recherche de {} pour Minecraft {}…
+Procurando {} para Minecraft {}…
+Поиск {} для Minecraft {}…
+正在查找 Minecraft {1} 的 {0}…
+
+Downloading {}…
+{} wird geladen…
+Descargando {}…
+Téléchargement de {}…
+Baixando {}…
+Загрузка {}…
+正在下载 {}…
+
+Downloading {}   ({} of {})
+{} wird geladen   ({} von {})
+Descargando {}   ({} de {})
+Téléchargement de {}   ({} sur {})
+Baixando {}   ({} de {})
+Загрузка {}   ({} из {})
+正在下载 {}（{}/{}）
+
+Installing {} libraries with Java. This can take a few minutes…
+{} wird installiert. Das kann ein paar Minuten dauern…
+Instalando {}. Puede tardar unos minutos…
+Installation de {}. Cela peut prendre quelques minutes…
+Instalando {}. Pode levar alguns minutos…
+Установка {}. Это может занять несколько минут…
+正在安装 {}，可能需要几分钟…
+
+Installer failed. See {}
+Die Installation ist fehlgeschlagen. Siehe {}
+La instalación falló. Consulta {}
+L'installation a échoué. Voir {}
+A instalação falhou. Veja {}
+Установка не удалась. См. {}
+安装失败，请查看 {}
+
+Server download failed verification. Please try again.
+Der Server-Download war fehlerhaft. Versuch es bitte nochmal.
+La descarga del servidor falló la verificación. Inténtalo de nuevo.
+Le téléchargement du serveur est invalide. Réessaie.
+O download do servidor falhou na verificação. Tente de novo.
+Загрузка сервера повреждена. Попробуйте ещё раз.
+服务器下载校验失败，请重试。
+
+Looking for Java {} on this computer…
+Java {} wird auf diesem PC gesucht…
+Buscando Java {} en este PC…
+Recherche de Java {} sur ce PC…
+Procurando Java {} neste PC…
+Поиск Java {} на этом ПК…
+正在此电脑上查找 Java {}…
+
+Finding a 64-bit Temurin Java {} runtime…
+Java {} wird gesucht…
+Buscando Java {}…
+Recherche de Java {}…
+Procurando Java {}…
+Поиск Java {}…
+正在获取 Java {}…
+
+Downloading Java {}
+Java {} wird geladen
+Descargando Java {}
+Téléchargement de Java {}
+Baixando Java {}
+Загрузка Java {}
+正在下载 Java {}
+
+Unpacking Java {} for this user…
+Java {} wird entpackt…
+Extrayendo Java {}…
+Extraction de Java {}…
+Extraindo Java {}…
+Распаковка Java {}…
+正在解压 Java {}…
+
+Couldn't download Java {}. Select a compatible java.exe under Options or check your connection.\n{}
+Java {} konnte nicht geladen werden. Wähle unter Optionen eine passende java.exe oder prüfe deine Verbindung.\n{}
+No se pudo descargar Java {}. Elige un java.exe en Opciones o revisa tu conexión.\n{}
+Impossible de télécharger Java {}. Choisis un java.exe dans Options ou vérifie ta connexion.\n{}
+Não foi possível baixar o Java {}. Escolha um java.exe em Opções ou confira a conexão.\n{}
+Не удалось скачать Java {}. Выберите java.exe в «Параметрах» или проверьте соединение.\n{}
+无法下载 Java {}。请在“选项”中选择 java.exe，或检查网络。\n{}
+
+Preparing the installed CurseForge profile…
+Das installierte CurseForge-Profil wird vorbereitet…
+Preparando el perfil de CurseForge…
+Préparation du profil CurseForge…
+Preparando o perfil do CurseForge…
+Подготовка профиля CurseForge…
+正在准备 CurseForge 配置…
+
+Checking the author's matching server files…
+Passende Serverdateien des Autors werden geprüft…
+Comprobando los archivos de servidor del autor…
+Vérification des fichiers serveur de l'auteur…
+Verificando os arquivos de servidor do autor…
+Проверка файлов сервера от автора…
+正在检查作者的服务器文件…
+
+Matching the pack to your installed CurseForge mods…
+Modpack wird mit deinen installierten Mods abgeglichen…
+Comparando el pack con tus mods instalados…
+Comparaison du pack avec tes mods installés…
+Comparando o pacote com seus mods instalados…
+Сверка сборки с установленными модами…
+正在与已安装的模组匹配…
+
+Looking up {} files on CurseForge…
+{} Dateien werden auf CurseForge gesucht…
+Buscando {} archivos en CurseForge…
+Recherche de {} fichiers sur CurseForge…
+Procurando {} arquivos no CurseForge…
+Поиск файлов на CurseForge: {}…
+正在 CurseForge 上查找 {} 个文件…
+
+Preparing CurseForge files
+CurseForge-Dateien werden vorbereitet
+Preparando archivos de CurseForge
+Préparation des fichiers CurseForge
+Preparando arquivos do CurseForge
+Подготовка файлов CurseForge
+正在准备 CurseForge 文件
+
+Applying server configs and bundled mods…
+Einstellungen und Mods werden übernommen…
+Aplicando ajustes y mods incluidos…
+Application des réglages et des mods…
+Aplicando ajustes e mods incluídos…
+Применение настроек и модов…
+正在应用配置和模组…
+
+Applying Modrinth server overrides…
+Server-Einstellungen werden übernommen…
+Aplicando ajustes del servidor…
+Application des réglages du serveur…
+Aplicando ajustes do servidor…
+Применение настроек сервера…
+正在应用服务器设置…
+
+Downloading and verifying server files
+Serverdateien werden geladen und geprüft
+Descargando y verificando archivos
+Téléchargement et vérification des fichiers
+Baixando e verificando arquivos
+Загрузка и проверка файлов
+正在下载并校验服务器文件
+
+Downloading pack
+Modpack wird geladen
+Descargando el pack
+Téléchargement du pack
+Baixando o pacote
+Загрузка сборки
+正在下载整合包
+
+{} of {}
+{} von {}
+{} de {}
+{} sur {}
+{} de {}
+{} из {}
+{} / {}
+
+Checking which mods belong on a server…
+Es wird geprüft, welche Mods auf einen Server gehören…
+Comprobando qué mods van en un servidor…
+Tri des mods utiles au serveur…
+Verificando quais mods servem para o servidor…
+Проверка, какие моды нужны серверу…
+正在检查哪些模组适合服务器…
+
+{} server downloads
+{} Server-Downloads
+{} descargas de servidor
+{} fichiers serveur
+{} downloads de servidor
+Файлов сервера: {}
+{} 个服务器文件
+
+{} is receiving too many requests. Try again shortly.
+{} bekommt gerade zu viele Anfragen. Versuch es gleich nochmal.
+{} recibe demasiadas peticiones. Inténtalo en un momento.
+{} reçoit trop de requêtes. Réessaie bientôt.
+{} está recebendo muitas requisições. Tente em instantes.
+{} получает слишком много запросов. Попробуйте чуть позже.
+{} 请求过多，请稍后再试。
+
+{} returned HTTP {}. Try again or import a local pack.
+{} meldet Fehler {}. Versuch es nochmal oder importiere eine Datei.
+{} devolvió el error {}. Inténtalo de nuevo o importa un archivo.
+{} a renvoyé l'erreur {}. Réessaie ou importe un fichier.
+{} retornou o erro {}. Tente de novo ou importe um arquivo.
+{} вернул ошибку {}. Попробуйте снова или импортируйте файл.
+{} 返回错误 {}。请重试或导入本地整合包。
+
+Connect CurseForge under Launcher, or install the pack in its app and choose On this PC.
+Verbinde CurseForge unter Launcher oder installiere das Modpack in der CurseForge-App und wähle „Auf diesem PC“.
+Conecta CurseForge en Launcher, o instala el pack en su app y elige En este PC.
+Connecte CurseForge dans Launcher, ou installe le pack dans son appli et choisis Sur ce PC.
+Conecte o CurseForge em Launcher, ou instale o pacote no app e escolha Neste PC.
+Подключите CurseForge в разделе «Лаунчер» или установите сборку в его приложении и выберите «На этом ПК».
+请在“启动器”中连接 CurseForge，或在其应用中安装整合包后选择“本机”。
+
+CurseForge now wants a key for this download. Connect CurseForge under Launcher, or use Download on its website.
+CurseForge verlangt für diesen Download jetzt einen Schlüssel. Verbinde CurseForge unter Launcher oder lade die Datei auf der Webseite.
+CurseForge pide ahora una clave para esta descarga. Conéctalo en Launcher o descarga desde su web.
+CurseForge demande maintenant une clé. Connecte-le dans Launcher ou télécharge depuis son site.
+O CurseForge agora pede uma chave. Conecte em Launcher ou baixe pelo site.
+CurseForge теперь требует ключ для загрузки. Подключите его в разделе «Лаунчер» или скачайте с сайта.
+CurseForge 现在需要密钥才能下载。请在“启动器”中连接，或从其网站下载。
+
+This file is unavailable to third-party launchers. Install it in the CurseForge app and choose On this PC.
+Diese Datei gibt es nicht für andere Launcher. Installiere sie in der CurseForge-App und wähle „Auf diesem PC“.
+Este archivo no está disponible para otros launchers. Instálalo en la app de CurseForge y elige En este PC.
+Ce fichier n'est pas disponible pour d'autres launchers. Installe-le dans l'appli CurseForge et choisis Sur ce PC.
+Este arquivo não está disponível para outros launchers. Instale no app do CurseForge e escolha Neste PC.
+Файл недоступен сторонним лаунчерам. Установите его в приложении CurseForge и выберите «На этом ПК».
+该文件不对第三方启动器开放。请在 CurseForge 应用中安装后选择“本机”。
+
+Could not download {}. {}
+{} konnte nicht geladen werden. {}
+No se pudo descargar {}. {}
+Impossible de télécharger {}. {}
+Não foi possível baixar {}. {}
+Не удалось скачать {}. {}
+无法下载 {}。{}
+
+Only client mods were found. Choose a server-compatible pack.
+Es wurden nur Client-Mods gefunden. Wähle ein Modpack, das auf Servern läuft.
+Solo hay mods de cliente. Elige un pack compatible con servidores.
+Seuls des mods client ont été trouvés. Choisis un pack compatible serveur.
+Só há mods de cliente. Escolha um pacote compatível com servidores.
+Найдены только клиентские моды. Выберите сборку для серверов.
+只找到客户端模组。请选择兼容服务器的整合包。
+
+The pack has no usable server mods. Choose a server ZIP with bundled mod JARs.
+Das Modpack hat keine Mods für Server. Wähle ein Server-ZIP mit enthaltenen Mods.
+El pack no tiene mods de servidor. Elige un ZIP de servidor con mods incluidos.
+Le pack n'a aucun mod serveur. Choisis un ZIP serveur contenant les mods.
+O pacote não tem mods de servidor. Escolha um ZIP de servidor com mods.
+В сборке нет серверных модов. Выберите серверный ZIP с модами внутри.
+整合包没有可用的服务器模组。请选择内含模组的服务器 ZIP。
+
+Choose a CurseForge export with manifest.json or a server ZIP containing mods/*.jar. Script-only installers are unsupported.
+Wähle einen CurseForge-Export mit manifest.json oder ein Server-ZIP, das Mods enthält.
+Elige una exportación de CurseForge con manifest.json o un ZIP de servidor con mods.
+Choisis un export CurseForge avec manifest.json ou un ZIP serveur contenant des mods.
+Escolha uma exportação do CurseForge com manifest.json ou um ZIP de servidor com mods.
+Выберите экспорт CurseForge с manifest.json или серверный ZIP с модами.
+请选择含 manifest.json 的 CurseForge 导出文件，或内含模组的服务器 ZIP。
+
+Could not verify the download server. Check the Windows date and time and any antivirus HTTPS scanning, then try again.\n\n{}
+Der Download-Server ließ sich nicht prüfen. Prüfe Datum und Uhrzeit von Windows und die HTTPS-Prüfung deines Virenscanners und versuch es nochmal.\n\n{}
+No se pudo verificar el servidor de descarga. Revisa la fecha de Windows y el análisis HTTPS del antivirus.\n\n{}
+Impossible de vérifier le serveur. Vérifie la date de Windows et l'analyse HTTPS de l'antivirus.\n\n{}
+Não foi possível verificar o servidor. Confira a data do Windows e a inspeção HTTPS do antivírus.\n\n{}
+Не удалось проверить сервер загрузки. Проверьте дату Windows и HTTPS-проверку антивируса.\n\n{}
+无法验证下载服务器。请检查 Windows 日期时间和杀毒软件的 HTTPS 扫描。\n\n{}
+
+Already open
+Schon geöffnet
+Ya está abierto
+Déjà ouvert
+Já está aberto
+Уже открыто
+已经打开
+
+This server already has a console open. Switch to its window to manage it.
+Für diesen Server ist schon eine Konsole offen. Wechsle zu ihrem Fenster.
+Este servidor ya tiene una consola abierta. Ve a su ventana.
+Ce serveur a déjà une console ouverte. Passe à sa fenêtre.
+Este servidor já tem um console aberto. Vá para a janela dele.
+Консоль этого сервера уже открыта. Перейдите в её окно.
+此服务器的控制台已打开，请切换到该窗口。
+
+Voxtide could not open
+Voxtide konnte nicht öffnen
+Voxtide no pudo abrirse
+Voxtide n'a pas pu s'ouvrir
+O Voxtide não abriu
+Voxtide не удалось открыть
+Voxtide 无法打开
+
+Port {} is in use
+Port {} ist belegt
+El puerto {} está en uso
+Le port {} est occupé
+A porta {} está em uso
+Порт {} занят
+端口 {} 已被占用
+
+Maybe this server is already running in another window. If not, another port works just as well. With Playit, change your tunnel to the new port.
+Vielleicht läuft dieser Server schon in einem anderen Fenster. Falls nicht, geht ein anderer Port genauso gut. Mit Playit musst du den Tunnel auf den neuen Port ändern.
+Quizá el servidor ya funciona en otra ventana. Si no, sirve otro puerto. Con Playit, cambia el túnel al nuevo puerto.
+Ce serveur tourne peut-être déjà dans une autre fenêtre. Sinon, un autre port convient. Avec Playit, adapte le tunnel.
+Talvez o servidor já rode em outra janela. Se não, outra porta serve. Com Playit, mude o túnel para a nova porta.
+Возможно, сервер уже работает в другом окне. Если нет, подойдёт другой порт. С Playit измените туннель.
+此服务器可能已在其他窗口运行。若没有，换个端口即可。使用 Playit 时请同步修改隧道。
+
+Use port {}
+Port {} nehmen
+Usar puerto {}
+Utiliser le port {}
+Usar porta {}
+Взять порт {}
+使用端口 {}
+
+Another program is using this server's port. Close it first.
+Ein anderes Programm nutzt den Port dieses Servers. Schließe es zuerst.
+Otro programa usa el puerto de este servidor. Ciérralo primero.
+Un autre programme utilise le port. Ferme-le d'abord.
+Outro programa usa a porta deste servidor. Feche-o primeiro.
+Порт сервера занят другой программой. Сначала закройте её.
+另一个程序占用了此端口，请先关闭它。
+
+Saving the world before shutdown…
+Die Welt wird vor dem Stoppen gespeichert…
+Guardando el mundo antes de cerrar…
+Sauvegarde du monde avant l'arrêt…
+Salvando o mundo antes de parar…
+Сохранение мира перед остановкой…
+正在保存世界，随后关闭…
+
+Force stopping Minecraft.
+Minecraft wird zwangsweise beendet.
+Forzando el cierre de Minecraft.
+Arrêt forcé de Minecraft.
+Forçando a parada do Minecraft.
+Принудительная остановка Minecraft.
+正在强制停止 Minecraft。
+
+Could not stop the server. Check Console.
+Der Server ließ sich nicht stoppen. Schau in die Konsole.
+No se pudo detener el servidor. Mira la consola.
+Impossible d'arrêter le serveur. Regarde la console.
+Não foi possível parar o servidor. Veja o console.
+Не удалось остановить сервер. Проверьте консоль.
+无法停止服务器，请查看控制台。
+
+The server is not running.
+Der Server läuft nicht.
+El servidor no está en marcha.
+Le serveur ne tourne pas.
+O servidor não está rodando.
+Сервер не запущен.
+服务器未运行。
+
+Not running
+Läuft nicht
+No está en marcha
+Pas lancé
+Não está rodando
+Не запущен
+未运行
+
+Already saving and stopping.
+Wird schon gespeichert und gestoppt.
+Ya se está guardando y cerrando.
+Sauvegarde et arrêt déjà en cours.
+Já está salvando e parando.
+Уже сохраняется и останавливается.
+正在保存并停止。
+
+Already force stopping.
+Wird schon zwangsweise beendet.
+Ya se está forzando el cierre.
+Arrêt forcé déjà en cours.
+Já está forçando a parada.
+Уже останавливается принудительно.
+正在强制停止。
+
+Anything since the last save is lost. Only do this if saving hangs.
+Alles seit dem letzten Speichern geht verloren. Mach das nur, wenn das Speichern hängt.
+Se pierde todo desde el último guardado. Hazlo solo si el guardado se atasca.
+Tout depuis la dernière sauvegarde est perdu. Seulement si la sauvegarde bloque.
+Perde-se tudo desde o último salvamento. Faça só se o salvamento travar.
+Всё после последнего сохранения пропадёт. Только если сохранение зависло.
+上次保存后的内容会丢失。仅在保存卡住时使用。
+
+Wait for the mod installation to finish before starting.
+Warte, bis die Mods installiert sind.
+Espera a que terminen de instalarse los mods.
+Attends la fin de l'installation des mods.
+Espere a instalação dos mods terminar.
+Дождитесь установки модов.
+请等待模组安装完成后再启动。
+
+Wait for the backup or mod installation to finish before closing.
+Warte, bis das Backup oder die Mod-Installation fertig ist.
+Espera a que termine la copia o la instalación.
+Attends la fin de la sauvegarde ou de l'installation.
+Espere o backup ou a instalação terminar.
+Дождитесь окончания копирования или установки.
+请等待备份或模组安装完成后再关闭。
+
+Close and stop the server?
+Schließen und Server stoppen?
+¿Cerrar y detener el servidor?
+Fermer et arrêter le serveur ?
+Fechar e parar o servidor?
+Закрыть и остановить сервер?
+关闭并停止服务器？
+
+The world is saved first. Friends who are playing get disconnected.
+Die Welt wird vorher gespeichert. Freunde, die gerade spielen, fliegen raus.
+Primero se guarda el mundo. Los amigos que juegan se desconectan.
+Le monde est d'abord sauvegardé. Les amis en jeu sont déconnectés.
+O mundo é salvo antes. Amigos jogando são desconectados.
+Сначала сохранится мир. Играющие друзья будут отключены.
+会先保存世界。正在游玩的好友将断开连接。
+
+Save and close
+Speichern und schließen
+Guardar y cerrar
+Sauvegarder et fermer
+Salvar e fechar
+Сохранить и закрыть
+保存并关闭
+
+Keep playing
+Weiterspielen
+Seguir jugando
+Continuer à jouer
+Continuar jogando
+Играть дальше
+继续游戏
+
+Minecraft's license
+Die Lizenz von Minecraft
+Licencia de Minecraft
+Licence de Minecraft
+Licença do Minecraft
+Лицензия Minecraft
+Minecraft 许可协议
+
+Minecraft asks every host to accept its End User License Agreement once. Your answer is saved for this server.
+Minecraft bittet jeden Host, einmal der Lizenzvereinbarung (EULA) zuzustimmen. Deine Antwort wird für diesen Server gespeichert.
+Minecraft pide a cada anfitrión aceptar una vez su acuerdo de licencia (EULA). Tu respuesta se guarda para este servidor.
+Minecraft demande à chaque hôte d'accepter une fois son contrat de licence (EULA). Ta réponse est enregistrée pour ce serveur.
+O Minecraft pede que cada anfitrião aceite uma vez o contrato de licença (EULA). Sua resposta fica salva para este servidor.
+Minecraft просит каждого владельца один раз принять лицензионное соглашение (EULA). Ответ сохранится для этого сервера.
+Minecraft 要求每位服主接受一次最终用户许可协议 (EULA)。你的选择会为此服务器保存。
+
+I accept
+Ich stimme zu
+Acepto
+J'accepte
+Aceito
+Принимаю
+我接受
+
+Read it
+Lesen
+Leerlo
+Le lire
+Ler
+Прочитать
+阅读
+
+Java not found
+Java nicht gefunden
+Java no encontrado
+Java introuvable
+Java não encontrado
+Java не найдена
+未找到 Java
+
+Could not start Minecraft. Check the Java path in the start command under Launcher.
+Minecraft konnte nicht starten. Prüfe den Java-Pfad im Startbefehl unter Launcher.
+No se pudo iniciar Minecraft. Revisa la ruta de Java en Launcher.
+Impossible de lancer Minecraft. Vérifie le chemin de Java dans Launcher.
+Não foi possível iniciar o Minecraft. Confira o caminho do Java em Launcher.
+Не удалось запустить Minecraft. Проверьте путь к Java в разделе «Лаунчер».
+无法启动 Minecraft。请在“启动器”中检查启动命令的 Java 路径。
+
+Could not start
+Start fehlgeschlagen
+No se pudo iniciar
+Démarrage impossible
+Não foi possível iniciar
+Не удалось запустить
+无法启动
+
+No start command
+Kein Startbefehl
+Sin comando de inicio
+Pas de commande de lancement
+Sem comando de início
+Нет команды запуска
+没有启动命令
+
+Enter a start command under Launcher.
+Gib unter Launcher einen Startbefehl ein.
+Escribe un comando de inicio en Launcher.
+Entre une commande dans Launcher.
+Digite um comando em Launcher.
+Введите команду в разделе «Лаунчер».
+请在“启动器”中输入启动命令。
+
+Invalid command
+Ungültiger Befehl
+Comando no válido
+Commande invalide
+Comando inválido
+Неверная команда
+无效命令
+
+Check the start command under Launcher.
+Prüfe den Startbefehl unter Launcher.
+Revisa el comando de inicio en Launcher.
+Vérifie la commande dans Launcher.
+Confira o comando em Launcher.
+Проверьте команду запуска в разделе «Лаунчер».
+请检查“启动器”中的启动命令。
+
+Server missing
+Server fehlt
+Falta el servidor
+Serveur introuvable
+Servidor não encontrado
+Сервер не найден
+找不到服务器
+
+Folder not found:\n{}
+Ordner nicht gefunden:\n{}
+Carpeta no encontrada:\n{}
+Dossier introuvable :\n{}
+Pasta não encontrada:\n{}
+Папка не найдена:\n{}
+未找到文件夹：\n{}
+
+Memory must be a whole number of GB.
+Der Speicher muss eine ganze Zahl in GB sein.
+La memoria debe ser un número entero de GB.
+La mémoire doit être un nombre entier de Go.
+A memória deve ser um número inteiro de GB.
+Память — целое число ГБ.
+内存必须是整数 GB。
+
+Started elsewhere
+Woanders gestartet
+Iniciado en otro sitio
+Lancé ailleurs
+Iniciado em outro lugar
+Запущен в другом месте
+在别处启动
+
+A server is using this port, but this console did not start it. Stop it from the window that started it.
+Ein Server nutzt diesen Port, aber diese Konsole hat ihn nicht gestartet. Stopp ihn im Fenster, das ihn gestartet hat.
+Un servidor usa este puerto, pero esta consola no lo inició. Detenlo desde la ventana que lo inició.
+Un serveur utilise ce port, mais pas depuis cette console. Arrête-le depuis sa fenêtre.
+Um servidor usa esta porta, mas não foi este console que o iniciou. Pare-o na janela que o iniciou.
+Порт занят сервером, запущенным не из этой консоли. Остановите его в том окне.
+有服务器正在使用此端口，但不是由此控制台启动的。请在启动它的窗口中停止。
+
+The server did not take the command. {}
+Der Server hat den Befehl nicht angenommen. {}
+El servidor no aceptó el comando. {}
+Le serveur n'a pas pris la commande. {}
+O servidor não aceitou o comando. {}
+Сервер не принял команду. {}
+服务器未接受该命令。{}
+
+Sakura
+Sakura
+Sakura
+Sakura
+Sakura
+Сакура
+樱花
+
+Playit could not start. {}
+Playit konnte nicht starten. {}
+Playit no pudo iniciarse. {}
+Playit n'a pas pu démarrer. {}
+O Playit não iniciou. {}
+Playit не запустился. {}
+Playit 无法启动。{}
+
+Check that the Playit Windows service is installed and linked.
+Prüfe, ob der Windows-Dienst von Playit installiert und verbunden ist.
+Comprueba que el servicio de Playit esté instalado y vinculado.
+Vérifie que le service Windows de Playit est installé et relié.
+Confira se o serviço do Playit está instalado e vinculado.
+Проверьте, что служба Playit установлена и привязана.
+请确认 Playit 的 Windows 服务已安装并关联。
+
+Playit is using {}
+Playit nutzt {}
+Playit usa {}
+Playit utilise {}
+O Playit está usando {}
+Playit использует {}
+Playit 正在使用 {}
+
+{} is not a {} mod.
+{} ist keine Mod für {}.
+{} no es un mod de {}.
+{} n'est pas un mod {}.
+{} não é um mod de {}.
+{} — не мод для {}.
+{} 不是 {} 模组。
+
+Choose mod files
+Mod-Dateien auswählen
+Elige archivos de mods
+Choisis des fichiers de mods
+Escolha arquivos de mods
+Выберите файлы модов
+选择模组文件
+
+Pictures
+Bilder
+Imágenes
+Images
+Imagens
+Картинки
+图片
+
+My Server
+Mein Server
+Mi servidor
+Mon serveur
+Meu servidor
+Мой сервер
+我的服务器
+
+No free port nearby. Choose a different port under Options.
+Kein freier Port in der Nähe. Wähle unter Optionen einen anderen.
+No hay puertos libres cerca. Elige otro en Opciones.
+Aucun port libre proche. Choisis-en un autre dans Options.
+Nenhuma porta livre por perto. Escolha outra em Opções.
+Рядом нет свободных портов. Выберите другой в «Параметрах».
+附近没有空闲端口，请在“选项”中另选。
+
+Windows could not protect the saved key.
+Windows konnte den Schlüssel nicht sicher speichern.
+Windows no pudo proteger la clave guardada.
+Windows n'a pas pu protéger la clé.
+O Windows não conseguiu proteger a chave.
+Windows не смогла защитить ключ.
+Windows 无法加密保存密钥。
+
+Select java.exe under Options for this custom Minecraft version.
+Wähle unter Optionen eine java.exe für diese besondere Minecraft-Version.
+Elige java.exe en Opciones para esta versión especial.
+Choisis java.exe dans Options pour cette version spéciale.
+Escolha java.exe em Opções para esta versão especial.
+Выберите java.exe в «Параметрах» для этой версии.
+请在“选项”中为此特殊版本选择 java.exe。
+
+Select a working 64-bit java.exe (Java {} or newer) or go back to automatic Java under Options.
+Wähle unter Optionen eine funktionierende 64-Bit-java.exe (Java {} oder neuer) oder stell Java wieder auf automatisch.
+Elige en Opciones un java.exe de 64 bits (Java {} o superior) o vuelve al automático.
+Choisis dans Options un java.exe 64 bits (Java {} ou plus) ou reviens à l'automatique.
+Escolha em Opções um java.exe de 64 bits (Java {} ou mais novo) ou volte ao automático.
+Выберите в «Параметрах» рабочий 64-битный java.exe (Java {} или новее) или верните автовыбор.
+请在“选项”中选择可用的 64 位 java.exe（Java {} 或更高），或恢复自动。
+
+The Java download failed its checksum.
+Der Java-Download war fehlerhaft.
+La descarga de Java está dañada.
+Le téléchargement de Java est abîmé.
+O download do Java está corrompido.
+Загрузка Java повреждена.
+Java 下载校验失败。
+
+Java could not start.
+Java konnte nicht starten.
+Java no pudo iniciarse.
+Java n'a pas pu démarrer.
+O Java não iniciou.
+Java не запустилась.
+Java 无法启动。
+
+World backup failed verification.
+Das Backup der Welt ist fehlerhaft.
+La copia del mundo está dañada.
+La sauvegarde du monde est abîmée.
+O backup do mundo está corrompido.
+Копия мира повреждена.
+世界备份校验失败。
+
+This server keeps its world in an unusual place. Restore it by hand.
+Dieser Server speichert seine Welt an einem ungewöhnlichen Ort. Hol sie von Hand zurück.
+Este servidor guarda el mundo en un sitio inusual. Restáuralo a mano.
+Ce serveur garde son monde dans un endroit inhabituel. Restaure-le à la main.
+Este servidor guarda o mundo em um lugar incomum. Restaure manualmente.
+Мир этого сервера лежит в необычном месте. Восстановите его вручную.
+此服务器的世界位于特殊位置，请手动恢复。
+
+Cannot back up a linked file or folder: {}
+Verknüpfte Datei oder verknüpfter Ordner lässt sich nicht sichern: {}
+No se puede copiar un archivo o carpeta enlazado: {}
+Impossible de sauvegarder un fichier ou dossier lié : {}
+Não é possível salvar um arquivo ou pasta vinculada: {}
+Нельзя скопировать связанный файл или папку: {}
+无法备份链接的文件或文件夹：{}
+
+Choose a Minecraft version and loader.
+Wähle eine Minecraft-Version und einen Loader.
+Elige una versión de Minecraft y un loader.
+Choisis une version de Minecraft et un loader.
+Escolha uma versão do Minecraft e um loader.
+Выберите версию Minecraft и загрузчик.
+请选择 Minecraft 版本和加载器。
+
+Use a port from 1 to 65535 and a RAM limit in whole GB.
+Nimm einen Port von 1 bis 65535 und Speicher in ganzen GB.
+Usa un puerto del 1 al 65535 y memoria en GB enteros.
+Utilise un port de 1 à 65535 et une mémoire en Go entiers.
+Use uma porta de 1 a 65535 e memória em GB inteiros.
+Порт — от 1 до 65535, память — в целых ГБ.
+端口须为 1 到 65535，内存须为整数 GB。
+
+Choose a runnable server JAR or a loader installer JAR.
+Wähle eine startbare Server-JAR oder den Installer eines Loaders.
+Elige un JAR de servidor o el instalador de un loader.
+Choisis un JAR serveur ou l'installateur d'un loader.
+Escolha um JAR de servidor ou o instalador de um loader.
+Выберите запускаемый JAR сервера или установщик загрузчика.
+请选择可运行的服务器 JAR 或加载器安装 JAR。
+
+This file is for {}. Choose that loader or a different JAR.
+Diese Datei ist für {}. Wähle diesen Loader oder eine andere JAR.
+Este archivo es para {}. Elige ese loader u otro JAR.
+Ce fichier est pour {}. Choisis ce loader ou un autre JAR.
+Este arquivo é para {}. Escolha esse loader ou outro JAR.
+Этот файл для {}. Выберите этот загрузчик или другой JAR.
+此文件适用于 {}。请选择该加载器或其他 JAR。
+
+This JAR targets Minecraft {}. You selected {}.
+Diese JAR ist für Minecraft {}. Du hast {} gewählt.
+Este JAR es para Minecraft {}. Elegiste {}.
+Ce JAR est pour Minecraft {}. Tu as choisi {}.
+Este JAR é para o Minecraft {}. Você escolheu {}.
+Этот JAR для Minecraft {}. Вы выбрали {}.
+此 JAR 适用于 Minecraft {}，你选择的是 {}。
+
+{}\nPartial setup saved in {}
+{}\nDie angefangene Einrichtung liegt in {}
+{}\nInstalación parcial guardada en {}
+{}\nInstallation partielle dans {}
+{}\nInstalação parcial salva em {}
+{}\nНезавершённая установка сохранена в {}
+{}\n未完成的安装保存在 {}
+
+Choose a CurseForge Minecraft modpack ZIP.
+Wähle das ZIP eines Minecraft-Modpacks von CurseForge.
+Elige el ZIP de un modpack de CurseForge.
+Choisis le ZIP d'un modpack CurseForge.
+Escolha o ZIP de um modpack do CurseForge.
+Выберите ZIP сборки с CurseForge.
+请选择 CurseForge 整合包 ZIP。
+
+The Minecraft version or loader no longer matches the pack. Select it again.
+Minecraft-Version oder Loader passen nicht mehr zum Modpack. Wähle es nochmal aus.
+La versión o el loader ya no coinciden con el pack. Elígelo de nuevo.
+La version ou le loader ne correspond plus au pack. Choisis-le à nouveau.
+A versão ou o loader não combina mais com o pacote. Escolha de novo.
+Версия или загрузчик больше не подходят сборке. Выберите её снова.
+版本或加载器与整合包不再匹配，请重新选择。
+
+Choose the mod loader for this pack.
+Wähle den Loader für dieses Modpack.
+Elige el loader de este pack.
+Choisis le loader de ce pack.
+Escolha o loader deste pacote.
+Выберите загрузчик для этой сборки.
+请为此整合包选择加载器。
+
+Prepared {} server mods.
+{} Server-Mods sind bereit.
+{} mods de servidor listos.
+{} mods serveur prêts.
+{} mods de servidor prontos.
+Готово серверных модов: {}.
+已准备 {} 个服务器模组。
+
+Only available from CurseForge itself: {}
+Nur bei CurseForge selbst erhältlich: {}
+Solo disponible en CurseForge: {}
+Disponible seulement sur CurseForge : {}
+Disponível só no próprio CurseForge: {}
+Доступно только на самом CurseForge: {}
+仅可从 CurseForge 获取：{}
+
+Choose the Instances folder in your CurseForge Minecraft installation.
+Wähle den Ordner Instances deiner CurseForge-Installation.
+Elige la carpeta Instances de tu instalación de CurseForge.
+Choisis le dossier Instances de ton installation CurseForge.
+Escolha a pasta Instances da sua instalação do CurseForge.
+Выберите папку Instances вашей установки CurseForge.
+请选择 CurseForge 安装中的 Instances 文件夹。
+
+This pack is damaged or not supported. Try another version of it.
+Dieses Modpack ist beschädigt oder wird nicht unterstützt. Probier eine andere Version davon.
+El pack está dañado o no es compatible. Prueba otra versión.
+Ce pack est abîmé ou non pris en charge. Essaie une autre version.
+O pacote está danificado ou não é suportado. Tente outra versão.
+Сборка повреждена или не поддерживается. Попробуйте другую версию.
+此整合包已损坏或不受支持，请尝试其他版本。
+
+A server is using this port, but this console did not start it. Close it from the window that started it.
+Ein Server nutzt diesen Port, aber diese Konsole hat ihn nicht gestartet. Schließe ihn im Fenster, das ihn gestartet hat.
+Un servidor usa este puerto, pero esta consola no lo inició. Ciérralo desde su ventana.
+Un serveur utilise ce port, mais pas depuis cette console. Ferme-le depuis sa fenêtre.
+Um servidor usa esta porta, mas não foi este console que o iniciou. Feche-o na janela dele.
+Порт занят сервером, запущенным не из этой консоли. Закройте его в том окне.
+有服务器正在使用此端口，但不是由此控制台启动的。请在启动它的窗口中关闭。
+
+The mod is missing or damaged. Download it again.
+Die Mod fehlt oder ist beschädigt. Lade sie nochmal herunter.
+El mod falta o está dañado. Descárgalo de nuevo.
+Le mod manque ou est abîmé. Télécharge-le à nouveau.
+O mod falta ou está danificado. Baixe de novo.
+Мод отсутствует или повреждён. Скачайте его ещё раз.
+模组缺失或损坏，请重新下载。
+
+Cut
+Schräg
+Cortadas
+Coupés
+Cortados
+Срезанные
+切角
+
+Soft
+Weich
+Suaves
+Doux
+Suaves
+Мягкие
+柔和
+
+Round
+Rund
+Redondas
+Ronds
+Redondos
+Круглые
+圆角
+
+Liquid
+Flüssig
+Líquido
+Liquide
+Líquido
+Жидкость
+流体
+
+Bubbles
+Blasen
+Burbujas
+Bulles
+Bolhas
+Пузыри
+气泡
+
+Embers
+Glut
+Brasas
+Braises
+Brasas
+Искры
+火花
+
+Aurora
+Polarlicht
+Aurora
+Aurore
+Aurora
+Сияние
+极光
+
+Waves
+Wellen
+Olas
+Vagues
+Ondas
+Волны
+波浪
+
+Petals
+Blüten
+Pétalos
+Pétales
+Pétalas
+Лепестки
+花瓣
+
+Facets
+Kristalle
+Cristales
+Cristaux
+Cristais
+Кристаллы
+晶体
+
+Mist
+Nebel
+Niebla
+Brume
+Névoa
+Туман
+薄雾
+
+Worlds
+Welten
+Mundos
+Mondes
+Mundos
+Миры
+世界
+
+Friends who come through Playit or the living entry all share one network. Ban the player instead.
+Freunde, die über Playit oder den lebendigen Eintrag kommen, teilen sich alle ein Netzwerk. Sperre stattdessen den Spieler.
+Los amigos que entran por Playit o por la entrada viva comparten una misma red. Banea al jugador en su lugar.
+Les amis qui passent par Playit ou l'entrée vivante partagent tous le même réseau. Bannis plutôt le joueur.
+Amigos que entram pelo Playit ou pela entrada viva usam todos a mesma rede. Bana o jogador.
+Друзья, которые заходят через Playit или живую запись, находятся в одной сети. Лучше забаньте игрока.
+通过 Playit 或动态条目进来的朋友共用同一个网络。请改为封禁该玩家。
+
+Bring a world
+Welt mitbringen
+Traer un mundo
+Apporter un monde
+Trazer um mundo
+Добавить мир
+导入世界
+
+Drop a world, mod files or pictures here.
+Zieh hier eine Welt, Mod-Dateien oder Bilder hinein.
+Suelta aquí un mundo, archivos de mods o imágenes.
+Dépose ici un monde, des fichiers de mods ou des images.
+Solte aqui um mundo, arquivos de mods ou imagens.
+Перетащите сюда мир, файлы модов или картинки.
+把世界、模组文件或图片拖到这里。
+
+All
+Alle
+Todas
+Toutes
+Todas
+Все
+全部
+
+Game rules
+Spielregeln
+Reglas del juego
+Règles du jeu
+Regras do jogo
+Игровые правила
+游戏规则
+
+Find a game rule
+Spielregel suchen
+Buscar una regla
+Chercher une règle
+Buscar uma regra
+Найти правило
+查找游戏规则
+
+Start the server once. Mods then list their rules here.
+Starte den Server einmal. Dann stehen hier auch die Regeln der Mods.
+Inicia el servidor una vez. Los mods mostrarán aquí sus reglas.
+Démarre le serveur une fois. Les mods afficheront ici leurs règles.
+Inicie o servidor uma vez. Os mods mostram aqui as regras deles.
+Запустите сервер один раз. Затем здесь появятся правила модов.
+先启动一次服务器，模组的规则就会显示在这里。
+
+Minecraft's own value is {}.
+Der normale Wert von Minecraft ist {}.
+El valor normal de Minecraft es {}.
+La valeur normale de Minecraft est {}.
+O valor normal do Minecraft é {}.
+Обычное значение Minecraft: {}.
+Minecraft 的默认值是 {}。
+
+Saved. It counts from the next start.
+Gespeichert. Es gilt ab dem nächsten Start.
+Guardado. Se aplica desde el próximo inicio.
+Enregistré. Valable dès le prochain démarrage.
+Salvo. Vale a partir do próximo início.
+Сохранено. Действует со следующего запуска.
+已保存。下次启动后生效。
+
+Type a whole number.
+Gib eine ganze Zahl ein.
+Escribe un número entero.
+Saisis un nombre entier.
+Digite um número inteiro.
+Введите целое число.
+请输入整数。
+
+From mods
+Aus Mods
+De mods
+Des mods
+De mods
+Из модов
+来自模组
+
+From the next start
+Ab dem nächsten Start
+Desde el próximo inicio
+Dès le prochain démarrage
+A partir do próximo início
+Со следующего запуска
+下次启动后生效
+
+Changed
+Geändert
+Cambiado
+Modifiée
+Alterado
+Изменено
+已更改
+
+Player
+Spieler
+Jugador
+Joueur
+Jogador
+Игрок
+玩家
+
+Creatures
+Kreaturen
+Criaturas
+Créatures
+Criaturas
+Существа
+生物
+
+Nature
+Natur
+Naturaleza
+Nature
+Natureza
+Природа
+自然
+
+Drops
+Beute
+Botín
+Butin
+Itens
+Добыча
+掉落物
+
+Strike
+Durchgestrichen
+Tachado
+Barré
+Tachado
+Зачёркнутый
+删除线
+
+Flicker
+Flackern
+Parpadeo
+Scintillant
+Piscante
+Мерцание
+闪动
+
+Pick a color
+Farbe wählen
+Elige un color
+Choisis une couleur
+Escolha uma cor
+Выберите цвет
+选择颜色
+
+Make a blend
+Verlauf mischen
+Crea un degradado
+Crée un dégradé
+Crie um degradê
+Создайте переход
+制作渐变
+
+Add pictures
+Bilder hinzufügen
+Añadir imágenes
+Ajouter des images
+Adicionar imagens
+Добавить картинки
+添加图片
+
+Turn
+Drehen
+Girar
+Tourner
+Girar
+Повернуть
+旋转
+
+From
+Von
+Desde
+De
+De
+От
+从
+
+To
+Bis
+Hasta
+À
+Até
+До
+到
+
+Turn on the living entry so friends see this.
+Schalte den lebendigen Eintrag ein, damit Freunde das sehen.
+Activa la entrada viva para que tus amigos vean esto.
+Active l'entrée vivante pour que tes amis voient cela.
+Ative a entrada viva para os amigos verem isso.
+Включите живую запись, чтобы друзья это увидели.
+开启动态条目，朋友才能看到这些。
+
+Turn on
+Einschalten
+Activar
+Activer
+Ativar
+Включить
+开启
+
+Saved. Friends see it at their next refresh.
+Gespeichert. Freunde sehen es beim nächsten Aktualisieren.
+Guardado. Tus amigos lo verán al actualizar la lista.
+Enregistré. Tes amis le verront à la prochaine actualisation.
+Salvo. Os amigos veem na próxima atualização da lista.
+Сохранено. Друзья увидят это при следующем обновлении списка.
+已保存。朋友下次刷新时就能看到。
+
+Living entry
+Lebendiger Eintrag
+Entrada viva
+Entrée vivante
+Entrada viva
+Живая запись
+动态条目
+
+Shows the next text and picture at every refresh, with exact colors. Changes count without a restart. Off: only the first text and picture, in Minecraft's 16 colors.
+Zeigt bei jedem Aktualisieren den nächsten Text und das nächste Bild, in genauen Farben. Änderungen gelten ohne Neustart. Aus: nur der erste Text und das erste Bild, in Minecrafts 16 Farben.
+Muestra el siguiente texto y la siguiente imagen en cada actualización, con colores exactos. Los cambios valen sin reiniciar. Apagado: solo el primer texto y la primera imagen, en los 16 colores de Minecraft.
+Affiche le texte et l'image suivants à chaque actualisation, avec les couleurs exactes. Les changements comptent sans redémarrage. Désactivé : seulement le premier texte et la première image, dans les 16 couleurs de Minecraft.
+Mostra o próximo texto e a próxima imagem a cada atualização, com cores exatas. As mudanças valem sem reiniciar. Desligado: só o primeiro texto e a primeira imagem, nas 16 cores do Minecraft.
+При каждом обновлении показывает следующий текст и картинку в точных цветах. Изменения действуют без перезапуска. Выключено: только первый текст и картинка в 16 цветах Minecraft.
+每次刷新都显示下一条文字和下一张图片，颜色精确，更改无需重启。关闭时只显示第一条文字和第一张图片，并使用 Minecraft 的 16 种颜色。
+
+Texts
+Texte
+Textos
+Textes
+Textos
+Тексты
+文字
+
+Add a text
+Text hinzufügen
+Añadir texto
+Ajouter un texte
+Adicionar texto
+Добавить текст
+添加文字
+
+Any color
+Jede Farbe
+Otro color
+Autre couleur
+Outra cor
+Любой цвет
+任意颜色
+
+Own blend
+Eigener Verlauf
+Degradado propio
+Dégradé perso
+Degradê próprio
+Свой переход
+自定义渐变
+
+Center
+Mittig
+Centrar
+Centrer
+Centralizar
+По центру
+居中
+
+Mark words, then pick a color or style. Without a mark it counts for the whole text. Flickering letters never stand still.
+Markiere Wörter und wähle eine Farbe oder einen Stil. Ohne Markierung gilt es für den ganzen Text. Flackernde Buchstaben stehen nie still.
+Marca palabras y elige un color o estilo. Sin marcar nada, vale para todo el texto. Las letras con parpadeo nunca se quedan quietas.
+Sélectionne des mots, puis une couleur ou un style. Sans sélection, tout le texte change. Les lettres scintillantes bougent sans arrêt.
+Marque palavras e escolha uma cor ou um estilo. Sem marcar, vale para o texto todo. Letras piscantes nunca ficam paradas.
+Выделите слова и выберите цвет или стиль. Без выделения меняется весь текст. Мерцающие буквы всё время движутся.
+选中文字后选择颜色或样式。不选中则应用于全部文字。闪动的字母会一直变化。
+
+Several pictures or a GIF take turns.
+Mehrere Bilder oder ein GIF wechseln sich ab.
+Varias imágenes o un GIF se van turnando.
+Plusieurs images ou un GIF se relaient.
+Várias imagens ou um GIF se revezam.
+Несколько картинок или GIF сменяют друг друга.
+多张图片或 GIF 会轮流显示。
+
+When friends point at the player count
+Wenn Freunde auf die Spielerzahl zeigen
+Cuando apuntan al número de jugadores
+Quand on survole le nombre de joueurs
+Quando apontam para o número de jogadores
+При наведении на число игроков
+当朋友指向玩家人数时
+
+Choose pictures
+Bilder auswählen
+Elige imágenes
+Choisis des images
+Escolha imagens
+Выберите картинки
+选择图片
+
+The living entry is on. Windows may ask once whether friends may connect. Allow it.
+Der lebendige Eintrag ist an. Windows fragt vielleicht einmal, ob Freunde sich verbinden dürfen. Erlaube es.
+La entrada viva está activada. Windows puede preguntar una vez si tus amigos pueden conectarse. Permítelo.
+L'entrée vivante est activée. Windows demandera peut-être une fois si tes amis peuvent se connecter. Accepte.
+A entrada viva está ligada. O Windows pode perguntar uma vez se os amigos podem se conectar. Permita.
+Живая запись включена. Windows может один раз спросить, можно ли друзьям подключаться. Разрешите.
+动态条目已开启。Windows 可能会询问一次是否允许朋友连接，请允许。
+
+You are editing this
+Das bearbeitest du
+Estás editando este
+Tu modifies celui-ci
+Você está editando este
+Вы редактируете это
+正在编辑
+
+Your current world moves to the backups. The original stays where it is.
+Deine jetzige Welt wandert in die Backups. Das Original bleibt, wo es ist.
+Tu mundo actual pasa a las copias. El original se queda donde está.
+Ton monde actuel va dans les sauvegardes. L'original reste où il est.
+Seu mundo atual vai para os backups. O original fica onde está.
+Ваш текущий мир переместится в копии. Оригинал останется на месте.
+当前世界会移到备份中，原文件保持不变。
+
+No world matches.
+Keine Welt passt dazu.
+Ningún mundo coincide.
+Aucun monde ne correspond.
+Nenhum mundo corresponde.
+Подходящих миров нет.
+没有匹配的世界。
+
+No worlds found. Choose a ZIP or a folder above.
+Keine Welten gefunden. Wähle oben ein ZIP oder einen Ordner.
+No se encontraron mundos. Elige arriba un ZIP o una carpeta.
+Aucun monde trouvé. Choisis un ZIP ou un dossier ci-dessus.
+Nenhum mundo encontrado. Escolha um ZIP ou uma pasta acima.
+Миры не найдены. Выберите ZIP или папку выше.
+没有找到世界。请在上方选择 ZIP 或文件夹。
+
+Change the world now?
+Welt jetzt wechseln?
+¿Cambiar el mundo ahora?
+Changer de monde maintenant ?
+Trocar o mundo agora?
+Сменить мир сейчас?
+现在更换世界吗？
+
+The server saves the old world, swaps in the new one and starts again.
+Der Server speichert die alte Welt, setzt die neue ein und startet wieder.
+El servidor guarda el mundo antiguo, pone el nuevo y vuelve a iniciarse.
+Le serveur enregistre l'ancien monde, installe le nouveau et redémarre.
+O servidor salva o mundo antigo, coloca o novo e reinicia.
+Сервер сохранит старый мир, поставит новый и запустится снова.
+服务器会保存旧世界，换上新世界，然后重新启动。
+
+Restart and change
+Neu starten und wechseln
+Reiniciar y cambiar
+Redémarrer et changer
+Reiniciar e trocar
+Перезапустить и сменить
+重启并更换
+
+Find a world
+Welt suchen
+Buscar un mundo
+Chercher un monde
+Buscar um mundo
+Найти мир
+查找世界
+
+Looking for your worlds…
+Deine Welten werden gesucht…
+Buscando tus mundos…
+Recherche de tes mondes…
+Procurando seus mundos…
+Поиск ваших миров…
+正在查找你的世界…
+
+It was last played in Minecraft {}. This server runs {} and will probably not open it.
+Sie wurde zuletzt in Minecraft {} gespielt. Dieser Server läuft mit {} und kann sie wahrscheinlich nicht öffnen.
+Se jugó por última vez en Minecraft {}. Este servidor usa {} y probablemente no pueda abrirlo.
+Il a été joué en dernier dans Minecraft {}. Ce serveur tourne en {} et ne pourra sans doute pas l'ouvrir.
+Foi jogado por último no Minecraft {}. Este servidor usa {} e provavelmente não vai abri-lo.
+В последний раз в него играли в Minecraft {}. Этот сервер работает на {} и, скорее всего, его не откроет.
+它最后一次在 Minecraft {} 中游玩。此服务器运行 {}，很可能无法打开它。
+
+Copying the world…
+Welt wird kopiert…
+Copiando el mundo…
+Copie du monde…
+Copiando o mundo…
+Копирование мира…
+正在复制世界…
+
+Choose a ZIP
+ZIP wählen
+Elegir un ZIP
+Choisir un ZIP
+Escolher um ZIP
+Выбрать ZIP
+选择 ZIP
+
+Choose a folder
+Ordner wählen
+Elegir una carpeta
+Choisir un dossier
+Escolher uma pasta
+Выбрать папку
+选择文件夹
+
+Or drop it onto this window. Your current world moves to the backups.
+Oder zieh sie in dieses Fenster. Deine jetzige Welt wandert in die Backups.
+O suéltalo en esta ventana. Tu mundo actual pasa a las copias.
+Ou dépose-le dans cette fenêtre. Ton monde actuel va dans les sauvegardes.
+Ou solte-o nesta janela. Seu mundo atual vai para os backups.
+Или перетащите его в это окно. Текущий мир переместится в копии.
+也可以直接拖到此窗口。当前世界会移到备份中。
+
+Worlds on this PC
+Welten auf diesem PC
+Mundos en este PC
+Mondes sur ce PC
+Mundos neste PC
+Миры на этом ПК
+这台电脑上的世界
+
+Your world before it was replaced
+Deine Welt vor dem Wechsel
+Tu mundo antes de cambiarlo
+Ton monde avant le remplacement
+Seu mundo antes da troca
+Ваш мир до замены
+更换前的世界
+
+Server
+Server
+Servidor
+Serveur
+Servidor
+Сервер
+服务器
+
+Choose a world
+Welt auswählen
+Elige un mundo
+Choisis un monde
+Escolha um mundo
+Выберите мир
+选择世界
+
+Try it anyway
+Trotzdem versuchen
+Intentarlo igualmente
+Essayer quand même
+Tentar mesmo assim
+Всё равно попробовать
+仍然尝试
+
+It comes from Minecraft {}. Minecraft {} updates it at the first start.
+Sie stammt aus Minecraft {}. Minecraft {} aktualisiert sie beim ersten Start.
+Viene de Minecraft {}. Minecraft {} lo actualiza en el primer inicio.
+Il vient de Minecraft {}. Minecraft {} le met à jour au premier démarrage.
+Vem do Minecraft {}. O Minecraft {} o atualiza no primeiro início.
+Он из Minecraft {}. Minecraft {} обновит его при первом запуске.
+它来自 Minecraft {}。Minecraft {} 会在首次启动时升级它。
+
+Your world is ready. Press Start.
+Deine Welt ist bereit. Drück auf Start.
+Tu mundo está listo. Pulsa Iniciar.
+Ton monde est prêt. Appuie sur Démarrer.
+Seu mundo está pronto. Aperte Iniciar.
+Ваш мир готов. Нажмите «Старт».
+世界已就绪。请按“启动”。
+
+Use
+Verwenden
+Usar
+Utiliser
+Usar
+Взять
+使用
+
+Use this world
+Diese Welt nehmen
+Usar este mundo
+Utiliser ce monde
+Usar este mundo
+Взять этот мир
+使用这个世界
+
+Too new for this server
+Zu neu für diesen Server
+Demasiado nuevo para este servidor
+Trop récent pour ce serveur
+Novo demais para este servidor
+Слишком новый для этого сервера
+版本高于此服务器
+
+Your own look
+Dein eigener Look
+Tu propio estilo
+Ton propre style
+Seu próprio visual
+Ваш собственный стиль
+你的专属外观
+
+Background
+Hintergrund
+Fondo
+Fond
+Fundo
+Фон
+背景
+
+Corners
+Ecken
+Esquinas
+Coins
+Cantos
+Углы
+边角
+
+Customize this look
+Diesen Look anpassen
+Personalizar este estilo
+Personnaliser ce style
+Personalizar este visual
+Настроить этот стиль
+自定义此外观
+
+Surprise me
+Überrasch mich
+Sorpréndeme
+Surprends-moi
+Me surpreenda
+Удиви меня
+随机搭配
+
+Light
+Leuchten
+Luz
+Lumière
+Luz
+Свечение
+光效
+
+How strongly everything glows.
+Wie stark alles leuchtet.
+Con qué fuerza brilla todo.
+L'intensité de la lueur.
+Quão forte tudo brilha.
+Насколько ярко всё светится.
+整体发光的强度。
+
+Tint
+Tönung
+Tinte
+Teinte
+Tom
+Оттенок
+底色
+
+How much color the black gets.
+Wie viel Farbe das Schwarz bekommt.
+Cuánto color recibe el negro.
+La part de couleur dans le noir.
+Quanta cor o preto recebe.
+Сколько цвета в чёрном фоне.
+黑色背景带多少颜色。
+
+A Minecraft Server
+Ein Minecraft-Server
+Un servidor de Minecraft
+Un serveur Minecraft
+Um servidor de Minecraft
+Сервер Minecraft
+一个 Minecraft 服务器
+
+In order
+Der Reihe nach
+En orden
+Dans l'ordre
+Em ordem
+По порядку
+按顺序
+
+Random
+Zufällig
+Al azar
+Au hasard
+Aleatório
+Случайно
+随机
+
+There is no Minecraft world in there. A world folder contains a file named level.dat.
+Darin ist keine Minecraft-Welt. Ein Weltordner enthält eine Datei namens level.dat.
+Ahí no hay ningún mundo de Minecraft. La carpeta de un mundo contiene un archivo llamado level.dat.
+Il n'y a pas de monde Minecraft dedans. Le dossier d'un monde contient un fichier nommé level.dat.
+Não há nenhum mundo do Minecraft aí. A pasta de um mundo contém um arquivo chamado level.dat.
+Там нет мира Minecraft. В папке мира есть файл level.dat.
+里面没有 Minecraft 世界。世界文件夹中应有名为 level.dat 的文件。
+
+This world file is damaged.
+Diese Weltdatei ist beschädigt.
+Este archivo de mundo está dañado.
+Ce fichier de monde est endommagé.
+Este arquivo de mundo está danificado.
+Файл этого мира повреждён.
+此世界文件已损坏。
+
+This server keeps its world in an unusual place. Copy the world by hand.
+Dieser Server speichert seine Welt an einem ungewöhnlichen Ort. Kopiere die Welt von Hand.
+Este servidor guarda su mundo en un lugar poco común. Copia el mundo a mano.
+Ce serveur garde son monde à un endroit inhabituel. Copie le monde à la main.
+Este servidor guarda o mundo em um lugar incomum. Copie o mundo manualmente.
+Этот сервер хранит мир в необычном месте. Скопируйте мир вручную.
+此服务器的世界存放在特殊位置，请手动复制世界。
+
+Unpacking the world…
+Welt wird entpackt…
+Descomprimiendo el mundo…
+Décompression du monde…
+Descompactando o mundo…
+Распаковка мира…
+正在解压世界…
+
+This ZIP is damaged or locked with a password.
+Dieses ZIP ist beschädigt oder mit einem Passwort geschützt.
+Este ZIP está dañado o protegido con contraseña.
+Ce ZIP est endommagé ou protégé par un mot de passe.
+Este ZIP está danificado ou protegido por senha.
+Этот ZIP повреждён или защищён паролем.
+此 ZIP 已损坏或设有密码。
+
+There is not enough free space on this drive for the world.
+Auf diesem Laufwerk ist nicht genug Platz für die Welt.
+No hay suficiente espacio libre en esta unidad para el mundo.
+Il n'y a pas assez d'espace libre sur ce disque pour le monde.
+Não há espaço livre suficiente nesta unidade para o mundo.
+На этом диске недостаточно места для мира.
+此磁盘没有足够空间存放该世界。
+
+This server already uses that world.
+Dieser Server benutzt diese Welt schon.
+Este servidor ya usa ese mundo.
+Ce serveur utilise déjà ce monde.
+Este servidor já usa esse mundo.
+Этот сервер уже использует этот мир.
+此服务器已在使用该世界。
+
+Choose a folder outside this server.
+Wähle einen Ordner außerhalb dieses Servers.
+Elige una carpeta fuera de este servidor.
+Choisis un dossier en dehors de ce serveur.
+Escolha uma pasta fora deste servidor.
+Выберите папку вне этого сервера.
+请选择此服务器以外的文件夹。
+
+This ZIP contains unsafe file names.
+Dieses ZIP enthält unsichere Dateinamen.
+Este ZIP contiene nombres de archivo no seguros.
+Ce ZIP contient des noms de fichiers dangereux.
+Este ZIP contém nomes de arquivos inseguros.
+В этом ZIP небезопасные имена файлов.
+此 ZIP 含有不安全的文件名。
+
+Friends cannot join right now. Turn the living entry off and restart the server.
+Freunde können gerade nicht beitreten. Schalte den lebendigen Eintrag aus und starte den Server neu.
+Tus amigos no pueden entrar ahora. Desactiva la entrada viva y reinicia el servidor.
+Tes amis ne peuvent pas entrer pour l'instant. Désactive l'entrée vivante et redémarre le serveur.
+Os amigos não conseguem entrar agora. Desligue a entrada viva e reinicie o servidor.
+Друзья сейчас не могут зайти. Выключите живую запись и перезапустите сервер.
+朋友现在无法加入。请关闭动态条目并重启服务器。
+
+Drop a modpack here, a ZIP or MRPACK file.
+Zieh hier ein Modpack hinein, eine ZIP- oder MRPACK-Datei.
+Suelta aquí un modpack, un archivo ZIP o MRPACK.
+Dépose ici un modpack, un fichier ZIP ou MRPACK.
+Solte aqui um modpack, um arquivo ZIP ou MRPACK.
+Перетащите сюда сборку: файл ZIP или MRPACK.
+把整合包（ZIP 或 MRPACK 文件）拖到这里。
+
+Checking
+Prüft
+Comprobando
+Vérifie
+Verificando
+Проверка
+检查中
+
+Repairing
+Repariert
+Reparando
+Répare
+Reparando
+Ремонт
+修复中
+
+CHECKING
+PRÜFT
+REVISANDO
+VÉRIFIE
+CHECANDO
+ПРОВЕРКА
+检查中
+
+REPAIRING
+REPARIERT
+REPARANDO
+RÉPARE
+REPARANDO
+РЕМОНТ
+修复中
+
+Checking your mods
+Deine Mods werden geprüft
+Comprobando tus mods
+Vérification de tes mods
+Verificando seus mods
+Проверяем ваши моды
+正在检查你的模组
+
+Fixing a problem
+Ein Problem wird behoben
+Arreglando un problema
+Un problème est en cours de réparation
+Corrigindo um problema
+Устраняем проблему
+正在修复问题
+
+Fixed for you
+Für dich behoben
+Arreglado por ti
+Réparé pour toi
+Corrigido para você
+Исправлено за вас
+已为你修复
+
+{} problems were fixed for you
+{} Probleme wurden für dich behoben
+Se arreglaron {} problemas por ti
+{} problèmes ont été réparés pour toi
+{} problemas foram corrigidos para você
+Исправлено проблем: {}
+已为你修复 {} 个问题
+
+And {} more. Turned off mods are in the list under Mods.
+Und {} weitere. Ausgeschaltete Mods stehen in der Liste unter Mods.
+Y {} más. Los mods desactivados están en la lista de Mods.
+Et {} de plus. Les mods désactivés sont dans la liste Mods.
+E mais {}. Os mods desativados estão na lista em Mods.
+И ещё {}. Выключенные моды видны в списке «Моды».
+还有 {} 个。已关闭的模组在“模组”列表中。
+
+Open Mods
+Mods öffnen
+Abrir Mods
+Ouvrir Mods
+Abrir Mods
+К модам
+打开模组
+
+Open Worlds
+Welten öffnen
+Abrir Mundos
+Ouvrir Mondes
+Abrir Mundos
+К мирам
+打开世界
+
+Show all
+Alle zeigen
+Ver todo
+Tout voir
+Ver tudo
+Показать всё
+显示全部
+
+Change it
+Ändern
+Cambiar
+Changer
+Alterar
+Изменить
+修改
+
+Left out, because only players need it: {}
+Weggelassen, weil das nur Spieler brauchen: {}
+Omitido, porque solo lo necesitan los jugadores: {}
+Laissé de côté, car seuls les joueurs en ont besoin : {}
+Deixado de fora, porque só os jogadores precisam: {}
+Не добавлено, это нужно только игрокам: {}
+已略过，只有玩家需要：{}
+
+Fix start problems by itself
+Startprobleme selbst beheben
+Arreglar solo los problemas de inicio
+Réparer seul les problèmes de démarrage
+Corrigir sozinho problemas ao iniciar
+Исправлять проблемы запуска самому
+自动修复启动问题
+
+Turns off mods that cannot run on a server, installs what is missing and tries again. Nothing is deleted.
+Schaltet Mods aus, die auf einem Server nicht laufen, installiert Fehlendes und versucht es erneut. Nichts wird gelöscht.
+Desactiva los mods que no funcionan en un servidor, instala lo que falta y lo intenta de nuevo. No se borra nada.
+Désactive les mods qui ne marchent pas sur un serveur, installe ce qui manque et réessaie. Rien n'est supprimé.
+Desativa mods que não funcionam em um servidor, instala o que falta e tenta de novo. Nada é apagado.
+Выключает моды, которые не работают на сервере, ставит недостающее и пробует снова. Ничего не удаляется.
+关闭无法在服务器上运行的模组，安装缺少的内容并重试。不会删除任何东西。
+
+Minecraft could not start
+Minecraft konnte nicht starten
+Minecraft no pudo iniciarse
+Minecraft n'a pas pu démarrer
+O Minecraft não pôde iniciar
+Minecraft не запустился
+Minecraft 无法启动
+
+One moment. The launcher is still checking your mods.
+Einen Moment. Der Launcher prüft noch deine Mods.
+Un momento. El launcher aún comprueba tus mods.
+Un instant. Le launcher vérifie encore tes mods.
+Um momento. O launcher ainda está verificando seus mods.
+Минуту. Лаунчер ещё проверяет моды.
+请稍等，启动器仍在检查模组。
+
+Java is missing. Minecraft runs on it, and it is no longer where this server expects it.
+Java fehlt. Minecraft läuft damit, und es ist nicht mehr dort, wo dieser Server es erwartet.
+Falta Java. Minecraft funciona con él y ya no está donde este servidor lo espera.
+Java est introuvable. Minecraft en a besoin, et il n'est plus là où ce serveur l'attend.
+O Java está faltando. O Minecraft funciona com ele, e ele não está mais onde este servidor espera.
+Нет Java. Minecraft работает на ней, а её больше нет там, где её ждёт этот сервер.
+缺少 Java。Minecraft 依靠它运行，但它已不在此服务器预期的位置。
+
+Minecraft now uses up to {} GB memory instead of {}.
+Minecraft nutzt jetzt bis zu {} GB Speicher statt {}.
+Minecraft usa ahora hasta {} GB de memoria en vez de {}.
+Minecraft utilise maintenant jusqu'à {} Go de mémoire au lieu de {}.
+O Minecraft agora usa até {} GB de memória em vez de {}.
+Теперь Minecraft использует до {} ГБ памяти вместо {}.
+Minecraft 现在最多使用 {} GB 内存，之前是 {}。
+
+The memory for Minecraft is not a whole number of GB. Set it with the slider under Launcher.
+Der Speicher für Minecraft ist keine ganze Zahl in GB. Stell ihn mit dem Regler unter Launcher ein.
+La memoria para Minecraft no es un número entero de GB. Ajústala con el control en Launcher.
+La mémoire de Minecraft n'est pas un nombre entier de Go. Règle-la avec le curseur dans Launcher.
+A memória do Minecraft não é um número inteiro de GB. Ajuste com o controle em Launcher.
+Память для Minecraft указана не целым числом ГБ. Настройте её ползунком в разделе «Лаунчер».
+Minecraft 的内存不是整数 GB。请在“启动器”中用滑块设置。
+
+The start command is empty, and there is no server file in the folder. Enter the command under Launcher, or create the server again.
+Der Startbefehl ist leer, und im Ordner liegt keine Serverdatei. Trag den Befehl unter Launcher ein oder erstelle den Server neu.
+El comando de inicio está vacío y no hay archivo de servidor en la carpeta. Escríbelo en Launcher o crea el servidor de nuevo.
+La commande de démarrage est vide et il n'y a pas de fichier serveur dans le dossier. Entre-la dans Launcher ou recrée le serveur.
+O comando de início está vazio e não há arquivo de servidor na pasta. Digite-o em Launcher ou crie o servidor de novo.
+Команда запуска пуста, и в папке нет файла сервера. Введите её в разделе «Лаунчер» или создайте сервер заново.
+启动命令为空，文件夹中也没有服务器文件。请在“启动器”中输入命令，或重新创建服务器。
+
+The start command cannot be read. A quotation mark is probably missing. Correct it under Launcher.
+Der Startbefehl ist nicht lesbar. Wahrscheinlich fehlt ein Anführungszeichen. Korrigiere ihn unter Launcher.
+No se puede leer el comando de inicio. Probablemente falta una comilla. Corrígelo en Launcher.
+La commande de démarrage est illisible. Il manque sûrement un guillemet. Corrige-la dans Launcher.
+Não dá para ler o comando de início. Provavelmente falta uma aspa. Corrija em Launcher.
+Команду запуска нельзя прочитать. Скорее всего, не хватает кавычки. Исправьте её в разделе «Лаунчер».
+无法读取启动命令，可能缺少一个引号。请在“启动器”中修改。
+
+The folder of this server is gone. It was moved, renamed or deleted, or its drive is not connected.\n{}
+Der Ordner dieses Servers ist weg. Er wurde verschoben, umbenannt oder gelöscht, oder das Laufwerk ist nicht angeschlossen.\n{}
+La carpeta de este servidor no está. Se movió, cambió de nombre o se borró, o su unidad no está conectada.\n{}
+Le dossier de ce serveur a disparu. Il a été déplacé, renommé ou supprimé, ou son disque n'est pas branché.\n{}
+A pasta deste servidor sumiu. Foi movida, renomeada ou apagada, ou a unidade não está conectada.\n{}
+Папка этого сервера пропала. Её переместили, переименовали или удалили, либо диск не подключён.\n{}
+此服务器的文件夹不见了。它可能被移动、重命名或删除，或者磁盘未连接。\n{}
+
+The server did not take the command. It is just stopping or no longer answers. Wait a moment, or restart it.
+Der Server hat den Befehl nicht angenommen. Er stoppt gerade oder antwortet nicht mehr. Warte kurz oder starte ihn neu.
+El servidor no aceptó el comando. Se está deteniendo o ya no responde. Espera un momento o reinícialo.
+Le serveur n'a pas pris la commande. Il s'arrête ou ne répond plus. Attends un instant ou relance-le.
+O servidor não aceitou o comando. Ele está parando ou não responde mais. Espere um pouco ou reinicie.
+Сервер не принял команду. Он останавливается или больше не отвечает. Подождите немного или перезапустите его.
+服务器没有接受命令。它正在停止或已无响应。请稍等，或重新启动。
+
+{} is made for another Minecraft version. It cannot run on this server. Turn it off, or install the version for this Minecraft.
+{} ist für eine andere Minecraft-Version gemacht und läuft auf diesem Server nicht. Schalte ihn aus oder installiere die Version für dieses Minecraft.
+{} es para otra versión de Minecraft y no funciona en este servidor. Desactívalo o instala la versión para este Minecraft.
+{} est fait pour une autre version de Minecraft et ne marche pas sur ce serveur. Désactive-le ou installe la version pour ce Minecraft.
+{} é para outra versão do Minecraft e não funciona neste servidor. Desative ou instale a versão para este Minecraft.
+{} сделан для другой версии Minecraft и не работает на этом сервере. Выключите его или установите подходящую версию.
+{} 是为其他 Minecraft 版本制作的，无法在此服务器上运行。请关闭它，或安装适合此版本的文件。
+
+{} needs a newer mod loader than this server has. Install an older version of the mod, or turn it off.
+{} braucht einen neueren Mod-Loader, als dieser Server hat. Installiere eine ältere Version des Mods oder schalte ihn aus.
+{} necesita un cargador de mods más nuevo que el de este servidor. Instala una versión anterior del mod o desactívalo.
+{} demande un chargeur de mods plus récent que celui de ce serveur. Installe une version plus ancienne du mod ou désactive-le.
+{} precisa de um carregador de mods mais novo que o deste servidor. Instale uma versão mais antiga do mod ou desative-o.
+{} требует более новый загрузчик модов, чем на этом сервере. Установите старую версию мода или выключите его.
+{} 需要比此服务器更新的模组加载器。请安装旧版模组，或关闭它。
+
+{} needs the mod {}, and that one is missing or too old. Install {}, or turn off {}.
+{} braucht den Mod {}, und der fehlt oder ist zu alt. Installiere {} oder schalte {} aus.
+{} necesita el mod {}, que falta o es demasiado antiguo. Instala {} o desactiva {}.
+{} a besoin du mod {}, qui manque ou est trop ancien. Installe {} ou désactive {}.
+{} precisa do mod {}, que falta ou é antigo demais. Instale {} ou desative {}.
+{} требует мод {}, а он отсутствует или слишком старый. Установите {} или выключите {}.
+{} 需要模组 {}，但它缺失或版本太旧。请安装 {}，或关闭 {}。
+
+{} and {} do not work together. Only one of them can stay on.
+{} und {} vertragen sich nicht. Nur einer von beiden kann an bleiben.
+{} y {} no funcionan juntos. Solo uno puede quedar activado.
+{} et {} ne marchent pas ensemble. Un seul des deux peut rester activé.
+{} e {} não funcionam juntos. Só um deles pode ficar ligado.
+{} и {} несовместимы. Включённым может остаться только один из них.
+{} 和 {} 不能同时使用，只能保留其中一个。
+
+{} crashed while loading. It does not fit this Minecraft or one of the other mods. Update it or turn it off.
+{} ist beim Laden abgestürzt. Der Mod passt nicht zu diesem Minecraft oder zu einem anderen Mod. Aktualisiere ihn oder schalte ihn aus.
+{} falló al cargar. No encaja con este Minecraft o con otro mod. Actualízalo o desactívalo.
+{} a planté au chargement. Il ne va pas avec ce Minecraft ou avec un autre mod. Mets-le à jour ou désactive-le.
+{} travou ao carregar. Ele não combina com este Minecraft ou com outro mod. Atualize ou desative.
+{} упал при загрузке. Он не подходит к этой версии Minecraft или к другому моду. Обновите или выключите его.
+{} 在加载时崩溃。它与此 Minecraft 或其他模组不兼容。请更新或关闭它。
+
+One mod is installed twice. Minecraft does not start with two copies. Turn off the older one under Mods.
+Ein Mod ist doppelt installiert. Mit zwei Kopien startet Minecraft nicht. Schalte die ältere unter Mods aus.
+Un mod está instalado dos veces. Minecraft no arranca con dos copias. Desactiva la más antigua en Mods.
+Un mod est installé deux fois. Minecraft ne démarre pas avec deux copies. Désactive la plus ancienne dans Mods.
+Um mod está instalado duas vezes. O Minecraft não inicia com duas cópias. Desative a mais antiga em Mods.
+Один мод установлен дважды. С двумя копиями Minecraft не запускается. Выключите старую в разделе «Моды».
+有一个模组安装了两次。Minecraft 无法用两个副本启动。请在“模组”中关闭较旧的那个。
+
+One of the mods only works in the player's game, not on a server. The console does not say which. Turn off mods for menus, graphics and sound, or use the Server Files of the pack's author.
+Einer der Mods läuft nur im Spiel der Spieler, nicht auf einem Server. Die Konsole sagt nicht, welcher. Schalte Mods für Menüs, Grafik und Ton aus oder nimm die Server Files vom Autor des Modpacks.
+Uno de los mods solo funciona en el juego del jugador, no en un servidor. La consola no dice cuál. Desactiva mods de menús, gráficos y sonido, o usa los Server Files del autor del pack.
+Un des mods ne marche que dans le jeu du joueur, pas sur un serveur. La console ne dit pas lequel. Désactive les mods de menus, de graphismes et de son, ou utilise les Server Files de l'auteur du pack.
+Um dos mods só funciona no jogo do jogador, não em um servidor. O console não diz qual. Desative mods de menus, gráficos e som, ou use os Server Files do autor do pacote.
+Один из модов работает только в игре игрока, а не на сервере. Консоль не говорит, какой. Выключите моды для меню, графики и звука или возьмите Server Files от автора сборки.
+其中一个模组只能在玩家的游戏中运行，不能在服务器上运行，但控制台没有说明是哪一个。请关闭菜单、画面和声音类模组，或使用整合包作者的 Server Files。
+
+The settings file {} is damaged. That happens when the PC or the server stops while saving. It can be made new.
+Die Einstellungsdatei {} ist beschädigt. Das passiert, wenn der PC oder der Server beim Speichern ausgeht. Sie kann neu angelegt werden.
+El archivo de ajustes {} está dañado. Ocurre cuando el PC o el servidor se apaga mientras guarda. Se puede crear de nuevo.
+Le fichier de réglages {} est abîmé. Cela arrive quand le PC ou le serveur s'arrête pendant l'enregistrement. Il peut être recréé.
+O arquivo de configuração {} está danificado. Isso acontece quando o PC ou o servidor para ao salvar. Ele pode ser refeito.
+Файл настроек {} повреждён. Так бывает, если ПК или сервер выключился во время сохранения. Его можно создать заново.
+设置文件 {} 已损坏。电脑或服务器在保存时停止就会这样。可以重新生成它。
+
+A mod or the server needs a newer Java version than the one this server uses. Java is what Minecraft runs on.
+Ein Mod oder der Server braucht eine neuere Java-Version als die, die dieser Server nutzt. Mit Java läuft Minecraft.
+Un mod o el servidor necesita una versión de Java más nueva que la que usa este servidor. Minecraft funciona con Java.
+Un mod ou le serveur demande une version de Java plus récente que celle de ce serveur. Minecraft fonctionne avec Java.
+Um mod ou o servidor precisa de uma versão do Java mais nova que a deste servidor. O Minecraft funciona com Java.
+Моду или серверу нужна более новая Java, чем у этого сервера. На Java работает Minecraft.
+某个模组或服务器需要更新版本的 Java。Minecraft 依靠 Java 运行。
+
+This server's Java is too new for this Minecraft version. Older versions need an older Java.
+Das Java dieses Servers ist zu neu für diese Minecraft-Version. Ältere Versionen brauchen ein älteres Java.
+El Java de este servidor es demasiado nuevo para esta versión de Minecraft. Las versiones antiguas necesitan un Java más antiguo.
+Le Java de ce serveur est trop récent pour cette version de Minecraft. Les anciennes versions demandent un Java plus ancien.
+O Java deste servidor é novo demais para esta versão do Minecraft. Versões antigas precisam de um Java mais antigo.
+Java этого сервера слишком новая для этой версии Minecraft. Старым версиям нужна старая Java.
+此服务器的 Java 对这个 Minecraft 版本来说太新。旧版本需要旧版 Java。
+
+The PC does not have enough free memory for this server. Close other programs, or give Minecraft less memory under Launcher.
+Der PC hat nicht genug freien Speicher für diesen Server. Schließe andere Programme oder gib Minecraft unter Launcher weniger Speicher.
+El PC no tiene suficiente memoria libre para este servidor. Cierra otros programas o dale menos memoria a Minecraft en Launcher.
+Le PC n'a pas assez de mémoire libre pour ce serveur. Ferme d'autres programmes ou donne moins de mémoire à Minecraft dans Launcher.
+O PC não tem memória livre suficiente para este servidor. Feche outros programas ou dê menos memória ao Minecraft em Launcher.
+На ПК не хватает свободной памяти для этого сервера. Закройте другие программы или дайте Minecraft меньше памяти в разделе «Лаунчер».
+电脑没有足够的空闲内存运行此服务器。请关闭其他程序，或在“启动器”中减少 Minecraft 的内存。
+
+Minecraft ran out of memory. The mods need more than this server may use. Raise the memory under Launcher.
+Minecraft ist der Speicher ausgegangen. Die Mods brauchen mehr, als dieser Server nutzen darf. Erhöhe den Speicher unter Launcher.
+Minecraft se quedó sin memoria. Los mods necesitan más de lo que este servidor puede usar. Aumenta la memoria en Launcher.
+Minecraft n'a plus de mémoire. Les mods en demandent plus que ce serveur ne peut utiliser. Augmente la mémoire dans Launcher.
+O Minecraft ficou sem memória. Os mods precisam de mais do que este servidor pode usar. Aumente a memória em Launcher.
+Minecraft не хватило памяти. Модам нужно больше, чем разрешено этому серверу. Увеличьте память в разделе «Лаунчер».
+Minecraft 内存不足。模组需要的内存超过了此服务器的上限。请在“启动器”中调高内存。
+
+Java does not know the option {}. It is a typing mistake or belongs to another Java version. Remove it from the start command under Launcher.
+Java kennt die Option {} nicht. Sie ist ein Tippfehler oder gehört zu einer anderen Java-Version. Entferne sie unter Launcher aus dem Startbefehl.
+Java no conoce la opción {}. Es un error al escribir o es de otra versión de Java. Quítala del comando de inicio en Launcher.
+Java ne connaît pas l'option {}. C'est une faute de frappe ou elle vient d'une autre version de Java. Retire-la de la commande dans Launcher.
+O Java não conhece a opção {}. É um erro de digitação ou é de outra versão do Java. Remova do comando de início em Launcher.
+Java не знает параметр {}. Это опечатка или параметр другой версии Java. Уберите его из команды запуска в разделе «Лаунчер».
+Java 不认识选项 {}。它可能拼写错误，或属于其他 Java 版本。请在“启动器”中从启动命令里删除它。
+
+Java itself crashed. Common reasons are faulty memory, an old graphics driver or a damaged Java. Restart the PC and try again.
+Java selbst ist abgestürzt. Häufige Gründe sind defekter Arbeitsspeicher, ein alter Grafiktreiber oder ein beschädigtes Java. Starte den PC neu und versuche es noch einmal.
+Java mismo se cerró. Suele ser por memoria defectuosa, un controlador gráfico antiguo o un Java dañado. Reinicia el PC e inténtalo de nuevo.
+Java lui-même a planté. Souvent à cause d'une mémoire défectueuse, d'un vieux pilote graphique ou d'un Java abîmé. Redémarre le PC et réessaie.
+O próprio Java travou. Costuma ser memória com defeito, driver de vídeo antigo ou Java danificado. Reinicie o PC e tente de novo.
+Упала сама Java. Частые причины: неисправная память, старый драйвер видеокарты или повреждённая Java. Перезагрузите ПК и попробуйте снова.
+Java 本身崩溃了。常见原因是内存故障、显卡驱动过旧或 Java 损坏。请重启电脑后再试。
+
+Another program is using the server port. Often that is a second server window. Close it, or change the port under Rules, Access.
+Ein anderes Programm nutzt den Server-Port. Oft ist das ein zweites Serverfenster. Schließe es oder ändere den Port unter Regeln, Zugang.
+Otro programa usa el puerto del servidor. A menudo es una segunda ventana del servidor. Ciérrala o cambia el puerto en Reglas, Acceso.
+Un autre programme utilise le port du serveur. Souvent, c'est une deuxième fenêtre du serveur. Ferme-la ou change le port dans Règles, Accès.
+Outro programa usa a porta do servidor. Muitas vezes é uma segunda janela do servidor. Feche-a ou altere a porta em Regras, Acesso.
+Порт сервера занят другой программой. Часто это второе окно сервера. Закройте его или измените порт в «Правила», «Доступ».
+另一个程序占用了服务器端口，通常是第二个服务器窗口。请关闭它，或在“规则 - 访问”中更改端口。
+
+The world is open in another program. Two servers cannot use one world. Close the other server or your own game, then try again.
+Die Welt ist in einem anderen Programm offen. Zwei Server können nicht dieselbe Welt nutzen. Schließe den anderen Server oder dein eigenes Spiel und versuche es noch einmal.
+El mundo está abierto en otro programa. Dos servidores no pueden usar el mismo mundo. Cierra el otro servidor o tu juego e inténtalo de nuevo.
+Le monde est ouvert dans un autre programme. Deux serveurs ne peuvent pas utiliser le même monde. Ferme l'autre serveur ou ton jeu, puis réessaie.
+O mundo está aberto em outro programa. Dois servidores não podem usar o mesmo mundo. Feche o outro servidor ou o seu jogo e tente de novo.
+Мир открыт в другой программе. Два сервера не могут использовать один мир. Закройте другой сервер или свою игру и попробуйте снова.
+世界正被另一个程序打开。两个服务器不能共用一个世界。请关闭另一个服务器或你自己的游戏，然后重试。
+
+The drive is full, so Minecraft cannot save the world. Free up some space, then try again.
+Das Laufwerk ist voll, deshalb kann Minecraft die Welt nicht speichern. Schaffe Platz und versuche es noch einmal.
+La unidad está llena y Minecraft no puede guardar el mundo. Libera espacio e inténtalo de nuevo.
+Le disque est plein, donc Minecraft ne peut pas enregistrer le monde. Libère de la place, puis réessaie.
+A unidade está cheia e o Minecraft não consegue salvar o mundo. Libere espaço e tente de novo.
+Диск заполнен, и Minecraft не может сохранить мир. Освободите место и попробуйте снова.
+磁盘已满，Minecraft 无法保存世界。请清理空间后重试。
+
+The server was too busy and Minecraft stopped it. The PC is overloaded, or a mod got stuck. It can be given more time.
+Der Server war zu lange beschäftigt, und Minecraft hat ihn beendet. Der PC ist überlastet, oder ein Mod hängt fest. Er kann mehr Zeit bekommen.
+El servidor estuvo demasiado ocupado y Minecraft lo detuvo. El PC está sobrecargado o un mod se atascó. Se le puede dar más tiempo.
+Le serveur était trop occupé et Minecraft l'a arrêté. Le PC est surchargé ou un mod est bloqué. On peut lui laisser plus de temps.
+O servidor ficou ocupado demais e o Minecraft o parou. O PC está sobrecarregado ou um mod travou. Dá para dar mais tempo a ele.
+Сервер был слишком занят, и Minecraft его остановил. ПК перегружен или завис мод. Ему можно дать больше времени.
+服务器太忙，Minecraft 停止了它。电脑负载过高，或某个模组卡住了。可以给它更多时间。
+
+This world was last opened with a newer Minecraft. An older version cannot read it. Use the newer version, or restore a backup under Worlds.
+Diese Welt wurde zuletzt mit einem neueren Minecraft geöffnet. Eine ältere Version kann sie nicht lesen. Nimm die neuere Version oder stelle unter Welten eine Sicherung wieder her.
+Este mundo se abrió por última vez con un Minecraft más nuevo. Una versión anterior no puede leerlo. Usa la versión nueva o restaura una copia en Mundos.
+Ce monde a été ouvert avec un Minecraft plus récent. Une version plus ancienne ne peut pas le lire. Utilise la version récente ou restaure une sauvegarde dans Mondes.
+Este mundo foi aberto por último com um Minecraft mais novo. Uma versão antiga não consegue lê-lo. Use a versão nova ou restaure um backup em Mundos.
+Этот мир последний раз открывали в более новом Minecraft. Старая версия не может его прочитать. Возьмите новую версию или восстановите копию в разделе «Миры».
+这个世界上次是用更新的 Minecraft 打开的，旧版本无法读取。请使用新版本，或在“世界”中恢复备份。
+
+The world is damaged and Minecraft cannot read it. Restore a backup under Worlds.
+Die Welt ist beschädigt, und Minecraft kann sie nicht lesen. Stelle unter Welten eine Sicherung wieder her.
+El mundo está dañado y Minecraft no puede leerlo. Restaura una copia en Mundos.
+Le monde est abîmé et Minecraft ne peut pas le lire. Restaure une sauvegarde dans Mondes.
+O mundo está danificado e o Minecraft não consegue lê-lo. Restaure um backup em Mundos.
+Мир повреждён, и Minecraft не может его прочитать. Восстановите копию в разделе «Миры».
+世界已损坏，Minecraft 无法读取。请在“世界”中恢复备份。
+
+{} in the world makes Minecraft crash. Update the mod it comes from, or restore a backup under Worlds.
+{} in der Welt bringt Minecraft zum Absturz. Aktualisiere den Mod, von dem es stammt, oder stelle unter Welten eine Sicherung wieder her.
+{} en el mundo hace que Minecraft se cierre. Actualiza el mod del que viene o restaura una copia en Mundos.
+{} dans le monde fait planter Minecraft. Mets à jour le mod d'où il vient ou restaure une sauvegarde dans Mondes.
+{} no mundo faz o Minecraft travar. Atualize o mod de onde vem ou restaure um backup em Mundos.
+{} в мире приводит к падению Minecraft. Обновите мод, из которого это взято, или восстановите копию в разделе «Миры».
+世界中的 {} 导致 Minecraft 崩溃。请更新它所属的模组，或在“世界”中恢复备份。
+
+A part of the server is missing: {}. It was moved, deleted or removed by an antivirus. Create the server again and bring your world.
+Ein Teil des Servers fehlt: {}. Er wurde verschoben, gelöscht oder von einem Virenschutz entfernt. Erstelle den Server neu und nimm deine Welt mit.
+Falta una parte del servidor: {}. Se movió, se borró o la quitó un antivirus. Crea el servidor de nuevo y trae tu mundo.
+Il manque une partie du serveur : {}. Elle a été déplacée, supprimée ou retirée par un antivirus. Recrée le serveur et apporte ton monde.
+Falta uma parte do servidor: {}. Foi movida, apagada ou removida por um antivírus. Crie o servidor de novo e traga seu mundo.
+Не хватает части сервера: {}. Её переместили, удалили или убрал антивирус. Создайте сервер заново и перенесите свой мир.
+服务器缺少一部分：{}。它被移动、删除或被杀毒软件清除。请重新创建服务器并带上你的世界。
+
+Minecraft could not download its files. The PC is offline, or a firewall blocks Java. Check the internet, then try again.
+Minecraft konnte seine Dateien nicht laden. Der PC ist offline, oder eine Firewall blockiert Java. Prüfe das Internet und versuche es noch einmal.
+Minecraft no pudo descargar sus archivos. El PC no tiene conexión o un firewall bloquea Java. Revisa internet e inténtalo de nuevo.
+Minecraft n'a pas pu télécharger ses fichiers. Le PC est hors ligne ou un pare-feu bloque Java. Vérifie internet, puis réessaie.
+O Minecraft não conseguiu baixar seus arquivos. O PC está offline ou um firewall bloqueia o Java. Confira a internet e tente de novo.
+Minecraft не смог скачать свои файлы. ПК не в сети, или брандмауэр блокирует Java. Проверьте интернет и попробуйте снова.
+Minecraft 无法下载所需文件。电脑离线，或防火墙拦截了 Java。请检查网络后重试。
+
+Minecraft crashed with a message the launcher does not know: {}. If you just added a mod, turn it off and try again. Otherwise restore a backup under Worlds.
+Minecraft ist mit einer Meldung abgestürzt, die der Launcher nicht kennt: {}. Wenn du gerade einen Mod hinzugefügt hast, schalte ihn aus und versuche es noch einmal. Sonst stelle unter Welten eine Sicherung wieder her.
+Minecraft se cerró con un mensaje que el launcher no conoce: {}. Si acabas de añadir un mod, desactívalo e inténtalo de nuevo. Si no, restaura una copia en Mundos.
+Minecraft a planté avec un message que le launcher ne connaît pas : {}. Si tu viens d'ajouter un mod, désactive-le et réessaie. Sinon, restaure une sauvegarde dans Mondes.
+O Minecraft travou com uma mensagem que o launcher não conhece: {}. Se você acabou de adicionar um mod, desative-o e tente de novo. Senão, restaure um backup em Mundos.
+Minecraft упал с сообщением, которого лаунчер не знает: {}. Если вы только что добавили мод, выключите его и попробуйте снова. Иначе восстановите копию в разделе «Миры».
+Minecraft 崩溃，启动器不认识这条信息：{}。如果你刚添加了模组，请关闭它再试；否则请在“世界”中恢复备份。
+
+Minecraft stopped, and its messages do not name a reason the launcher knows. The console shows the last lines. If you just added a mod, turn it off and try again.
+Minecraft hat aufgehört, und seine Meldungen nennen keinen Grund, den der Launcher kennt. Die Konsole zeigt die letzten Zeilen. Wenn du gerade einen Mod hinzugefügt hast, schalte ihn aus und versuche es noch einmal.
+Minecraft se detuvo y sus mensajes no dan un motivo que el launcher conozca. La consola muestra las últimas líneas. Si acabas de añadir un mod, desactívalo e inténtalo de nuevo.
+Minecraft s'est arrêté sans donner de raison que le launcher connaît. La console montre les dernières lignes. Si tu viens d'ajouter un mod, désactive-le et réessaie.
+O Minecraft parou e suas mensagens não dão um motivo que o launcher conheça. O console mostra as últimas linhas. Se você acabou de adicionar um mod, desative-o e tente de novo.
+Minecraft остановился, и в его сообщениях нет причины, известной лаунчеру. Последние строки видны в консоли. Если вы только что добавили мод, выключите его и попробуйте снова.
+Minecraft 已停止，它的信息中没有启动器认识的原因。控制台显示了最后几行。如果你刚添加了模组，请关闭它再试。
+
+{} is damaged, so it was turned off. Download it again.
+{} ist beschädigt und wurde ausgeschaltet. Lade die Datei noch einmal herunter.
+{} está dañado y se desactivó. Descárgalo de nuevo.
+{} est abîmé et a été désactivé. Télécharge-le de nouveau.
+{} está danificado e foi desativado. Baixe de novo.
+{} повреждён и выключен. Скачайте его ещё раз.
+{} 已损坏，因此被关闭。请重新下载。
+
+{} is made for {}, but this server uses {}. It was turned off.
+{} ist für {} gemacht, dieser Server nutzt aber {}. Der Mod wurde ausgeschaltet.
+{} es para {}, pero este servidor usa {}. Se desactivó.
+{} est fait pour {}, mais ce serveur utilise {}. Il a été désactivé.
+{} é para {}, mas este servidor usa {}. Foi desativado.
+{} сделан для {}, а этот сервер использует {}. Мод выключен.
+{} 适用于 {}，但此服务器使用 {}。它已被关闭。
+
+{} is made for {}, but this server uses {}. Download the {} version of the mod.
+{} ist für {} gemacht, dieser Server nutzt aber {}. Lade die {}-Version des Mods herunter.
+{} es para {}, pero este servidor usa {}. Descarga la versión del mod para {}.
+{} est fait pour {}, mais ce serveur utilise {}. Télécharge la version {} du mod.
+{} é para {}, mas este servidor usa {}. Baixe a versão {} do mod.
+{} сделан для {}, а этот сервер использует {}. Скачайте версию мода для {}.
+{} 适用于 {}，但此服务器使用 {}。请下载该模组的 {} 版本。
+
+{} is not a {} mod. It may be a resource pack, a shader or a plugin. Those do not belong here.
+{} ist kein {}-Mod. Vielleicht ist es ein Ressourcenpaket, ein Shader oder ein Plugin. Die gehören nicht hierher.
+{} no es un mod de {}. Puede ser un paquete de recursos, un shader o un plugin. Eso no va aquí.
+{} n'est pas un mod {}. C'est peut-être un pack de ressources, un shader ou un plugin. Ils n'ont rien à faire ici.
+{} não é um mod de {}. Pode ser um pacote de recursos, um shader ou um plugin. Eles não vão aqui.
+{} не является модом для {}. Возможно, это набор ресурсов, шейдер или плагин. Им здесь не место.
+{} 不是 {} 模组。它可能是资源包、光影或插件，不应放在这里。
+
+{} was installed twice. The older copy was turned off.
+{} war doppelt installiert. Die ältere Kopie wurde ausgeschaltet.
+{} estaba instalado dos veces. Se desactivó la copia más antigua.
+{} était installé deux fois. La copie la plus ancienne a été désactivée.
+{} estava instalado duas vezes. A cópia mais antiga foi desativada.
+{} был установлен дважды. Старая копия выключена.
+{} 安装了两次。较旧的副本已关闭。
+
+{} only works in the player's game, so it was turned off here. Your friends can keep it.
+{} läuft nur im Spiel der Spieler und wurde hier ausgeschaltet. Deine Freunde können ihn behalten.
+{} solo funciona en el juego del jugador, así que se desactivó aquí. Tus amigos pueden conservarlo.
+{} ne marche que dans le jeu du joueur, il a donc été désactivé ici. Tes amis peuvent le garder.
+{} só funciona no jogo do jogador, então foi desativado aqui. Seus amigos podem mantê-lo.
+{} работает только в игре игрока, поэтому здесь он выключен. Друзья могут его оставить.
+{} 只能在玩家的游戏中运行，因此在这里被关闭。你的好友可以保留它。
+
+{} only works in the player's game, so the server does not need it. Install it in your own Minecraft instead.
+{} läuft nur im Spiel der Spieler, der Server braucht ihn nicht. Installiere ihn stattdessen in deinem eigenen Minecraft.
+{} solo funciona en el juego del jugador; el servidor no lo necesita. Instálalo en tu propio Minecraft.
+{} ne marche que dans le jeu du joueur, le serveur n'en a pas besoin. Installe-le plutôt dans ton propre Minecraft.
+{} só funciona no jogo do jogador; o servidor não precisa dele. Instale no seu próprio Minecraft.
+{} работает только в игре игрока, серверу он не нужен. Установите его в свой Minecraft.
+{} 只能在玩家的游戏中运行，服务器不需要它。请安装到你自己的 Minecraft 中。
+
+{} crashed while loading, so it was turned off.
+{} ist beim Laden abgestürzt und wurde ausgeschaltet.
+{} falló al cargar y se desactivó.
+{} a planté au chargement et a été désactivé.
+{} travou ao carregar e foi desativado.
+{} упал при загрузке и выключен.
+{} 在加载时崩溃，因此被关闭。
+
+{} was turned off. It needs {}, and no fitting version was found.
+{} wurde ausgeschaltet. Der Mod braucht {}, und dafür wurde keine passende Version gefunden.
+{} se desactivó. Necesita {} y no se encontró una versión adecuada.
+{} a été désactivé. Il a besoin de {}, et aucune version adaptée n'a été trouvée.
+{} foi desativado. Ele precisa de {}, e nenhuma versão adequada foi encontrada.
+{} выключен. Ему нужен {}, а подходящая версия не найдена.
+{} 已被关闭。它需要 {}，但没有找到合适的版本。
+
+{} was turned off too, because it needs {}.
+{} wurde auch ausgeschaltet, weil der Mod {} braucht.
+{} también se desactivó, porque necesita {}.
+{} a aussi été désactivé, car il a besoin de {}.
+{} também foi desativado, porque precisa de {}.
+{} тоже выключен, потому что ему нужен {}.
+{} 也被关闭，因为它需要 {}。
+
+{} was missing. {} needs it, so it was installed.
+{} hat gefehlt. {} braucht den Mod, deshalb wurde er installiert.
+Faltaba {}. {} lo necesita, así que se instaló.
+{} manquait. {} en a besoin, il a donc été installé.
+Faltava {}. {} precisa dele, então foi instalado.
+Не хватало {}. Он нужен для {}, поэтому установлен.
+缺少 {}。{} 需要它，因此已安装。
+
+Getting {}, which another mod needs
+{} wird geholt, ein anderer Mod braucht das
+Obteniendo {}, que otro mod necesita
+Récupération de {}, dont un autre mod a besoin
+Obtendo {}, que outro mod precisa
+Загружаем {}, это нужно другому моду
+正在获取 {}，另一个模组需要它
+
+This server now uses Java {}, which its Minecraft or a mod needs.
+Dieser Server nutzt jetzt Java {}. Das braucht sein Minecraft oder ein Mod.
+Este servidor usa ahora Java {}, que su Minecraft o un mod necesita.
+Ce serveur utilise maintenant Java {}, dont son Minecraft ou un mod a besoin.
+Este servidor agora usa o Java {}, que o Minecraft dele ou um mod precisa.
+Теперь этот сервер использует Java {}. Она нужна его Minecraft или моду.
+此服务器现在使用 Java {}，这是它的 Minecraft 或某个模组所需要的。
+
+Minecraft now has more time before it counts as stuck. Big mods need that on the first start.
+Minecraft hat jetzt mehr Zeit, bevor es als hängen geblieben gilt. Große Mods brauchen das beim ersten Start.
+Minecraft tiene ahora más tiempo antes de darse por bloqueado. Los mods grandes lo necesitan en el primer inicio.
+Minecraft a maintenant plus de temps avant d'être considéré comme bloqué. Les gros mods en ont besoin au premier démarrage.
+O Minecraft agora tem mais tempo antes de ser considerado travado. Mods grandes precisam disso na primeira vez.
+Теперь у Minecraft больше времени, прежде чем он считается зависшим. Большим модам это нужно при первом запуске.
+Minecraft 现在有更多时间才会被视为卡死。大型模组首次启动时需要这样。
+
+The damaged settings file {} was replaced with a new one.
+Die beschädigte Einstellungsdatei {} wurde durch eine neue ersetzt.
+El archivo de ajustes dañado {} se reemplazó por uno nuevo.
+Le fichier de réglages abîmé {} a été remplacé par un nouveau.
+O arquivo de configuração danificado {} foi trocado por um novo.
+Повреждённый файл настроек {} заменён новым.
+损坏的设置文件 {} 已被新文件替换。
+
+This pack cannot be used. A file in it is damaged, missing or in a form the launcher does not know. Try another version of the pack.
+Dieses Modpack ist nicht nutzbar. Eine Datei darin ist beschädigt, fehlt oder hat eine Form, die der Launcher nicht kennt. Versuche eine andere Version des Modpacks.
+Este pack no se puede usar. Un archivo está dañado, falta o tiene un formato que el launcher no conoce. Prueba otra versión del pack.
+Ce pack est inutilisable. Un fichier est abîmé, manquant ou d'une forme que le launcher ne connaît pas. Essaie une autre version du pack.
+Este pacote não pode ser usado. Um arquivo está danificado, faltando ou em um formato que o launcher não conhece. Tente outra versão do pacote.
+Эту сборку нельзя использовать. Один из файлов повреждён, отсутствует или имеет неизвестный лаунчеру вид. Попробуйте другую версию сборки.
+无法使用此整合包。其中有文件损坏、缺失或启动器不认识。请尝试其他版本。
+
+Something went wrong that the launcher does not know yet: {}. Try again. The details are saved in the launcher's folder.
+Etwas ist schiefgegangen, das der Launcher noch nicht kennt: {}. Versuche es noch einmal. Die Einzelheiten liegen im Ordner des Launchers.
+Algo falló que el launcher aún no conoce: {}. Inténtalo de nuevo. Los detalles están guardados en la carpeta del launcher.
+Une erreur que le launcher ne connaît pas encore : {}. Réessaie. Les détails sont enregistrés dans le dossier du launcher.
+Algo deu errado que o launcher ainda não conhece: {}. Tente de novo. Os detalhes estão salvos na pasta do launcher.
+Произошла ошибка, которой лаунчер ещё не знает: {}. Попробуйте снова. Подробности сохранены в папке лаунчера.
+出现了启动器尚不认识的问题：{}。请重试。详细信息已保存在启动器文件夹中。
+
+Windows does not let {} run. Smart App Control or another rule on this PC blocks programs it does not know. Open Windows Security, App and browser control, to see which protection it was.
+Windows lässt {} nicht laufen. Die intelligente App-Steuerung oder eine andere Regel auf diesem PC sperrt Programme, die sie nicht kennt. Öffne Windows-Sicherheit, App- und Browsersteuerung. Dort steht, welcher Schutz es war.
+Windows no deja ejecutar {}. El Control inteligente de aplicaciones u otra regla de este PC bloquea programas que no conoce. Abre Seguridad de Windows, Control de aplicaciones y navegador, para ver qué protección fue.
+Windows ne laisse pas {} s'exécuter. Smart App Control ou une autre règle de ce PC bloque les programmes inconnus. Ouvre Sécurité Windows, Contrôle des applications et du navigateur, pour voir quelle protection c'était.
+O Windows não deixa {} ser executado. O Controle Inteligente de Aplicativos ou outra regra deste PC bloqueia programas que não conhece. Abra Segurança do Windows, Controle de aplicativos e do navegador, para ver qual proteção foi.
+Windows не разрешает запускать {}. Интеллектуальное управление приложениями или другое правило на этом ПК блокирует неизвестные программы. Откройте «Безопасность Windows», «Управление приложениями и браузером», чтобы увидеть, какая это защита.
+Windows 不允许 {} 运行。智能应用控制或此电脑上的其他规则会阻止它不认识的程序。请打开“Windows 安全中心 - 应用和浏览器控制”查看是哪项保护。
+
+Windows Security stopped {}, because it looks like harmful software to it. With little-known programs this can be a false alarm. Open Windows Security, Protection history, to read the reason.
+Windows-Sicherheit hat {} gestoppt, weil es für sie wie Schadsoftware aussieht. Bei wenig bekannten Programmen kann das ein Fehlalarm sein. Öffne Windows-Sicherheit, Schutzverlauf. Dort steht der Grund.
+Seguridad de Windows detuvo {} porque le parece software dañino. Con programas poco conocidos puede ser una falsa alarma. Abre Seguridad de Windows, Historial de protección, para leer el motivo.
+Sécurité Windows a arrêté {}, car cela lui semble nuisible. Avec des programmes peu connus, ce peut être une fausse alerte. Ouvre Sécurité Windows, Historique de protection, pour lire la raison.
+A Segurança do Windows parou {}, porque parece um programa nocivo. Com programas pouco conhecidos pode ser um alarme falso. Abra Segurança do Windows, Histórico de proteção, para ler o motivo.
+Безопасность Windows остановила {}, потому что файл похож на вредоносный. С малоизвестными программами это бывает ложной тревогой. Откройте «Безопасность Windows», «Журнал защиты», чтобы прочитать причину.
+Windows 安全中心阻止了 {}，因为它看起来像有害软件。对于不常见的程序，这可能是误报。请打开“Windows 安全中心 - 保护历史记录”查看原因。
+
+{} is open in another program. Close it there, for example a second server window or a virus scan, then try again.
+{} ist in einem anderen Programm offen. Schließe es dort, zum Beispiel ein zweites Serverfenster oder einen Virenscan, und versuche es noch einmal.
+{} está abierto en otro programa. Ciérralo allí, por ejemplo una segunda ventana del servidor o un análisis antivirus, e inténtalo de nuevo.
+{} est ouvert dans un autre programme. Ferme-le là-bas, par exemple une deuxième fenêtre du serveur ou une analyse antivirus, puis réessaie.
+{} está aberto em outro programa. Feche-o lá, por exemplo uma segunda janela do servidor ou uma verificação de vírus, e tente de novo.
+{} открыт в другой программе. Закройте его там, например второе окно сервера или проверку на вирусы, и попробуйте снова.
+{} 正被另一个程序打开。请在那里关闭它，例如第二个服务器窗口或病毒扫描，然后重试。
+
+The drive is full, so nothing can be saved. Free up some space, then try again.
+Das Laufwerk ist voll, deshalb kann nichts gespeichert werden. Schaffe Platz und versuche es noch einmal.
+La unidad está llena y no se puede guardar nada. Libera espacio e inténtalo de nuevo.
+Le disque est plein, rien ne peut être enregistré. Libère de la place, puis réessaie.
+A unidade está cheia e nada pode ser salvo. Libere espaço e tente de novo.
+Диск заполнен, сохранить ничего нельзя. Освободите место и попробуйте снова.
+磁盘已满，无法保存任何内容。请清理空间后重试。
+
+The path of the folder is too long for Windows. Move the server to a short path, such as C:\Servers.
+Der Pfad des Ordners ist zu lang für Windows. Verschiebe den Server in einen kurzen Pfad, zum Beispiel C:\Servers.
+La ruta de la carpeta es demasiado larga para Windows. Mueve el servidor a una ruta corta, como C:\Servers.
+Le chemin du dossier est trop long pour Windows. Déplace le serveur vers un chemin court, comme C:\Servers.
+O caminho da pasta é longo demais para o Windows. Mova o servidor para um caminho curto, como C:\Servers.
+Путь к папке слишком длинный для Windows. Переместите сервер в папку с коротким путём, например C:\Servers.
+文件夹路径对 Windows 来说太长。请把服务器移到较短的路径，例如 C:\Servers。
+
+Windows does not allow access to {}. The folder is protected, or another program is using it. Close other programs, or move the server to a folder of your own.
+Windows erlaubt keinen Zugriff auf {}. Der Ordner ist geschützt, oder ein anderes Programm nutzt die Datei. Schließe andere Programme oder verschiebe den Server in einen eigenen Ordner.
+Windows no permite acceder a {}. La carpeta está protegida u otro programa la usa. Cierra otros programas o mueve el servidor a una carpeta tuya.
+Windows refuse l'accès à {}. Le dossier est protégé ou un autre programme l'utilise. Ferme d'autres programmes ou déplace le serveur dans un dossier à toi.
+O Windows não permite acesso a {}. A pasta está protegida ou outro programa a usa. Feche outros programas ou mova o servidor para uma pasta sua.
+Windows не даёт доступа к {}. Папка защищена, или её использует другая программа. Закройте другие программы или переместите сервер в свою папку.
+Windows 不允许访问 {}。文件夹受保护，或另一个程序正在使用它。请关闭其他程序，或把服务器移到你自己的文件夹。
+
+{} is missing. It was moved, renamed or deleted, sometimes by an antivirus.
+{} fehlt. Die Datei wurde verschoben, umbenannt oder gelöscht, manchmal von einem Virenschutz.
+Falta {}. Se movió, cambió de nombre o se borró, a veces por un antivirus.
+{} manque. Il a été déplacé, renommé ou supprimé, parfois par un antivirus.
+{} está faltando. Foi movido, renomeado ou apagado, às vezes por um antivírus.
+{} отсутствует. Файл переместили, переименовали или удалили, иногда это делает антивирус.
+缺少 {}。它被移动、重命名或删除，有时是杀毒软件造成的。
+
+{} already exists there. Choose another name, or move the old one away.
+{} gibt es dort schon. Wähle einen anderen Namen oder verschiebe das Alte.
+{} ya existe allí. Elige otro nombre o mueve el antiguo.
+{} existe déjà à cet endroit. Choisis un autre nom ou déplace l'ancien.
+{} já existe ali. Escolha outro nome ou mova o antigo.
+{} там уже есть. Выберите другое имя или уберите старый.
+那里已经有 {}。请换个名称，或移走旧的。
+
+The drive does not answer. It was unplugged, or it is damaged. Connect it again, then try again.
+Das Laufwerk antwortet nicht. Es wurde abgezogen oder ist beschädigt. Schließe es wieder an und versuche es noch einmal.
+La unidad no responde. Se desconectó o está dañada. Conéctala de nuevo e inténtalo otra vez.
+Le disque ne répond pas. Il a été débranché ou il est abîmé. Rebranche-le, puis réessaie.
+A unidade não responde. Foi desconectada ou está danificada. Conecte de novo e tente outra vez.
+Диск не отвечает. Его отключили, или он повреждён. Подключите его снова и повторите попытку.
+磁盘没有响应。它被拔出或已损坏。请重新连接后再试。
+
+The data could not be read. It is incomplete, or the website answered with something unexpected. Try again in a moment.
+Die Daten sind nicht lesbar. Sie sind unvollständig, oder die Webseite hat etwas Unerwartetes geantwortet. Versuche es gleich noch einmal.
+No se pudieron leer los datos. Están incompletos o la web respondió algo inesperado. Inténtalo de nuevo en un momento.
+Les données sont illisibles. Elles sont incomplètes, ou le site a répondu autre chose que prévu. Réessaie dans un instant.
+Não foi possível ler os dados. Estão incompletos ou o site respondeu algo inesperado. Tente de novo em instantes.
+Данные не удалось прочитать. Они неполные, или сайт ответил что-то неожиданное. Попробуйте ещё раз чуть позже.
+无法读取数据。数据不完整，或网站返回了意外内容。请稍后再试。
+
+The download server could not be verified. Usually the clock of this PC is wrong, or an antivirus reads the connection. Check the date and time of Windows, then try again.
+Die Echtheit des Download-Servers ließ sich nicht prüfen. Meist geht die Uhr des PCs falsch, oder ein Virenschutz liest die Verbindung mit. Prüfe Datum und Uhrzeit von Windows und versuche es noch einmal.
+No se pudo comprobar el servidor de descarga. Normalmente el reloj del PC está mal o un antivirus lee la conexión. Revisa la fecha y hora de Windows e inténtalo de nuevo.
+Le serveur de téléchargement n'a pas pu être vérifié. Souvent, l'horloge du PC est fausse ou un antivirus lit la connexion. Vérifie la date et l'heure de Windows, puis réessaie.
+Não foi possível verificar o servidor de download. Em geral o relógio do PC está errado ou um antivírus lê a conexão. Confira a data e a hora do Windows e tente de novo.
+Не удалось проверить сервер загрузки. Обычно на ПК неверное время или антивирус читает соединение. Проверьте дату и время Windows и попробуйте снова.
+无法验证下载服务器。通常是电脑时间不正确，或杀毒软件在读取连接。请检查 Windows 的日期和时间后重试。
+
+There is no connection to the internet. The PC is offline, or a firewall blocks the launcher. Check the connection, then try again.
+Es gibt keine Verbindung zum Internet. Der PC ist offline, oder eine Firewall blockiert den Launcher. Prüfe die Verbindung und versuche es noch einmal.
+No hay conexión a internet. El PC está desconectado o un firewall bloquea el launcher. Revisa la conexión e inténtalo de nuevo.
+Il n'y a pas de connexion internet. Le PC est hors ligne ou un pare-feu bloque le launcher. Vérifie la connexion, puis réessaie.
+Não há conexão com a internet. O PC está offline ou um firewall bloqueia o launcher. Confira a conexão e tente de novo.
+Нет соединения с интернетом. ПК не в сети, или брандмауэр блокирует лаунчер. Проверьте соединение и попробуйте снова.
+没有网络连接。电脑离线，或防火墙拦截了启动器。请检查网络后重试。
+
+The connection broke off during the download. Try again. If it keeps happening, check your Wi-Fi or your antivirus.
+Die Verbindung ist beim Herunterladen abgebrochen. Versuche es noch einmal. Passiert es öfter, prüfe dein WLAN oder deinen Virenschutz.
+La conexión se cortó durante la descarga. Inténtalo de nuevo. Si se repite, revisa tu Wi-Fi o tu antivirus.
+La connexion a coupé pendant le téléchargement. Réessaie. Si cela continue, vérifie ton Wi-Fi ou ton antivirus.
+A conexão caiu durante o download. Tente de novo. Se continuar, confira seu Wi-Fi ou antivírus.
+Соединение прервалось во время загрузки. Попробуйте снова. Если это повторяется, проверьте Wi-Fi или антивирус.
+下载时连接中断。请重试。如果反复发生，请检查 Wi-Fi 或杀毒软件。
+
+{} no longer has this file. The author removed or moved it. Choose another version.
+{} hat diese Datei nicht mehr. Der Autor hat sie entfernt oder verschoben. Wähle eine andere Version.
+{} ya no tiene este archivo. El autor lo quitó o lo movió. Elige otra versión.
+{} n'a plus ce fichier. L'auteur l'a retiré ou déplacé. Choisis une autre version.
+{} não tem mais este arquivo. O autor removeu ou moveu. Escolha outra versão.
+На {} больше нет этого файла. Автор удалил или переместил его. Выберите другую версию.
+{} 已没有此文件，作者删除或移动了它。请选择其他版本。
+
+{} refused the download. It received too many requests or does not allow this one. Wait a few minutes, then try again.
+{} hat den Download abgelehnt. Es kamen zu viele Anfragen, oder diese ist nicht erlaubt. Warte ein paar Minuten und versuche es noch einmal.
+{} rechazó la descarga. Recibió demasiadas solicitudes o no permite esta. Espera unos minutos e inténtalo de nuevo.
+{} a refusé le téléchargement. Il y a eu trop de demandes, ou celle-ci n'est pas permise. Attends quelques minutes, puis réessaie.
+{} recusou o download. Recebeu pedidos demais ou não permite este. Espere alguns minutos e tente de novo.
+{} отклонил загрузку. Слишком много запросов, или этот не разрешён. Подождите несколько минут и попробуйте снова.
+{} 拒绝了下载。请求过多，或不允许此请求。请等几分钟再试。
+
+{} has a problem right now. Nothing is wrong on this PC. Try again later.
+{} hat gerade selbst ein Problem. An diesem PC liegt es nicht. Versuche es später noch einmal.
+{} tiene un problema ahora mismo. En este PC todo está bien. Inténtalo más tarde.
+{} a un problème en ce moment. Ce PC n'y est pour rien. Réessaie plus tard.
+{} está com um problema agora. Não há nada errado neste PC. Tente mais tarde.
+У {} сейчас неполадки. С этим ПК всё в порядке. Попробуйте позже.
+{} 目前出现问题，与此电脑无关。请稍后再试。
+
+{} takes too long to answer. It is overloaded, or your internet is slow. Try again in a few minutes.
+{} braucht zu lange für eine Antwort. Der Dienst ist überlastet, oder dein Internet ist langsam. Versuche es in ein paar Minuten noch einmal.
+{} tarda demasiado en responder. Está saturado o tu internet va lento. Inténtalo en unos minutos.
+{} met trop de temps à répondre. Le service est surchargé ou ton internet est lent. Réessaie dans quelques minutes.
+{} está demorando demais para responder. Está sobrecarregado ou sua internet está lenta. Tente em alguns minutos.
+{} слишком долго не отвечает. Сервис перегружен, или у вас медленный интернет. Попробуйте через несколько минут.
+{} 响应时间过长。它负载过高，或你的网络较慢。请几分钟后再试。
+
+The website
+Die Webseite
+La web
+Le site
+O site
+Сайт
+网站
+
+a file
+eine Datei
+un archivo
+un fichier
+um arquivo
+файл
+某个文件
+
+The file is damaged or not a ZIP. The download probably stopped too early. Download it again.
+Die Datei ist beschädigt oder kein ZIP. Der Download hat wohl zu früh aufgehört. Lade sie noch einmal herunter.
+El archivo está dañado o no es un ZIP. La descarga probablemente se cortó. Descárgalo de nuevo.
+Le fichier est abîmé ou n'est pas un ZIP. Le téléchargement s'est sans doute arrêté trop tôt. Télécharge-le de nouveau.
+O arquivo está danificado ou não é um ZIP. O download provavelmente parou cedo demais. Baixe de novo.
+Файл повреждён или это не ZIP. Скорее всего, загрузка прервалась. Скачайте его ещё раз.
+文件已损坏或不是 ZIP。下载可能提前中断。请重新下载。
+
+This PC has no free memory left. Close other programs, then try again.
+Dieser PC hat keinen freien Speicher mehr. Schließe andere Programme und versuche es noch einmal.
+Este PC no tiene memoria libre. Cierra otros programas e inténtalo de nuevo.
+Ce PC n'a plus de mémoire libre. Ferme d'autres programmes, puis réessaie.
+Este PC não tem mais memória livre. Feche outros programas e tente de novo.
+На этом ПК не осталось свободной памяти. Закройте другие программы и попробуйте снова.
+此电脑没有空闲内存了。请关闭其他程序后重试。
+
+The download arrived damaged. Try again.
+Der Download kam beschädigt an. Versuche es noch einmal.
+La descarga llegó dañada. Inténtalo de nuevo.
+Le téléchargement est arrivé abîmé. Réessaie.
+O download chegou danificado. Tente de novo.
+Загрузка пришла повреждённой. Попробуйте снова.
+下载的文件已损坏。请重试。
+
+It arrived damaged. Try again.
+Die Datei kam beschädigt an. Versuche es noch einmal.
+Llegó dañado. Inténtalo de nuevo.
+Il est arrivé abîmé. Réessaie.
+Chegou danificado. Tente de novo.
+Файл пришёл повреждённым. Попробуйте снова.
+文件损坏。请重试。
+
+{} could not be added. {}
+{} konnte nicht hinzugefügt werden. {}
+No se pudo añadir {}. {}
+{} n'a pas pu être ajouté. {}
+Não foi possível adicionar {}. {}
+Не удалось добавить {}. {}
+无法添加 {}。{}
+
+{} could not be downloaded. {}
+{} konnte nicht geladen werden. {}
+No se pudo descargar {}. {}
+{} n'a pas pu être téléchargé. {}
+Não foi possível baixar {}. {}
+Не удалось скачать {}. {}
+无法下载 {}。{}
+
+Java {} could not be installed. Minecraft runs on it. {}
+Java {} konnte nicht installiert werden. Minecraft läuft damit. {}
+No se pudo instalar Java {}. Minecraft funciona con él. {}
+Java {} n'a pas pu être installé. Minecraft en a besoin. {}
+Não foi possível instalar o Java {}. O Minecraft funciona com ele. {}
+Не удалось установить Java {}. На ней работает Minecraft. {}
+无法安装 Java {}，Minecraft 依靠它运行。{}
+
+The new Java does not start on this PC. An antivirus may have stopped it.
+Das neue Java startet auf diesem PC nicht. Vielleicht hat ein Virenschutz es gestoppt.
+El nuevo Java no arranca en este PC. Quizá lo detuvo un antivirus.
+Le nouveau Java ne démarre pas sur ce PC. Un antivirus l'a peut-être arrêté.
+O novo Java não inicia neste PC. Um antivírus pode tê-lo parado.
+Новая Java не запускается на этом ПК. Возможно, её остановил антивирус.
+新的 Java 无法在此电脑上启动，可能被杀毒软件阻止了。
+
+The chosen Java does not fit. This Minecraft needs a 64-bit Java {} or newer. Choose Automatic under Options.
+Das gewählte Java passt nicht. Dieses Minecraft braucht ein 64-Bit-Java {} oder neuer. Stell Java unter Optionen wieder auf automatisch.
+El Java elegido no sirve. Este Minecraft necesita Java {} de 64 bits o superior. Vuelve al automático en Opciones.
+Le Java choisi ne convient pas. Ce Minecraft demande un Java {} 64 bits ou plus récent. Reviens à l'automatique dans Options.
+O Java escolhido não serve. Este Minecraft precisa do Java {} de 64 bits ou mais novo. Volte ao automático em Opções.
+Выбранная Java не подходит. Этому Minecraft нужна 64-битная Java {} или новее. Верните автовыбор в «Параметрах».
+所选 Java 不合适。此 Minecraft 需要 64 位 Java {} 或更高版本。请在“选项”中恢复自动。
+
+The launcher does not know which Java this Minecraft version needs. Choose a java.exe under Options.
+Der Launcher weiß nicht, welches Java diese Minecraft-Version braucht. Wähle unter Optionen eine java.exe.
+El launcher no sabe qué Java necesita esta versión de Minecraft. Elige un java.exe en Opciones.
+Le launcher ne sait pas quel Java il faut pour cette version de Minecraft. Choisis un java.exe dans Options.
+O launcher não sabe qual Java esta versão do Minecraft precisa. Escolha um java.exe em Opções.
+Лаунчер не знает, какая Java нужна этой версии Minecraft. Выберите java.exe в «Параметрах».
+启动器不知道此 Minecraft 版本需要哪个 Java。请在“选项”中选择 java.exe。
+
+Java is missing. Minecraft runs on it. Choose Automatic under Options, then try again.
+Java fehlt. Minecraft läuft damit. Stell Java unter Optionen auf automatisch und versuche es noch einmal.
+Falta Java. Minecraft funciona con él. Ponlo en automático en Opciones e inténtalo de nuevo.
+Java est introuvable. Minecraft en a besoin. Choisis l'automatique dans Options, puis réessaie.
+O Java está faltando. O Minecraft funciona com ele. Deixe em automático em Opções e tente de novo.
+Нет Java. На ней работает Minecraft. Включите автовыбор в «Параметрах» и попробуйте снова.
+缺少 Java，Minecraft 依靠它运行。请在“选项”中选择自动后重试。
+
+No free port was found. Other programs use all of the usual ones. Restart the PC, or choose a port under Options.
+Es wurde kein freier Port gefunden. Andere Programme belegen alle üblichen. Starte den PC neu oder wähle unter Optionen einen Port.
+No se encontró ningún puerto libre. Otros programas usan todos los habituales. Reinicia el PC o elige un puerto en Opciones.
+Aucun port libre trouvé. D'autres programmes utilisent tous les ports habituels. Redémarre le PC ou choisis un port dans Options.
+Nenhuma porta livre foi encontrada. Outros programas usam todas as comuns. Reinicie o PC ou escolha uma porta em Opções.
+Свободный порт не найден. Все обычные заняты другими программами. Перезагрузите ПК или выберите порт в «Параметрах».
+没有找到空闲端口，常用端口都被其他程序占用。请重启电脑，或在“选项”中选择端口。
+
+This folder is not a Voxtide server, or parts of it are missing. Choose the folder with Open Console.bat in it.
+Dieser Ordner ist kein Voxtide-Server, oder Teile davon fehlen. Wähle den Ordner, in dem Open Console.bat liegt.
+Esta carpeta no es un servidor de Voxtide o le faltan partes. Elige la carpeta que contiene Open Console.bat.
+Ce dossier n'est pas un serveur Voxtide, ou il en manque des parties. Choisis le dossier qui contient Open Console.bat.
+Esta pasta não é um servidor Voxtide ou faltam partes. Escolha a pasta que contém Open Console.bat.
+Эта папка не сервер Voxtide, или в ней чего-то не хватает. Выберите папку, где лежит Open Console.bat.
+此文件夹不是 Voxtide 服务器，或缺少部分内容。请选择包含 Open Console.bat 的文件夹。
+
+The backup arrived damaged on the drive, so it was not kept. Your world is unchanged. Check the drive, then try again.
+Die Sicherung ist beschädigt auf dem Laufwerk angekommen und wurde nicht behalten. Deine Welt ist unverändert. Prüfe das Laufwerk und versuche es noch einmal.
+La copia llegó dañada a la unidad y no se guardó. Tu mundo no ha cambiado. Revisa la unidad e inténtalo de nuevo.
+La sauvegarde est arrivée abîmée sur le disque et n'a pas été gardée. Ton monde n'a pas changé. Vérifie le disque, puis réessaie.
+O backup chegou danificado à unidade e não foi guardado. Seu mundo não mudou. Confira a unidade e tente de novo.
+Копия записалась на диск с ошибкой и не сохранена. Ваш мир не изменился. Проверьте диск и попробуйте снова.
+备份写入磁盘时损坏，因此没有保留。你的世界没有改变。请检查磁盘后重试。
+
+There is no {} for Minecraft {} yet. Choose another Minecraft version or another loader.
+Für diese Kombination gibt es noch nichts: {} für Minecraft {}. Wähle eine andere Minecraft-Version oder einen anderen Loader.
+Aún no hay {} para Minecraft {}. Elige otra versión de Minecraft u otro cargador.
+Il n'y a pas encore de {} pour Minecraft {}. Choisis une autre version de Minecraft ou un autre chargeur.
+Ainda não há {} para o Minecraft {}. Escolha outra versão do Minecraft ou outro carregador.
+Пока нет {} для Minecraft {}. Выберите другую версию Minecraft или другой загрузчик.
+目前还没有 {} 适用于 Minecraft {}。请选择其他 Minecraft 版本或加载器。
+
+The installer of {} finished, but the server file is missing. An antivirus may have removed it. Try again.\nDetails: {}
+Das Installationsprogramm von {} ist fertig, aber die Serverdatei fehlt. Vielleicht hat ein Virenschutz sie entfernt. Versuche es noch einmal.\nEinzelheiten: {}
+El instalador de {} terminó, pero falta el archivo del servidor. Quizá lo quitó un antivirus. Inténtalo de nuevo.\nDetalles: {}
+L'installateur de {} a terminé, mais le fichier du serveur manque. Un antivirus l'a peut-être retiré. Réessaie.\nDétails : {}
+O instalador do {} terminou, mas falta o arquivo do servidor. Um antivírus pode tê-lo removido. Tente de novo.\nDetalhes: {}
+Установщик {} завершился, но файла сервера нет. Возможно, его удалил антивирус. Попробуйте снова.\nПодробности: {}
+{} 的安装程序已完成，但缺少服务器文件，可能被杀毒软件删除。请重试。\n详情：{}
+
+The installer of {} stopped with an error. Usually the internet dropped or an antivirus held a file back. Try again.\nDetails: {}
+Das Installationsprogramm von {} hat mit einem Fehler aufgehört. Meist war das Internet kurz weg, oder ein Virenschutz hat eine Datei zurückgehalten. Versuche es noch einmal.\nEinzelheiten: {}
+El instalador de {} se detuvo con un error. Normalmente se cortó internet o un antivirus retuvo un archivo. Inténtalo de nuevo.\nDetalles: {}
+L'installateur de {} s'est arrêté sur une erreur. Souvent, internet a coupé ou un antivirus a retenu un fichier. Réessaie.\nDétails : {}
+O instalador do {} parou com um erro. Em geral a internet caiu ou um antivírus segurou um arquivo. Tente de novo.\nDetalhes: {}
+Установщик {} остановился с ошибкой. Обычно пропал интернет или антивирус задержал файл. Попробуйте снова.\nПодробности: {}
+{} 的安装程序因错误停止。通常是网络中断或杀毒软件拦截了文件。请重试。\n详情：{}
+
+This name cannot be a folder name. Leave out signs such as : / ? * and do not end it with a dot.
+So kann kein Ordner heißen. Lass Zeichen wie : / ? * weg und beende den Namen nicht mit einem Punkt.
+Una carpeta no puede llamarse así. Quita signos como : / ? * y no termines con un punto.
+Un dossier ne peut pas porter ce nom. Enlève les signes comme : / ? * et ne finis pas par un point.
+Uma pasta não pode ter esse nome. Tire sinais como : / ? * e não termine com ponto.
+Папку нельзя так назвать. Уберите знаки вроде : / ? * и не заканчивайте имя точкой.
+文件夹不能使用此名称。请去掉 : / ? * 等符号，且不要以句点结尾。
+
+This is not a server file. Choose the JAR of a server or of a loader's installer.
+Das ist keine Serverdatei. Wähle die JAR eines Servers oder das Installationsprogramm eines Loaders.
+Esto no es un archivo de servidor. Elige el JAR de un servidor o del instalador de un cargador.
+Ce n'est pas un fichier de serveur. Choisis le JAR d'un serveur ou de l'installateur d'un chargeur.
+Isto não é um arquivo de servidor. Escolha o JAR de um servidor ou do instalador de um carregador.
+Это не файл сервера. Выберите JAR сервера или установщика загрузчика.
+这不是服务器文件。请选择服务器或加载器安装程序的 JAR。
+
+The folder for new servers does not exist any more. Choose another one under Options.
+Den Ordner für neue Server gibt es nicht mehr. Wähle unter Optionen einen anderen.
+La carpeta para servidores nuevos ya no existe. Elige otra en Opciones.
+Le dossier des nouveaux serveurs n'existe plus. Choisis-en un autre dans Options.
+A pasta para novos servidores não existe mais. Escolha outra em Opções.
+Папки для новых серверов больше нет. Выберите другую в «Параметрах».
+用于新服务器的文件夹已不存在。请在“选项”中另选。
+
+There is already a folder with this name. Choose another name for the server.\n{}
+Einen Ordner mit diesem Namen gibt es schon. Wähle einen anderen Namen für den Server.\n{}
+Ya hay una carpeta con este nombre. Elige otro nombre para el servidor.\n{}
+Il y a déjà un dossier avec ce nom. Choisis un autre nom pour le serveur.\n{}
+Já existe uma pasta com este nome. Escolha outro nome para o servidor.\n{}
+Папка с таким именем уже есть. Выберите другое имя для сервера.\n{}
+已有同名文件夹。请为服务器选择其他名称。\n{}
+
+There is already a ZIP with this name. Choose another name.
+Ein ZIP mit diesem Namen gibt es schon. Wähle einen anderen Namen.
+Ya hay un ZIP con este nombre. Elige otro.
+Il y a déjà un ZIP avec ce nom. Choisis-en un autre.
+Já existe um ZIP com este nome. Escolha outro.
+ZIP с таким именем уже есть. Выберите другое имя.
+已有同名 ZIP。请换个名称。
+
+This Minecraft version does not exist as a release. Check the number, for example 1.21.1.
+Diese Minecraft-Version ist nie erschienen. Prüfe die Nummer, zum Beispiel 1.21.1.
+Esta versión de Minecraft no existe. Revisa el número, por ejemplo 1.21.1.
+Cette version de Minecraft n'existe pas. Vérifie le numéro, par exemple 1.21.1.
+Esta versão do Minecraft não existe. Confira o número, por exemplo 1.21.1.
+Такой версии Minecraft нет. Проверьте номер, например 1.21.1.
+没有这个 Minecraft 正式版本。请检查版本号，例如 1.21.1。
+
+Minecraft {} does not exist as a release. Check the number, for example 1.21.1.
+Minecraft {} ist nie erschienen. Prüfe die Nummer, zum Beispiel 1.21.1.
+Minecraft {} no existe. Revisa el número, por ejemplo 1.21.1.
+Minecraft {} n'existe pas. Vérifie le numéro, par exemple 1.21.1.
+O Minecraft {} não existe. Confira o número, por exemplo 1.21.1.
+Версии Minecraft {} нет. Проверьте номер, например 1.21.1.
+没有 Minecraft {} 这个正式版本。请检查版本号，例如 1.21.1。
+
+That folder is not a CurseForge profile. A profile contains a file named minecraftinstance.json.
+Dieser Ordner ist kein CurseForge-Profil. In einem Profil liegt eine Datei namens minecraftinstance.json.
+Esa carpeta no es un perfil de CurseForge. Un perfil contiene un archivo llamado minecraftinstance.json.
+Ce dossier n'est pas un profil CurseForge. Un profil contient un fichier nommé minecraftinstance.json.
+Essa pasta não é um perfil do CurseForge. Um perfil contém um arquivo chamado minecraftinstance.json.
+Эта папка не профиль CurseForge. В профиле есть файл minecraftinstance.json.
+该文件夹不是 CurseForge 配置。配置中应有名为 minecraftinstance.json 的文件。
+
+{}\n\nWhat was finished so far is kept in {}
+{}\n\nWas schon fertig war, liegt in {}
+{}\n\nLo que ya estaba hecho se guarda en {}
+{}\n\nCe qui était déjà fait est gardé dans {}
+{}\n\nO que já estava pronto foi guardado em {}
+{}\n\nТо, что уже готово, сохранено в {}
+{}\n\n已完成的部分保存在 {}
+
+Every mod of this pack only works in the player's game. A server needs none of them. Choose a different pack.
+Alle Mods dieses Modpacks laufen nur im Spiel der Spieler. Ein Server braucht keinen davon. Wähle ein anderes Modpack.
+Todos los mods de este pack solo funcionan en el juego del jugador. Un servidor no necesita ninguno. Elige otro pack.
+Tous les mods de ce pack ne marchent que dans le jeu du joueur. Un serveur n'en a pas besoin. Choisis un autre pack.
+Todos os mods deste pacote só funcionam no jogo do jogador. Um servidor não precisa de nenhum. Escolha outro pacote.
+Все моды этой сборки работают только в игре игрока. Серверу они не нужны. Выберите другую сборку.
+此整合包的所有模组都只能在玩家的游戏中运行，服务器不需要它们。请选择其他整合包。
+
+There are no mods in this ZIP, so it cannot become a modded server. Choose the pack's ZIP from CurseForge or its Server Files.
+In diesem ZIP sind keine Mods, deshalb wird daraus kein Server mit Mods. Wähle das ZIP des Modpacks von CurseForge oder seine Server Files.
+En este ZIP no hay mods, así que no puede ser un servidor con mods. Elige el ZIP del pack de CurseForge o sus Server Files.
+Il n'y a pas de mods dans ce ZIP, il ne peut donc pas devenir un serveur moddé. Choisis le ZIP du pack sur CurseForge ou ses Server Files.
+Não há mods neste ZIP, então ele não pode virar um servidor com mods. Escolha o ZIP do pacote no CurseForge ou os Server Files.
+В этом ZIP нет модов, сервер с модами из него не сделать. Выберите ZIP сборки с CurseForge или её Server Files.
+此 ZIP 中没有模组，无法做成模组服务器。请选择 CurseForge 上整合包的 ZIP 或其 Server Files。
+
+This ZIP is not a modpack the launcher can read. It has neither a CurseForge list of mods nor a folder with mods. Choose the pack's ZIP from CurseForge or its Server Files.
+Dieses ZIP ist kein Modpack, das der Launcher lesen kann. Es enthält weder eine Modliste von CurseForge noch einen Ordner mit Mods. Wähle das ZIP des Modpacks von CurseForge oder seine Server Files.
+Este ZIP no es un modpack que el launcher pueda leer. No tiene lista de mods de CurseForge ni carpeta con mods. Elige el ZIP del pack de CurseForge o sus Server Files.
+Ce ZIP n'est pas un modpack que le launcher sait lire. Il n'a ni liste de mods CurseForge ni dossier de mods. Choisis le ZIP du pack sur CurseForge ou ses Server Files.
+Este ZIP não é um modpack que o launcher consiga ler. Não tem lista de mods do CurseForge nem pasta com mods. Escolha o ZIP do pacote no CurseForge ou os Server Files.
+Лаунчер не может прочитать этот ZIP как сборку. В нём нет ни списка модов CurseForge, ни папки с модами. Выберите ZIP сборки с CurseForge или её Server Files.
+启动器无法把此 ZIP 当作整合包读取。它既没有 CurseForge 模组列表，也没有模组文件夹。请选择 CurseForge 上整合包的 ZIP 或其 Server Files。
+
+CurseForge did not answer. The internet is down, or your key is not valid. Check both, or install the pack in the CurseForge app first.
+CurseForge hat nicht geantwortet. Das Internet ist weg, oder dein Schlüssel ist ungültig. Prüfe beides oder installiere das Modpack zuerst in der CurseForge-App.
+CurseForge no respondió. No hay internet o tu clave no es válida. Revisa ambas cosas o instala antes el pack en la app de CurseForge.
+CurseForge n'a pas répondu. Internet est coupé ou ta clé n'est pas valide. Vérifie les deux, ou installe d'abord le pack dans l'appli CurseForge.
+O CurseForge não respondeu. A internet caiu ou sua chave não é válida. Confira os dois ou instale antes o pacote no app do CurseForge.
+CurseForge не ответил. Нет интернета, или ключ недействителен. Проверьте и то и другое или сначала установите сборку в приложении CurseForge.
+CurseForge 没有响应。网络中断，或你的密钥无效。请检查两者，或先在 CurseForge 应用中安装整合包。
+
+This file is not a Modrinth pack. Its list of mods is missing. Download the pack again as MRPACK.
+Diese Datei ist kein Modrinth-Modpack. Ihre Modliste fehlt. Lade das Modpack noch einmal als MRPACK herunter.
+Este archivo no es un pack de Modrinth. Le falta la lista de mods. Descarga el pack de nuevo como MRPACK.
+Ce fichier n'est pas un pack Modrinth. Sa liste de mods manque. Télécharge le pack de nouveau en MRPACK.
+Este arquivo não é um pacote do Modrinth. Falta a lista de mods. Baixe o pacote de novo como MRPACK.
+Этот файл не сборка Modrinth. В нём нет списка модов. Скачайте сборку ещё раз в виде MRPACK.
+此文件不是 Modrinth 整合包，缺少模组列表。请重新下载 MRPACK 文件。
+
+This pack has no version for your filters. Choose another Minecraft version or loader.
+Für deine Filter hat dieses Modpack keine Version. Wähle eine andere Minecraft-Version oder einen anderen Loader.
+Este pack no tiene versión para tus filtros. Elige otra versión de Minecraft u otro cargador.
+Ce pack n'a pas de version pour tes filtres. Choisis une autre version de Minecraft ou un autre chargeur.
+Este pacote não tem versão para seus filtros. Escolha outra versão do Minecraft ou outro carregador.
+Для ваших фильтров у этой сборки нет версии. Выберите другую версию Minecraft или загрузчик.
+此整合包没有符合筛选条件的版本。请选择其他 Minecraft 版本或加载器。
+
+CurseForge does not accept your key. It was copied incompletely or is no longer valid. Copy it again from console.curseforge.com.
+CurseForge nimmt deinen Schlüssel nicht an. Er wurde unvollständig kopiert oder gilt nicht mehr. Kopiere ihn noch einmal von console.curseforge.com.
+CurseForge no acepta tu clave. Se copió incompleta o ya no es válida. Cópiala de nuevo desde console.curseforge.com.
+CurseForge n'accepte pas ta clé. Elle a été mal copiée ou n'est plus valide. Copie-la de nouveau depuis console.curseforge.com.
+O CurseForge não aceita sua chave. Foi copiada incompleta ou não vale mais. Copie de novo em console.curseforge.com.
+CurseForge не принимает ваш ключ. Он скопирован не полностью или больше не действует. Скопируйте его снова на console.curseforge.com.
+CurseForge 不接受你的密钥。它复制不完整或已失效。请从 console.curseforge.com 重新复制。
+
+{} receives too many requests at the moment. Wait a minute, then try again.
+{} bekommt gerade zu viele Anfragen. Warte eine Minute und versuche es noch einmal.
+{} recibe demasiadas solicitudes ahora. Espera un minuto e inténtalo de nuevo.
+{} reçoit trop de demandes en ce moment. Attends une minute, puis réessaie.
+{} está recebendo pedidos demais agora. Espere um minuto e tente de novo.
+{} сейчас получает слишком много запросов. Подождите минуту и попробуйте снова.
+{} 目前请求过多。请等一分钟再试。
+
+{} has no version for {} {}. Its author has not made one. Look for a similar mod.
+{} hat keine Version für {} {}. Der Autor hat keine gemacht. Such einen ähnlichen Mod.
+{} no tiene versión para {} {}. Su autor no la ha hecho. Busca un mod parecido.
+{} n'a pas de version pour {} {}. Son auteur n'en a pas fait. Cherche un mod semblable.
+{} não tem versão para {} {}. O autor não fez uma. Procure um mod parecido.
+У {} нет версии для {} {}. Автор её не выпустил. Поищите похожий мод.
+{} 没有适用于 {} {} 的版本，作者没有制作。请寻找类似的模组。
+
+The mod needs {}, and that has no version for {} {}. Choose another mod.
+Der Mod braucht {}, und dafür gibt es keine Version für {} {}. Wähle einen anderen Mod.
+El mod necesita {}, que no tiene versión para {} {}. Elige otro mod.
+Le mod a besoin de {}, qui n'a pas de version pour {} {}. Choisis un autre mod.
+O mod precisa de {}, que não tem versão para {} {}. Escolha outro mod.
+Моду нужен {}, а у него нет версии для {} {}. Выберите другой мод.
+该模组需要 {}，但它没有适用于 {} {} 的版本。请选择其他模组。
+
+{} contains no mod file. Its author uploaded something else. Choose another mod.
+{} enthält keine Mod-Datei. Der Autor hat etwas anderes hochgeladen. Wähle einen anderen Mod.
+{} no contiene ningún mod. Su autor subió otra cosa. Elige otro mod.
+{} ne contient pas de fichier de mod. Son auteur a mis autre chose. Choisis un autre mod.
+{} não contém arquivo de mod. O autor enviou outra coisa. Escolha outro mod.
+В {} нет файла мода. Автор загрузил что-то другое. Выберите другой мод.
+{} 中没有模组文件，作者上传了其他内容。请选择其他模组。
+
+{} is not a complete mod file. The download probably stopped too early. Download it again.
+{} ist keine vollständige Mod-Datei. Der Download hat wohl zu früh aufgehört. Lade sie noch einmal herunter.
+{} no es un archivo de mod completo. La descarga probablemente se cortó. Descárgalo de nuevo.
+{} n'est pas un fichier de mod complet. Le téléchargement s'est sans doute arrêté trop tôt. Télécharge-le de nouveau.
+{} não é um arquivo de mod completo. O download provavelmente parou cedo demais. Baixe de novo.
+{} не является целым файлом мода. Скорее всего, загрузка прервалась. Скачайте его ещё раз.
+{} 不是完整的模组文件，下载可能提前中断。请重新下载。
+
+Minecraft's account service does not answer. It is down, or the PC is offline. Try again in a few minutes.
+Der Kontodienst von Minecraft antwortet nicht. Er ist ausgefallen, oder der PC ist offline. Versuche es in ein paar Minuten noch einmal.
+El servicio de cuentas de Minecraft no responde. Está caído o el PC no tiene conexión. Inténtalo en unos minutos.
+Le service de comptes de Minecraft ne répond pas. Il est en panne ou le PC est hors ligne. Réessaie dans quelques minutes.
+O serviço de contas do Minecraft não responde. Está fora do ar ou o PC está offline. Tente em alguns minutos.
+Служба учётных записей Minecraft не отвечает. Она недоступна, или ПК не в сети. Попробуйте через несколько минут.
+Minecraft 账户服务没有响应。服务中断，或电脑离线。请几分钟后再试。
+
+There is no Minecraft account called {}. Check the spelling. Names of consoles and phones do not count here.
+Es gibt kein Minecraft-Konto namens {}. Prüfe die Schreibweise. Namen von Konsolen und Handys zählen hier nicht.
+No hay ninguna cuenta de Minecraft llamada {}. Revisa cómo se escribe. Los nombres de consolas y móviles no valen aquí.
+Il n'y a pas de compte Minecraft nommé {}. Vérifie l'orthographe. Les noms des consoles et téléphones ne comptent pas ici.
+Não há conta do Minecraft chamada {}. Confira a escrita. Nomes de consoles e celulares não valem aqui.
+Нет учётной записи Minecraft с именем {}. Проверьте написание. Имена с консолей и телефонов здесь не подходят.
+没有名为 {} 的 Minecraft 账户。请检查拼写。主机和手机版的名称在此无效。
+
+That picture could not be opened. The file is damaged or of a kind the launcher does not know. Try a PNG or JPG.
+Dieses Bild ließ sich nicht öffnen. Die Datei ist beschädigt oder hat ein Format, das der Launcher nicht kennt. Versuche ein PNG oder JPG.
+No se pudo abrir esa imagen. El archivo está dañado o tiene un formato que el launcher no conoce. Prueba un PNG o JPG.
+Cette image n'a pas pu être ouverte. Le fichier est abîmé ou d'un format que le launcher ne connaît pas. Essaie un PNG ou un JPG.
+Não foi possível abrir essa imagem. O arquivo está danificado ou em um formato que o launcher não conhece. Tente um PNG ou JPG.
+Не удалось открыть картинку. Файл повреждён или его формат лаунчеру неизвестен. Попробуйте PNG или JPG.
+无法打开该图片。文件已损坏，或格式不被启动器识别。请尝试 PNG 或 JPG。
+
+This world is damaged. Its file level.dat cannot be read, so Minecraft could not open it either. Use an older copy.
+Diese Welt ist beschädigt. Ihre Datei level.dat ist nicht lesbar, auch Minecraft könnte sie nicht öffnen. Nimm eine ältere Kopie.
+Este mundo está dañado. Su archivo level.dat no se puede leer y Minecraft tampoco podría abrirlo. Usa una copia anterior.
+Ce monde est abîmé. Son fichier level.dat est illisible, Minecraft ne pourrait pas l'ouvrir non plus. Prends une copie plus ancienne.
+Este mundo está danificado. O arquivo level.dat não pode ser lido, e o Minecraft também não o abriria. Use uma cópia mais antiga.
+Этот мир повреждён. Файл level.dat не читается, и Minecraft тоже не смог бы его открыть. Возьмите более старую копию.
+这个世界已损坏。它的 level.dat 无法读取，Minecraft 也打不开。请使用较旧的副本。
+
+This ZIP is damaged or locked with a password. Unpack it yourself and choose the folder instead.
+Dieses ZIP ist beschädigt oder mit einem Passwort geschützt. Entpacke es selbst und wähle dann den Ordner.
+Este ZIP está dañado o protegido con contraseña. Descomprímelo tú y elige la carpeta.
+Ce ZIP est abîmé ou protégé par un mot de passe. Décompresse-le toi-même et choisis le dossier.
+Este ZIP está danificado ou protegido por senha. Extraia você mesmo e escolha a pasta.
+Этот ZIP повреждён или защищён паролем. Распакуйте его сами и выберите папку.
+此 ZIP 已损坏或有密码保护。请自行解压，然后选择文件夹。
+
+There is not enough free space on this drive for the world. Delete old backups or other files, then try again.
+Auf diesem Laufwerk ist nicht genug Platz für die Welt. Lösche alte Sicherungen oder andere Dateien und versuche es noch einmal.
+No hay espacio suficiente en esta unidad para el mundo. Borra copias antiguas u otros archivos e inténtalo de nuevo.
+Il n'y a pas assez de place sur ce disque pour le monde. Supprime d'anciennes sauvegardes ou d'autres fichiers, puis réessaie.
+Não há espaço suficiente nesta unidade para o mundo. Apague backups antigos ou outros arquivos e tente de novo.
+На диске не хватает места для мира. Удалите старые копии или другие файлы и попробуйте снова.
+此磁盘空间不足，放不下这个世界。请删除旧备份或其他文件后重试。
+
+This ZIP wants to write files outside its folder. That is not normal for a world, so it was not used.
+Dieses ZIP will Dateien außerhalb seines Ordners ablegen. Für eine Welt ist das nicht normal, deshalb wurde es nicht benutzt.
+Este ZIP quiere escribir archivos fuera de su carpeta. No es normal en un mundo, así que no se usó.
+Ce ZIP veut écrire des fichiers hors de son dossier. Ce n'est pas normal pour un monde, il n'a donc pas été utilisé.
+Este ZIP quer gravar arquivos fora da própria pasta. Isso não é normal para um mundo, então não foi usado.
+Этот ZIP хочет записать файлы вне своей папки. Для мира это ненормально, поэтому он не использован.
+此 ZIP 试图在自身文件夹之外写入文件。这对世界来说不正常，因此没有使用。
+
+What's new
+Neuigkeiten
+Novedades
+Nouveautés
+Novidades
+Что нового
+更新内容
+
+New
+Neu
+Nuevo
+Nouveau
+Novo
+Новая
+新
+
+Version {}
+Version {}
+Versión {}
+Version {}
+Versão {}
+Версия {}
+版本 {}
+
+Version {} is ready.
+Version {} ist da.
+La versión {} está lista.
+La version {} est prête.
+A versão {} está pronta.
+Версия {} готова.
+版本 {} 已就绪。
+
+Version {} is ready. You have {}.
+Version {} ist da. Du hast {}.
+La versión {} está lista. Tienes la {}.
+La version {} est prête. Tu as la {}.
+A versão {} está pronta. Você tem a {}.
+Версия {} готова. У вас {}.
+版本 {} 已就绪。你当前是 {}。
+
+You have version {}. That is the newest one known.
+Du hast Version {}. Eine neuere ist nicht bekannt.
+Tienes la versión {}. No se conoce ninguna más nueva.
+Tu as la version {}. Aucune plus récente n'est connue.
+Você tem a versão {}. Não há outra mais nova conhecida.
+У вас версия {}. Более новой пока нет.
+你的版本是 {}，目前没有更新的版本。
+
+Voxtide {} is here.
+Voxtide {} ist da.
+Ya está aquí Voxtide {}.
+Voxtide {} est arrivé.
+O Voxtide {} chegou.
+Вышла версия Voxtide {}.
+Voxtide {} 已发布。
+
+Voxtide is now version {}.
+Voxtide ist jetzt Version {}.
+Voxtide es ahora la versión {}.
+Voxtide est maintenant en version {}.
+O Voxtide agora é a versão {}.
+Теперь у вас Voxtide {}.
+Voxtide 现在是版本 {}。
+
+Take a look
+Ansehen
+Ver
+Voir
+Ver
+Посмотреть
+查看
+
+Looks for new versions by itself.
+Sucht selbst nach neuen Versionen.
+Busca versiones nuevas por sí solo.
+Cherche seul les nouvelles versions.
+Procura novas versões sozinho.
+Сам ищет новые версии.
+自动查找新版本。
+
+Looking for a new version…
+Suche nach einer neuen Version…
+Buscando una versión nueva…
+Recherche d'une nouvelle version…
+Procurando uma nova versão…
+Ищем новую версию…
+正在查找新版本…
+
+Check again
+Erneut prüfen
+Comprobar
+Vérifier
+Verificar
+Проверить
+重新检查
+
+Update now
+Jetzt updaten
+Actualizar
+Mettre à jour
+Atualizar
+Обновить
+立即更新
+
+On GitHub
+Auf GitHub
+En GitHub
+Sur GitHub
+No GitHub
+На GitHub
+在 GitHub 上
+
+Downloading version {}
+Version {} wird geladen
+Descargando la versión {}
+Téléchargement de la version {}
+Baixando a versão {}
+Загрузка версии {}
+正在下载版本 {}
+
+The new version is downloaded.
+Die neue Version ist geladen.
+La nueva versión está descargada.
+La nouvelle version est téléchargée.
+A nova versão foi baixada.
+Новая версия загружена.
+新版本已下载。
+
+The new version is installed when you press Update now again.
+Die neue Version wird eingebaut, wenn du noch einmal auf Jetzt updaten drückst.
+La nueva versión se instala cuando vuelvas a pulsar Actualizar.
+La nouvelle version s'installe quand tu appuies encore sur Mettre à jour.
+A nova versão é instalada quando você clicar em Atualizar de novo.
+Новая версия установится, когда вы снова нажмёте «Обновить».
+再次点击“立即更新”时会安装新版本。
+
+Install the new version?
+Neue Version einbauen?
+¿Instalar la nueva versión?
+Installer la nouvelle version ?
+Instalar a nova versão?
+Установить новую версию?
+安装新版本？
+
+The server saves the world, stops and starts again with the new version. That takes a moment.
+Der Server speichert die Welt, stoppt und startet mit der neuen Version wieder. Das dauert einen Moment.
+El servidor guarda el mundo, se detiene y arranca de nuevo con la nueva versión. Tarda un momento.
+Le serveur enregistre le monde, s'arrête et redémarre avec la nouvelle version. Cela prend un instant.
+O servidor salva o mundo, para e inicia de novo com a nova versão. Leva um momento.
+Сервер сохранит мир, остановится и снова запустится с новой версией. Это займёт немного времени.
+服务器会保存世界、停止，然后用新版本重新启动。需要一点时间。
+
+Your own Minecraft server, ready in one press. Installs only for you and needs no administrator.
+Dein eigener Minecraft-Server mit einem Klick. Installiert sich nur für dich und braucht keinen Administrator.
+Tu propio servidor de Minecraft con un clic. Se instala solo para ti y no necesita administrador.
+Ton propre serveur Minecraft en un clic. S'installe seulement pour toi, sans administrateur.
+Seu próprio servidor de Minecraft com um clique. Instala só para você e não precisa de administrador.
+Свой сервер Minecraft одним нажатием. Ставится только для вас, права администратора не нужны.
+一键拥有自己的 Minecraft 服务器。只为你安装，无需管理员权限。
+
+Icon on the desktop
+Symbol auf dem Desktop
+Icono en el escritorio
+Icône sur le bureau
+Ícone na área de trabalho
+Значок на рабочем столе
+桌面图标
+
+The Start menu always gets one.
+Ins Startmenü kommt immer eins.
+En el menú Inicio siempre hay uno.
+Le menu Démarrer en a toujours une.
+O menu Iniciar sempre recebe um.
+В меню «Пуск» он появится всегда.
+开始菜单始终会添加。
+
+Installed. Voxtide opens now.
+Installiert. Voxtide öffnet sich jetzt.
+Instalado. Voxtide se abre ahora.
+Installé. Voxtide s'ouvre maintenant.
+Instalado. O Voxtide abre agora.
+Установлено. Voxtide открывается.
+安装完成，正在打开 Voxtide。
+
+Remove Voxtide?
+Voxtide entfernen?
+¿Quitar Voxtide?
+Supprimer Voxtide ?
+Remover o Voxtide?
+Удалить Voxtide?
+移除 Voxtide？
+
+The app and its icons go away. Your servers, worlds and settings stay where they are.
+Die App und ihre Symbole verschwinden. Deine Server, Welten und Einstellungen bleiben, wo sie sind.
+La app y sus iconos desaparecen. Tus servidores, mundos y ajustes se quedan donde están.
+L'appli et ses icônes disparaissent. Tes serveurs, mondes et réglages restent en place.
+O app e seus ícones somem. Seus servidores, mundos e configurações ficam onde estão.
+Приложение и значки исчезнут. Серверы, миры и настройки останутся на месте.
+应用及其图标会被移除。你的服务器、世界和设置会保留在原处。
+
+Voxtide is removed
+Voxtide ist entfernt
+Voxtide se ha quitado
+Voxtide est supprimé
+O Voxtide foi removido
+Voxtide удалён
+Voxtide 已移除
+
+Your servers are still in their folders, usually in {}. Each one can be opened with Open Console.bat.
+Deine Server liegen noch in ihren Ordnern, meistens in {}. Jeder lässt sich mit Open Console.bat öffnen.
+Tus servidores siguen en sus carpetas, normalmente en {}. Cada uno se abre con Open Console.bat.
+Tes serveurs sont toujours dans leurs dossiers, en général dans {}. Chacun s'ouvre avec Open Console.bat.
+Seus servidores continuam nas pastas, normalmente em {}. Cada um abre com Open Console.bat.
+Серверы остались в своих папках, обычно в {}. Каждый открывается через Open Console.bat.
+你的服务器仍在各自的文件夹中，通常在 {}。每个都可用 Open Console.bat 打开。
+
+Windows did not name the folder for shortcuts.
+Windows hat den Ordner für Verknüpfungen nicht genannt.
+Windows no indicó la carpeta de accesos directos.
+Windows n'a pas indiqué le dossier des raccourcis.
+O Windows não informou a pasta de atalhos.
+Windows не указала папку для ярлыков.
+Windows 没有提供快捷方式文件夹。
+
+Host Minecraft servers with friends
+Minecraft-Server mit Freunden
+Servidores de Minecraft con amigos
+Serveurs Minecraft entre amis
+Servidores de Minecraft com amigos
+Серверы Minecraft с друзьями
+与好友一起开 Minecraft 服务器
+
+Update
+Updaten
+Actualizar
+Mettre à jour
+Atualizar
+Обновить
+更新
+"""
