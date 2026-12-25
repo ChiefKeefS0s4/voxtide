@@ -136,7 +136,7 @@ No, only you do. They need Minecraft: Java Edition in the same version, and for 
 <summary><b>What does it send over the internet?</b></summary>
 <br>
 
-There is no tracking, and there is no Voxtide server that could collect anything. The program talks to Modrinth, CurseForge, Mojang, the mod loaders and Eclipse Adoptium (on a Mac with an Apple chip also Azul, for old Minecraft versions) to find and download what you install, and to GitHub to look for updates. To find out which mod a file is, it sends the file's fingerprint (a hash) to Modrinth, not the file.
+There is no tracking, and there is no Voxtide server that could collect anything. The [privacy page](PRIVACY.md) has the details. The program talks to Modrinth, CurseForge, Mojang, the mod loaders and Eclipse Adoptium (on a Mac with an Apple chip also Azul, for old Minecraft versions) to find and download what you install, and to GitHub to look for updates. To find out which mod a file is, it sends the file's fingerprint (a hash) to Modrinth, not the file.
 
 A CurseForge key is encrypted for your Windows account and is only ever sent to CurseForge. On a Mac it lies in your keychain. Settings are in `%LOCALAPPDATA%\Voxtide` or, on a Mac, in `~/Library/Application Support/Voxtide`. Servers are in the folder you choose.
 

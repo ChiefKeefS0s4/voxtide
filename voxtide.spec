@@ -1,7 +1,9 @@
 # -*- mode: python ; coding: utf-8 -*-
 # Build with: python -m PyInstaller --noconfirm --clean voxtide.spec
 # The result is dist\Voxtide.exe. The same file named Voxtide-Setup.exe is the installer.
+# store\build.ps1 sets VOXTIDE_STORE and gets a folder instead of one file, because a package may not unpack programs elsewhere.
 
+import os
 import sys
 from pathlib import Path
 
@@ -59,12 +61,13 @@ pyz = PYZ(a.pure)
 # are signed with a certificate from a trusted authority. With such a certificate, sign the unsigned
 # .pyd and .dll files of Pillow first, build, and then sign the finished program:
 #   signtool sign /fd SHA256 /tr <timestamp address of the authority> /td SHA256 /a "dist\Voxtide.exe"
+folder = bool(os.environ.get('VOXTIDE_STORE'))
 exe = EXE(
     pyz,
     a.scripts,
-    a.binaries,
-    a.datas,
+    *([] if folder else [a.binaries, a.datas]),
     [],
+    exclude_binaries=folder,
     name=version.NAME,
     icon=str(root / 'assets' / 'voxtide.ico'),
     debug=False,
@@ -74,3 +77,5 @@ exe = EXE(
     version=details,
     console=False,
 )
+if folder:
+    COLLECT(exe, a.binaries, a.datas, name='store', strip=False, upx=False)

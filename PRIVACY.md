@@ -1,0 +1,67 @@
+# Privacy
+
+Voxtide has no accounts, no advertising and no tracking. There is no Voxtide server, so there's nobody who could collect anything about you. This page describes what the program does with your data anyway, because you should know.
+
+## What stays on your computer
+
+- Your servers, worlds and backups, in the folders you chose.
+- Your settings: language, look, the list of servers you opened last.
+- Your CurseForge key, if you entered one. Windows encrypts it for your user account. On a Mac it lies in the keychain. You can remove it in Voxtide at any time.
+- The names of players on your server. They are in the files Minecraft itself writes into the server folder, and in the console window while it's open.
+
+Nobody but you gets to see any of that through Voxtide. Delete a server's folder and what belongs to it is gone.
+
+## What goes out to the internet
+
+Voxtide contacts other services only for what you ask it to do, and to look for updates. Like every website you visit, these services see your IP address when that happens, and the name and version of the program.
+
+| Service | What for |
+| --- | --- |
+| Mojang, Fabric, Quilt, Forge, NeoForge | Lists of versions, and the server files you install. If you put a player on a list who was never on your server, Voxtide asks Mojang for the ID that belongs to the name |
+| Eclipse Adoptium, on some Macs Azul | The Java that Minecraft needs |
+| Modrinth, CurseForge | Searching and downloading mods and modpacks. To find out which mod a file is, Voxtide sends its fingerprint (a hash) to Modrinth, never the file itself. Your CurseForge key goes to CurseForge only |
+| GitHub | Looking for a new version of Voxtide, and downloading it. The files of Eclipse Adoptium lie there too |
+| Playit | Only if you set it up yourself, so friends from elsewhere can reach your server |
+
+What these services do with it is described in their own privacy policies. The Minecraft server you run is a program by Mojang. When friends join, it checks their accounts with Mojang and Microsoft.
+
+## Questions
+
+[Open an issue](https://github.com/ChiefKeefS0s4/voxtide/issues). Please don't write anything private in there, because everyone can read it.
+
+If something about this changes, this page changes with it. You can see every earlier version in the history of this file.
+
+---
+
+# Datenschutz
+
+Voxtide hat keine Konten, keine Werbung und kein Tracking. Es gibt keinen Voxtide-Server, also auch niemanden, der etwas über dich sammeln könnte. Diese Seite beschreibt trotzdem, was das Programm mit deinen Daten macht, denn das solltest du wissen.
+
+## Was auf deinem Computer bleibt
+
+- Deine Server, Welten und Backups, in den Ordnern, die du gewählt hast.
+- Deine Einstellungen: Sprache, Aussehen, die Liste der zuletzt geöffneten Server.
+- Dein CurseForge-Schlüssel, falls du einen eingetragen hast. Windows verschlüsselt ihn für dein Benutzerkonto, auf dem Mac liegt er im Schlüsselbund. Du kannst ihn jederzeit in Voxtide entfernen.
+- Die Namen der Spieler auf deinem Server. Sie stehen in den Dateien, die Minecraft selbst in den Serverordner schreibt, und im Konsolenfenster, solange es offen ist.
+
+Über Voxtide bekommt das niemand außer dir zu sehen. Löschst du den Ordner eines Servers, ist weg, was dazugehört.
+
+## Was ins Internet geht
+
+Voxtide spricht andere Dienste nur für das an, was du von ihm willst, und um nach Updates zu schauen. Wie jede Webseite, die du besuchst, sehen diese Dienste dabei deine IP-Adresse und dazu Name und Version des Programms.
+
+| Dienst | Wofür |
+| --- | --- |
+| Mojang, Fabric, Quilt, Forge, NeoForge | Versionslisten und die Serverdateien, die du installierst. Setzt du jemanden auf eine Liste, der noch nie auf deinem Server war, fragt Voxtide Mojang nach der ID zu dem Namen |
+| Eclipse Adoptium, auf manchen Macs Azul | Das Java, das Minecraft braucht |
+| Modrinth, CurseForge | Mods und Modpacks suchen und herunterladen. Um zu erkennen, welche Mod eine Datei ist, schickt Voxtide ihren Fingerabdruck (einen Hash) an Modrinth, nie die Datei selbst. Dein CurseForge-Schlüssel geht nur an CurseForge |
+| GitHub | Nach einer neuen Version von Voxtide schauen und sie herunterladen. Auch die Dateien von Eclipse Adoptium liegen dort |
+| Playit | Nur wenn du es selbst einrichtest, damit Freunde von anderswo auf deinen Server kommen |
+
+Was diese Dienste damit machen, steht in ihren eigenen Datenschutzerklärungen. Der Minecraft-Server, den du betreibst, ist ein Programm von Mojang. Wenn Freunde beitreten, prüft er ihre Konten bei Mojang und Microsoft.
+
+## Fragen
+
+[Öffne ein Issue](https://github.com/ChiefKeefS0s4/voxtide/issues). Schreib dort bitte nichts Privates hinein, denn jeder kann es lesen.
+
+Ändert sich etwas daran, ändert sich diese Seite mit. Jede frühere Fassung findest du im Verlauf dieser Datei.
