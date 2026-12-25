@@ -4216,6 +4216,78 @@ O Playit ainda não está vinculado à sua conta, então amigos de fora não con
 Playit ещё не привязан к вашему аккаунту, поэтому друзья из других мест не могут зайти.
 Playit 还没有关联你的账号，所以其他地方的好友无法加入。
 
+Playit for your Mac
+Playit für deinen Mac
+Playit para tu Mac
+Playit pour ton Mac
+Playit para o seu Mac
+Playit для вашего Mac
+适用于 Mac 的 Playit
+
+Playit's own page has no finished download for Macs, but its makers publish one on GitHub. Three steps, and you only do this once.
+Auf der Seite von Playit gibt es keinen fertigen Download für den Mac, die Macher veröffentlichen ihn aber auf GitHub. Es sind drei Schritte, und du machst sie nur einmal.
+La página de Playit no ofrece una descarga lista para Mac, pero sus creadores la publican en GitHub. Son tres pasos y solo se hacen una vez.
+Le site de Playit ne propose pas de téléchargement prêt pour Mac, mais ses créateurs en publient un sur GitHub. Trois étapes, à faire une seule fois.
+A página do Playit não tem um download pronto para Mac, mas os criadores publicam um no GitHub. São três passos, e você só faz isso uma vez.
+На сайте Playit нет готовой загрузки для Mac, но разработчики публикуют её на GitHub. Всего три шага, и только один раз.
+Playit 官网没有现成的 Mac 安装包，但开发者在 GitHub 上发布了。只需三步，而且只做一次。
+
+Download the installer. It ends in .pkg and lands in your Downloads folder.
+Lade das Installationsprogramm. Es endet auf .pkg und landet in deinem Ordner Downloads.
+Descarga el instalador. Termina en .pkg y va a tu carpeta Descargas.
+Télécharge l'installateur. Il finit par .pkg et arrive dans ton dossier Téléchargements.
+Baixe o instalador. Ele termina em .pkg e vai para a pasta Downloads.
+Скачайте установщик. Он заканчивается на .pkg и попадёт в папку «Загрузки».
+下载安装程序。文件以 .pkg 结尾，会保存到“下载”文件夹。
+
+Open it. macOS stops it, because Apple has not checked Playit. Close the message, open Privacy & Security, scroll down and press Open Anyway.
+Öffne es. macOS hält es auf, weil Apple Playit nicht geprüft hat. Schließ die Meldung, öffne Datenschutz & Sicherheit, scroll nach unten und drück Dennoch öffnen.
+Ábrelo. macOS lo detiene porque Apple no ha revisado Playit. Cierra el mensaje, abre Privacidad y seguridad, baja y pulsa Abrir igualmente.
+Ouvre-le. macOS le bloque, car Apple n'a pas vérifié Playit. Ferme le message, ouvre Confidentialité et sécurité, descends et clique sur Ouvrir quand même.
+Abra-o. O macOS o bloqueia porque a Apple não verificou o Playit. Feche a mensagem, abra Privacidade e Segurança, role para baixo e clique em Abrir Mesmo Assim.
+Откройте его. macOS остановит запуск, потому что Apple не проверяла Playit. Закройте сообщение, откройте «Конфиденциальность и безопасность», прокрутите вниз и нажмите «Всё равно открыть».
+打开它。macOS 会拦下它，因为 Apple 没有检查过 Playit。关闭提示，打开“隐私与安全性”，向下滚动并点按“仍要打开”。
+
+Hold the Control key, click the file, choose Open and then Open again. macOS asks because Apple has not checked Playit.
+Halte die Control-Taste gedrückt, klick auf die Datei, wähl Öffnen und dann noch einmal Öffnen. macOS fragt nach, weil Apple Playit nicht geprüft hat.
+Mantén pulsada la tecla Control, haz clic en el archivo, elige Abrir y otra vez Abrir. macOS pregunta porque Apple no ha revisado Playit.
+Maintiens la touche Contrôle, clique sur le fichier, choisis Ouvrir, puis encore Ouvrir. macOS demande, car Apple n'a pas vérifié Playit.
+Segure a tecla Control, clique no arquivo, escolha Abrir e depois Abrir de novo. O macOS pergunta porque a Apple não verificou o Playit.
+Удерживая клавишу Control, нажмите на файл, выберите «Открыть» и ещё раз «Открыть». macOS спрашивает, потому что Apple не проверяла Playit.
+按住 Control 键点按文件，选择“打开”，然后再次选择“打开”。macOS 会询问，因为 Apple 没有检查过 Playit。
+
+Follow the installer. Then Playit opens and shows you a link. Sign in there with your free account.
+Folge dem Installationsprogramm. Danach öffnet sich Playit und zeigt dir einen Link. Melde dich dort mit deinem kostenlosen Konto an.
+Sigue el instalador. Después se abre Playit y te muestra un enlace. Inicia sesión allí con tu cuenta gratuita.
+Suis l'installateur. Playit s'ouvre ensuite et t'affiche un lien. Connecte-toi là avec ton compte gratuit.
+Siga o instalador. Depois o Playit abre e mostra um link. Entre ali com a sua conta grátis.
+Следуйте указаниям установщика. Затем откроется Playit и покажет ссылку. Войдите там в свой бесплатный аккаунт.
+按安装程序的提示操作。随后 Playit 会打开并显示一个链接，在那里登录你的免费账号。
+
+Privacy & Security
+Datenschutz & Sicherheit
+Privacidad y seguridad
+Confidentialité et sécurité
+Privacidade e Segurança
+Конфиденциальность и безопасность
+隐私与安全性
+
+Playit is installed. Next, press Open tunnels.
+Playit ist installiert. Drück als Nächstes auf Tunnel öffnen.
+Playit está instalado. Ahora pulsa Abrir túneles.
+Playit est installé. Clique maintenant sur Ouvrir les tunnels.
+O Playit está instalado. Agora clique em Abrir túneis.
+Playit установлен. Теперь нажмите «Открыть туннели».
+Playit 已安装。接下来点按“打开隧道”。
+
+Download
+Herunterladen
+Descargar
+Télécharger
+Baixar
+Скачать
+下载
+
 Open Playit
 Playit öffnen
 Abrir Playit

@@ -283,6 +283,17 @@ def playit_service():
         return None
 
 
+def playit_download():
+    """The address of Playit's newest installer for Macs. Playit's own page has none, its makers publish it on GitHub."""
+    page = "https://github.com/playit-cloud/playit-agent/releases/latest"
+    try:
+        newest = json.loads(fetch("https://api.github.com/repos/playit-cloud/playit-agent/releases/latest"))
+        name = f"playit-{newest['tag_name'].removeprefix('v')}.pkg"
+        return next(item["browser_download_url"] for item in newest["assets"] if item["name"] == name and item["browser_download_url"].startswith("https://github.com/playit-cloud/"))
+    except (OSError, ValueError, LookupError, TypeError, AttributeError, StopIteration):
+        return page  # The installer is on this page as well.
+
+
 def playit_waits(path):
     """Whether Playit runs, but belongs to no account yet. Then it has no address either."""
     try:
