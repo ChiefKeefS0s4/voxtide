@@ -18,7 +18,20 @@ In the console, open **Mods**, then **Get mods**, and press **Install**. Mods it
 
 **Installed** shows every mod with a switch and a bin. Removed mods are kept in the `backups` folder.
 
-Your own `.jar` files go in with **Add a file**, or by dropping them onto the window.
+Your own `.jar` files go in with **Add a file**, or by dropping them onto the window. A whole folder of mods works too. While you hold files over the window, Voxtide says what it will do with them.
+
+![A mod held over the window](../images/en-drop.png)
+
+### Other versions and loaders
+
+**Get mods** only shows what fits your server: the same Minecraft version and the same loader. The two menus beside the search let you look around in others. **Back to my server** returns to what fits.
+
+Click a mod and open **Versions** to see all of them:
+
+- **Install** fits your server. Use it for an older version too, if the newest one makes trouble. It replaces the one you have, and the old file is kept in `backups`.
+- **Try it** is made for another Minecraft version. It rarely works, so Voxtide asks first.
+- **Other loader** cannot run on your server at all.
+
 
 ## Connect CurseForge
 

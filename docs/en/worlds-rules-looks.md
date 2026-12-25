@@ -1,4 +1,4 @@
-# Worlds, rules and looks
+# Worlds, commands, rules and looks
 
 ## Worlds
 
@@ -9,6 +9,19 @@
 Minecraft updates older worlds at the first start. A world from a newer version than your server usually does not open, so Voxtide warns you.
 
 **Back up now** saves the current world. Every backup can be restored on the same page.
+
+**Data packs** go into the current world when you drop them onto the window. They need Minecraft 1.13 or newer.
+
+## Quick commands
+
+![Console](../images/en-console.png)
+
+**Console** shows everything the server says. The buttons below it are commands you would otherwise type:
+
+- **World:** time, weather, keeping items on death, creepers, items on the ground
+- **Players:** heal, feed, game mode, levels, items. Choose on the right whether it counts for everyone or for one player
+- **Server:** messages, a big title, a check for lag, and a restart that warns everyone a minute before
+- **Own:** save any command as a button. `<player>` stands for the player chosen on the right
 
 ## Rules
 
