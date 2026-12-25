@@ -90,20 +90,23 @@ struct Pane: ViewModifier {
     var lit: Color?
 
     func body(content: Content) -> some View {
-        let hues = look.hues
+        let shape = Cut(corner: corner)
         content
-            .background {
-                Cut(corner: corner)
-                    .fill(Color.card.opacity(0.82))
-                    .overlay {
-                        Cut(corner: corner).fill(LinearGradient(colors: [(lit ?? hues.a).opacity(lit == nil ? 0.08 : 0.2), .clear, hues.b.opacity(0.06)], startPoint: .topLeading, endPoint: .bottomTrailing))
-                    }
-            }
-            .overlay {
-                Cut(corner: corner)
-                    .strokeBorder(LinearGradient(colors: [(lit ?? hues.a).opacity(0.75), .white.opacity(0.07), .white.opacity(0.05), hues.b.opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1)
-            }
-            .contentShape(Cut(corner: corner))
+            .background { shape.fill(Color.card.opacity(0.82)).overlay { shape.fill(sheen) } }
+            .overlay { shape.strokeBorder(rim, lineWidth: 1) }
+            .contentShape(shape)
+    }
+
+    private var sheen: LinearGradient {
+        let first: Color = (lit ?? look.hues.a).opacity(lit == nil ? 0.08 : 0.2)
+        let last: Color = look.hues.b.opacity(0.06)
+        return LinearGradient(colors: [first, Color.clear, last], startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+
+    private var rim: LinearGradient {
+        let first: Color = (lit ?? look.hues.a).opacity(0.75), last: Color = look.hues.b.opacity(0.7)
+        let dim: Color = Color.white.opacity(0.07), dimmer: Color = Color.white.opacity(0.05)
+        return LinearGradient(colors: [first, dim, dimmer, last], startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 }
 

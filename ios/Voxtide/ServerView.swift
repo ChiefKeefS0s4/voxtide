@@ -227,7 +227,7 @@ struct ServerView: View {
 
     private func fact(_ word: LocalizedStringKey, _ value: String, _ symbol: String) -> some View {
         VStack(spacing: 5) {
-            Image(systemName: symbol).font(.system(size: 14)).foregroundStyle(look.hues.a)
+            Image(systemName: symbol).font(.system(size: 14)).foregroundStyle(look.hues.a).frame(height: 18)
             Text(verbatim: value).font(.vox(18, .bold, for: .headline)).monospacedDigit().foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.6)
             Text(word).font(.vox(12, for: .caption)).foregroundStyle(Color.muted).lineLimit(1).minimumScaleFactor(0.7)
         }
@@ -262,6 +262,7 @@ struct ServerView: View {
 
     private func wish(_ what: String, say: LocalizedStringResource? = nil) {
         waiting = true
+        notice = nil
         Task {
             defer { waiting = false }
             do {

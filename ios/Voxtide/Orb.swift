@@ -56,6 +56,7 @@ struct Orb: View {
                 .foregroundStyle(.white)
                 .shadow(color: .black.opacity(0.7), radius: 6)
             }
+            .contentShape(Circle())
         }
         .buttonStyle(Press())
         .disabled(phase.busy && phase != .starting)
@@ -90,6 +91,8 @@ private struct Ball: View, Animatable {
     let colors: (top: Color, bottom: Color, rim: Color)
     let busy: Bool
 
+    private let room: CGFloat = 40  // The light around the ball reaches beyond its frame.
+
     var animatableData: Double {
         get { level }
         set { level = newValue }
@@ -97,11 +100,11 @@ private struct Ball: View, Animatable {
 
     var body: some View {
         Canvas { context, size in
-            let side: CGFloat = min(size.width, size.height), edge: CGFloat = side * 0.1
+            let side: CGFloat = min(size.width, size.height) - 2 * room, edge: CGFloat = side * 0.1
             let box = CGRect(x: (size.width - side) / 2, y: (size.height - side) / 2, width: side, height: side).insetBy(dx: edge, dy: edge)
             let ball = Path(ellipseIn: box), middle = CGPoint(x: box.midX, y: box.midY)
             context.drawLayer { layer in
-                layer.addFilter(.blur(radius: edge * 0.55))
+                layer.addFilter(.blur(radius: edge * 0.5))
                 layer.stroke(ball, with: .color(colors.rim.opacity(0.35 + 0.45 * level)), lineWidth: edge * 0.7)
             }
             context.fill(ball, with: .radialGradient(Gradient(colors: [Color(0x0B0B16), Color(0x030307)]), center: CGPoint(x: middle.x, y: box.minY), startRadius: 0, endRadius: box.height))
@@ -132,6 +135,7 @@ private struct Ball: View, Animatable {
             shine.addArc(center: middle, radius: box.width * 0.43, startAngle: .degrees(200), endAngle: .degrees(250), clockwise: false)
             context.stroke(shine, with: .color(.white.opacity(0.4)), style: StrokeStyle(lineWidth: 4, lineCap: .round))
         }
+        .padding(-room)
     }
 
     /// Everything below the waves, seen from the middle of the ball.

@@ -67,8 +67,15 @@ final class Tour: XCTestCase {
         see(words("[Server] Hello from the phone"), "the answer of the server")
         shot("command")
 
+        // Reading further up, and back to the newest line.
+        app.scrollViews["log"].swipeDown()
+        see(app.buttons["newest"], "the way back to the newest line")
+        shot("further-up")
+        app.buttons["newest"].tap()
+        gone(app.buttons["newest"], "the way back to the newest line")
+
         // The players.
-        if !app.buttons["tab-players"].isHittable { app.swipeDown() }
+        if app.buttons["hide"].exists { app.buttons["hide"].tap() }
         until("the pages are back") { self.app.buttons["tab-players"].isHittable }
         app.buttons["tab-players"].tap()
         let steve = app.buttons["player-Steve"]

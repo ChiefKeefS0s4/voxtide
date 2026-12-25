@@ -1,5 +1,40 @@
 import SwiftUI
 
+/// Knows whether a finger moves the lines at this moment. Only a finger may stop the console from following the newest one,
+/// because the end of the list also leaves the screen when the keyboard opens or many lines arrive at once.
+@MainActor
+private final class Finger {
+    weak var list: UIScrollView?
+    var moves: Bool { list.map { $0.isTracking || $0.isDragging || $0.isDecelerating } ?? false }
+}
+
+/// Finds the list on the screen for the finger above. SwiftUI only tells this itself since iOS 18.
+private struct Touch: UIViewRepresentable {
+    let finger: Finger
+
+    final class Probe: UIView {
+        var finger: Finger?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            var above = superview
+            while let view = above, !(view is UIScrollView) { above = view.superview }
+            guard let list = above as? UIScrollView else { return }
+            list.scrollsToTop = false
+            finger?.list = list
+        }
+    }
+
+    func makeUIView(context: Context) -> Probe {
+        let probe = Probe()
+        probe.finger = finger
+        probe.isUserInteractionEnabled = false
+        return probe
+    }
+
+    func updateUIView(_ view: Probe, context: Context) {}
+}
+
 /// The console, live. It follows the newest line until someone scrolls up.
 struct ConsoleView: View {
     let computer: Computer
@@ -8,11 +43,13 @@ struct ConsoleView: View {
     @Binding var notice: String?
 
     @Environment(\.look) private var look
+    @Environment(\.accessibilityVoiceOverEnabled) private var spoken
     @FocusState private var focused: Bool
     @State private var command = ""
     @State private var search = ""
     @State private var searching = false
     @State private var following = true
+    @State private var finger = Finger()
     @AppStorage("commands") private var before = ""
 
     private struct Quick: Identifiable {
@@ -67,10 +104,12 @@ struct ConsoleView: View {
                     ForEach(lines) { line in
                         row(line)
                     }
-                    Color.clear.frame(height: 1).id("end").onAppear { following = true }.onDisappear { following = false }
+                    Color.clear.frame(height: 1).id("end").onAppear { following = true }.onDisappear { if finger.moves { following = false } }
                 }
                 .padding(12)
+                .background(Touch(finger: finger))
             }
+            .accessibilityIdentifier("log")
             .scrollDismissesKeyboard(.interactively)
             .defaultScrollAnchor(.bottom)
             .overlay {
@@ -80,11 +119,12 @@ struct ConsoleView: View {
                 }
             }
             .overlay(alignment: .bottomTrailing) {
-                if !following {
+                if !following || spoken {
                     Button { withAnimation { reader.scrollTo("end", anchor: .bottom) } } label: {
                         Image(systemName: "arrow.down").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.night).frame(width: 44, height: 44).background(Circle().fill(look.hues.a)).glow(look.hues.a, 8)
                     }
                     .accessibilityLabel("To the newest line")
+                    .accessibilityIdentifier("newest")
                     .padding(14)
                     .transition(.scale.combined(with: .opacity))
                 }
@@ -98,18 +138,25 @@ struct ConsoleView: View {
                     .padding(8)
                 }
             }
-            .onChange(of: computer.lines.last?.id) {
-                if following { reader.scrollTo("end", anchor: .bottom) }
+            .onChange(of: computer.lines.last?.id) { stay(reader) }
+            .onChange(of: following) { stay(reader) }
+            .onChange(of: focused) {
+                Task {  // The keyboard takes a moment to open or close.
+                    try? await Task.sleep(for: .milliseconds(450))
+                    stay(reader)
+                }
             }
-            .onChange(of: following) { _, now in
-                if now { reader.scrollTo("end", anchor: .bottom) }
-            }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { _ in stay(reader) }
             .animation(.spring(duration: 0.3), value: following)
         }
         .frame(maxHeight: .infinity)
         .clipShape(Cut(corner: 16))
         .glass(16)
-        .accessibilityIdentifier("log")
+    }
+
+    /// To the newest line, unless somebody reads further up. VoiceOver reads line by line, so there the list never jumps.
+    private func stay(_ reader: ScrollViewProxy) {
+        if following, !spoken { reader.scrollTo("end", anchor: .bottom) }
     }
 
     private func row(_ line: Line) -> some View {
@@ -136,6 +183,22 @@ struct ConsoleView: View {
     }
 
     private var chips: some View {
+        HStack(spacing: 8) {
+            if focused {
+                Button { focused = false } label: {
+                    Image(systemName: "keyboard.chevron.compact.down").font(.system(size: 15, weight: .semibold)).foregroundStyle(look.hues.a).frame(width: 46, height: 40).glass(9)
+                }
+                .buttonStyle(Sink())
+                .accessibilityLabel("Hide the keyboard")
+                .accessibilityIdentifier("hide")
+                .transition(.move(edge: .leading).combined(with: .opacity))
+            }
+            words
+        }
+        .animation(.spring(duration: 0.3), value: focused)
+    }
+
+    private var words: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 ForEach(before.split(separator: "\n").prefix(4).map(String.init), id: \.self) { old in
