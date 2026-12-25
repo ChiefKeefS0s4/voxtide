@@ -15,9 +15,13 @@ Voxtide richtet einen Server für die Minecraft Java Edition ein, hält ihn am L
 - Vanilla, Fabric, Forge, NeoForge und Quilt, für jede Version, die sie unterstützen
 - Findet oder lädt das passende Java und wählt Speicher und Port für dich
 - Installiert ganze Modpacks von Modrinth und CurseForge oder aus einer `.mrpack`- oder `.zip`-Datei
+- Startet einen neuen Server mit deiner eigenen Welt: einfach auf das Fenster ziehen
 
 **Spielen**
 - Mods von Modrinth und CurseForge mit Bildern und Beschreibungen suchen. Ein Klick installiert eine Mod und alles, was sie braucht
+- Die Suche ist auf deinen Server abgestimmt. Du kannst dich in anderen Versionen und Loadern umsehen und jede Version einer Mod wählen
+- Zieh Mods, Welten, Datenpakete und Bilder auf das Fenster, und sie kommen dorthin, wo sie hingehören
+- Über 25 Schnellbefehle als Knöpfe, dazu deine eigenen
 - Spieler, Operatoren, Einladungen und Sperren
 - Jede Spielregel und jede Servereinstellung, auch die von Mods
 - Sicherungen und eigene Welten aus dem Einzelspieler, von CurseForge, Modrinth oder aus einem ZIP
@@ -37,6 +41,8 @@ Voxtide richtet einen Server für die Minecraft Java Edition ein, hält ihn am L
 | Neuer Server | Looks |
 | --- | --- |
 | ![Neuer Server](docs/images/de-new.png) | ![Looks](docs/images/de-looks.png) |
+| **Mods** | **Konsole und Schnellbefehle** |
+| ![Mods](docs/images/de-mods.png) | ![Konsole](docs/images/de-console.png) |
 | **Spielregeln** | **Serverliste** |
 | ![Spielregeln](docs/images/de-rules.png) | ![Serverliste](docs/images/de-list.png) |
 
