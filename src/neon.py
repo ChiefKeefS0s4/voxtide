@@ -494,6 +494,28 @@ def scroller(parent):
     return frame
 
 
+class Flow(tk.Frame):
+    """Lays its children side by side and starts a new line when the room ends."""
+
+    def __init__(self, master, gap=7, line=6):
+        super().__init__(master, bg=ground(master), height=1)
+        self.gap, self.line, self.wide = round(gap * scale_of(master)), round(line * scale_of(master)), 0
+        self.bind("<Configure>", lambda event: event.width != self.wide and self.lay(event.width))
+
+    def lay(self, wide=None):
+        self.wide = wide or self.wide
+        if self.wide < 2:
+            return
+        x = y = tall = 0
+        for child in self.winfo_children():
+            width, height = child.winfo_reqwidth(), child.winfo_reqheight()
+            if x and x + width > self.wide:
+                x, y = 0, y + tall + self.line
+            child.place(x=x, y=y)
+            x, tall = x + width + self.gap, max(tall, height)
+        self.configure(height=max(1, y + tall))
+
+
 class Ticker:
     """Mixin: calls self.frame(dt) until it returns False."""
     _job = None
@@ -2424,6 +2446,7 @@ class Toast(Panel, Ticker):
         self.label = tk.Label(self, bg=self.fill, fg=TEXT, font=(FONT, -round(14.5 * s)), justify="left", wraplength=round(560 * s))
         self.label.pack(side="left", padx=(10, 24), pady=14)
         self.button = None
+        self.lift = lambda: 0  # How far above the bottom edge it rests.
         self.y, self.goal, self.timer = 0.0, 0.0, None
 
     def say(self, text, color=None, action=None, command=None, seconds=5):
@@ -2459,7 +2482,7 @@ class Toast(Panel, Ticker):
             if not self.y:
                 self.place_forget()
                 return False
-        self.place(relx=.5, rely=1.0, y=round(-22 * self.y + (1 - self.y) * 80), anchor="s")
+        self.place(relx=.5, rely=1.0, y=round(-(22 + self.lift()) * self.y + (1 - self.y) * 80), anchor="s")
         return self.y != self.goal
 
 
@@ -2509,6 +2532,22 @@ class Cover(Glass):
     def paint(self):
         if self.pane:
             self.put(self.sheet, self.pane.lit(self.lamps, self.power))
+
+
+class DropSheet(Cover):
+    """Says what will happen while files are held over the window."""
+
+    def __init__(self, root, title, note, symbol, good=True):
+        color = CYAN if good else AMBER
+        super().__init__(root, color)
+        card = tk.Frame(self, bg=CARD)
+        side = 54 * self.s
+        picture = tk.Canvas(card, bg=CARD, width=round(side * 1.5), height=round(side * 1.5), highlightthickness=0, bd=0)
+        picture.create_image(side * .75, side * .75, image=icon(symbol, color, side))
+        picture.pack(pady=(10, 4))
+        Title(card, title, 25, limit=600).pack(padx=20)
+        tk.Label(card, text=t(note), bg=CARD, fg=TEXT_SOFT, font=(FONT, -round(15 * self.s)), justify="center", wraplength=round(460 * self.s)).pack(padx=26, pady=(8, 14))
+        self.show(card)
 
 
 def ask(widget, title, text, choices=("OK",), entry=None, kind="primary", secret=False, body=None):

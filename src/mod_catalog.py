@@ -4,7 +4,7 @@ Resolving downloads nothing, so a missing or restricted dependency never leaves 
 """
 import json
 import urllib.parse
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import catalog
 from catalog import CF, LOADERS, MR, Project, api
@@ -21,6 +21,18 @@ class ModFile:
     size: int
 
 
+@dataclass
+class Build:
+    """One version of a mod, as its author published it."""
+    name: str
+    file: str
+    games: list
+    loaders: list
+    date: str = ""
+    stage: str = ""  # Beta or Alpha
+    entry: object = field(default=None, repr=False)
+
+
 class Restricted(ValueError):
     """Authors can limit downloads to CurseForge itself. That choice is respected."""
     def __init__(self, blocked, files=()):
@@ -30,17 +42,58 @@ class Restricted(ValueError):
         super().__init__("Only available from CurseForge itself: " + ", ".join(name for name, _ in blocked))
 
 
-def search(provider, query, game, loader, key="", offset=0, counted=False):
-    """Mods for one game version and loader. Without a query, the most popular ones."""
+def family(loader, game):
+    """Loaders whose mods run on this one, itself first."""
+    return [loader] + (["Fabric"] if loader == "Quilt" else ["Forge"] if loader == "NeoForge" and game == "1.20.1" else [])
+
+
+def fits(build, game, loader):
+    """Whether a version is made for the server: (Minecraft version, loader)."""
+    return game in build.games, not build.loaders or bool(set(build.loaders) & set(family(loader, game)))
+
+
+def builds(provider, project_id, wanted, key=""):
+    """Versions of a mod, the newest first. `wanted` lists (game, loader), empty for any. CurseForge is asked for each."""
+    found = {}
     if provider == CF:
-        data = api(CF, "/mods/search", dict(gameId=432, classId=6, searchFilter=query, gameVersion=game,
-                   modLoaderType=LOADERS[loader], sortField=6, sortOrder="desc", pageSize=40, index=offset), key)
+        for game, loader in dict.fromkeys(wanted):
+            params = dict(pageSize=50)
+            params.update({"gameVersion": game} if game else {}, **({"modLoaderType": LOADERS[loader]} if loader else {}))
+            for item in api(CF, f"/mods/{int(project_id)}/files", params, key)["data"]:
+                if item["fileName"].lower().endswith(".jar") and item.get("isAvailable", True):
+                    tags = item.get("gameVersions") or []
+                    found[item["id"]] = Build(item.get("displayName") or item["fileName"], item["fileName"], [tag for tag in tags if tag[:1].isdigit()],
+                                              [name for name in LOADERS if name in tags], item.get("fileDate") or "", {2: "Beta", 3: "Alpha"}.get(item.get("releaseType"), ""), item)
+    else:
+        for item in api(MR, f"/project/{urllib.parse.quote(str(project_id), safe='')}/version", dict(include_changelog="false")):
+            jars = [file for file in item["files"] if file["filename"].lower().endswith(".jar")]
+            loaders = [name for name in LOADERS if name.lower() in item["loaders"]]
+            if jars and loaders:  # The rest are plugins and data packs.
+                jar = next((file for file in jars if file.get("primary")), jars[0])
+                found[item["id"]] = Build(item["name"], jar["filename"], item["game_versions"], loaders, item.get("date_published") or "",
+                                          {"beta": "Beta", "alpha": "Alpha"}.get(item.get("version_type"), ""), item)
+    return sorted(found.values(), key=lambda build: build.date, reverse=True)
+
+
+def search(provider, query, game, loader, key="", offset=0, counted=False):
+    """Mods for one game version and loader, or any if they are empty. Without a query, the most popular ones."""
+    if provider == CF:
+        params = dict(gameId=432, classId=6, searchFilter=query, sortField=6, sortOrder="desc", pageSize=40, index=offset)
+        if game:
+            params["gameVersion"] = game
+        if loader:
+            params["modLoaderType"] = LOADERS[loader]
+        data = api(CF, "/mods/search", params, key)
         total, data = min(data["pagination"]["totalCount"], 10000), data["data"]
         found = [Project(CF, str(i["id"]), i["name"], ", ".join(a["name"] for a in i.get("authors") or []),
                         i.get("summary") or "", int(i.get("downloadCount") or 0), (i.get("logo") or {}).get("thumbnailUrl") or "",
                         (i.get("links") or {}).get("websiteUrl") or "") for i in data]
         return (found, total) if counted else found
-    facets = [["project_type:mod"], ["server_side:required", "server_side:optional", "server_side:unknown"], ["categories:" + loader.lower()], ["versions:" + game]]
+    facets = [["project_type:mod"], ["server_side:required", "server_side:optional", "server_side:unknown"]]
+    if loader:
+        facets.append(["categories:" + name.lower() for name in family(loader, game)])
+    if game:
+        facets.append(["versions:" + game])
     data = api(MR, "/search", dict(query=query, facets=json.dumps(facets), limit=40, offset=offset, index="relevance" if query else "downloads"))
     total, data = data["total_hits"], data["hits"]
     found = [Project(MR, i["project_id"], i["title"], i["author"], i.get("description") or "", i["downloads"], i.get("icon_url") or "",
@@ -48,26 +101,36 @@ def search(provider, query, game, loader, key="", offset=0, counted=False):
     return (found, total) if counted else found
 
 
-def resolve(provider, project_id, game, loader, key=""):
-    return (curseforge if provider == CF else modrinth)(project_id, game, loader, key)
+def resolve(provider, project_id, game, loader, key="", build=None):
+    """Files of a mod and of everything it needs. `build` is a version the host chose."""
+    return (curseforge if provider == CF else modrinth)(project_id, game, loader, key, build and build.entry)
 
 
-def modrinth(project_id, game, loader, key=""):
-    kind, files, seen, pending = loader.lower(), [], set(), [(project_id, None)]
+def modrinth(project_id, game, loader, key="", chosen=None):
+    kinds, files, seen, pending = [name.lower() for name in family(loader, game)], [], set(), [(project_id, None)]
+
+    def newest(project):
+        choices = api(MR, f"/project/{urllib.parse.quote(str(project), safe='')}/version", dict(loaders=json.dumps(kinds), game_versions=json.dumps([game])))
+        choices.sort(key=lambda v: (kinds[0] not in v["loaders"], v.get("version_type") != "release"))  # Keeps the newest first otherwise.
+        return choices[0] if choices else None
     while pending:
         project, version_id = pending.pop(0)
-        if version_id:
+        if chosen:
+            version, chosen = chosen, None
+        elif version_id:
             version = api(MR, "/version/" + urllib.parse.quote(str(version_id), safe=""), {})
-            if kind not in version["loaders"] or game not in version["game_versions"]:
-                raise ValueError(f"The mod needs {version['name']}, and that has no version for {loader} {game}. Choose another mod.")
+            if version["project_id"] in seen:
+                continue
+            if not set(kinds) & set(version["loaders"]) or game not in version["game_versions"]:
+                name, version = version["name"], newest(version["project_id"])
+                if version is None:
+                    raise ValueError(f"The mod needs {name}, and that has no version for {loader} {game}. Choose another mod.")
         elif project in seen:
             continue
         else:
-            choices = api(MR, f"/project/{urllib.parse.quote(str(project), safe='')}/version",
-                          dict(loaders=json.dumps([kind]), game_versions=json.dumps([game])))
-            if not choices:
+            version = newest(project)
+            if version is None:
                 raise ValueError(f"{project} has no version for {loader} {game}. Its author has not made one. Look for a similar mod.")
-            version = next((v for v in choices if v.get("version_type") == "release"), choices[0])
         if version["project_id"] in seen:
             continue
         seen.add(version["project_id"])
@@ -95,7 +158,7 @@ def needs(sha1, game, loader):
     return list(found.values())
 
 
-def curseforge(project_id, game, loader, key=""):
+def curseforge(project_id, game, loader, key="", chosen=None):
     files, blocked, seen, pending = [], [], set(), [int(project_id)]
     while pending:
         project = pending.pop(0)
@@ -104,14 +167,17 @@ def curseforge(project_id, game, loader, key=""):
         seen.add(project)
         info = api(CF, f"/mods/{project}", {}, key)["data"]
         title = info["name"]
-        choices = []
-        for item in api(CF, f"/mods/{project}/files",
-                        dict(gameVersion=game, modLoaderType=LOADERS[loader], pageSize=50), key)["data"]:
-            tags = set(item.get("gameVersions") or [])
-            kinds = tags & set(LOADERS)
-            if (item["fileName"].lower().endswith(".jar") and item.get("isAvailable", True)
-                    and game in tags and (not kinds or loader in kinds)):
-                choices.append((item, tags))
+        choices = [(chosen, set(chosen.get("gameVersions") or []))] if chosen else []
+        chosen = None
+        for name in family(loader, game):
+            if choices:
+                break
+            for item in api(CF, f"/mods/{project}/files", dict(gameVersion=game, modLoaderType=LOADERS[name], pageSize=50), key)["data"]:
+                tags = set(item.get("gameVersions") or [])
+                kinds = tags & set(LOADERS)
+                if (item["fileName"].lower().endswith(".jar") and item.get("isAvailable", True)
+                        and game in tags and (not kinds or name in kinds)):
+                    choices.append((item, tags))
         if not choices:
             raise ValueError(f"{title} has no version for {loader} {game}. Its author has not made one. Look for a similar mod.")
         choices.sort(key=lambda c: c[0].get("fileDate") or "", reverse=True)

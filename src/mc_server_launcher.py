@@ -744,9 +744,7 @@ class MinecraftLauncherApp(console_ui.Pages):
             self.track_players(lines)
             self.hear_rules(lines)
         self.sync_runtime_state()
-        files = frame.dropped(self.root)
-        if files and not self.root.grab_current():
-            self.root.after_idle(lambda: self.take_files(files))
+        self.watch_drops()
         self.root.after(100, self._schedule_queue_poll)
 
     def track_players(self, lines):
@@ -763,8 +761,11 @@ class MinecraftLauncherApp(console_ui.Pages):
             elif "players online:" in line and "]: There are" in line:
                 names = line.split("players online:", 1)[1].split(",")
                 self.online = {name.strip(): True for name in names if re.fullmatch(r"\w{2,16}", name.strip())}
-        if set(self.online) != before and self.page == "Players":
-            self.refresh_players()
+        if set(self.online) != before:
+            if self.quick_picker is not None:
+                self.show_quick(self.quick_group)
+            if self.page == "Players":
+                self.refresh_players()
 
     def sync_runtime_state(self):
         if time.time() - self.last_runtime_probe < 1:

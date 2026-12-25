@@ -169,8 +169,10 @@ class Market(tk.Frame):
     """memory keeps the search across rebuilds. look(project) gives a row's button, badge and kind."""
 
     def __init__(self, master, memory, sources, finder, look, install, post, say, opened=None, outside=None,
-                 filters=(), hint="Search"):
+                 filters=(), hint="Search", home=None, builds=None):
+        """home names the filter values that suit the server, builds(project) brings the page with all versions."""
         super().__init__(master, bg=neon.BG)
+        self.home, self.builds = home or {}, builds
         self.memory, self.finder, self.look, self.post, self.say = memory, finder, look, post, say
         self.outside = outside
         self.install, self.open_project = install, opened or self.open
@@ -179,7 +181,7 @@ class Market(tk.Frame):
         for name, value in (("source", sources[0]), ("query", ""), ("found", {})):
             memory.setdefault(name, value)
         self.grid_columnconfigure(0, weight=1)
-        self.grid_rowconfigure(1, weight=1)
+        self.grid_rowconfigure(2, weight=1)
         bar = tk.Frame(self, bg=neon.BG)
         bar.grid(row=0, column=0, sticky="ew", pady=(0, 10))
         self.entry = neon.field(bar, hint=hint, size=16, height=44)
@@ -191,13 +193,17 @@ class Market(tk.Frame):
         self.filters = {}
         for name, values in filters:
             memory.setdefault(name, values[0])
-            menu = neon.Picker(bar, values, lambda value, name=name: (memory.__setitem__(name, value), self.search()), memory[name], 146)
+            menu = neon.Picker(bar, values, lambda value, name=name: self.filter({name: value}), memory[name], 146)
             menu.pack(side="left", padx=(0, 8))
             self.filters[name] = menu
         self.tabs = neon.LiquidNav(bar, sources, command=self.switch)
         self.tabs.pack(side="left")
         self.stage = neon.Stage(self)
-        self.stage.grid(row=1, column=0, sticky="nsew")
+        self.stage.grid(row=2, column=0, sticky="nsew")
+        if self.home:
+            self.strip = tk.Frame(self, bg=neon.BG)
+            self.strip.grid(row=1, column=0, sticky="ew", padx=6, pady=(0, 8))
+            self.dress_strip()
         listing, self.detail, self.gate = self.stage.add("List"), self.stage.add("Detail"), self.stage.add("Gate")
         self.rows = neon.Rows(listing, on_button=self.pressed, on_open=self.opened, height=76, raw=True)
         self.rows.pack(fill="both", expand=True)
@@ -218,6 +224,29 @@ class Market(tk.Frame):
     def switch(self, source):
         self.memory["source"] = source
         self.search()
+
+    def filter(self, values):
+        self.memory.update(values)
+        for name, value in values.items():
+            self.filters[name].set(value)
+        if self.home:
+            self.dress_strip()
+        self.search()
+
+    def away(self):
+        """Whether the filters show mods that are not made for the server."""
+        return any(self.memory[name] not in good for name, good in self.home.items())
+
+    def dress_strip(self):
+        """Says what the list is matched to, and brings the host back to it."""
+        for child in self.strip.winfo_children():
+            child.destroy()
+        server = " ".join(good[0] for good in reversed(list(self.home.values())))
+        if self.away():
+            neon.push(self.strip, "Back to my server", lambda: self.filter({name: good[0] for name, good in self.home.items()}), "primary", 150, 34).pack(side="right")
+            neon.words(self.strip, f"Just looking around. Your server runs {server}.", 13.5, neon.AMBER).pack(side="left", padx=4)
+        else:
+            neon.words(self.strip, f"Matched to your server: {server}. Change the version or loader above to look around.", 13, neon.MUTED).pack(side="left", padx=4)
 
     def locked(self):
         """CurseForge needs the host's own key."""
@@ -325,6 +354,8 @@ class Market(tk.Frame):
             row = neon.Row(project.title, note, art=PICTURES.get(project.icon), symbol="package", data=project)
             for name, value in self.look(project).items():
                 setattr(row, name, value)
+            if row.button == "Install" and self.away():
+                row.button, row.kind = "Versions", "secondary"
             rows.append(row)
         if self.projects and len(self.projects) < self.total:
             rows.append(neon.Row(t("More results"), symbol="search", button="Show more", kind="secondary"))
@@ -335,10 +366,13 @@ class Market(tk.Frame):
         self.rows.set(rows, keep)
         if self.project is not None:
             self.dress_button()
+            self.list_builds()
 
     def pressed(self, row):
         if row.data is None:
             self.search(more=True)
+        elif row.button == "Versions":
+            self.open(row.data, tab="Versions")
         else:
             self.install(row.data)
 
@@ -348,10 +382,10 @@ class Market(tk.Frame):
 
     # One project
 
-    def open(self, project, back=None):
-        """Pictures and description, with Install above them."""
+    def open(self, project, back=None, tab="About"):
+        """Pictures and description, with Install above them, and every version."""
         self.leave = back
-        self.project = project
+        self.project, self.found_builds, self.build_rows = project, None, None
         for child in self.detail.winfo_children():
             child.destroy()
         head = tk.Frame(self.detail, bg=neon.BG)
@@ -367,8 +401,51 @@ class Market(tk.Frame):
         neon.words(names, project.title, 24, bold=True, raw=True, fit=True).pack(fill="x")
         neon.words(names, "  ·  ".join(part for part in (project.author, downloads(project)) if part), 13, neon.MUTED, raw=True).pack(anchor="w")
         self.dress_button()
-        show_article(self.detail, project, self.post).pack(fill="both", expand=True, padx=4)
+        if self.builds is None:
+            show_article(self.detail, project, self.post).pack(fill="both", expand=True, padx=4)
+            self.stage.show("Detail")
+            return
+        neon.LiquidNav(self.detail, ["About", "Versions"], lambda name: inner.show(name), start=tab, height=42).pack(anchor="w", pady=(0, 8))
+        inner = neon.Stage(self.detail)
+        inner.pack(fill="both", expand=True)
+        show_article(inner.add("About"), project, self.post).pack(fill="both", expand=True, padx=4)
+        rows = self.build_rows = neon.Rows(inner.add("Versions"), on_button=lambda row: self.builds.install(project, row.data), on_open=lambda row: self.builds.explain(row.data),
+                                           height=66, raw=True, empty="Loading versions…")
+        rows.pack(fill="both", expand=True)
+        rows.set([])
+        inner.show(tab)
         self.stage.show("Detail")
+
+        def work():
+            try:
+                found, message = self.builds.load(project), "This mod has no versions for mod loaders."
+            except Exception as exc:
+                found, message = None, trust.explain(exc)
+
+            def show():
+                if rows.winfo_exists() and self.project is project:
+                    self.found_builds, rows.empty = found, message
+                    self.dress_button()
+                    self.list_builds()
+            self.post(show)
+        threading.Thread(target=work, daemon=True).start()
+
+    found_builds = build_rows = None
+
+    def list_builds(self):
+        """What suits the server first, then what the filters ask for, then the rest."""
+        if self.build_rows is None or not self.build_rows.winfo_exists():
+            return
+        rows = []
+        for build in self.found_builds or ():
+            games = build.games if len(build.games) < 5 else build.games[:1] + ["…"] + build.games[-1:]
+            note = "  ·  ".join(part for part in (", ".join(games), ", ".join(build.loaders), build.date[:10], build.stage) if part)
+            row = neon.Row(build.name, note, symbol="package", data=build)
+            for name, value in self.builds.look(self.project, build).items():
+                setattr(row, name, value)
+            rows.append(row)
+        rows.sort(key=lambda row: self.builds.order(row.data))
+        self.build_rows.set(rows[:300], keep=True)
 
     def look_up(self, name):
         """Search for a file nobody recognized. It is more likely on CurseForge, if that is connected."""
@@ -383,6 +460,11 @@ class Market(tk.Frame):
     def dress_button(self):
         look = self.look(self.project)
         ready = look.get("button") == "Install"
+        if ready and self.build_rows is not None and (self.found_builds is not None or self.away()):
+            good = self.found_builds is not None and any(self.builds.suits(build) for build in self.found_builds)
+            if not good:
+                self.detail_button.configure(text="Not for your server" if self.found_builds is not None else "Checking", state="disabled")
+                return
         self.detail_button.configure(text=look.get("button") or look.get("badge") or "Install", state="normal" if ready else "disabled")
 
     def step_back(self):

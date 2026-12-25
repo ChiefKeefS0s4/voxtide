@@ -38,9 +38,17 @@ modrinth-import.json in the server folder lists what happened.
 MODS
 Open Mods, then Get mods, and press Install. Mods it needs come along. If the
 server is running, the launcher asks once, restarts it and installs the mod.
+Get mods only shows what fits your server. The two menus beside the search let
+you look around in other Minecraft versions and loaders. Click a mod and open
+Versions to install an older one. The file it replaces is kept in backups.
 Installed shows every mod with a switch and a bin. Clicking one opens its page.
 Names, pictures and descriptions come from the file and from Modrinth, which
 only receives the file's fingerprint. Removed mods are kept in backups.
+
+DRAG AND DROP
+Hold files over the window and it says what will happen with them.
+Console    Mods or a folder of mods, a world, data packs, pictures.
+Launcher   A modpack, a world for a new server, or a server folder.
 
 PROBLEMS AT THE START
 Before every start the launcher looks at the mods. It turns off damaged files,
@@ -55,7 +63,8 @@ what you can do. Launcher, Fix start problems by itself turns all this off.
 
 THE CONSOLE
 Home         Start, stop, addresses. After a crash, the likely cause and a fix.
-Console      Everything the server says. Quick commands below.
+Console      Everything the server says. Quick commands below, for the world,
+             the players and the server. Own keeps your own commands.
 Players      Operators, invitations, bans. Also works while the server is off.
 Rules        Game mode, difficulty, every game rule, all server settings.
 Server list  Texts, colors and pictures that friends see.

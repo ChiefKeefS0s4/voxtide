@@ -1,4 +1,5 @@
 """Every page of the server console. The server's logic lives in mc_server_launcher.py."""
+import dataclasses
 import json
 import os
 import re
@@ -15,14 +16,18 @@ import customtkinter as ctk
 
 import catalog
 import doctor
+import drops
 import hosting
 import list_page
+import gamerules
 import market
 import mod_catalog
 import modinfo
 import frame
 import neon
 import players
+import provision
+import quick
 import rules_page
 import studio
 import trust
@@ -49,11 +54,10 @@ STATES = {
     "KILLED": ("Off", "play", "START", .2, False),
     "PORT BUSY": ("Port in use", "play", "START", .32, False),
 }
-QUICK = [("Who is online", "list"), ("Save world", "save-all"), ("Make it day", "time set day"), ("Clear weather", "weather clear"),
-         ("Keep items on death", "")]
+GAMES = ["1.21.1", "1.20.1", "1.19.2", "1.18.2", "1.16.5", "1.12.2", "1.7.10"]  # Until the full list has arrived.
 
 
-class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, update_page.UpdatePage):
+class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, update_page.UpdatePage, drops.Drops):
     """Mixed into MinecraftLauncherApp."""
 
     @property
@@ -80,6 +84,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         self.stage = neon.Stage(self.root)
         self.stage.pack(fill="both", expand=True)
         self.toast = neon.Toast(self.stage)
+        self.toast.lift = self.above_chips
         self.built = set()
         for name, _ in PAGES:
             self.stage.add(name)
@@ -119,7 +124,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         self.root.clipboard_clear()
         self.root.clipboard_append(text)
         self.root.update_idletasks()
-        self.say(message or f"Copied {text}")
+        self.say(message or t("Copied {}").format(text))
 
     # Home
 
@@ -297,34 +302,197 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         self.command_entry.bind("<Up>", lambda event: self.recall(-1))
         self.command_entry.bind("<Down>", lambda event: self.recall(1))
         neon.push(line, "Send", self.send_typed, "primary", 84, 42).pack(side="left")
-        chips = tk.Frame(page, bg=neon.BG)
-        chips.grid(row=3, column=0, sticky="w", pady=(8, 0))
-        for text, command in QUICK:
-            neon.push(chips, text, lambda command=command, text=text: self.quick(command, text), "pink", 90, 32).pack(side="left", padx=(0, 7))
+        bar = tk.Frame(page, bg=neon.BG)
+        bar.grid(row=3, column=0, sticky="ew", pady=(8, 4))
+        neon.LiquidNav(bar, quick.GROUPS, self.show_quick, height=42, size=13, start=self.quick_group).pack(side="left")
+        self.quick_side = tk.Frame(bar, bg=neon.BG)
+        self.quick_side.pack(side="right")
+        self.quick_picker = None
+        self.chips = neon.Flow(page)
+        self.chips.grid(row=4, column=0, sticky="ew", padx=(4, 0))
+        self.show_quick(self.quick_group)
         self.render_console()
 
-    def quick(self, command, text):
-        if command:
-            self.dispatch_server_command(command, text)
-        else:
-            self.set_game_rule("minecraft:keep_inventory" if worlds.number(self.core.SERVER_GAME_VERSION) >= (1, 21, 11) else "keepInventory", "true")
+    # Quick commands
 
-    def take_files(self, paths):
+    quick_group, quick_player, counting, removing = "World", quick.EVERYONE, None, False
+
+    def show_quick(self, group):
+        """The buttons of one group, and for whom they count."""
+        if not self.chips.winfo_exists():
+            return  # The page is just being drawn again.
+        self.removing = self.removing and group == self.quick_group
+        self.quick_group = group
+        for child in self.chips.winfo_children() + self.quick_side.winfo_children():
+            child.destroy()
+        self.quick_picker = None
+        own = self.own_commands()
+        if group == "Players" or group == "Own" and any("{player}" in command for command in own):
+            names = [quick.EVERYONE, *sorted(self.online, key=str.lower)]
+            self.quick_player = self.quick_player if self.quick_player in names else quick.EVERYONE
+            neon.words(self.quick_side, "For", 13, neon.TEXT_SOFT).pack(side="left", padx=(0, 8))
+            self.quick_picker = neon.Picker(self.quick_side, names, lambda name: setattr(self, "quick_player", name), self.quick_player, 170, 40)
+            self.quick_picker.pack(side="left")
+        chip = lambda text, command, kind="secondary": neon.push(self.chips, text, command, kind, 84, 34)
+        if group == "Own":
+            for command in own:
+                each = quick.Quick(command, command)
+                chip(command.replace("{player}", "<player>"), lambda each=each: self.forget_command(each.command) if self.removing else self.run_quick(each), "danger" if self.removing else "secondary")
+            chip("Add a command", self.add_command, "pink")
+            if own:
+                chip("Done" if self.removing else "Remove one", self.switch_removing, "quiet")
+        else:
+            spark = next(self.core.get_mods_dir(self.folder).glob("spark*.jar"), None) is not None
+            for each in quick.commands(self.core.SERVER_GAME_VERSION, self.core.SERVER_MOD_LOADER, spark)[group]:
+                chip(self.quick_name(each), lambda each=each: self.run_quick(each), each.kind)
+        self.chips.lay()
+
+    def above_chips(self):
+        """Messages rest above the buttons, so that several can be pressed in a row."""
+        if self.page != "Console" or "Console" not in self.built or not self.chips.winfo_exists():
+            return 0
+        return self.stage.winfo_rooty() + self.stage.winfo_height() - self.command_entry.winfo_rooty()
+
+    def quick_name(self, each):
+        """Switches say what a press does now."""
+        if each.job == "restart" and self.counting:
+            return "Call off the restart"
+        if each.rule:
+            on = self.game_rules().get(each.rule, gamerules.normal(each.rule)) == "true"
+            return {"Stop time": ("Let time run", "Stop time"), "Keep items on death": ("Keep items on death", "Lose items on death"),
+                    "Protect from creepers": ("Let creepers destroy", "Protect from creepers")}[each.text][on]
+        return each.text
+
+    def run_quick(self, each):
+        if each.job == "restart":
+            self.count_down()
+            return
+        if each.rule:
+            on = self.game_rules().get(each.rule, gamerules.normal(each.rule)) == "true"
+            self.set_game_rule(each.rule, str(not on).lower())
+            self.show_quick(self.quick_group)
+            return
+        command, everyone = each.command, self.quick_player == quick.EVERYONE
+        if self.process is None or not self.ready:
+            if self.process is None:
+                self.dispatch_server_command(command)  # Says that the server is off and offers to start it.
+            else:
+                self.say("Wait until the server is online.", neon.AMBER)
+            return
+        if "{player}" in command:
+            if not self.online:
+                self.say("Nobody is online right now.", neon.AMBER)
+                return
+            if each.alone and everyone:
+                self.say("Choose one player on the right first.", neon.AMBER)
+                return
+        if each.ask:
+            title, note, start = each.ask
+            answer = neon.ask(self.root, title, note, ("Send", "Cancel"), entry=start)
+            text = answer[1].strip() if answer and answer[0] == 0 else ""
+            if not text:
+                return
+            command = command.replace("{json}", json.dumps({"text": text})).replace("{text}", text.lstrip("/"))
+        if each.sure and neon.ask(self.root, each.text, each.sure, ("Yes, do it", "Cancel"), kind="danger") != 0:
+            return
+        self.dispatch_server_command(command.replace("{player}", "@a" if everyone else self.quick_player))  # The console shows the answer.
+
+    def own_commands(self):
+        kept = self.load_note("quick.json").get("own")
+        return [command for command in kept if isinstance(command, str) and command.strip()] if isinstance(kept, list) else []
+
+    def add_command(self):
+        answer = neon.ask(self.root, "Your own command", "Type it the way you would in the game. {player} stands for the player chosen on the right.".replace("{player}", "<player>"),
+                          ("Save", "Cancel"), entry=self.command_entry.get().strip())
+        command = answer[1].strip().lstrip("/").replace("<player>", "{player}") if answer and answer[0] == 0 else ""
+        if command:
+            self.save_note("quick.json", {"own": [old for old in self.own_commands() if old != command] + [command]})
+            self.show_quick("Own")
+
+    def forget_command(self, command):
+        self.save_note("quick.json", {"own": [old for old in self.own_commands() if old != command]})
+        self.show_quick("Own")
+
+    def switch_removing(self):
+        self.removing = not self.removing
+        self.show_quick("Own")
+
+    def count_down(self, left=None):
+        """Warn everyone in the chat, then restart. A second press calls it off."""
+        if left is None and self.counting:
+            self.root.after_cancel(self.counting)
+            self.counting = None
+            self.dispatch_server_command("say " + t("The restart is called off."), "The restart is called off.")
+        elif self.process is None or not self.ready or self._shutdown_process is not None:
+            self.counting = None
+            if left is None:
+                self.dispatch_server_command("list") if self.process is None else self.say("Wait until the server is online.", neon.AMBER)
+        elif left == 0:
+            self.counting = None
+            self.restart_server()
+        else:
+            left = left or 60
+            if self.dispatch_server_command("say " + t(f"The server restarts in {left} seconds."), "Everyone is warned. The server restarts in a minute." if left == 60 else None):
+                after = {60: 30, 30: 10, 10: 5, 5: 0}[left]
+                self.counting = self.root.after((left - after) * 1000, lambda: self.count_down(after))
+        if self.quick_group == "Server":
+            self.show_quick("Server")
+
+    # Dropped files
+
+    def takes(self):
+        return ("pictures", "world", "server", "data") + (() if self.core.SERVER_MOD_LOADER == "vanilla" else ("mods",))
+
+    def drop_words(self, kind):
+        world = ("Drop to use this world", "You are asked first. Your current world moves to the backups.")
+        mods = ("Drop to add mods", "They go into this server, with everything they need.")
+        if self.core.SERVER_MOD_LOADER == "vanilla":
+            mods = ("This server runs without mods", "Make a Fabric, Forge, NeoForge or Quilt server in Voxtide to add mods.")
+        return dict(mods=mods, world=world, server=world, pictures=("Drop to use this picture", "Friends see it in their server list."),
+                    data=("Drop to add a data pack", "It goes into the current world."),
+                    pack=("A modpack makes a new server", "Drop it onto the launcher, the window with My servers."),
+                    none=("This does not fit here", "Drop mod files, a world, data packs or pictures.")).get(kind)
+
+    def take_drop(self, kind, paths):
         """Files dropped onto the window go where they belong."""
-        paths = [Path(path) for path in paths]
-        kinds = {path.suffix.lower() for path in paths}
-        if kinds == {".jar"} and self.core.SERVER_MOD_LOADER != "vanilla":
+        if kind == "mods":
             self.go("Mods")
+            self.mod_nav.pick("Installed")
             self.add_files(paths)
-        elif kinds <= {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif"}:
+        elif kind == "pictures":
             self.go("Server list")
             self.add_pictures(paths)
-        elif len(paths) == 1 and (paths[0].is_dir() or kinds == {".zip"}):
+        elif kind == "data":
+            self.add_data_packs(paths)
+        else:
             self.go("Worlds")
             self.world_nav.pick("Bring a world")
             self.use_world(paths[0])
+
+    def add_data_packs(self, paths):
+        if (1,) < worlds.number(self.core.SERVER_GAME_VERSION) < (1, 13):
+            self.say("Data packs need Minecraft 1.13 or newer.", neon.RED)
+            return
+        folder = self.world_folder() / "datapacks"
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            for path in paths:
+                target, fresh = folder / path.name, folder / (path.name + ".new")
+                if path.resolve() == target.resolve():
+                    continue
+                shutil.rmtree(fresh, ignore_errors=True)
+                shutil.copytree(path, fresh) if path.is_dir() else shutil.copyfile(path, fresh)
+                if target.exists():
+                    shutil.move(str(target), str(self.new_mod_backup_dir("data-pack") / target.name))
+                fresh.rename(target)
+        except OSError as exc:
+            self.say(trust.explain(exc, "datapacks"), neon.RED)
+            return
+        if self.process is not None and self.ready:
+            self.dispatch_server_command("reload")
+            self.say("Data pack added. Some only count after a restart.", neon.LIME, "Restart now", self.restart_server, 8)
         else:
-            self.say("Drop a world, mod files or pictures here.", neon.AMBER)
+            self.say("Data pack added. It counts from the next start.", neon.LIME)
 
     def wanted(self, line):
         view, text = self.view_nav.values[self.view_nav.index()], self.filter_entry.get().strip().lower()
@@ -549,8 +717,11 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         mine, shop = self.mod_stage.add("Installed"), self.mod_stage.add("Get mods")
         mine.grid_columnconfigure(0, weight=1)
         mine.grid_rowconfigure(1, weight=1)
-        self.mod_filter = neon.field(mine, hint="Find an installed mod", size=15, height=44)
-        self.mod_filter.grid(row=0, column=0, sticky="ew", padx=4, pady=(0, 10))
+        line = tk.Frame(mine, bg=neon.BG)
+        line.grid(row=0, column=0, sticky="ew", padx=4, pady=(0, 10))
+        neon.words(line, "Or just drop mod files here.", 13.5, neon.TEXT_SOFT).pack(side="right", padx=(16, 8))
+        self.mod_filter = neon.field(line, hint="Find an installed mod", size=15, height=44)
+        self.mod_filter.pack(side="left", fill="x", expand=True)
         self.mod_filter.bind("<KeyRelease>", lambda event: self.render_mods(keep=False))
         self.mod_rows = neon.Rows(mine, on_toggle=lambda row: self.toggle_mod(row.data), on_extra=lambda row: self.remove_mod(row.data), on_open=self.open_mod, height=76, raw=True,
                                   empty="No mods yet. Open Get mods and press Install on anything you like.")
@@ -571,10 +742,32 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
 
     def need_market(self):
         if self.market is None:
+            game, loader = self.core.SERVER_GAME_VERSION, self.mod_loader
+            good = mod_catalog.family(loader, game)
             self.market = market.Market(self.shop, self.mod_memory, [catalog.MR, catalog.CF], self.find_mods, self.mod_look, self.install_project, self._post_ui,
-                                        self.say, outside=self.browse_curseforge,
-                                        hint=f"Search mods for {self.mod_loader} {self.core.SERVER_GAME_VERSION}")
+                                        self.say, outside=self.browse_curseforge, hint="Search mods", home=dict(game=[game], kind=good), builds=Builds(self),
+                                        filters=(("game", self.mod_games()), ("kind", [loader, "Any loader"] + [name for name in catalog.LOADERS if name != loader])))
             self.market.pack(fill="both", expand=True)
+            if not self.all_games:
+                threading.Thread(target=self.find_games, daemon=True).start()
+
+    all_games = ()
+
+    def mod_games(self):
+        """The server's version first, then any, then all others."""
+        return list(dict.fromkeys([self.core.SERVER_GAME_VERSION, "Any version", *(self.all_games or GAMES)]))
+
+    def find_games(self):
+        try:
+            found = [game for game in provision.releases() if worlds.number(game) >= (1, 7, 10)]
+        except Exception:
+            return  # The common versions are offered anyway.
+
+        def arrived():
+            self.all_games = found
+            if self.market is not None and self.market.winfo_exists():
+                self.market.filters["game"].values = self.mod_games()
+        self._post_ui(arrived)
 
     def open_mod(self, row):
         """Pictures and description of an installed mod."""
@@ -588,8 +781,8 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         else:
             self.market.look_up(row.title)
 
-    def find_mods(self, provider, query, offset, key=""):
-        return mod_catalog.search(provider, query, self.core.SERVER_GAME_VERSION, self.mod_loader, key, offset, True)
+    def find_mods(self, provider, query, offset, game, loader, key=""):
+        return mod_catalog.search(provider, query, game, loader, key, offset, True)
 
     def mod_look(self, project):
         state = self.install_states.get((project.provider, project.id))
@@ -705,6 +898,15 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
                 webbrowser.open(links.pop(0))
         self.watch = market.Watch(self.root, (".jar",), found)
 
+    def install_build(self, project, build):
+        """A version the host picked. Another Minecraft version can work, so that is asked."""
+        game = self.core.SERVER_GAME_VERSION
+        if not mod_catalog.fits(build, game, self.mod_loader)[0] and neon.ask(
+                self.root, "Made for another Minecraft version", f"This version is for Minecraft {', '.join(build.games[-3:])}. Your server runs {game}. It will probably not start with it. "
+                "If so, turn the mod off under Installed.", ("Try it anyway", "Cancel"), kind="danger") != 0:
+            return
+        self.install_project(dataclasses.replace(project, extra=build))
+
     def install_project(self, project):
         if self.install_states.get((project.provider, project.id)) not in ("wait", "busy"):
             self.queue_install((project.provider, project.id), project)
@@ -739,13 +941,13 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
             try:
                 if project is None:
                     names, players = self.add_local_files(key[1], folder, tell)
-                    text = "Added " + ", ".join(names) if names else ""
+                    text = t("Added {}").format(", ".join(names)) if names else ""
                     if players:
                         text = "\n".join(filter(None, (t(text), t(f"Left out, because only players need it: {', '.join(players)}"))))
                 else:
                     tell(f"Getting {project.title}")
                     try:
-                        files = mod_catalog.resolve(project.provider, project.id, game, loader, hosting.load_key())
+                        files = mod_catalog.resolve(project.provider, project.id, game, loader, hosting.load_key(), project.extra)
                     except mod_catalog.Restricted as exc:
                         files, blocked = exc.files, exc
                     names = self.install_mod_files(files, folder, tell)
@@ -900,3 +1102,40 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         elif neon.ask(self.root, "CurseForge is connected", "Your key is saved encrypted for this Windows account.", ("Keep it", "Forget the key")) == 1:
             hosting.save_key("")
             self.say("The key is forgotten.")
+
+
+class Builds:
+    """What the shop needs to know about the versions of a mod."""
+
+    def __init__(self, app):
+        self.app, self.game, self.loader = app, app.core.SERVER_GAME_VERSION, app.mod_loader
+
+    def load(self, project):
+        chosen = tuple("" if self.app.mod_memory[name].startswith("Any") else self.app.mod_memory[name] for name in ("game", "kind"))
+        wanted = [(self.game, loader) for loader in mod_catalog.family(self.loader, self.game)] + [chosen, ("", "")]
+        return mod_catalog.builds(project.provider, project.id, wanted, hosting.load_key())
+
+    def suits(self, build):
+        return all(mod_catalog.fits(build, self.game, self.loader))
+
+    def order(self, build):
+        memory = self.app.mod_memory
+        return not self.suits(build), not (memory["game"] in build.games or memory["game"].startswith("Any")) or not (memory["kind"] in build.loaders or memory["kind"].startswith("Any"))
+
+    def look(self, project, build):
+        folder, state = self.app.core.get_mods_dir(self.app.folder), self.app.install_states.get((project.provider, project.id))
+        if (folder / build.file).is_file() or (folder / (build.file + ".disabled")).is_file():
+            return dict(badge="Installed", color=neon.LIME)
+        if state in ("wait", "busy"):
+            return {}
+        game, loader = mod_catalog.fits(build, self.game, self.loader)
+        if not loader:
+            return dict(badge="Other loader", color=neon.MUTED)
+        return dict(button="Install") if game else dict(button="Try it", kind="secondary", badge="Other Minecraft version", color=neon.AMBER)
+
+    def install(self, project, build):
+        self.app.install_build(project, build)
+
+    def explain(self, build):
+        if not mod_catalog.fits(build, self.game, self.loader)[1]:
+            self.app.say(f"This version is made for {', '.join(build.loaders)}. Your server runs {self.loader} and cannot load it.", neon.AMBER)

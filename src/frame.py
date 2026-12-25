@@ -15,6 +15,8 @@ REDRAW, MINIMIZE, ZOOM = 100, 101, 102
 CAPTION, TOP, TOP_LEFT, TOP_RIGHT = 2, 12, 13, 14
 WORD = ctypes.c_ssize_t
 DROPS = {}  # Handle: paths that wait to be collected
+HOVER = {}  # Handle: paths that are held over the window right now
+TARGETS = {}  # Handle: everything Windows needs to stay in memory
 OPEN = {}  # Handle: (function kept alive, Windows' own function)
 
 
@@ -49,6 +51,7 @@ def undress(window):
                 return 0
             if message == 0x233:  # Files were dropped.
                 DROPS.setdefault(hwnd, []).extend(names_of(first))
+                ctypes.WinDLL("shell32").DragFinish(ctypes.c_void_p(first))
                 return 0
             if message == ASK:
                 if first == REDRAW:
@@ -74,19 +77,101 @@ def names_of(drop):
     """Paths of files that Windows hands over."""
     shell, result = ctypes.WinDLL("shell32"), []
     shell.DragQueryFileW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_wchar_p, ctypes.c_uint]
-    shell.DragFinish.argtypes = [ctypes.c_void_p]
     for index in range(shell.DragQueryFileW(drop, 0xFFFFFFFF, None, 0)):
         size = shell.DragQueryFileW(drop, index, None, 0) + 1
         text = ctypes.create_unicode_buffer(size)
         shell.DragQueryFileW(drop, index, text, size)
         result.append(text.value)
-    shell.DragFinish(drop)
     return result
 
 
+class Format(ctypes.Structure):
+    _fields_ = [("kind", ctypes.c_ushort), ("device", ctypes.c_void_p), ("aspect", ctypes.c_uint32), ("index", ctypes.c_int32), ("medium", ctypes.c_uint32)]
+
+
+class Medium(ctypes.Structure):
+    _fields_ = [("kind", ctypes.c_uint32), ("handle", ctypes.c_void_p), ("owner", ctypes.c_void_p)]
+
+
+def held(data):
+    """Paths in what Windows drags. Empty for texts, links and the like."""
+    table = ctypes.cast(data, ctypes.POINTER(ctypes.POINTER(ctypes.c_void_p)))[0]
+    get = ctypes.WINFUNCTYPE(ctypes.c_long, ctypes.c_void_p, ctypes.POINTER(Format), ctypes.POINTER(Medium))(table[3])
+    medium = Medium()
+    if get(data, ctypes.byref(Format(15, None, 1, -1, 1)), ctypes.byref(medium)):
+        return []
+    try:
+        return names_of(medium.handle)
+    finally:
+        ctypes.WinDLL("ole32").ReleaseStgMedium(ctypes.byref(medium))
+
+
+def become_target(handle):
+    """Tell Windows to report files already while they are held over the window. That is COM's IDropTarget.
+
+    These functions run inside Windows' message handling, so they only take notes. The window reads them later.
+    """
+    this, number, effect = ctypes.c_void_p, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint32)
+    kinds = [ctypes.WINFUNCTYPE(ctypes.c_long, this, this, ctypes.POINTER(this)), ctypes.WINFUNCTYPE(ctypes.c_ulong, this), ctypes.WINFUNCTYPE(ctypes.c_ulong, this),
+             ctypes.WINFUNCTYPE(ctypes.c_long, this, this, number, ctypes.c_int64, effect), ctypes.WINFUNCTYPE(ctypes.c_long, this, number, ctypes.c_int64, effect),
+             ctypes.WINFUNCTYPE(ctypes.c_long, this), ctypes.WINFUNCTYPE(ctypes.c_long, this, this, number, ctypes.c_int64, effect)]
+    known = (bytes.fromhex("0000000000000000c000000000000046"), bytes.fromhex("2201000000000000c000000000000046"))  # IUnknown, IDropTarget
+
+    def query(me, wanted, out):
+        good = ctypes.string_at(wanted, 16) in known
+        out[0] = me if good else None
+        return 0 if good else -2147467262
+
+    def enter(me, data, keys, point, result):
+        try:
+            paths = held(data)
+        except (OSError, ValueError):
+            paths = []
+        if paths:
+            HOVER[handle] = tuple(paths)
+        result[0] = 1 if paths else 0  # Copy, or a stop sign.
+        return 0
+
+    def over(me, keys, point, result):
+        result[0] = 1 if handle in HOVER else 0
+        return 0
+
+    def leave(me):
+        HOVER.pop(handle, None)
+        return 0
+
+    def drop(me, data, keys, point, result):
+        paths = HOVER.pop(handle, ())
+        if paths:
+            DROPS.setdefault(handle, []).extend(paths)
+        result[0] = 1 if paths else 0
+        return 0
+    calls = [kind(call) for kind, call in zip(kinds, (query, lambda me: 1, lambda me: 1, enter, over, leave, drop))]
+    table = (this * 7)(*(ctypes.cast(call, this).value for call in calls))
+    thing = (this * 1)(ctypes.addressof(table))
+    ole = ctypes.WinDLL("ole32")
+    ole.OleInitialize(None)
+    if ole.RegisterDragDrop(wintypes.HWND(handle), ctypes.byref(thing)):
+        return False
+    TARGETS[handle] = calls, table, thing
+    return True
+
+
 def accept_files(window):
-    if sys.platform == "win32":
-        ctypes.windll.shell32.DragAcceptFiles(wintypes.HWND(handle_of(window)), True)
+    if sys.platform != "win32":
+        return
+    handle = handle_of(window)
+    try:
+        good = handle in TARGETS or become_target(handle)
+    except (AttributeError, OSError):
+        good = False
+    if not good:  # Without a preview, dropping still works.
+        ctypes.windll.shell32.DragAcceptFiles(wintypes.HWND(handle), True)
+
+
+def hovering(window):
+    """Files held over the window right now, or None."""
+    return HOVER.get(handle_of(window)) if HOVER else None
 
 
 def dropped(window):

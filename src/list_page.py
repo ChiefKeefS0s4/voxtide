@@ -171,7 +171,7 @@ class ListPage:
             neon.push(line, text, command, kind, 84, 36).pack(side="right", padx=(6, 0))
         self.strip = tk.Frame(page, bg=neon.BG)
         self.strip.grid(row=11, column=0, sticky="w", padx=6)
-        neon.words(page, "Several pictures or a GIF take turns.", 13, neon.MUTED).grid(row=12, column=0, sticky="w", padx=10, pady=(6, 0))
+        neon.words(page, "Several pictures or a GIF take turns. You can also drop them here.", 13, neon.MUTED).grid(row=12, column=0, sticky="w", padx=10, pady=(6, 0))
 
         neon.words(page, "When friends point at the player count", 16, bold=True).grid(row=13, column=0, sticky="w", padx=8, pady=(22, 6))
         shell = neon.Panel(page, NIGHT)

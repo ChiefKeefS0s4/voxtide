@@ -2,6 +2,7 @@
 import json
 import os
 import queue
+import re
 import sys
 import tempfile
 import threading
@@ -15,6 +16,7 @@ from PIL import Image
 
 import catalog
 import cursepack
+import drops
 import hosting
 import market
 import modrinth_pack
@@ -27,6 +29,7 @@ import trust
 import update
 import update_page
 import version
+import worlds
 from lang import t
 
 EXE = Path(sys.executable).resolve()
@@ -44,12 +47,12 @@ MODDED = "1.20.1"  # The version most mods exist for.
 SHORT = ["1.21.1", "1.20.1", "1.19.2", "1.16.5"]
 
 
-class Setup(update_page.UpdatePage):
+class Setup(update_page.UpdatePage, drops.Drops):
     def __init__(self, root):
         self.root = root
         root.title("Voxtide")
         root.geometry(f"{min(1120, max(980, root.winfo_screenwidth() - 60))}x{min(740, max(600, root.winfo_screenheight() - 95))}")
-        root.minsize(980, 600)
+        root.minsize(1060, 600)
         root.protocol("WM_DELETE_WINDOW", self.close)
         neon.guard(root)
         self.events = queue.Queue()
@@ -80,6 +83,7 @@ class Setup(update_page.UpdatePage):
         self.launch = tk.BooleanVar(value=True)
         self.pack = self.pack_temp = self.watch = None
         self.pack_profile = ""
+        self.world = None  # A world to put into the new server: (path, name, version)
         self.directory = None
         self.pack_memory = {}
         self.page = "My servers" if self.saved else "New server"
@@ -151,14 +155,55 @@ class Setup(update_page.UpdatePage):
     def poll(self):
         while not self.events.empty() and not self.closed:
             self.events.get()()
-        files = [] if self.closed else frame.dropped(self.root)
-        if files and not self.busy and not self.root.grab_current():
-            if Path(files[0]).suffix.lower() in (".zip", ".mrpack"):
-                self.root.after_idle(lambda: self.load_pack(Path(files[0])))
-            else:
-                self.say("Drop a modpack here, a ZIP or MRPACK file.", neon.AMBER)
         if not self.closed:
+            if self.busy:
+                frame.dropped(self.root)  # Not now. Nothing may pop up when the work is done.
+            else:
+                self.watch_drops()
             self.root.after(50, self.poll)
+
+    # Dropped files
+
+    def takes(self):
+        return "pack", "world", "server"
+
+    def drop_words(self, kind):
+        return dict(pack=("Drop to use this modpack", "It becomes a new server."),
+                    world=("Drop to make a server with this world", "The world is copied. The original stays where it is."),
+                    server=("Drop to open this server", "Its console opens."),
+                    mods=("Mods belong to a server", "Open the server, then drop them onto its window."),
+                    data=("Data packs belong to a server", "Open the server, then drop them onto its window."),
+                    pictures=("Pictures belong to a server", "Open the server, then drop them onto its window."),
+                    none=("This does not fit here", "Drop a modpack, a world or a server folder.")).get(kind)
+
+    def take_drop(self, kind, paths):
+        if self.busy:
+            return
+        if kind == "pack":
+            self.load_pack(paths[0])
+        elif kind == "server":
+            self.open_server(paths[0])
+        else:
+            self.use_world(paths[0])
+
+    def use_world(self, path):
+        """The new server starts with this world, in the version it was played in."""
+        try:
+            info = worlds.peek(path)
+        except (ValueError, OSError) as exc:
+            self.say(trust.explain(exc), neon.RED)
+            return
+        self.world = path, info["name"], info["version"]
+        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]|§.', "", info["name"]).strip(" .")[:48]
+        if name:
+            self.name.set(self.free_name(name))
+        if not (self.pack and self.pack.manifest) and info["version"] in (self.releases or [info["version"]]) and len(worlds.number(info["version"])) > 1:
+            self.game = info["version"]
+        self.go("New server")
+
+    def remove_world(self):
+        self.world = None
+        self.show_page("New server")
 
     # My servers
 
@@ -229,6 +274,13 @@ class Setup(update_page.UpdatePage):
             text = f"{self.pack.loader} {self.pack.game}" if self.pack.manifest else "Choose the version and loader its author names."
             neon.words(card, self.pack.name, 17, bold=True, fit=True, raw=True).pack(fill="x", padx=20, pady=(16, 0))
             neon.words(card, text, 13, neon.TEXT_SOFT, fit=True).pack(fill="x", padx=20, pady=(2, 16))
+        if self.world:
+            card = neon.Panel(left, neon.mix(neon.CARD, neon.CYAN, .12))
+            card.pack(fill="x", padx=6, pady=(0, 14))
+            neon.push(card, "Remove", self.remove_world, "secondary", 90).pack(side="right", padx=16)
+            neon.words(card, self.world[1], 17, bold=True, fit=True, raw=True).pack(fill="x", padx=20, pady=(16, 0))
+            neon.words(card, f"World from Minecraft {self.world[2]}. The server starts with a copy of it." if self.world[2] else "The server starts with a copy of this world.",
+                       13, neon.TEXT_SOFT, fit=True).pack(fill="x", padx=20, pady=(2, 16))
         if not (self.pack and self.pack.manifest):
             words = {value: key for key, value in KINDS.items()}
             neon.words(left, "Mods", 16, bold=True).pack(anchor="w", padx=8)
@@ -241,6 +293,8 @@ class Setup(update_page.UpdatePage):
             self.version_line.pack(anchor="w", pady=(6, 0))
             self.draw_versions()
             neon.words(left, "Pick the version you and your friends play.", 13, neon.TEXT_SOFT).pack(anchor="w", padx=9)
+        if not self.world and not self.pack:
+            neon.words(left, "Drop a world or a modpack here to start with it.", 13, neon.MUTED).pack(anchor="w", padx=9, pady=(14, 0))
         right = tk.Frame(page, bg=neon.BG)
         right.grid(row=0, column=1, padx=(26, 0))
         self.orb = neon.LiquidOrb(right, 270, command=self.submit)
@@ -288,6 +342,8 @@ class Setup(update_page.UpdatePage):
 
         def arrived():
             self.releases = found
+            if "Modpacks" in self.built:
+                self.market.filters["game"].values = self.pack_games()
             if self.page == "New server" and self.stage.current == "New server" and not (self.pack and self.pack.manifest):
                 self.draw_versions()
                 self.sum_up()
@@ -384,13 +440,15 @@ class Setup(update_page.UpdatePage):
         top = tk.Frame(page, bg=neon.BG)
         top.grid(row=0, column=0, sticky="ew", pady=(0, 12))
         neon.words(top, "Modpacks", 28, bold=True).pack(side="left", padx=8)
-        neon.words(top, "Install makes a finished server.", 14, neon.TEXT_SOFT).pack(side="left", padx=10, pady=(8, 0))
+        neon.words(top, "Install makes a finished server. You can also drop a pack here.", 14, neon.TEXT_SOFT).pack(side="left", padx=10, pady=(8, 0))
         neon.push(top, "Import a file", self.pick_pack, "secondary", 116).pack(side="right")
-        games = ["Any version"] + list(dict.fromkeys(["1.21.1", "1.20.1", "1.19.2", "1.18.2", "1.16.5", "1.12.2", "1.7.10"]))
         self.market = market.Market(page, self.pack_memory, [catalog.MR, catalog.CF, catalog.LOCAL], self.find_packs, lambda project: dict(button="Install", kind="primary"),
                                     self.install_pack, self.post, self.say, opened=self.show_pack, outside=self.browse_curseforge,
-                                    filters=(("game", games), ("kind", ["Any loader"] + list(catalog.LOADERS))), hint="Search modpacks")
+                                    filters=(("game", self.pack_games()), ("kind", ["Any loader"] + list(catalog.LOADERS))), hint="Search modpacks")
         self.market.grid(row=1, column=0, sticky="nsew")
+
+    def pack_games(self):
+        return ["Any version"] + ([game for game in self.releases if worlds.number(game) >= (1, 7, 10)] or ["1.21.1", "1.20.1", "1.19.2", "1.18.2", "1.16.5", "1.12.2", "1.7.10"])
 
     def find_packs(self, provider, query, offset, game, loader, key=""):
         if provider == catalog.LOCAL and not (self.directory or cursepack.INSTANCES).is_dir():
@@ -649,6 +707,10 @@ class Setup(update_page.UpdatePage):
             pack, profile = self.pack, Path(self.pack_profile) if self.pack_profile else None
             if pack:
                 pack.check(preset)
+            if self.world and not share and worlds.newer(self.world[2], preset["minecraft_version"]) and neon.ask(
+                    self.root, self.world[1], f"It was last played in Minecraft {self.world[2]}. This server runs {preset['minecraft_version']} and will probably not open it.",
+                    ("Try it anyway", "Cancel"), kind="danger") != 0:
+                return
             source = Path(self.jar) if self.jar else None
             if source:
                 provision.inspect_jar(source, preset["minecraft_version"], preset["loader"])
@@ -681,6 +743,7 @@ class Setup(update_page.UpdatePage):
             return
         self.set_busy(name, "Building your ZIP" if share else "Getting everything ready")
         java_choice, root, start, key = self.java.get(), Path(self.root_folder.get()), self.launch.get(), hosting.load_key()
+        world = self.world
 
         def work():
             try:
@@ -690,6 +753,12 @@ class Setup(update_page.UpdatePage):
                 else:
                     java = hosting.resolve_java(preset["minecraft_version"], java_choice, self.tell)
                     folder = provision.create(root, preset, source, java, "", "", EXE, self.tell, pack, profile, key)
+                    if world:
+                        try:
+                            worlds.bring(folder, "world", world[0], self.tell)
+                        except Exception as exc:
+                            self.post(lambda message=trust.explain(exc): self.without_world(folder, message))
+                            return
                     self.post(lambda: self.created(folder, start))
             except Exception as exc:
                 self.post(lambda message=trust.explain(exc): self.failed(message))
@@ -702,6 +771,13 @@ class Setup(update_page.UpdatePage):
     def created(self, folder, start):
         self.set_free("New server")
         self.open_server(folder, start)
+
+    def without_world(self, folder, message):
+        """The server is there, but the world could not be copied. Nothing starts, so no new world is made in its place."""
+        self.world = None
+        self.set_free("New server")
+        if neon.ask(self.root, "The server is ready, but without your world", message, ("Open the server", "Later"), kind="danger") == 0:
+            self.open_server(folder)
 
     def failed(self, message):
         self.set_free("New server")

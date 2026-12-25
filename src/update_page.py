@@ -16,7 +16,7 @@ EVERY = 6 * 3600  # Seconds between two looks at GitHub while the window is open
 class UpdatePage:
     """Mixed into both windows. They bring root, rail, stage, say(), post() and finish_update()."""
 
-    releases, fresh_release, told, updating, notes_open = (), None, "", False, False
+    published, fresh_release, told, updating, notes_open = (), None, "", False, False
 
     def mark_version(self):
         """Show the version beside the sign. A new one glows."""
@@ -46,7 +46,7 @@ class UpdatePage:
         threading.Thread(target=work, daemon=True).start()
 
     def updates_found(self, found):
-        self.releases = found
+        self.published = found
         self.fresh_release = fresh = update.newest(found)
         self.mark_version()
         if self.notes_open and self.stage.current == "Updates" and not self.updating:
@@ -84,7 +84,7 @@ class UpdatePage:
     def fill_updates(self):
         fresh = self.fresh_release
         self.update_note(f"Version {fresh.version} is ready. You have {version.VERSION}." if fresh else f"You have version {version.VERSION}. That is the newest one known.")
-        self.update_article.show(update.story(self.releases))
+        self.update_article.show(update.story(self.published))
         self.draw_update_buttons()
 
     def update_note(self, text):

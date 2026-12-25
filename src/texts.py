@@ -1704,14 +1704,6 @@ Buscar um mod instalado
 Найти установленный мод
 查找已安装的模组
 
-Search mods for {} {}
-Mods für {} {} suchen
-Buscar mods para {} {}
-Chercher des mods pour {} {}
-Buscar mods para {} {}
-Поиск модов для {} {}
-搜索 {} {} 的模组
-
 No installed mod matches.
 Keine installierte Mod passt dazu.
 Ningún mod instalado coincide.
@@ -4560,14 +4552,6 @@ Trazer um mundo
 Добавить мир
 导入世界
 
-Drop a world, mod files or pictures here.
-Zieh hier eine Welt, Mod-Dateien oder Bilder hinein.
-Suelta aquí un mundo, archivos de mods o imágenes.
-Dépose ici un monde, des fichiers de mods ou des images.
-Solte aqui um mundo, arquivos de mods ou imagens.
-Перетащите сюда мир, файлы модов или картинки.
-把世界、模组文件或图片拖到这里。
-
 All
 Alle
 Todas
@@ -5231,14 +5215,6 @@ Tes amis ne peuvent pas entrer pour l'instant. Désactive l'entrée vivante et r
 Os amigos não conseguem entrar agora. Desligue a entrada viva e reinicie o servidor.
 Друзья сейчас не могут зайти. Выключите живую запись и перезапустите сервер.
 朋友现在无法加入。请关闭动态条目并重启服务器。
-
-Drop a modpack here, a ZIP or MRPACK file.
-Zieh hier ein Modpack hinein, eine ZIP- oder MRPACK-Datei.
-Suelta aquí un modpack, un archivo ZIP o MRPACK.
-Dépose ici un modpack, un fichier ZIP ou MRPACK.
-Solte aqui um modpack, um arquivo ZIP ou MRPACK.
-Перетащите сюда сборку: файл ZIP или MRPACK.
-把整合包（ZIP 或 MRPACK 文件）拖到这里。
 
 Checking
 Prüft
@@ -6527,4 +6503,756 @@ Mettre à jour
 Atualizar
 Обновить
 更新
+
+This version is made for {}. Your server runs {} and cannot load it.
+Diese Version ist für {} gemacht. Dein Server läuft mit {} und kann sie nicht laden.
+Esta versión es para {}. Tu servidor usa {} y no puede cargarla.
+Cette version est faite pour {}. Ton serveur utilise {} et ne peut pas la charger.
+Esta versão é para {}. Seu servidor usa {} e não consegue carregá-la.
+Эта версия сделана для {}. Ваш сервер работает на {} и не может её загрузить.
+此版本适用于 {}。你的服务器运行 {}，无法加载它。
+
+This version is for Minecraft {}. Your server runs {}. It will probably not start with it. If so, turn the mod off under Installed.
+Diese Version ist für Minecraft {}. Dein Server läuft mit {}. Damit startet er wahrscheinlich nicht. Schalte die Mod dann unter Installiert aus.
+Esta versión es para Minecraft {}. Tu servidor usa {}. Probablemente no arranque con ella. En ese caso, desactiva el mod en Instalados.
+Cette version est pour Minecraft {}. Ton serveur utilise {}. Il ne démarrera probablement pas avec. Dans ce cas, désactive le mod sous Installés.
+Esta versão é para Minecraft {}. Seu servidor usa {}. Provavelmente ele não vai iniciar com ela. Nesse caso, desligue o mod em Instalados.
+Эта версия для Minecraft {}. На вашем сервере {}. Скорее всего, с ней он не запустится. Тогда выключите мод в разделе «Установлено».
+此版本适用于 Minecraft {}。你的服务器是 {}，装上后很可能无法启动。如果这样，请在“已安装”中关闭该模组。
+
+The server restarts in {} seconds.
+Der Server startet in {} Sekunden neu.
+El servidor se reinicia en {} segundos.
+Le serveur redémarre dans {} secondes.
+O servidor reinicia em {} segundos.
+Сервер перезапустится через {} сек.
+服务器将在 {} 秒后重启。
+
+The restart is called off.
+Der Neustart ist abgesagt.
+El reinicio se ha cancelado.
+Le redémarrage est annulé.
+O reinício foi cancelado.
+Перезапуск отменён.
+重启已取消。
+
+Call off the restart
+Neustart absagen
+Cancelar el reinicio
+Annuler le redémarrage
+Cancelar o reinício
+Отменить перезапуск
+取消重启
+
+Restart in a minute
+In einer Minute neu starten
+Reiniciar en un minuto
+Redémarrer dans une minute
+Reiniciar em um minuto
+Перезапуск через минуту
+一分钟后重启
+
+Everyone is warned. The server restarts in a minute.
+Alle sind gewarnt. Der Server startet in einer Minute neu.
+Todos están avisados. El servidor se reinicia en un minuto.
+Tout le monde est prévenu. Le serveur redémarre dans une minute.
+Todos foram avisados. O servidor reinicia em um minuto.
+Все предупреждены. Сервер перезапустится через минуту.
+已提醒所有人。服务器将在一分钟后重启。
+
+Your own command
+Dein eigener Befehl
+Tu propio comando
+Ta propre commande
+Seu próprio comando
+Своя команда
+自定义命令
+
+Type it the way you would in the game. <player> stands for the player chosen on the right.
+Schreib ihn so, wie du ihn im Spiel eingeben würdest. <player> steht für den Spieler, der rechts ausgewählt ist.
+Escríbelo como lo harías en el juego. <player> es el jugador elegido a la derecha.
+Écris-la comme dans le jeu. <player> désigne le joueur choisi à droite.
+Escreva como faria no jogo. <player> é o jogador escolhido à direita.
+Введите её так же, как в игре. <player> означает игрока, выбранного справа.
+像在游戏里一样输入。<player> 代表右侧选中的玩家。
+
+Add a command
+Befehl hinzufügen
+Añadir un comando
+Ajouter une commande
+Adicionar um comando
+Добавить команду
+添加命令
+
+Remove one
+Einen entfernen
+Quitar uno
+En retirer une
+Remover um
+Удалить одну
+删除一个
+
+Own
+Eigene
+Propios
+Perso
+Próprios
+Свои
+自定义
+
+For
+Für
+Para
+Pour
+Para
+Для
+对象
+
+Everyone
+Alle
+Todos
+Tout le monde
+Todos
+Все
+所有人
+
+Yes, do it
+Ja, machen
+Sí, hazlo
+Oui, vas-y
+Sim, pode fazer
+Да, сделать
+确定执行
+
+Nobody is online right now.
+Gerade ist niemand online.
+Ahora mismo no hay nadie conectado.
+Personne n'est en ligne pour l'instant.
+Ninguém está online agora.
+Сейчас никого нет онлайн.
+现在没有人在线。
+
+Choose one player on the right first.
+Wähle rechts zuerst einen Spieler aus.
+Elige primero un jugador a la derecha.
+Choisis d'abord un joueur à droite.
+Escolha primeiro um jogador à direita.
+Сначала выберите игрока справа.
+请先在右侧选择一名玩家。
+
+Noon
+Mittag
+Mediodía
+Midi
+Meio-dia
+Полдень
+正午
+
+Make it night
+Nacht machen
+Hacer de noche
+Mettre la nuit
+Fazer anoitecer
+Сделать ночь
+设为夜晚
+
+Stop time
+Zeit anhalten
+Detener el tiempo
+Arrêter le temps
+Parar o tempo
+Остановить время
+停止时间
+
+Let time run
+Zeit laufen lassen
+Dejar correr el tiempo
+Laisser filer le temps
+Deixar o tempo correr
+Запустить время
+恢复时间流逝
+
+Rain
+Regen
+Lluvia
+Pluie
+Chuva
+Дождь
+下雨
+
+Thunderstorm
+Gewitter
+Tormenta
+Orage
+Tempestade
+Гроза
+雷暴
+
+Lose items on death
+Items beim Tod verlieren
+Perder objetos al morir
+Perdre ses objets à la mort
+Perder itens ao morrer
+Терять вещи при смерти
+死亡时掉落物品
+
+Protect from creepers
+Vor Creepern schützen
+Proteger de los creepers
+Protéger des creepers
+Proteger dos creepers
+Защита от криперов
+防止苦力怕破坏
+
+Let creepers destroy
+Creeper zerstören lassen
+Permitir daño de creepers
+Laisser les creepers détruire
+Deixar creepers destruírem
+Криперы ломают блоки
+允许苦力怕破坏
+
+Clear lying items
+Liegende Items löschen
+Borrar objetos del suelo
+Effacer les objets au sol
+Limpar itens no chão
+Убрать вещи с земли
+清除掉落物
+
+Every item lying on the ground is deleted. This cannot be undone.
+Alle Items, die auf dem Boden liegen, werden gelöscht. Das lässt sich nicht rückgängig machen.
+Se borran todos los objetos que hay en el suelo. No se puede deshacer.
+Tous les objets au sol sont effacés. C'est irréversible.
+Todos os itens no chão são apagados. Não dá para desfazer.
+Все вещи, лежащие на земле, будут удалены. Отменить это нельзя.
+地上的所有物品都会被删除，无法撤销。
+
+Heal
+Heilen
+Curar
+Soigner
+Curar
+Вылечить
+治疗
+
+Feed
+Satt machen
+Alimentar
+Nourrir
+Alimentar
+Накормить
+喂饱
+
+Night vision
+Nachtsicht
+Visión nocturna
+Vision nocturne
+Visão noturna
+Ночное зрение
+夜视
+
+Remove effects
+Effekte entfernen
+Quitar efectos
+Retirer les effets
+Remover efeitos
+Снять эффекты
+清除效果
+
+10 levels
+10 Level
+10 niveles
+10 niveaux
+10 níveis
+10 уровней
+10 级经验
+
+Give an item
+Item geben
+Dar un objeto
+Donner un objet
+Dar um item
+Выдать предмет
+给予物品
+
+Its English name, and how many. For example: diamond 5
+Der englische Name und wie viele. Zum Beispiel: diamond 5
+Su nombre en inglés y la cantidad. Por ejemplo: diamond 5
+Son nom anglais et la quantité. Par exemple : diamond 5
+O nome em inglês e a quantidade. Por exemplo: diamond 5
+Английское название и количество. Например: diamond 5
+英文名称和数量。例如：diamond 5
+
+Bring everyone here
+Alle herholen
+Traer a todos aquí
+Amener tout le monde ici
+Trazer todos para cá
+Собрать всех здесь
+把所有人传送过来
+
+Message to all
+Nachricht an alle
+Mensaje a todos
+Message à tous
+Mensagem a todos
+Сообщение всем
+发送全体消息
+
+It appears in everyone's chat.
+Sie erscheint bei allen im Chat.
+Aparece en el chat de todos.
+Il apparaît dans le chat de tous.
+Aparece no chat de todos.
+Оно появится в чате у всех.
+它会出现在所有人的聊天栏中。
+
+Big title
+Großer Titel
+Título grande
+Grand titre
+Título grande
+Большой заголовок
+大标题
+
+It appears in the middle of everyone's screen.
+Er erscheint bei allen mitten auf dem Bildschirm.
+Aparece en el centro de la pantalla de todos.
+Il apparaît au milieu de l'écran de tous.
+Aparece no meio da tela de todos.
+Он появится посередине экрана у всех.
+它会出现在所有人的屏幕中央。
+
+Check for lag
+Auf Lag prüfen
+Comprobar el lag
+Vérifier le lag
+Verificar lag
+Проверить лаги
+检查卡顿
+
+Reload data packs
+Datenpakete neu laden
+Recargar paquetes de datos
+Recharger les packs de données
+Recarregar pacotes de dados
+Перезагрузить наборы данных
+重新加载数据包
+
+Show seed
+Seed zeigen
+Mostrar semilla
+Afficher la graine
+Mostrar semente
+Показать сид
+显示种子
+
+Drop to use this world
+Loslassen, um diese Welt zu benutzen
+Suelta para usar este mundo
+Lâche pour utiliser ce monde
+Solte para usar este mundo
+Отпустите, чтобы взять этот мир
+松开以使用这个世界
+
+You are asked first. Your current world moves to the backups.
+Du wirst vorher gefragt. Deine jetzige Welt kommt zu den Sicherungen.
+Antes se te pregunta. Tu mundo actual pasa a las copias de seguridad.
+On te demande d'abord. Ton monde actuel va dans les sauvegardes.
+Você será perguntado antes. Seu mundo atual vai para os backups.
+Сначала будет вопрос. Текущий мир переместится в копии.
+会先询问你。当前世界会移到备份中。
+
+Drop to add mods
+Loslassen, um Mods hinzuzufügen
+Suelta para añadir mods
+Lâche pour ajouter des mods
+Solte para adicionar mods
+Отпустите, чтобы добавить моды
+松开以添加模组
+
+They go into this server, with everything they need.
+Sie kommen auf diesen Server, mit allem, was sie brauchen.
+Van a este servidor, con todo lo que necesitan.
+Ils vont sur ce serveur, avec tout ce qu'il leur faut.
+Eles vão para este servidor, com tudo o que precisam.
+Они попадут на этот сервер вместе со всем, что им нужно.
+它们会连同所需的一切加入此服务器。
+
+Drop to use this picture
+Loslassen, um dieses Bild zu benutzen
+Suelta para usar esta imagen
+Lâche pour utiliser cette image
+Solte para usar esta imagem
+Отпустите, чтобы взять эту картинку
+松开以使用这张图片
+
+Friends see it in their server list.
+Freunde sehen es in ihrer Serverliste.
+Tus amigos la ven en su lista de servidores.
+Tes amis la voient dans leur liste de serveurs.
+Seus amigos a veem na lista de servidores.
+Друзья увидят её в списке серверов.
+好友会在服务器列表中看到它。
+
+Drop to add a data pack
+Loslassen, um ein Datenpaket hinzuzufügen
+Suelta para añadir un paquete de datos
+Lâche pour ajouter un pack de données
+Solte para adicionar um pacote de dados
+Отпустите, чтобы добавить набор данных
+松开以添加数据包
+
+It goes into the current world.
+Es kommt in die jetzige Welt.
+Va al mundo actual.
+Il va dans le monde actuel.
+Vai para o mundo atual.
+Он попадёт в текущий мир.
+它会加入当前世界。
+
+Data packs need Minecraft 1.13 or newer.
+Datenpakete brauchen Minecraft 1.13 oder neuer.
+Los paquetes de datos necesitan Minecraft 1.13 o posterior.
+Les packs de données demandent Minecraft 1.13 ou plus récent.
+Pacotes de dados precisam do Minecraft 1.13 ou mais novo.
+Наборам данных нужен Minecraft 1.13 или новее.
+数据包需要 Minecraft 1.13 或更高版本。
+
+Data pack added. Some only count after a restart.
+Datenpaket hinzugefügt. Manche gelten erst nach einem Neustart.
+Paquete de datos añadido. Algunos solo funcionan tras reiniciar.
+Pack de données ajouté. Certains n'agissent qu'après un redémarrage.
+Pacote de dados adicionado. Alguns só funcionam após reiniciar.
+Набор данных добавлен. Некоторые работают только после перезапуска.
+数据包已添加。有些需要重启后才生效。
+
+Data pack added. It counts from the next start.
+Datenpaket hinzugefügt. Es gilt ab dem nächsten Start.
+Paquete de datos añadido. Funciona desde el próximo inicio.
+Pack de données ajouté. Il agit dès le prochain démarrage.
+Pacote de dados adicionado. Vale a partir do próximo início.
+Набор данных добавлен. Он заработает со следующего запуска.
+数据包已添加。下次启动时生效。
+
+A modpack makes a new server
+Aus einem Modpack wird ein neuer Server
+Un modpack crea un servidor nuevo
+Un modpack crée un nouveau serveur
+Um modpack cria um servidor novo
+Из сборки получается новый сервер
+整合包会创建一个新服务器
+
+Drop it onto the launcher, the window with My servers.
+Zieh es auf den Launcher, das Fenster mit Meine Server.
+Suéltalo en el launcher, la ventana con Mis servidores.
+Dépose-le sur le launcher, la fenêtre avec Mes serveurs.
+Solte-o no launcher, a janela com Meus servidores.
+Перетащите её в лаунчер, в окно с разделом «Мои серверы».
+请把它拖到启动器，也就是有“我的服务器”的窗口。
+
+This does not fit here
+Das passt hier nicht
+Esto no va aquí
+Ça ne va pas ici
+Isto não serve aqui
+Сюда это не подходит
+这个不能放在这里
+
+Drop mod files, a world, data packs or pictures.
+Zieh Mod-Dateien, eine Welt, Datenpakete oder Bilder hierher.
+Suelta archivos de mods, un mundo, paquetes de datos o imágenes.
+Dépose des fichiers de mods, un monde, des packs de données ou des images.
+Solte arquivos de mods, um mundo, pacotes de dados ou imagens.
+Перетащите сюда файлы модов, мир, наборы данных или картинки.
+请拖入模组文件、世界、数据包或图片。
+
+Drop a modpack, a world or a server folder.
+Zieh ein Modpack, eine Welt oder einen Serverordner hierher.
+Suelta un modpack, un mundo o una carpeta de servidor.
+Dépose un modpack, un monde ou un dossier de serveur.
+Solte um modpack, um mundo ou uma pasta de servidor.
+Перетащите сюда сборку, мир или папку сервера.
+请拖入整合包、世界或服务器文件夹。
+
+This belongs in the game
+Das gehört ins Spiel
+Esto va en el juego
+Ça va dans le jeu
+Isto vai no jogo
+Это нужно в самой игре
+这个应放进游戏里
+
+Resource packs and shaders go into each player's own Minecraft, not onto the server.
+Ressourcenpakete und Shader kommen in das Minecraft jedes Spielers, nicht auf den Server.
+Los paquetes de recursos y shaders van en el Minecraft de cada jugador, no en el servidor.
+Les packs de ressources et les shaders vont dans le Minecraft de chaque joueur, pas sur le serveur.
+Pacotes de recursos e shaders vão no Minecraft de cada jogador, não no servidor.
+Наборы ресурсов и шейдеры ставятся в Minecraft каждого игрока, а не на сервер.
+资源包和光影要放进每位玩家自己的 Minecraft，而不是服务器。
+
+These mods are still packed
+Diese Mods sind noch gepackt
+Estos mods siguen comprimidos
+Ces mods sont encore compressés
+Estes mods ainda estão compactados
+Эти моды ещё в архиве
+这些模组还没解压
+
+Unpack the ZIP first, then drop the mod files.
+Entpacke zuerst das ZIP und zieh dann die Mod-Dateien hierher.
+Descomprime primero el ZIP y luego suelta los archivos de los mods.
+Décompresse d'abord le ZIP, puis dépose les fichiers de mods.
+Descompacte primeiro o ZIP e depois solte os arquivos dos mods.
+Сначала распакуйте ZIP, потом перетащите файлы модов.
+请先解压 ZIP，再拖入模组文件。
+
+One kind at a time
+Immer nur eine Sorte
+Un tipo a la vez
+Un seul type à la fois
+Um tipo de cada vez
+Только один вид за раз
+一次只能拖一种
+
+Drop mods, pictures and worlds one after the other.
+Zieh Mods, Bilder und Welten nacheinander hierher.
+Suelta mods, imágenes y mundos uno tras otro.
+Dépose les mods, les images et les mondes l'un après l'autre.
+Solte mods, imagens e mundos um depois do outro.
+Перетаскивайте моды, картинки и миры по очереди.
+请依次拖入模组、图片和世界。
+
+Drop to use this modpack
+Loslassen, um dieses Modpack zu benutzen
+Suelta para usar este modpack
+Lâche pour utiliser ce modpack
+Solte para usar este modpack
+Отпустите, чтобы взять эту сборку
+松开以使用这个整合包
+
+It becomes a new server.
+Daraus wird ein neuer Server.
+Se convierte en un servidor nuevo.
+Il devient un nouveau serveur.
+Ele vira um servidor novo.
+Из неё получится новый сервер.
+它会变成一个新服务器。
+
+Drop to make a server with this world
+Loslassen, um einen Server mit dieser Welt zu machen
+Suelta para crear un servidor con este mundo
+Lâche pour créer un serveur avec ce monde
+Solte para criar um servidor com este mundo
+Отпустите, чтобы сделать сервер с этим миром
+松开以用这个世界创建服务器
+
+The world is copied. The original stays where it is.
+Die Welt wird kopiert. Das Original bleibt, wo es ist.
+El mundo se copia. El original se queda donde está.
+Le monde est copié. L'original reste où il est.
+O mundo é copiado. O original fica onde está.
+Мир копируется. Оригинал остаётся на месте.
+会复制世界，原件保持不动。
+
+Drop to open this server
+Loslassen, um diesen Server zu öffnen
+Suelta para abrir este servidor
+Lâche pour ouvrir ce serveur
+Solte para abrir este servidor
+Отпустите, чтобы открыть этот сервер
+松开以打开这个服务器
+
+Its console opens.
+Seine Konsole öffnet sich.
+Se abre su consola.
+Sa console s'ouvre.
+O console dele se abre.
+Откроется его консоль.
+会打开它的控制台。
+
+Mods belong to a server
+Mods gehören zu einem Server
+Los mods van en un servidor
+Les mods vont dans un serveur
+Mods vão em um servidor
+Моды относятся к серверу
+模组属于某个服务器
+
+Data packs belong to a server
+Datenpakete gehören zu einem Server
+Los paquetes de datos van en un servidor
+Les packs de données vont dans un serveur
+Pacotes de dados vão em um servidor
+Наборы данных относятся к серверу
+数据包属于某个服务器
+
+Pictures belong to a server
+Bilder gehören zu einem Server
+Las imágenes van en un servidor
+Les images vont dans un serveur
+Imagens vão em um servidor
+Картинки относятся к серверу
+图片属于某个服务器
+
+Open the server, then drop them onto its window.
+Öffne den Server und zieh sie dann auf sein Fenster.
+Abre el servidor y suéltalos en su ventana.
+Ouvre le serveur, puis dépose-les sur sa fenêtre.
+Abra o servidor e solte-os na janela dele.
+Откройте сервер и перетащите их в его окно.
+打开服务器，再把它们拖到它的窗口上。
+
+Drop a world or a modpack here to start with it.
+Zieh eine Welt oder ein Modpack hierher, um damit anzufangen.
+Suelta aquí un mundo o un modpack para empezar con él.
+Dépose ici un monde ou un modpack pour commencer avec.
+Solte aqui um mundo ou um modpack para começar com ele.
+Перетащите сюда мир или сборку, чтобы начать с них.
+把世界或整合包拖到这里，从它开始。
+
+World from Minecraft {}. The server starts with a copy of it.
+Welt aus Minecraft {}. Der Server startet mit einer Kopie davon.
+Mundo de Minecraft {}. El servidor empieza con una copia.
+Monde de Minecraft {}. Le serveur démarre avec une copie.
+Mundo do Minecraft {}. O servidor começa com uma cópia.
+Мир из Minecraft {}. Сервер начнёт с его копии.
+来自 Minecraft {} 的世界。服务器会使用它的副本。
+
+The server starts with a copy of this world.
+Der Server startet mit einer Kopie dieser Welt.
+El servidor empieza con una copia de este mundo.
+Le serveur démarre avec une copie de ce monde.
+O servidor começa com uma cópia deste mundo.
+Сервер начнёт с копии этого мира.
+服务器会使用这个世界的副本。
+
+The server is ready, but without your world
+Der Server ist fertig, aber ohne deine Welt
+El servidor está listo, pero sin tu mundo
+Le serveur est prêt, mais sans ton monde
+O servidor está pronto, mas sem o seu mundo
+Сервер готов, но без вашего мира
+服务器已就绪，但没有你的世界
+
+Open the server
+Server öffnen
+Abrir el servidor
+Ouvrir le serveur
+Abrir o servidor
+Открыть сервер
+打开服务器
+
+Later
+Später
+Más tarde
+Plus tard
+Mais tarde
+Позже
+稍后
+
+Install makes a finished server. You can also drop a pack here.
+Installieren macht einen fertigen Server. Du kannst ein Pack auch hierher ziehen.
+Instalar crea un servidor listo. También puedes soltar un pack aquí.
+Installer crée un serveur prêt. Tu peux aussi déposer un pack ici.
+Instalar cria um servidor pronto. Você também pode soltar um pack aqui.
+«Установить» сделает готовый сервер. Сборку можно и перетащить сюда.
+点“安装”即可得到完整服务器。也可以把整合包拖到这里。
+
+Several pictures or a GIF take turns. You can also drop them here.
+Mehrere Bilder oder ein GIF wechseln sich ab. Du kannst sie auch hierher ziehen.
+Varias imágenes o un GIF se alternan. También puedes soltarlas aquí.
+Plusieurs images ou un GIF défilent. Tu peux aussi les déposer ici.
+Várias imagens ou um GIF se alternam. Você também pode soltá-las aqui.
+Несколько картинок или GIF сменяют друг друга. Их можно и перетащить сюда.
+多张图片或 GIF 会轮流显示。也可以把它们拖到这里。
+
+Or just drop mod files here.
+Oder zieh Mod-Dateien einfach hierher.
+O suelta aquí los archivos de mods.
+Ou dépose les fichiers de mods ici.
+Ou solte os arquivos de mods aqui.
+Или просто перетащите файлы модов сюда.
+也可以直接把模组文件拖到这里。
+
+Search mods
+Mods suchen
+Buscar mods
+Chercher des mods
+Buscar mods
+Поиск модов
+搜索模组
+
+Made for another Minecraft version
+Für eine andere Minecraft-Version gemacht
+Hecho para otra versión de Minecraft
+Fait pour une autre version de Minecraft
+Feito para outra versão do Minecraft
+Сделано для другой версии Minecraft
+适用于其他 Minecraft 版本
+
+Other Minecraft version
+Andere Minecraft-Version
+Otra versión de Minecraft
+Autre version de Minecraft
+Outra versão do Minecraft
+Другая версия Minecraft
+其他 Minecraft 版本
+
+Other loader
+Anderer Loader
+Otro loader
+Autre loader
+Outro loader
+Другой загрузчик
+其他加载器
+
+Try it
+Versuchen
+Probar
+Essayer
+Tentar
+Попробовать
+试试
+
+Just looking around. Your server runs {}.
+Du siehst dich nur um. Dein Server läuft mit {}.
+Solo estás mirando. Tu servidor usa {}.
+Tu explores seulement. Ton serveur utilise {}.
+Você só está olhando. Seu servidor usa {}.
+Вы просто смотрите. На вашем сервере {}.
+仅供浏览。你的服务器运行 {}。
+
+Matched to your server: {}. Change the version or loader above to look around.
+Passend zu deinem Server: {}. Oben kannst du dich in anderen Versionen und Loadern umsehen.
+Ajustado a tu servidor: {}. Cambia arriba la versión o el loader para curiosear.
+Adapté à ton serveur : {}. Change la version ou le loader ci-dessus pour explorer.
+Combinado com seu servidor: {}. Mude a versão ou o loader acima para explorar.
+Подобрано под ваш сервер: {}. Версию и загрузчик можно сменить выше.
+已匹配你的服务器：{}。可在上方更换版本或加载器浏览。
+
+This mod has no versions for mod loaders.
+Diese Mod hat keine Version für einen Mod-Loader.
+Este mod no tiene versiones para ningún loader.
+Ce mod n'a aucune version pour un loader.
+Este mod não tem versões para nenhum loader.
+У этого мода нет версий для загрузчиков модов.
+该模组没有适用于加载器的版本。
+
+Back to my server
+Zurück zu meinem Server
+Volver a mi servidor
+Revenir à mon serveur
+Voltar ao meu servidor
+Вернуться к моему серверу
+回到我的服务器
+
+Not for your server
+Nicht für deinen Server
+No es para tu servidor
+Pas pour ton serveur
+Não é para seu servidor
+Не для вашего сервера
+不适用于你的服务器
 """
