@@ -213,7 +213,7 @@ class Beat:
         pause = None
         try:
             if mover.winfo_exists():
-                dt = self.step if mover._last is None else min(.05, now - mover._last)
+                dt = min(.05, self.step if mover._last is None else now - mover._last)  # Springs would fly apart with longer steps.
                 mover._last, self.movers[mover] = now, now
                 pause = mover.frame(dt)
         except tk.TclError:
