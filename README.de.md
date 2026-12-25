@@ -68,7 +68,7 @@ Es gibt noch mehr: [Backups und eigene Welten](docs/de/worlds-rules-looks.md), E
 Hier steckt die meiste Arbeit drin. Ein Server mit Mods, der abstürzt, schreibt ein paar Hundert Zeilen, und irgendwo dazwischen steht die eine, auf die es ankommt. Voxtide liest sie für dich.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A([Start]) --> B[Mods prüfen]
     B --> C[Minecraft starten]
     C -->|läuft| D([Online])

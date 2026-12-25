@@ -68,7 +68,7 @@ There is more: [backups and your own worlds](docs/en/worlds-rules-looks.md), inv
 This is the part most of the work went into. A modded server that crashes prints a few hundred lines, and somewhere in there is the one that matters. Voxtide reads them for you.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A([Start]) --> B[Look through the mods]
     B --> C[Run Minecraft]
     C -->|running| D([Online])
