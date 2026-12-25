@@ -47,6 +47,7 @@ a = Analysis(
         (str(design / 'licenses'), 'design/licenses'),
         (str(design / 'fonts'), 'design/fonts'),
         (str(design / 'rendered'), 'design/rendered'),
+        (str(design / 'server'), 'design/server'),
         (str(Path(customtkinter.__file__).parent / 'assets'), 'customtkinter/assets'),
     ],
     hiddenimports=['customtkinter', 'darkdetect', 'packaging'],

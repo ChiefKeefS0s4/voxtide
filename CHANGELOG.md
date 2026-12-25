@@ -2,6 +2,41 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.4.0 - 2026-12-25
+
+Your players get commands like /home, your friends get a modpack made from your server, and the stores now have texture packs and data packs too.
+
+**New**
+
+- Players can type commands in the game: /home and /sethome, /spawn, /warp, /tpa to visit someone, /back after a death, a gift every day with /daily, /vote for sunshine, and a few just for fun. /menu shows them all as buttons to click. They work on every server from Minecraft 1.13 on, with or without mods, and nobody has to install anything. New servers have them from the first start. For a server you already have, open **Players**, then **Commands**, and flip the switch.
+- Add commands of your own there, such as /discord or /rules. They can answer with a text and links, or run something on the server.
+- Operators can type /restart, /backup and /broadcast without leaving the game.
+- Whoever joins is greeted by name on the screen, and new players are introduced to the others.
+- **Mods** has two more tabs, for data packs and for texture packs. Both search Modrinth and CurseForge and install with one press. Everyone who joins is offered your texture pack, and you decide whether it's a must.
+- Make a modpack out of your server, under **Mods**, **Modpack**. It contains the same mods and settings, and you can add shaders, texture packs and mods that only matter on your friends' screens. Your server is already in their list when they open the game. You get a file for the Modrinth app and Prism, or one for the CurseForge app. Settings files with a password or key inside stay out.
+- The installer lets you choose the language, the colors, the folder for Voxtide and the folder for new servers. If you just want to press Install, that still works.
+
+**Better**
+
+- If your server doesn't get along with the new commands, Voxtide switches them off, starts it again without them and tells you.
+
+### Deutsch
+
+Deine Spieler bekommen Befehle wie /home, deine Freunde ein Modpack aus deinem Server, und in den Stores gibt es jetzt auch Texturpakete und Datenpakete.
+
+**Neu**
+
+- Spieler können im Spiel Befehle tippen: /home und /sethome, /spawn, /warp, /tpa für einen Besuch, /back nach einem Tod, mit /daily jeden Tag ein Geschenk, /vote für Sonnenschein und ein paar einfach zum Spaß. /menu zeigt alle als Knöpfe zum Anklicken. Sie gehen auf jedem Server ab Minecraft 1.13, mit und ohne Mods, und niemand muss etwas installieren. Neue Server haben sie vom ersten Start an. Bei einem Server, den du schon hast, öffnest du **Spieler**, dann **Befehle**, und legst den Schalter um.
+- Füge dort eigene Befehle hinzu, zum Beispiel /discord oder /rules. Sie antworten mit einem Text samt Links oder führen etwas auf dem Server aus.
+- Operatoren können /restart, /backup und /broadcast tippen, ohne das Spiel zu verlassen.
+- Wer beitritt, wird auf dem Bildschirm mit Namen begrüßt, und neue Spieler werden den anderen vorgestellt.
+- **Mods** hat zwei weitere Reiter, für Datenpakete und für Texturpakete. Beide durchsuchen Modrinth und CurseForge und installieren mit einem Klick. Dein Texturpaket wird allen angeboten, die beitreten, und du entscheidest, ob es Pflicht ist.
+- Mach aus deinem Server ein Modpack, unter **Mods**, **Modpack**. Darin stecken dieselben Mods und Einstellungen, und du kannst Shader, Texturpakete und Mods ergänzen, die nur auf dem Bildschirm deiner Freunde zählen. Dein Server steht schon in ihrer Liste, wenn sie das Spiel öffnen. Du bekommst eine Datei für die Modrinth-App und Prism oder eine für die CurseForge-App. Einstellungsdateien mit einem Passwort oder Schlüssel darin bleiben draußen.
+- Im Installationsprogramm wählst du Sprache, Farben, den Ordner für Voxtide und den Ordner für neue Server. Wer einfach nur Installieren drücken will, kann das weiterhin tun.
+
+**Besser**
+
+- Verträgt sich dein Server nicht mit den neuen Befehlen, schaltet Voxtide sie ab, startet ihn ohne sie noch einmal und sagt dir Bescheid.
 ## 1.3.0 - 2026-12-25
 
 Voxtide comes to the Mac. And if you're on Windows, worlds, modpacks and crash reports got some care.

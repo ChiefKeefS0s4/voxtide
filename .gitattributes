@@ -6,3 +6,5 @@
 *.sh text eol=lf
 *.m text eol=lf
 *.ttf binary
+*.jar binary
+*.java text eol=lf

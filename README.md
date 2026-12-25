@@ -43,6 +43,20 @@ You can also hold files over the window. Voxtide tells you what it would do with
 
 ![Searching for mods that fit the server](docs/images/en-mods.png)
 
+Data packs and texture packs have tabs of their own, also from both stores. Your texture pack is offered to everyone who joins, and you decide whether it's a must.
+
+### Give your players /home
+
+Minecraft has no command to go home, visit a friend or vote for sunshine. Your server does: `/home`, `/spawn`, `/warp`, `/tpa`, `/back`, a daily gift and a few more, on every version from 1.13, with or without mods. Nobody has to install anything for it. You can switch each part off and add commands of your own, such as `/discord`. [All of them are in the guide](docs/en/player-commands.md).
+
+![The commands players can type](docs/images/en-commands.png)
+
+### Hand your friends the right mods
+
+A modded server is only fun if everybody has the same mods. Voxtide turns yours into a modpack: one file with the mods, their settings and the address of your server, for the Modrinth app, Prism or CurseForge. Add shaders, a texture pack or a minimap if you like. The server doesn't need those, but your friends will thank you.
+
+![Making a modpack for friends](docs/images/en-export.png)
+
 ### Run the server without knowing commands
 
 More than 25 buttons below the console cover what you'd otherwise look up: make it day, stop creepers from blowing up the house, heal everyone, give Steve five diamonds, or restart in a minute with a warning in the chat. Commands of your own can be saved as buttons too. And if you do know the commands, just type them.
@@ -88,7 +102,7 @@ One thing it won't do is turn off a mod that worked before. Your world may conta
 
 You need Windows 10 or 11 (64 bit), at least 8 GB of memory and a few GB of free space. Big modpacks want 16 GB if you play on the same PC.
 
-Download **[Voxtide-Setup.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe)**, open it and press **Install**. It needs no administrator rights and no account. If you'd rather not install anything, [Voxtide-Portable.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Portable.exe) is the same program and runs from any folder.
+Download **[Voxtide-Setup.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe)**, open it and press **Install**. Language, colors and folders can be changed on the same page. It needs no administrator rights and no account. If you'd rather not install anything, [Voxtide-Portable.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Portable.exe) is the same program and runs from any folder.
 
 From then on Voxtide keeps itself up to date. When there is a new version, the number next to the logo starts to glow. Click it to read what changed and to update.
 
@@ -97,7 +111,7 @@ From then on Voxtide keeps itself up to date. When there is a new version, the n
 
 ### On a Mac
 
-There's a test version for macOS 11 and newer, for [Macs with an Apple chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.3.0/Voxtide-Mac-Apple-chip.dmg) and for [Macs with an Intel processor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.3.0/Voxtide-Mac-Intel.dmg). It does everything described here. What it hasn't had yet is a long evening with real players, so start with a new world.
+There's a test version for macOS 11 and newer, for [Macs with an Apple chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.4.0/Voxtide-Mac-Apple-chip.dmg) and for [Macs with an Intel processor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.4.0/Voxtide-Mac-Intel.dmg). It does everything described here. What it hasn't had yet is a long evening with real players, so start with a new world.
 
 Your Mac stops the first start, for the same reason Windows does. The [Mac guide](docs/en/mac.md) shows how to allow it, and what else is different.
 
@@ -108,6 +122,7 @@ Your Mac stops the first start, for the same reason Windows does. The [Mac guide
 | Setting up your first server | [Read](docs/en/first-server.md) | [Lesen](docs/de/first-server.md) |
 | Mods, modpacks and CurseForge | [Read](docs/en/mods-and-modpacks.md) | [Lesen](docs/de/mods-and-modpacks.md) |
 | Letting friends in | [Read](docs/en/friends.md) | [Lesen](docs/de/friends.md) |
+| Commands for your players | [Read](docs/en/player-commands.md) | [Lesen](docs/de/player-commands.md) |
 | Worlds, commands, rules and looks | [Read](docs/en/worlds-rules-looks.md) | [Lesen](docs/de/worlds-rules-looks.md) |
 | Installing, updating and removing | [Read](docs/en/install-and-update.md) | [Lesen](docs/de/install-and-update.md) |
 | Voxtide on a Mac | [Read](docs/en/mac.md) | [Lesen](docs/de/mac.md) |
@@ -128,7 +143,7 @@ Yes. The server is a program on your PC, so your friends can only play while it 
 <summary><b>Do my friends need Voxtide?</b></summary>
 <br>
 
-No, only you do. They need Minecraft: Java Edition in the same version, and for a modded server the same loader and mods. The simplest way is for everybody to install the same modpack.
+No, only you do. They need Minecraft: Java Edition in the same version, and for a modded server the same loader and mods. Voxtide can make [a modpack for them](docs/en/mods-and-modpacks.md#a-modpack-for-your-friends) that has it all.
 
 </details>
 
@@ -136,7 +151,7 @@ No, only you do. They need Minecraft: Java Edition in the same version, and for 
 <summary><b>What does it send over the internet?</b></summary>
 <br>
 
-There is no tracking, and there is no Voxtide server that could collect anything. The [privacy page](PRIVACY.md) has the details. The program talks to Modrinth, CurseForge, Mojang, the mod loaders and Eclipse Adoptium (on a Mac with an Apple chip also Azul, for old Minecraft versions) to find and download what you install, and to GitHub to look for updates. To find out which mod a file is, it sends the file's fingerprint (a hash) to Modrinth, not the file.
+There is no tracking, and there is no Voxtide server that could collect anything. The [privacy page](PRIVACY.md) has the details. The program talks to Modrinth, CurseForge, Mojang, the mod loaders and Eclipse Adoptium (on a Mac with an Apple chip also Azul, for old Minecraft versions) to find and download what you install, and to GitHub to look for updates. To find out which mod a file is, it sends the file's fingerprint (a hash) to Modrinth, or to CurseForge if you make a pack for its app, not the file.
 
 A CurseForge key is encrypted for your Windows account and is only ever sent to CurseForge. On a Mac it lies in your keychain. Settings are in `%LOCALAPPDATA%\Voxtide` or, on a Mac, in `~/Library/Application Support/Voxtide`. Servers are in the folder you choose.
 
