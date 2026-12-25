@@ -38,7 +38,11 @@ Das blaue Fenster kommt von SmartScreen. Es erscheint bei Programmen, die bisher
 
 ### „Smart App Control hat eine möglicherweise unsichere App blockiert“
 
-Smart App Control ist ein strengerer Wächter in Windows 11. Er lässt nur signierte oder weit verbreitete Programme laufen und kennt keine Ausnahmen. Solange er an ist, läuft Voxtide also nicht. Du kannst ihn ausschalten, aber überleg es dir gut: Er schützt dich dann auch vor keinem anderen Programm mehr, und Windows lässt dich ihn vielleicht nicht wieder einschalten. Wenn du das nicht willst, lass den Server auf einem anderen PC laufen.
+Smart App Control ist ein strengerer Wächter in Windows 11. Er lässt nur Programme laufen, die er kennt oder die eine vertrauenswürdige Signatur tragen, und Ausnahmen gibt es bei ihm nicht. Solange er an ist, läuft dieser Download also nicht.
+
+Was hilft, ist ein zweiter Download, den Microsoft prüft und signiert. Das Paket dafür ist fertig, aber noch nicht im Microsoft Store. Sobald es dort ist, findest du den Link hier. Bis dahin lass den Server auf einem anderen PC laufen.
+
+Nur für Voxtide solltest du Smart App Control nicht ausschalten. Es schützt dich dann auch vor keinem anderen Programm mehr, und Windows lässt es dich vielleicht nicht wieder einschalten.
 
 ### Windows-Sicherheit oder dein Virenscanner meldet eine Bedrohung
 
