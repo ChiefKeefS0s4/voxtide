@@ -2,6 +2,22 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.2.1 - 2026-12-25
+
+A quick repair. If you're on 1.2.0, please update.
+
+**Fixed**
+
+- The menus open again. In 1.2.0, clicking a Minecraft version, a loader or the language did nothing. That one was on us, and every menu now gets clicked by a test before we publish.
+
+### Deutsch
+
+Eine schnelle Reparatur. Wenn du 1.2.0 hast, aktualisiere bitte.
+
+**Behoben**
+
+- Die Auswahlmenüs gehen wieder auf. In 1.2.0 passierte nichts, wenn du auf Minecraft-Version, Loader oder Sprache geklickt hast. Das war unser Fehler. Ab jetzt klickt ein Test jedes Menü an, bevor wir etwas veröffentlichen.
+
 ## 1.2.0 - 2026-12-25
 
 The smooth one. Nothing was removed and nothing looks different, it just stopped stuttering.
