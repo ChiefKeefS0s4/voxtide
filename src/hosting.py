@@ -269,9 +269,13 @@ def resolve_java(game, manual, status):
     return find_java(major) or download_java(major, status)
 
 
+PLAYIT_APPS = Path("/Applications/playit.app"), system.HOME / "Applications/playit.app"
+PLAYIT_COMMANDS = Path("/usr/local/bin/playit"), Path("/opt/homebrew/bin/playit"), Path("/opt/playit/playit")
+
+
 def playit_app():
     """The Playit app on a Mac, or None. Its window links Playit to an account."""
-    return next((app for app in (Path("/Applications/playit.app"), system.HOME / "Applications/playit.app") if (app / "Contents/MacOS/playit").is_file()), None) if system.MAC else None
+    return next((app for app in PLAYIT_APPS if (app / "Contents/MacOS/playit").is_file()), None) if system.MAC else None
 
 
 def playit_service():
@@ -294,19 +298,24 @@ def playit_download():
         return page  # The installer is on this page as well.
 
 
-def playit_waits(path):
-    """Whether Playit runs, but belongs to no account yet. Then it has no address either."""
-    try:
-        said = subprocess.run([str(path), "status"], cwd=Path(path).parent, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=10, **system.SILENT).stdout
-    except (OSError, subprocess.TimeoutExpired):
-        return False
-    return b"waiting for secret" in said
+def playit_trouble(path):
+    """What keeps a running Playit from its account: "link" for none yet, "full" for too many computers on it, otherwise an empty text."""
+    said = b""
+    for _ in range(8):
+        try:
+            said = subprocess.run([str(path), "status"], cwd=Path(path).parent, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=10, **system.SILENT).stdout.lower()
+        except (OSError, subprocess.TimeoutExpired):
+            return ""
+        if b"phase: starting" not in said:  # It has just been started and is still asking Playit.
+            break
+        time.sleep(1)
+    return "link" if b"waiting for secret" in said or b"invalid secret" in said else "full" if b"over limit" in said else ""
 
 
 def playit_path():
     if system.MAC:
         app = playit_app()
-        places = (app and app / "Contents/MacOS/playit", playit_service(), Path("/usr/local/bin/playit"), Path("/opt/homebrew/bin/playit"), Path("/opt/playit/playit"))
+        places = (app and app / "Contents/MacOS/playit", playit_service(), *PLAYIT_COMMANDS)
         return next((str(path) for path in places if path and path.is_file()), "") or shutil.which("playit") or ""
     for key in ("ProgramFiles", "LOCALAPPDATA", "ProgramFiles(x86)"):
         if key not in os.environ:

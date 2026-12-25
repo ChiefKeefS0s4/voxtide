@@ -1310,8 +1310,9 @@ class MinecraftLauncherApp(console_ui.Pages):
                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,timeout=40,**system.SILENT)  # Playit itself waits up to 30 seconds.
                     if start.returncode:
                         raise OSError("Open Playit once from your Applications folder, then restart the server." if system.MAC else "Check that the Playit Windows service is installed and linked.")
-                    if hosting.playit_waits(playit_path):
-                        self._post_ui(self.link_playit)
+                    trouble=hosting.playit_trouble(playit_path)
+                    if trouble:
+                        self._post_ui(lambda: self.explain_playit(trouble))
                         return
                     cmd+=["attach","--stdout"]  # Without a window of its own, Playit can only write lines.
                 if server.poll() is not None or self._closing:
@@ -1328,8 +1329,12 @@ class MinecraftLauncherApp(console_ui.Pages):
                 self._post_ui(lambda msg=str(exc): self.say("Playit could not start. "+msg))
         threading.Thread(target=worker,daemon=True).start()
 
-    def link_playit(self):
-        """Linking is done in Playit's own window, by the person the account belongs to."""
+    def explain_playit(self, trouble):
+        """Linking is done in Playit's own window, and computers are removed on its page, both by the person the account belongs to."""
+        if trouble == "full":
+            self.say("There are too many computers on your Playit account. Remove an old one, then Playit connects by itself.", neon.AMBER,
+                     "Show computers", lambda: webbrowser.open("https://playit.gg/account/agents"), seconds=20)
+            return
         app = hosting.playit_app()
         words = ("Open Playit", lambda: subprocess.Popen(["open", str(app)])) if app else ("Get Playit", self.get_playit)
         self.say("Playit is not linked to your account yet, so friends elsewhere can't join.", neon.AMBER, *words, seconds=15)
