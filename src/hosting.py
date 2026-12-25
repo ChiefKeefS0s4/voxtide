@@ -4,6 +4,7 @@ import errno
 import hashlib
 import json
 import os
+import plistlib
 import re
 import shutil
 import socket
@@ -268,9 +269,34 @@ def resolve_java(game, manual, status):
     return find_java(major) or download_java(major, status)
 
 
+def playit_app():
+    """The Playit app on a Mac, or None. Its window links Playit to an account."""
+    return next((app for app in (Path("/Applications/playit.app"), system.HOME / "Applications/playit.app") if (app / "Contents/MacOS/playit").is_file()), None) if system.MAC else None
+
+
+def playit_service():
+    """The playit next to the service that already starts with this Mac, wherever somebody unpacked it."""
+    try:
+        with open(system.HOME / "Library/LaunchAgents/gg.playit.playitd.plist", "rb") as file:
+            return Path(plistlib.load(file)["ProgramArguments"][0]).with_name("playit")
+    except (OSError, ValueError, LookupError, TypeError, plistlib.InvalidFileException):
+        return None
+
+
+def playit_waits(path):
+    """Whether Playit runs, but belongs to no account yet. Then it has no address either."""
+    try:
+        said = subprocess.run([str(path), "status"], cwd=Path(path).parent, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=10, **system.SILENT).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return b"waiting for secret" in said
+
+
 def playit_path():
     if system.MAC:
-        return next((str(path) for path in map(Path, ("/usr/local/bin/playit", "/opt/homebrew/bin/playit", "/opt/playit/playit")) if path.is_file()), "") or shutil.which("playit") or ""
+        app = playit_app()
+        places = (app and app / "Contents/MacOS/playit", playit_service(), Path("/usr/local/bin/playit"), Path("/opt/homebrew/bin/playit"), Path("/opt/playit/playit"))
+        return next((str(path) for path in places if path and path.is_file()), "") or shutil.which("playit") or ""
     for key in ("ProgramFiles", "LOCALAPPDATA", "ProgramFiles(x86)"):
         if key not in os.environ:
             continue

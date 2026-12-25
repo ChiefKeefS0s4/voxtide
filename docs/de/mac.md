@@ -52,7 +52,7 @@ Einen Server richtest du genauso ein wie in der [ersten Anleitung](first-server.
 
 **Die Firewall.** Auf den meisten Macs ist sie aus. Hast du sie eingeschaltet, fragt macOS, ob Java oder Voxtide Verbindungen annehmen darf. Deine Freunde kommen nur rein, wenn du das erlaubst.
 
-**Playit**, für [Freunde, die woanders wohnen](friends.md), gibt es auch für den Mac. Voxtide bringt dich hin.
+**Playit**, für [Freunde, die woanders wohnen](friends.md), gibt es auch für den Mac. Unter **Freunde** bringt dich **Playit holen** zur Download-Seite. Installiere es und verbinde es in seinem eigenen Fenster mit deinem Konto. Danach kannst du **Playit mit dem Server starten** einschalten, und Voxtide findet Playit von allein.
 
 **Dein iPhone** kann die Server auf deinem Mac steuern, und mit Xcode auf demselben Mac hast du auch gleich, was du für die App brauchst. [Diese Anleitung](phone.md) zeigt, wie es geht.
 

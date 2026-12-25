@@ -4208,6 +4208,22 @@ Confira se o serviço do Playit está instalado e vinculado.
 Проверьте, что служба Playit установлена и привязана.
 请确认 Playit 的 Windows 服务已安装并关联。
 
+Playit is not linked to your account yet, so friends elsewhere can't join.
+Playit ist noch nicht mit deinem Konto verbunden. Freunde von woanders können deshalb nicht beitreten.
+Playit aún no está vinculado a tu cuenta, así que los amigos de fuera no pueden entrar.
+Playit n'est pas encore relié à ton compte, donc les amis d'ailleurs ne peuvent pas entrer.
+O Playit ainda não está vinculado à sua conta, então amigos de fora não conseguem entrar.
+Playit ещё не привязан к вашему аккаунту, поэтому друзья из других мест не могут зайти.
+Playit 还没有关联你的账号，所以其他地方的好友无法加入。
+
+Open Playit
+Playit öffnen
+Abrir Playit
+Ouvrir Playit
+Abrir o Playit
+Открыть Playit
+打开 Playit
+
 Playit is using {}
 Playit nutzt {}
 Playit usa {}
