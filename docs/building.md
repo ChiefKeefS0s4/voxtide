@@ -70,6 +70,9 @@ A console isn't a copy of the program here, as it is on Windows. The app itself 
 | `trust.py` | Certificates, and turning error codes into sentences |
 | `drops.py`, `quick.py` | Files dropped onto the window, and the quick commands |
 | `worlds.py`, `gamerules.py`, `players.py`, `listing.py` | Worlds, game rules, players, the server list entry |
+| `packs.py`, `packs_page.py` | Data packs and texture packs |
+| `modpack.py`, `export_page.py` | The modpack for friends |
+| `commander.py`, `commands_page.py`, and `helper` outside of `src` | What players can type in the game |
 | `lang.py`, `texts.py` | The seven languages. The English text is the key |
 | `update.py`, `update_page.py`, `installer.py`, `version.py` | Updates, patch notes, the installer, the version number |
 
@@ -99,6 +102,21 @@ If you add something that moves, let it use `Ticker` from `motion.py` instead of
 
 A mod that has already run on this server is never turned off because of a crash, since the world may contain things from it.
 
+## How /home gets into Minecraft
+
+A vanilla server has no way to add a command, and a mod would have to exist for every loader and every version. Voxtide takes a third way, which works on all of them.
+
+1. The server is started with `-javaagent:Console/voxtide-commands.jar`. Java loads this helper before Minecraft. Its source is in `helper`, about as long as a small mod.
+2. Minecraft reads its commands with Brigadier, a library whose names aren't scrambled, so they're the same in every version. The helper waits for the moment the list of commands is complete and adds what's missing. A command that's already there, for example from a mod, is left alone.
+3. When a player uses one, the helper prints a line that only the console understands, with a password that's new at every start. It decides nothing by itself.
+4. `commander.py` does the rest with commands Minecraft has anyway: `data get entity` to find out where someone stands, `tp`, `tellraw`, `title`, `give`. The lines for that are kept out of the console window.
+
+The newest Minecraft versions copy the list as soon as it's complete and refuse foreign parts in it. There the helper only uses Minecraft's own building blocks and tries them on a copy first. That's also why a new command waits for the next start on these versions.
+
+If the server crashes and the report names the helper, the console switches the commands off and starts again without them.
+
+The finished helper is in the repository, so you don't need a Java compiler to build Voxtide. After a change in `helper`, run `python tools/helper.py` with a JDK in `JAVA_HOME`. GitHub compiles it again on every push and stops if the result isn't the file in the repository.
+
 ## Publishing a version
 
 1. Raise `VERSION` in `src/version.py`.
@@ -108,6 +126,6 @@ A mod that has already run on this server is never turned off because of a crash
 
 GitHub builds the program, starts it once to see whether it works and publishes it together with the notes. From then on every Voxtide out there offers it as an update.
 
-The Mac version is built from the same commit by a second workflow. For now it becomes a release of its own, marked as a pre-release, with a tag like `mac-v1.3.0`. Windows ignores those, and a Mac looks for them. The Mac guides and READMEs link to the disk images by version. `tools/check.py` reminds you when these links are out of date.
+The Mac version is built from the same commit by a second workflow. For now it becomes a release of its own, marked as a pre-release, with a tag like `mac-v1.4.0`. Windows ignores those, and a Mac looks for them. The Mac guides and READMEs link to the disk images by version. `tools/check.py` reminds you when these links are out of date.
 
 The updater is deliberately picky. It only downloads files from the release page of this repository, and their size and SHA-256 have to match what GitHub lists. The previous program is kept until the new one has opened. If Windows or macOS refuses to run the new one, the old one is put back.
