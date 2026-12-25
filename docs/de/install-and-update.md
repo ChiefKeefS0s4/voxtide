@@ -1,36 +1,43 @@
-# Installieren, aktualisieren, entfernen
+# Voxtide installieren, aktualisieren und entfernen
 
 ![Das Installationsprogramm](../images/de-install.png)
 
 ## Installieren
 
-Öffne [Voxtide-Setup.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe) und drücke **Installieren**. Voxtide kommt nach `%LOCALAPPDATA%\Programs\Voxtide`, nur für dein Windows-Konto und ohne Administratorrechte. Neue Server landen in `Voxtide Servers` in deinem Benutzerordner. Das kannst du unter **Optionen** ändern.
+Öffne [Voxtide-Setup.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe) und drück **Installieren**. Mehr ist es nicht. Voxtide wird nur für dein Windows-Konto installiert, nach `%LOCALAPPDATA%\Programs\Voxtide`. Deshalb fragt es auch nicht nach Administratorrechten.
 
-`Voxtide-Portable.exe` ist dasselbe Programm ohne Installation. Es speichert Server neben sich.
+Neue Server landen im Ordner `Voxtide Servers` in deinem Benutzerordner. Wenn du sie lieber auf einem anderen Laufwerk hast, wähl beim Erstellen unter **Optionen** einen anderen Ordner.
+
+`Voxtide-Portable.exe` ist dasselbe Programm ohne Installation. Es legt seine Server direkt neben sich ab. So passt alles zusammen auf eine externe Festplatte.
 
 ## Aktualisieren
 
-![Patchnotes](../images/de-updates.png)
+![Die Patchnotes in der App](../images/de-updates.png)
 
-Die Version steht oben links neben dem Zeichen. Voxtide sucht beim Öffnen und danach alle paar Stunden nach neuen Versionen. Gibt es eine, wird die Version zu einem leuchtenden Knopf:
+Voxtide sucht beim Öffnen und danach alle paar Stunden nach einer neuen Version. Gibt es eine, wird die Versionsnummer neben dem Logo zu einem leuchtenden Knopf. Klick darauf, lies nach, was sich geändert hat, und drück **Jetzt updaten**. Voxtide lädt die neue Version von dieser Seite, prüft, ob die Datei vollständig und unverändert ist, und öffnet sich neu.
 
-1. Klicke darauf, um zu lesen, was neu ist.
-2. Drücke **Jetzt updaten**. Voxtide lädt die Version von dieser Seite, prüft, ob die Datei vollständig und unverändert ist, und öffnet sich neu.
+Serverkonsolen aktualisieren sich genauso. Läuft der Server gerade, fragt Voxtide vorher, speichert die Welt und startet den Server danach wieder. Sollte sich die neue Version aus irgendeinem Grund nicht öffnen lassen, kommt die alte zurück.
 
-Serverkonsolen aktualisieren sich genauso. Läuft der Server, fragt Voxtide erst, speichert die Welt und startet ihn danach wieder. Lässt sich die neue Version nicht öffnen, kommt die alte zurück.
-
-Klicke jederzeit auf die Version, um alle Patchnotes zu lesen.
+Die Notizen aller Versionen kannst du jederzeit lesen, wenn du auf die Versionsnummer klickst.
 
 ## Entfernen
 
-Windows-Einstellungen, **Apps**, **Installierte Apps**, Voxtide, **Deinstallieren**. Deine Server, Welten und Einstellungen bleiben. Jeder Server lässt sich weiter mit `Open Console.bat` in seinem Ordner öffnen. Willst du auch die loswerden, lösche die Serverordner und `%LOCALAPPDATA%\Voxtide` selbst.
+Öffne die Windows-Einstellungen, geh auf **Apps** und **Installierte Apps**, such Voxtide und wähl **Deinstallieren**.
+
+Deine Server, Welten und Einstellungen bleiben unberührt. Jeder Server lässt sich weiter mit der Datei `Open Console.bat` in seinem Ordner öffnen. Wenn auch die weg sollen, lösch die Serverordner und `%LOCALAPPDATA%\Voxtide` von Hand.
 
 ## Meldungen von Windows
 
-Voxtide wird öffentlich von GitHub aus dem Code auf dieser Seite gebaut, hat aber keine bezahlte Signatur. Windows kennt es nicht, und es gibt drei verschiedene Meldungen:
+Jede Version von Voxtide wird von GitHub öffentlich aus dem Code auf dieser Seite gebaut. Was ihr fehlt, ist die digitale Signatur mit einem bezahlten Zertifikat. Ohne sie weiß Windows nicht, von wem das Programm ist, und wird vorsichtig. Es gibt drei verschiedene Meldungen, und sie bedeuten nicht dasselbe.
 
-**„Der Computer wurde durch Windows geschützt“**, ein blaues Fenster. Das ist SmartScreen. Es erscheint bei Programmen, die wenige benutzen. Wenn du die Datei von dieser Seite hast und ihr vertraust, drücke **Weitere Informationen**, dann **Trotzdem ausführen**.
+### „Der Computer wurde durch Windows geschützt“
 
-**Smart App Control hat eine möglicherweise unsichere App blockiert.** Das gehört zu Windows 11 und kennt keine Ausnahme für einzelne Programme. Nur ein signiertes Voxtide läuft damit. Man kann es ausschalten, dann schützt es dich aber auch vor keinem anderen Programm mehr, und Windows lässt es dich vielleicht nicht wieder einschalten. Das ist deine Entscheidung. Ein anderer Weg ist, den Server auf einem anderen PC laufen zu lassen.
+Das blaue Fenster kommt von SmartScreen. Es erscheint bei Programmen, die bisher nur wenige heruntergeladen haben, egal was sie tun. Wenn du die Datei von dieser Seite hast und ihr vertraust, klick auf **Weitere Informationen** und dann auf **Trotzdem ausführen**.
 
-**Windows-Sicherheit oder ein Virenscanner meldet eine Bedrohung.** Starte die Datei nicht. Lösche sie und lade sie von dieser Seite neu. Wird sie wieder gemeldet, [schreib bitte ein Issue](https://github.com/ChiefKeefS0s4/voxtide/issues) mit dem Namen der Bedrohung.
+### „Smart App Control hat eine möglicherweise unsichere App blockiert“
+
+Smart App Control ist ein strengerer Wächter in Windows 11. Er lässt nur signierte oder weit verbreitete Programme laufen und kennt keine Ausnahmen. Solange er an ist, läuft Voxtide also nicht. Du kannst ihn ausschalten, aber überleg es dir gut: Er schützt dich dann auch vor keinem anderen Programm mehr, und Windows lässt dich ihn vielleicht nicht wieder einschalten. Wenn du das nicht willst, lass den Server auf einem anderen PC laufen.
+
+### Windows-Sicherheit oder dein Virenscanner meldet eine Bedrohung
+
+Öffne die Datei nicht. Lösch sie und lade sie von dieser Seite neu herunter. Wird auch die frische Kopie gemeldet, [schreib bitte ein Issue](https://github.com/ChiefKeefS0s4/voxtide/issues) mit dem Namen der Bedrohung, damit das untersucht werden kann.

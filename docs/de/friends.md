@@ -1,25 +1,30 @@
-# Mit Freunden spielen
+# Freunde auf den Server lassen
 
-## Im selben WLAN
+Welche Adresse deine Freunde brauchen, hängt davon ab, wo sie sind.
 
-Schick die Adresse **Für Freunde in deinem WLAN** von der Startseite. Fragt Windows, ob Java ins Netzwerk darf, erlaube es für private Netzwerke.
+## Sie sind in deinem WLAN
 
-## Von überall, mit Playit
+Schick ihnen von der Startseite die Adresse mit der Beschriftung **Für Freunde in deinem WLAN**. Falls Windows fragt, ob Java das Netzwerk benutzen darf, erlaube es für private Netzwerke. Sonst findet ihr Minecraft deinen Server nicht.
 
-Dein Router lässt keine Fremden herein, und das ist gut so. [Playit](https://playit.gg) ist ein kostenloser Dienst, der deinem Server eine öffentliche Adresse gibt, ohne dass du am Router etwas änderst. Das machst du nur einmal:
+## Sie sind woanders
 
-1. Öffne in der Konsole **Freunde** und drücke **Playit holen**. Installiere es und verbinde es mit deinem kostenlosen Playit-Konto.
-2. Drücke **Tunnel öffnen**. Erstelle einen Tunnel für **Minecraft Java** zu der Adresse, die Voxtide zeigt, meistens `127.0.0.1` mit deinem Port.
-3. Kopiere die Adresse von Playit, etwa `name.playit.gg`, und füge sie in Voxtide ein.
+Dein Router blockiert Verbindungen von außen, und das ist auch gut so. Der klassische Weg ist, im Router einen Port zu öffnen. Das ist fummelig und klappt nicht bei jedem Internetanbieter. Voxtide benutzt stattdessen [Playit](https://playit.gg), einen Dienst mit kostenlosem Tarif. Er gibt deinem Server eine öffentliche Adresse und leitet deine Freunde an deinen PC weiter, und dein Router bleibt, wie er ist.
 
-Ab jetzt zeigt die Startseite diese Adresse, und Voxtide schreibt dir auf Wunsch eine Einladung für deine Freunde.
+Das musst du nur einmal einrichten:
 
-## Wer mitspielen darf
+1. Öffne in der Konsole **Freunde** und drück **Playit holen**. Installiere es und verbinde es mit deinem Playit-Konto.
+2. Drück **Tunnel öffnen** und lege einen Tunnel für **Minecraft Java** an. Als Ziel trägst du die Adresse ein, die Voxtide dir zeigt, meistens `127.0.0.1` und deinen Port.
+3. Playit zeigt dir jetzt eine Adresse, die ungefähr wie `name.playit.gg` aussieht. Kopier sie und füge sie in Voxtide ein.
 
-Unter **Spieler** kannst du:
+Ab dann steht diese Adresse auch auf der Startseite. **Einladung kopieren** legt eine fertige Nachricht für deine Freunde in die Zwischenablage.
 
-- die Einladungsliste einschalten, damit nur eingeladene Namen beitreten können
-- jemanden zum Operator machen, damit diese Person Befehle nutzen kann
-- jemanden entfernen oder sperren, auch wenn der Server aus ist
+> [!IMPORTANT]
+> Wer eine öffentliche Adresse kennt, kann versuchen beizutreten. Schalte unter **Spieler** die Option **Nur mit Einladung** ein, dann kommen nur Leute von deiner Liste herein.
 
-Mit einer öffentlichen Adresse solltest du die Einladungsliste nutzen.
+## Wer was darf
+
+Unter **Spieler** entscheidest du, wer hereinkommt und wer das Sagen hat:
+
+- **Nur mit Einladung** lässt die Namen auf deiner Liste herein und sonst niemanden.
+- **Operatoren** dürfen im Spiel Befehle benutzen, zum Beispiel die Zeit ändern oder sich teleportieren. Gib das nur Leuten, denen du deine Welt anvertrauen würdest.
+- **Kicken** wirft jemanden für den Moment hinaus, **Bannen** hält die Person dauerhaft draußen. Einladungen und Bans kannst du auch verwalten, während der Server aus ist.

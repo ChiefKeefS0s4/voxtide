@@ -1,33 +1,45 @@
 # Wenn etwas nicht klappt
 
-Voxtide sagt dir, was falsch ist, woran es meistens liegt und was hilft. Diese Seite ist für den Rest.
+Die meisten Meldungen in Voxtide sagen schon, was passiert ist, woran es meistens liegt und was du tun kannst. Auf dieser Seite geht es um die Fälle, in denen das nicht reicht.
 
 ## Der Server startet nicht
 
-Vor jedem Start prüft Voxtide die Mods. Stoppt Minecraft trotzdem, liest es den Grund, repariert, was geht, und versucht es selbst noch einmal. Die Startseite zeigt, was gemacht wurde. Wenn das nicht hilft:
+Voxtide sieht vor jedem Start deine Mods durch. Stürzt Minecraft trotzdem ab, liest es den Grund aus, repariert, was sich gefahrlos reparieren lässt, und versucht es noch einmal. Auf der Startseite siehst du, was es gemacht hat. Wenn es aufgibt, liegt es meistens an einem dieser Punkte:
 
-- **Eine Mod stürzt ab.** Die Startseite nennt sie. Schalte sie unter **Mods** aus oder installiere eine andere Version.
-- **Der Port ist belegt.** Wahrscheinlich ist der Server schon in einem anderen Fenster offen. Sonst wähle unter **Regeln** einen anderen Port.
-- **Zu wenig Speicher.** Schließe andere Programme oder wähle unter **Launcher** weniger Speicher. Große Modpacks brauchen allein für den Server 6 bis 8 GB.
-- **Die Lizenz von Minecraft.** Ohne dein Ja zur EULA startet es nicht. Drücke noch einmal auf Starten, um wieder gefragt zu werden.
+**Eine Mod stürzt immer wieder ab.** Die Startseite sagt dir, welche. Schalte sie unter **Mods** aus, oder öffne ihre Seite und installiere eine andere Version. Lief sie gestern noch und du hast sie heute aktualisiert, geh zurück zur Version von gestern.
 
-Eine Mod wurde ausgeschaltet, die du willst? Schalte sie unter **Mods** von Hand ein, dann lässt Voxtide sie in Ruhe. **Startprobleme selbst beheben** unter **Launcher** schaltet alle Reparaturen aus.
+**Der Port ist belegt.** Meistens ist das derselbe Server, der noch in einem anderen Fenster offen ist. Falls nicht, wähl unter **Regeln** einen anderen Port.
 
-## Freunde können nicht beitreten
+**Der Speicher reicht nicht.** Ein großes Modpack braucht allein für den Server 6 bis 8 GB, und dein eigenes Spiel kommt noch dazu. Schließ andere Programme oder ändere die Menge unter **Launcher**. Mehr ist nicht immer besser: Gibst du Minecraft Speicher, den dein PC nicht hat, startet es gar nicht erst.
 
-- Dieselbe Minecraft-Version, derselbe Loader, dieselben Mods?
-- **In deinem WLAN:** Nimm die zweite Adresse, nicht `localhost`. Die Windows-Firewall muss Java für private Netzwerke erlauben.
-- **Von überall:** Playit muss laufen, und der Tunnel muss auf den Port von der Startseite zeigen.
-- **„You are not white-listed“**: Füge den Namen unter **Spieler** hinzu.
+**Die Lizenzvereinbarung.** Minecraft startet nicht, bevor du der EULA zugestimmt hast. Drück noch einmal auf den Startknopf, dann fragt Voxtide dich wieder.
 
-## Downloads schlagen fehl
+Hat Voxtide eine Mod ausgeschaltet, die du behalten willst, schalte sie unter **Mods** wieder ein. Es hält sich daran und lässt die Mod in Zukunft in Ruhe. Wenn du alles lieber selbst reparierst, schalte unter **Launcher** die Option **Startprobleme selbst beheben** aus.
 
-- **Der Download-Server konnte nicht bestätigt werden:** Prüfe Datum und Uhrzeit von Windows und jeden Virenscanner, der Verbindungen mitliest.
-- **CurseForge liefert eine Datei nicht:** Manche Autoren erlauben Downloads nur auf CurseForge. Voxtide öffnet dann die Seite, und du drückst dort auf Download.
+## Jemand kann nicht beitreten
 
-## Hilft alles nichts
+Vergleicht zuerst die Grundlagen. Alle brauchen genau dieselbe Minecraft-Version, denselben Loader und dieselben Mods. Damit sind die meisten Fälle schon erklärt.
 
-[Schreib ein Issue](https://github.com/ChiefKeefS0s4/voxtide/issues) mit der Version von Voxtide, dem, was du getan hast, und der Meldung. Diese Dateien helfen. Sieh sie vorher durch, denn sie können Namen und Ordnerpfade enthalten:
+**In deinem WLAN** muss es die zweite Adresse von der Startseite sein. `localhost` bedeutet immer „dieser PC“ und funktioniert deshalb nur bei dir. Außerdem muss die Windows-Firewall Java in privaten Netzwerken erlauben.
 
-- `%LOCALAPPDATA%\Voxtide\problems.txt` für Fehler des Launchers
-- `logs\latest.log` und `crash-reports` im Serverordner für Fehler von Minecraft
+**Von woanders** muss Playit auf deinem PC laufen, und der Tunnel muss auf den Port zeigen, der auf der Startseite steht.
+
+Sagt Minecraft **„You are not white-listed on this server“**, kommt man auf den Server nur mit Einladung. Trag den Namen unter **Spieler** ein.
+
+## Ein Download schlägt fehl
+
+**„Die Echtheit des Download-Servers ließ sich nicht prüfen“** heißt, dass Voxtide der Verbindung nicht trauen kann und lieber nichts lädt. Meistens stimmen Datum oder Uhrzeit des PCs nicht, oder ein Virenscanner liest verschlüsselte Verbindungen mit.
+
+**CurseForge rückt eine Datei nicht heraus.** Manche Autoren erlauben Downloads nur auf der CurseForge-Webseite. Voxtide öffnet dir die richtige Seite. Drück dort auf Download, dann übernimmt es wieder.
+
+## Nichts davon hilft
+
+[Schreib ein Issue](https://github.com/ChiefKeefS0s4/voxtide/issues). Drei Angaben machen es viel leichter, dir zu helfen: die Versionsnummer von oben links, was du direkt davor gemacht hast, und der Text der Meldung.
+
+In diesen Dateien steht oft schon die Antwort. Sieh sie durch, bevor du sie hochlädst, denn es können Namen und Ordnerpfade darin stehen:
+
+| Datei | Hilft, wenn |
+| --- | --- |
+| `%LOCALAPPDATA%\Voxtide\problems.txt` | Voxtide selbst einen Fehler gezeigt hat |
+| `logs\latest.log` im Serverordner | Minecraft gestartet ist und sich dann seltsam verhält |
+| die neueste Datei in `crash-reports` im Serverordner | Minecraft abgestürzt ist |

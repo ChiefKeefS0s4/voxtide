@@ -1,37 +1,44 @@
 # Dein erster Server
 
-![Neuer Server](../images/de-new.png)
+Das dauert ein paar Minuten, und die meiste Zeit davon wartest du auf Downloads. Du brauchst Voxtide auf dem PC, auf dem der Server laufen soll, und Minecraft: Java Edition auf jedem PC, der mitspielen will.
 
-## 1. Erstellen
+![Die Seite für einen neuen Server](../images/de-new.png)
 
-1. Öffne Voxtide und wähle **Neuer Server**.
-2. Gib einen Namen ein.
-3. Wähle, was laufen soll:
-   - **Vanilla** ist normales Minecraft. Freunde brauchen nur das Spiel.
-   - Mit **Fabric**, **Forge**, **NeoForge** oder **Quilt** kannst du Mods hinzufügen. Freunde brauchen dann denselben Loader und meistens dieselben Mods.
-4. Wähle die Minecraft-Version. Es muss die sein, die du und deine Freunde spielen.
-5. Drücke **ERSTELLEN**.
+## Erstellen
 
-Voxtide lädt den Server von der offiziellen Quelle, findet oder lädt das passende Java und wählt Speicher und einen freien Port. Unter **Optionen** kannst du das alles selbst bestimmen.
+Öffne Voxtide und geh auf **Neuer Server**. Drei Dinge musst du entscheiden.
 
-Du hast schon eine Welt? Zieh ihren Ordner oder ihr ZIP auf das Fenster. Der neue Server startet mit einer Kopie davon, und Name und Version sind schon eingetragen.
+**Der Name** ist frei wählbar. So heißt dann auch der Ordner, in dem der Server liegt.
 
-## 2. Starten
+**Mods.** Mit *Ohne Mods* bekommst du normales Minecraft, und deine Freunde brauchen nur das Spiel. Mit *Fabric*, *Forge*, *NeoForge* oder *Quilt* kannst du Mods hinzufügen. Diese vier heißen Loader, und jede Mod ist für einen davon gemacht. Wenn du schon weißt, welche Mods du willst, schau also nach, welchen Loader sie brauchen. Fabric ist bei neueren Versionen ein guter Anfang, viele der großen, bekannten Mods sind bei Forge und NeoForge zu Hause.
 
-Die Serverkonsole öffnet sich. Drücke auf **Start** den runden Knopf **STARTEN**. Beim ersten Mal wirst du nach der Lizenzvereinbarung von Minecraft (EULA) gefragt. Lies sie und entscheide selbst. Ohne dein Ja startet Minecraft nicht.
+**Die Minecraft-Version** muss die sein, die du und deine Freunde spielen. Mit einer anderen Version lässt Minecraft niemanden herein.
 
-Der erste Start dauert ein bis zwei Minuten, weil die Welt entsteht. Mit Mods dauert es länger. Die Startseite sagt dir, wann der Server online ist.
+Drück **ERSTELLEN**. Voxtide lädt den Server aus der offiziellen Quelle und kümmert sich um den Rest: das passende Java, eine sinnvolle Menge Speicher und einen Port, den sonst niemand benutzt. Willst du das selbst festlegen, öffne vorher die **Optionen**.
 
-![Startseite](../images/de-home.png)
+> [!TIP]
+> Du hast schon eine Welt? Zieh ihren Ordner oder ihre ZIP auf das Fenster. Voxtide trägt Name und Version ein und startet den neuen Server mit einer Kopie.
 
-## 3. Beitreten
+## Starten
 
-Öffne Minecraft, **Mehrspieler**, **Direkt verbinden**, und füge eine Adresse von der Startseite ein:
+Wenn alles bereit ist, öffnet sich die Konsole des Servers. Drück auf der Seite **Start** den runden **STARTEN**-Knopf.
 
-- **Für dich, an diesem PC:** `localhost`
-- **Für Freunde in deinem WLAN:** die zweite Adresse
-- **Für Freunde von woanders:** siehe [Mit Freunden spielen](friends.md)
+Beim ersten Mal wirst du nach der Lizenzvereinbarung von Minecraft gefragt, der EULA. Bitte lies sie und entscheide selbst. Ohne dein Ja startet Minecraft nicht, und Voxtide gibt es nicht für dich.
+
+Der erste Start dauert länger als alle anderen, weil Minecraft die Welt erzeugen muss. Bei normalem Minecraft sind das ein bis zwei Minuten, bei einem großen Modpack können es zehn sein. Im Knopf steigt die Flüssigkeit, und auf der Startseite steht, sobald der Server online ist.
+
+![Die Startseite bei laufendem Server](../images/de-home.png)
+
+## Beitreten
+
+Klick in Minecraft auf **Mehrspieler**, dann auf **Direkt verbinden**, und füge eine der Adressen von der Startseite ein:
+
+| Wer will mitspielen | Adresse |
+| --- | --- |
+| Du, am selben PC | `localhost` |
+| Freunde in deinem WLAN | die zweite Adresse auf der Startseite |
+| Freunde, die woanders wohnen | braucht noch einen Schritt, siehe [Freunde auf den Server lassen](friends.md) |
 
 ## Beim nächsten Mal
 
-Öffne Voxtide und drücke unter **Meine Server** auf **Starten**. Wenn du die Konsole schließt, wird die Welt gespeichert und der Server gestoppt. Dein PC muss an und wach bleiben, solange jemand spielt.
+Öffne Voxtide und drück unter **Meine Server** neben deinem Server auf **Starten**. Wenn ihr fertig seid, schließ die Konsole. Dabei wird die Welt gespeichert und der Server gestoppt. Bis dahin muss dein PC an und wach bleiben, sonst fliegen alle raus.
