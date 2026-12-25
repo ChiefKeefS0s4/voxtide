@@ -2432,14 +2432,15 @@ class Rows(tk.Canvas, Ticker):
     """Fast list for hundreds of entries. Only visible rows exist. A slab of glass slides to the row under the pointer.
 
     raw=True keeps titles and notes as they are, for names of mods, players and folders.
+    on_end() is called while the end of the list is in sight.
     """
 
-    def __init__(self, master, on_button=None, on_toggle=None, on_extra=None, on_open=None, height=70, bg=None, empty="", raw=False, on_step=None, on_value=None, lines=1):
+    def __init__(self, master, on_button=None, on_toggle=None, on_extra=None, on_open=None, height=70, bg=None, empty="", raw=False, on_step=None, on_value=None, lines=1, on_end=None):
         self.s = s = scale_of(master)
         self.ground, self.raw = bg or ground(master), raw
         super().__init__(master, bg=self.ground, highlightthickness=0, bd=0, width=10, height=10, takefocus=1)
         self.calls = dict(button=on_button, toggle=on_toggle, extra=on_extra, open=on_open, value=on_value, less=on_step and (lambda row: on_step(row, -1)), more=on_step and (lambda row: on_step(row, 1)))
-        self.lines = lines
+        self.lines, self.on_end = lines, on_end
         self.step, self.rows, self.empty = round(height * s), [], empty
         self.offset, self.to, self.point = 0.0, 0.0, None
         self.light = [0.0, 0.0, 0.0]  # Position, speed, brightness.
@@ -2711,6 +2712,8 @@ class Rows(tk.Canvas, Ticker):
             self.hand = hand
             tk.Canvas.configure(self, cursor=hand)
         self.clear()
+        if self.on_end and last >= len(self.rows):
+            self.on_end()
 
     def press(self, event):
         self.focus_set()

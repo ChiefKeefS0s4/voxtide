@@ -92,7 +92,10 @@ def builds(provider, project_id, wanted, key="", kind="mods"):
 
 
 def search(provider, query, game, loader, key="", offset=0, counted=False, kind="mods"):
-    """Mods or packs for one game version and loader, or any if they are empty. Without a query, the most popular ones."""
+    """Mods or packs for one game version and loader, or any if they are empty. Without a query, the most popular ones.
+
+    counted=True also tells how many there are, and where the next page begins.
+    """
     sort = KINDS[kind]
     if provider == CF:
         params = dict(gameId=432, classId=sort.number, searchFilter=query, sortField=6, sortOrder="desc", pageSize=40, index=offset)
@@ -105,7 +108,7 @@ def search(provider, query, game, loader, key="", offset=0, counted=False, kind=
         found = [Project(CF, str(i["id"]), i["name"], ", ".join(a["name"] for a in i.get("authors") or []),
                         i.get("summary") or "", int(i.get("downloadCount") or 0), (i.get("logo") or {}).get("thumbnailUrl") or "",
                         (i.get("links") or {}).get("websiteUrl") or "") for i in data]
-        return (found, total) if counted else found
+        return (found, total, offset + 40) if counted else found
     facets, side = [["project_type:" + sort.type]], {"mods": "server_side", "players": "client_side"}.get(kind)
     if side:
         facets.append([f"{side}:{state}" for state in ("required", "optional", "unknown")])
@@ -117,7 +120,7 @@ def search(provider, query, game, loader, key="", offset=0, counted=False, kind=
     total, data = data["total_hits"], data["hits"]
     found = [Project(MR, i["project_id"], i["title"], i["author"], i.get("description") or "", i["downloads"], i.get("icon_url") or "",
                     f"https://modrinth.com/{sort.type}/" + i["slug"]) for i in data if not side or i.get(side) != "unsupported"]
-    return (found, total) if counted else found
+    return (found, total, offset + 40) if counted else found
 
 
 def resolve(provider, project_id, game, loader, key="", build=None):

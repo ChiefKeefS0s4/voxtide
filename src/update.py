@@ -58,25 +58,36 @@ def understand(data):
     return result
 
 
-def look(age=3 * 3600):
-    """All releases GitHub knows. An answer younger than `age` seconds is used again."""
+def remembered():
+    """GitHub's last answer: when it came, its mark, and the releases. All windows share it. What another version of Voxtide noted does not count."""
     try:
         saved = json.loads(MEMORY.read_text(encoding="utf-8"))
-        if 0 <= time.time() - saved["time"] < age:
-            return [Release(*item) for item in saved["releases"]]
+        if saved["by"] == version.VERSION:
+            return float(saved["time"]), str(saved["mark"]), [Release(*item) for item in saved["releases"]]
     except (OSError, ValueError, KeyError, TypeError):
         pass
-    request = urllib.request.Request(API, headers={"User-Agent": version.AGENT, "Accept": "application/vnd.github+json"})
+    return 0.0, "", []
+
+
+def look(age=0):
+    """All releases GitHub knows. An answer younger than `age` seconds is used again."""
+    when, mark, found = remembered()
+    if 0 <= time.time() - when < age:
+        return found
+    headers = {"User-Agent": version.AGENT, "Accept": "application/vnd.github+json"}
+    if mark:
+        headers["If-None-Match"] = mark  # If nothing is new, GitHub only says so.
     try:
-        with urllib.request.urlopen(request, timeout=20) as response:
-            found = understand(json.loads(response.read(8 * 1024 * 1024).decode("utf-8")))
+        with urllib.request.urlopen(urllib.request.Request(API, headers=headers), timeout=20) as response:
+            found, mark = understand(json.loads(response.read(8 * 1024 * 1024).decode("utf-8"))), response.headers.get("ETag") or ""
     except urllib.error.HTTPError as error:
-        if error.code != 404:
+        if error.code == 404:
+            found, mark = [], ""  # Nothing is published yet.
+        elif error.code != 304:
             raise
-        found = []  # Nothing is published yet.
     try:
         MEMORY.parent.mkdir(parents=True, exist_ok=True)
-        MEMORY.write_text(json.dumps(dict(time=time.time(), releases=found)), encoding="utf-8")
+        MEMORY.write_text(json.dumps(dict(by=version.VERSION, time=time.time(), mark=mark, releases=found)), encoding="utf-8")
     except OSError:
         pass
     return found
@@ -109,11 +120,28 @@ def story(found):
     return "\n\n".join(result)
 
 
+def obstacle():
+    """Raise what keeps this copy from replacing itself, before anything is downloaded."""
+    if system.MAC and system.other_windows():
+        raise ValueError("Voxtide is open in another window. Close it there first, then the new version can be installed.")
+    if system.MAC and not system.moved_in():
+        raise ValueError("Drag Voxtide into your Applications folder first and open it there. From here it cannot update itself.")
+
+
+def intact(file, release):
+    """Whether a download is already there and complete."""
+    if not file.is_file() or file.stat().st_size != release.size:
+        return False
+    return "sha256:" + hashlib.sha256(file.read_bytes()).hexdigest() == release.digest
+
+
 def download(release, note):
     """Fetch a release and check that it arrived as GitHub has it. note(percent) shows the progress."""
     folder = MEMORY.parent / "updates"
     folder.mkdir(parents=True, exist_ok=True)
     target, digest = folder / f"{version.NAME}-{release.version}{Path(FILE).suffix}", hashlib.sha256()
+    if intact(target, release):  # The host pressed Later the last time.
+        return target
     partial = target.with_suffix(".part")
     request = urllib.request.Request(release.url, headers={"User-Agent": version.AGENT})
     try:
@@ -180,31 +208,48 @@ def replace(fresh, *arguments):
         raise
 
 
-def replace_app(fresh, arguments):
-    """The same on a Mac, where the program is a folder on a disk image."""
-    app = system.bundle()
-    if system.other_windows():
-        raise ValueError("Voxtide is open in another window. Close it there first, then the new version can be installed.")
-    if not system.moved_in():
-        raise ValueError("Drag Voxtide into your Applications folder first and open it there. From here it cannot update itself.")
-    old, new = (app.with_name(f".{version.NAME}-{word}-{int(time.time())}") for word in ("old", "new"))
+def unpack(file):
+    """On a Mac the program is a folder on a disk image. This puts it beside the old one, so that changing them takes no time. It may run in the background."""
+    if not system.MAC:
+        return file
+    new = system.bundle().with_name(f".{version.NAME}-new-{int(time.time())}")
     try:
         with tempfile.TemporaryDirectory(prefix="voxtide-") as place:
-            run("/usr/bin/hdiutil", "attach", "-nobrowse", "-noautoopen", "-readonly", "-mountpoint", place, str(fresh))
+            run("/usr/bin/hdiutil", "attach", "-nobrowse", "-noautoopen", "-readonly", "-mountpoint", place, str(file))
             try:
                 run("/usr/bin/ditto", f"{place}/{version.NAME}.app", str(new))
             finally:
                 run("/usr/bin/hdiutil", "detach", "-force", place)
+    except OSError:
+        by_hand(file, new)
+    return new
+
+
+def by_hand(file, new):
+    """The folder belongs to someone else, or macOS guards it. Then the host has to do it."""
+    shutil.rmtree(new, ignore_errors=True)
+    system.show(file)
+    raise ValueError("Voxtide may not replace itself here. The new version is open in the Finder. Close Voxtide, drag the new one into Applications and replace the old one.")
+
+
+def replace_app(fresh, arguments):
+    """The same on a Mac. `fresh` is the disk image, or the app that unpack() took from it."""
+    obstacle()
+    app, image = system.bundle(), fresh
+    if fresh.suffix == ".dmg":
+        fresh = unpack(fresh)
+    else:
+        image = max((MEMORY.parent / "updates").glob("*.dmg"), key=lambda file: file.stat().st_mtime, default=fresh)
+    old, new = app.with_name(f".{version.NAME}-old-{int(time.time())}"), fresh
+    try:
         app.rename(old)
         try:
             new.rename(app)
         except OSError:
             old.rename(app)
             raise
-    except OSError:  # The folder belongs to someone else, or macOS guards it. Then a hand has to do it.
-        shutil.rmtree(new, ignore_errors=True)
-        system.show(fresh)
-        raise ValueError("Voxtide may not replace itself here. The new version is open in the Finder. Close Voxtide, drag the new one into Applications and replace the old one.")
+    except OSError:
+        by_hand(image, new)
     folder = system.console_folder()
     try:
         system.start_app(app, *(["--console", str(folder.parent)] if folder else []), *arguments)
@@ -230,7 +275,7 @@ def tidy():
         return
     if system.MAC:
         for folder in system.bundle().parent.glob(f".{version.NAME}-*"):
-            ours = re.fullmatch(rf"\.{version.NAME}-(old|new)-(\d{{10}})", folder.name)  # The names replace_app() gives.
+            ours = re.fullmatch(rf"\.{version.NAME}-(old|new)-(\d{{10}})", folder.name)  # The names unpack() and replace_app() give.
             if ours and time.time() - int(ours[2]) > (60 if ours[1] == "old" else 3600):  # Another window may be in the middle of it.
                 shutil.rmtree(folder, ignore_errors=True)
     leftovers = [*(() if system.MAC else EXE.parent.glob(EXE.stem + ".old*")), EXE.with_name(EXE.stem + ".new"),

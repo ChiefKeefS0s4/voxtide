@@ -173,7 +173,10 @@ class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops):
 
     def poll(self):
         while not self.events.empty() and not self.closed:
-            self.events.get()()
+            try:
+                self.events.get()()
+            except Exception:  # One result that cannot be shown must not keep back all that follow.
+                self.root.report_callback_exception(*sys.exc_info())
         if not self.closed:
             if self.busy:
                 frame.dropped(self.root)  # Not now. Nothing may pop up when the work is done.
@@ -871,6 +874,9 @@ class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops):
         self.root.destroy()
 
     def finish_update(self, file):
+        if self.busy:  # A server is being made. The new version comes right after it.
+            self.root.after(500, self.finish_update, file)
+            return
         try:
             update.replace(file, "--updated")
         except (OSError, ValueError) as error:
