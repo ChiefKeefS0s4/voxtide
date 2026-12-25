@@ -4,7 +4,7 @@ import shutil
 from pathlib import Path
 
 NAME = "Voxtide"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 REPO = "ChiefKeefS0s4/voxtide"
 PAGE = "https://github.com/" + REPO
 AGENT = f"{NAME}/{VERSION} (Windows Minecraft server setup)"
