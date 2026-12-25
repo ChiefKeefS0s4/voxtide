@@ -4296,6 +4296,22 @@ Baixar
 Скачать
 下载
 
+There are too many computers on your Playit account. Remove an old one, then Playit connects by itself.
+In deinem Playit-Konto sind zu viele Computer. Entferne einen alten, dann verbindet sich Playit von allein.
+Hay demasiados equipos en tu cuenta de Playit. Elimina uno antiguo y Playit se conectará solo.
+Il y a trop d'ordinateurs sur ton compte Playit. Retires-en un ancien, puis Playit se connecte tout seul.
+Há computadores demais na sua conta do Playit. Remova um antigo e o Playit se conecta sozinho.
+В вашем аккаунте Playit слишком много компьютеров. Удалите старый, и Playit подключится сам.
+你的 Playit 账号里电脑太多。移除一台旧的，Playit 就会自动连接。
+
+Show computers
+Computer zeigen
+Ver equipos
+Voir les ordinateurs
+Ver computadores
+Показать компьютеры
+显示电脑
+
 Open Playit
 Playit öffnen
 Abrir Playit

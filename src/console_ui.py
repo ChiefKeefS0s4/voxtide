@@ -1074,8 +1074,12 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             webbrowser.open("https://playit.gg/download/windows")
             return
         neon.ask(self.root, "Playit for your Mac", "Playit's own page has no finished download for Macs, but its makers publish one on GitHub. Three steps, and you only do this once.", ("Done",), body=self.playit_steps)
-        if hosting.playit_path():
-            self.say("Playit is installed. Next, press Open tunnels.", neon.LIME, seconds=8)
+        path = hosting.playit_path()
+        if path:
+            def look():
+                trouble = hosting.playit_trouble(path)
+                self._post_ui(lambda: self.explain_playit(trouble, path) if trouble else self.say("Playit is installed. Next, press Open tunnels.", neon.LIME, seconds=8))
+            threading.Thread(target=look, daemon=True).start()
 
     def playit_steps(self, card):
         """What to press on a Mac. The browser loads the file, so macOS checks it like any other download."""
