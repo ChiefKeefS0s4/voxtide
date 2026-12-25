@@ -146,7 +146,7 @@ struct ConsoleView: View {
             }
             .overlay(alignment: .bottomTrailing) {
                 if !follower.follows || spoken {
-                    Button { follower.again(); withAnimation { reader.scrollTo("end", anchor: .bottom) } } label: {
+                    Button { follower.again(); glide(reader) } label: {
                         Image(systemName: "arrow.down").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.night).frame(width: 44, height: 44).background(Circle().fill(look.hues.a)).glow(look.hues.a, 8)
                     }
                     .accessibilityLabel("To the newest line")
@@ -165,7 +165,7 @@ struct ConsoleView: View {
                 }
             }
             .onChange(of: computer.lines.last?.id) { stay(reader) }
-            .onChange(of: follower.follows) { withAnimation { stay(reader) } }
+            .onChange(of: follower.follows) { if follower.follows, !follower.moves, !spoken { glide(reader) } }
             .onChange(of: focused) {
                 Task {  // The keyboard takes a moment to open or close.
                     try? await Task.sleep(for: .milliseconds(450))
@@ -183,6 +183,16 @@ struct ConsoleView: View {
     /// To the newest line, unless somebody reads further up or moves the list right now. VoiceOver reads line by line, so there the list never jumps.
     private func stay(_ reader: ScrollViewProxy) {
         if follower.follows, !follower.moves, !spoken { reader.scrollTo("end", anchor: .bottom) }
+    }
+
+    /// The same with a movement one can see. The list only guesses how high the lines are that it has not shown yet, so the end is
+    /// a little further than it thinks. The second step goes the rest of the way.
+    private func glide(_ reader: ScrollViewProxy) {
+        withAnimation { reader.scrollTo("end", anchor: .bottom) }
+        Task {
+            try? await Task.sleep(for: .milliseconds(400))
+            if follower.follows, !follower.moves { reader.scrollTo("end", anchor: .bottom) }
+        }
     }
 
     private func row(_ line: Line) -> some View {

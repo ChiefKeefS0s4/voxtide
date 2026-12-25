@@ -53,6 +53,7 @@ final class Tour: XCTestCase {
         until("free again") { self.orb.isEnabled }
         orb.tap()
         until("the restart button wakes up when the server is online", 60) { self.app.buttons["restart"].isEnabled }
+        RunLoop.current.run(until: .now.addingTimeInterval(3))  // Both players are there then.
         shot("online")
 
         // The console.
@@ -90,7 +91,10 @@ final class Tour: XCTestCase {
             if app.buttons["newest"].exists { app.buttons["newest"].tap() }
             gone(app.buttons["newest"], "the way back after moving the list")
         }
-        see(words("Line 400"), "the newest line")
+        until("the newest line can be seen") {
+            let line = self.words("Line 400")
+            return line.exists && line.frame.maxY <= app.scrollViews["log"].frame.maxY + 1
+        }
         shot("many-lines")
 
         // The players.
