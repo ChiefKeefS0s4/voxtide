@@ -1,10 +1,11 @@
-"""Quick check before a build: the code compiles, the texts are complete and the version has patch notes.
+"""Quick check before a build: the code compiles, no name is used without being defined, the texts are complete and the version has patch notes.
 
 python tools/check.py            check everything
 python tools/check.py notes      print the patch notes of this version, for the release page
 python tools/check.py version    print the version
 """
 import ast
+import builtins
 import re
 import sys
 from pathlib import Path
@@ -21,6 +22,26 @@ import update
 import version
 
 
+def unknown_names(tree):
+    """Names that are used, but defined nowhere in the file. Mostly a forgotten import."""
+    known, used = set(dir(builtins)) | {"__file__", "SPECPATH"}, {}
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            known |= {(item.asname or item.name).split(".")[0] for item in node.names}
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            known.add(node.name)
+        elif isinstance(node, ast.arg):
+            known.add(node.arg)
+        elif isinstance(node, ast.ExceptHandler) and node.name:
+            known.add(node.name)
+        elif isinstance(node, ast.Name):
+            if isinstance(node.ctx, ast.Load):
+                used.setdefault(node.id, node.lineno)
+            else:
+                known.add(node.id)
+    return {name: line for name, line in used.items() if name not in known}
+
+
 def main():
     notes = next((item.notes for item in update.read_changelog((ROOT / "CHANGELOG.md").read_text(encoding="utf-8")) if item.version == version.VERSION), "")
     if "version" in sys.argv[1:]:
@@ -32,7 +53,7 @@ def main():
     faults = []
     for file in SOURCE.glob("*.py"):
         try:
-            ast.parse(file.read_text(encoding="utf-8"), str(file))
+            faults += [f"{file.name}, line {line}: {name} is not defined." for name, line in unknown_names(ast.parse(file.read_text(encoding="utf-8"), str(file))).items()]
         except SyntaxError as error:
             faults.append(f"{file.name}: {error}")
     if not notes:
