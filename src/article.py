@@ -5,7 +5,7 @@ import webbrowser
 from html.parser import HTMLParser
 
 import customtkinter as ctk
-from PIL import Image, ImageTk
+from PIL import Image
 
 import catalog
 import neon
@@ -197,20 +197,23 @@ class Article(neon.Panel):
 
         def work():
             try:
-                image = catalog.image(address, (round(wide * s), round(high * s)))
+                image = catalog.image(address, (round(wide * s * neon.K), round(high * s * neon.K)))
             except Exception:
                 return  # An address the launcher does not load from, or no picture at all.
             if image is not None and image.width > 40:
-                self.post(lambda: self.place_picture(image, mark, number))
+                small = min(1, wide * s / image.width, high * s / image.height)  # Never larger than it was made.
+                size = round(image.width * small) * neon.K, round(image.height * small) * neon.K
+                sharp = image if neon.K == 1 else image.resize(size, Image.LANCZOS)
+                self.post(lambda: self.place_picture(sharp, mark, number))
         self.load(work)
 
     def place_picture(self, image, mark, number):
         if not self.winfo_exists() or number != self.count:
             return
         corner = Image.new("L", (image.width * 2, image.height * 2))
-        neon.ImageDraw.Draw(corner).rounded_rectangle([0, 0, corner.width - 1, corner.height - 1], radius=28 * self.s, fill=255)
+        neon.ImageDraw.Draw(corner).rounded_rectangle([0, 0, corner.width - 1, corner.height - 1], radius=28 * self.s * neon.K, fill=255)
         image.putalpha(neon.ImageChops.multiply(image.getchannel("A"), corner.resize(image.size, Image.LANCZOS)))
-        photo = ImageTk.PhotoImage(image)
+        photo = neon.photo(image)
         self.photos.append(photo)
         self.text.configure(state="normal")
         self.text.image_create(mark, image=photo, padx=4, pady=4)

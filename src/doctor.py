@@ -67,6 +67,11 @@ def diagnose(text, name=lambda mod: mod):
         lacks(mod, title, bare(wanted))
     for title, mod, other in re.findall(r"[Mm]od '([^'\n]+)' \(([\w.-]+)\)[^\n]*? is incompatible with [^\n]*?mod '([^'\n]+)'", text):
         add(f"{title} and {other} do not work together. Only one of them can stay on.", "crash", mod=mod)
+    if "Quilt Loader: Failed to load" in text:
+        # A Quilt display name alone cannot identify a file to change.
+        for title, needed in re.findall(r"(?m)^[ \t]*([^\r\n]{1,100}?) requires (?:any version|versions? [^\r\n]+?) of ([\w.-]+), which is missing", text):
+            if not title.startswith(("Mod '", "- Mod '")) and needed.lower() not in BUILT_IN:
+                add(f"{title} needs the mod {needed}, and that one is missing or too old. Install {needed}, or turn off {title}.")
     # Forge and NeoForge
     for needed, mod in re.findall(r"Mod ID: '([^']+)', Requested by: '([^']+)', Expected range: '[^']*', Actual version: '[^']*'", text):
         lacks(mod, name(mod), needed)
@@ -77,22 +82,42 @@ def diagnose(text, name=lambda mod: mod):
     if re.search(r"(?i)found (?:a )?duplicate mods?\b|duplicate mandatory mods|DuplicateModsFound|duplicatedmod", text):
         add("One mod is installed twice. Minecraft does not start with two copies. Turn off the older one under Mods.", "duplicate")
 
-    crashed = ["".join(mod) for mod in re.findall(
-        r"Failed to create mod instance\. ModID: ([\w-]+)|Failed to instantiate language adapter: ([\w-]+)|due to errors, provided by '([\w-]+)'"
-        r"|\(([\w-]+)\) has failed to load correctly|(?m:^-- Mod loading issue for: ([\w-]+) --)", text)]
-    # A mod that only misses another one is not broken itself.
-    crashed = [mod for mod in dict.fromkeys(crashed) if mod not in {cause.mod for cause in found if cause.kind == "missing"}]
-    # Loaders probe optional client classes and carry on. Only a real exception counts.
-    serious = "\n".join(line for line in text.splitlines() if "RuntimeDistCleaner" not in line and "Error loading class:" not in line)
-    if re.search(r"invalid dist DEDICATED_SERVER|in environment type SERVER|NoClassDefFoundError: net/minecraft/client/|ClassNotFoundException: net\.minecraft\.client\.", serious):
-        # Mixin puts the mod's ID into the method name of the failing call.
-        ids = list(dict.fromkeys(crashed + re.findall(r"\.\w+\$\w{6}\$([a-z][\w-]*)\$", text)))[:3]
-        for mod in ids:
+    # Each loader report can contain several unrelated exceptions. Scope client errors
+    # to the mod's own section and stop at the next heading, including System Details.
+    markers = re.compile(
+        r"Failed to create mod instance\. ModID: ([\w.-]+)|Failed to instantiate language adapter: ([\w.-]+)"
+        r"|due to errors, provided by '([\w.-]+)'|\(([\w.-]+)\) has failed to load correctly"
+        r"|^[ \t]*-- Mod loading issue for: ([\w.-]+) --|^[ \t]*-- [^\r\n]*? --[ \t]*\r?$", re.M)
+    client_error = re.compile(r"invalid dist DEDICATED_SERVER|in environment type SERVER|"
+                              r"NoClassDefFoundError: net/minecraft/client/|ClassNotFoundException: net\.minecraft\.client\.")
+    missing_mods = {cause.mod for cause in found if cause.kind == "missing"}
+    crashed, clients, unknown = [], set(), False
+    sections = [(0, "")] + [(match.start(), match[match.lastindex] if match.lastindex else "")
+                            for match in markers.finditer(text)]
+    for i, (start, mod) in enumerate(sections):
+        if mod in missing_mods:
+            continue
+        end = sections[i + 1][0] if i + 1 < len(sections) else len(text)
+        section = text[start:end]
+        # A loader's optional class probe alone does not mean a client mod failed.
+        if not any(client_error.search(line) for line in section.splitlines()
+                   if "RuntimeDistCleaner" not in line and "Error loading class:" not in line):
+            if mod:
+                crashed.append(mod)
+            continue
+        if not mod:
+            candidates = set(re.findall(r"\.\w+\$\w{6}\$([a-z][\w-]*)\$", section))
+            if len(candidates) != 1:
+                unknown = True
+                continue
+            mod = candidates.pop()
+        if mod not in missing_mods and mod not in clients:
+            clients.add(mod)
             add(f"{name(mod)} only works in the player's game, not on a server. Your friends can keep it.", "client", mod=mod)
-        crashed = [mod for mod in crashed if mod not in ids]
-        if not ids:
-            add("One of the mods only works in the player's game, not on a server. The console does not say which. "
-                "Turn off mods for menus, graphics and sound, or use the Server Files of the pack's author.", "unnamed")
+    crashed = [mod for mod in crashed if mod not in clients]
+    if unknown and not clients:
+        add("One of the mods only works in the player's game, not on a server. The console does not say which. "
+            "Turn off mods for menus, graphics and sound, or use the Server Files of the pack's author.", "unnamed")
     if not found:
         crashed += [mod for pair in re.findall(r"Mixin (?:apply|prepare) (?:for mod ([\w-]+) )?failed [\w.-]+:\S+(?: from mod ([\w-]+))?", text)[-1:] for mod in pair[:1] if mod]
         crashed += [mod for mod in re.findall(r"Suspected Mods?: [^\n(]*\(([\w-]+)\)", text)[:1] if mod not in ("minecraft", "forge", "neoforge")]
@@ -425,7 +450,7 @@ class Doctor:
             if cause.kind in ("client", "crash", "missing") and path in mods:
                 # A mod that worked before may have built things in the world. Turning it off is the host's decision.
                 others = self.leaning(path, mods)
-                if cause.kind != "client" and path.name in self.good or len(others) > 5:
+                if len(others) > 5 or any(p.name in self.good or p.name in self.kept for p in others | {path}):
                     continue
                 title = self.title(path)
                 reason = {"client": f"{title} only works in the player's game, so it was turned off here. Your friends can keep it.",

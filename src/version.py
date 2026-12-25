@@ -1,13 +1,13 @@
 """Name, version and home of the program. Raising VERSION on the main branch makes GitHub publish a release."""
-import os
 import shutil
-from pathlib import Path
+
+import system
 
 NAME = "Voxtide"
-VERSION = "1.2.1"
+VERSION = "1.3.0"
 REPO = "ChiefKeefS0s4/voxtide"
 PAGE = "https://github.com/" + REPO
-AGENT = f"{NAME}/{VERSION} (Windows Minecraft server setup)"
+AGENT = f"{NAME}/{VERSION} ({'Mac' if system.MAC else 'Windows'} Minecraft server setup)"
 
 
 def number(text):
@@ -21,8 +21,8 @@ BUILD = 3 * 10 ** 9 + sum(part * size for part, size in zip(number(VERSION), (10
 
 
 def home():
-    """Settings of this Windows user. The first start takes over what the program saved under its old name."""
-    base = Path(os.environ.get("LOCALAPPDATA", "."))
+    """Settings of this user. The first start takes over what the program saved under its old name."""
+    base = system.settings()
     folder, old = base / NAME, base / "HomesteadLauncher"
     if not folder.exists() and old.is_dir():
         try:

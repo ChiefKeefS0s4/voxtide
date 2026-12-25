@@ -11,16 +11,19 @@ import sys
 import threading
 import tkinter as tk
 import uuid
-import winreg
 from ctypes import wintypes
 from datetime import date
 from pathlib import Path
 
 import frame
 import neon
+import system
 import trust
 import update
 import version
+
+if system.WINDOWS:
+    import winreg
 
 FOLDER = Path(os.environ.get("LOCALAPPDATA", ".")) / "Programs" / version.NAME
 PROGRAM = FOLDER / (version.NAME + ".exe")
@@ -30,13 +33,13 @@ FROZEN = bool(getattr(sys, "frozen", False))
 
 
 def wanted():
-    """True if this start should show the installer."""
-    return "--install" in sys.argv[1:] or FROZEN and re.match(re.escape(version.NAME) + r"[ ._-]*setup", update.EXE.stem, re.I) is not None
+    """True if this start should show the installer. A Mac has none, there people drag the app into a folder."""
+    return system.WINDOWS and ("--install" in sys.argv[1:] or FROZEN and re.match(re.escape(version.NAME) + r"[ ._-]*setup", update.EXE.stem, re.I) is not None)
 
 
 def installed():
     """True if this very copy is the installed one."""
-    return FROZEN and update.EXE == PROGRAM.resolve()
+    return FROZEN and (system.MAC or update.EXE == PROGRAM.resolve())
 
 
 def special(number):
@@ -98,7 +101,7 @@ def registered():
 
 def refresh():
     """After an update, Windows should show the new version."""
-    if installed() and registered() != version.VERSION:
+    if system.WINDOWS and installed() and registered() != version.VERSION:
         try:
             register()
         except OSError:
@@ -151,7 +154,7 @@ class Installer:
         left = tk.Frame(page, bg=neon.BG)
         left.grid(row=0, column=0, sticky="ew", padx=(0, 26))
         s = neon.scale_of(root)
-        self.sign = neon.ImageTk.PhotoImage(neon.logo(round(84 * s)))
+        self.sign = neon.photo(neon.logo(round(84 * s * neon.K)))
         tk.Label(left, image=self.sign, bg=neon.BG, bd=0).pack(anchor="w", padx=6)
         neon.words(left, version.NAME, 38, bold=True).pack(anchor="w", padx=6, pady=(10, 0))
         self.note = tk.StringVar(root, value="Your own Minecraft server, ready in one press. Installs only for you and needs no administrator.")

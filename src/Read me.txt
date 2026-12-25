@@ -2,7 +2,8 @@ VOXTIDE   /   Minecraft servers for you and your friends, on your own PC
 
 FIRST STEPS
 1. If you got Voxtide as a ZIP, extract all of it into a folder where you may
-   save files. Then open Voxtide.exe.
+   save files. Then open Voxtide.exe. If there is no Voxtide.exe in the ZIP, or
+   if you already have Voxtide, drop the whole ZIP onto its window instead.
 2. Go to New server, type a name, choose a mod loader and a Minecraft version,
    and press CREATE. Java, memory and the port are chosen for you.
    If you want a finished modpack, open Modpacks and press Install instead.
@@ -54,7 +55,8 @@ only receives the file's fingerprint. Removed mods are kept in backups.
 DRAG AND DROP
 Hold files over the window and Voxtide says what it would do with them.
 Console    Mods or a folder of mods, a world, data packs, pictures.
-Launcher   A modpack, a world for a new server, or a server folder.
+Launcher   A modpack, a friend's setup ZIP, a world for a new server, or a
+           server folder.
 
 IF THE SERVER DOES NOT START
 Voxtide looks through the mods before every start. It turns off files that are
@@ -120,8 +122,9 @@ Closing the console saves the world and stops the server.
 
 OPTIONS
 Options on New server has the folder, port, memory, Java and your own server
-JAR. Make a setup ZIP for a friend saves your choices for another PC. It leaves
-out worlds, accounts, keys, Java and your EULA decision. It includes a chosen
+JAR. Make a setup ZIP for a friend saves your choices for another computer.
+Your friend drops it onto Voxtide, on Windows or on a Mac. It leaves out
+worlds, accounts, keys, Java and your EULA decision. It includes a chosen
 modpack's settings and bundled mods, so only share what its author allows.
 
 FRIENDS WHO LIVE ELSEWHERE (Playit.gg, optional)
@@ -129,6 +132,16 @@ Open Friends in the console and follow its two steps with your own Playit
 account. Then paste the public address from Playit. Playit's Windows service
 can keep running after the console closes. You manage your tunnels in your
 Playit account.
+
+ON A MAC
+There is a test version for macOS 11 and newer. It works the same way, with a
+few differences. A server opens with Open Console.voxtide in its folder instead
+of Open Console.bat. The CurseForge key is in your keychain, and everything
+else Voxtide remembers is in ~/Library/Application Support/Voxtide.
+macOS stops the first start, because Voxtide has no paid Apple certificate.
+Click Done, open System Settings, Privacy & Security, and choose Open Anyway.
+While a server runs, Voxtide keeps the Mac awake. A MacBook still falls asleep
+when you close the lid.
 
 IF WINDOWS BLOCKS VOXTIDE
 Voxtide has no paid signature, so Windows does not know who made it. There are

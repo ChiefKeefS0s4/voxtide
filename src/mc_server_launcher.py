@@ -13,6 +13,7 @@ import lang
 import catalog
 import mod_catalog
 import modrinth_pack
+import system
 import tempfile
 import trust
 import version
@@ -114,7 +115,9 @@ def assign_process_to_job(job, process):
 # A frozen PyInstaller EXE runs its Python files from a temporary folder.  Keep
 # its config beside the real launcher folder instead, so each server console
 # always uses its own configuration.
-if getattr(sys, "frozen", False):
+if system.console_folder():  # On a Mac, the app is told which server it is for.
+    APP_DIR = system.console_folder()
+elif getattr(sys, "frozen", False):
     APP_DIR = Path(sys.executable).resolve().parent
 else:
     APP_DIR = Path(__file__).resolve().parent
@@ -322,6 +325,9 @@ def build_command(start_command, min_ram_gb, max_ram_gb):
     if not tokens:
         return []
 
+    # A server that came from a computer of the other kind. Forge brings its list of files for both.
+    old, new = ("win_args.txt", "unix_args.txt") if system.MAC else ("unix_args.txt", "win_args.txt")
+    tokens = [token.replace(old, new) if token.startswith("@") else token for token in tokens]
     max_flag = f"-Xmx{max_ram_gb}G"
     normalized = []
     replaced_max = False
@@ -505,7 +511,7 @@ class MinecraftLauncherApp(console_ui.Pages):
         messagebox = neon.Messages(root)
         neon.guard(root)
         self.root = root
-        root.geometry(f"{min(1180, max(980, root.winfo_screenwidth() - 60))}x{min(780, max(600, root.winfo_screenheight() - 95))}")
+        frame.open_at(root, 1180, 780, 980)
         root.minsize(980, 600)
 
         self.config = load_config()
@@ -1037,8 +1043,7 @@ class MinecraftLauncherApp(console_ui.Pages):
             pass
 
     def choose_server_dir(self):
-        import os
-        os.startfile(str(DEFAULT_SERVER_DIR))
+        system.show(DEFAULT_SERVER_DIR)
 
     def server_properties_path(self):
         return Path(self.server_dir_var.get().strip()) / "server.properties"
@@ -1193,7 +1198,7 @@ class MinecraftLauncherApp(console_ui.Pages):
                 stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
-                creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0,
+                **system.SILENT,
             )
             self.ai_service_port = port
             assign_process_to_job(self.server_job, self.ai_process)
@@ -1260,9 +1265,9 @@ class MinecraftLauncherApp(console_ui.Pages):
         def worker():
             try:
                 cmd=[str(playit_path)]
-                if playit_path.name.lower()=="playit.exe":
+                if playit_path.name.lower() in ("playit.exe", "playit"):
                     start=subprocess.run(cmd+["start"],cwd=playit_path.parent,stdin=subprocess.DEVNULL,
-                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,timeout=15,creationflags=subprocess.CREATE_NO_WINDOW)
+                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,timeout=15,**system.SILENT)
                     if start.returncode:
                         raise OSError("Check that the Playit Windows service is installed and linked.")
                     cmd.append("attach")
@@ -1270,7 +1275,7 @@ class MinecraftLauncherApp(console_ui.Pages):
                     return
                 agent=subprocess.Popen(cmd,cwd=playit_path.parent,stdin=subprocess.DEVNULL,
                     stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding="utf-8",
-                    errors="replace",creationflags=subprocess.CREATE_NO_WINDOW)
+                    errors="replace",**system.SILENT)
                 if self._closing or server is not self.process:
                     self._stop_playit_worker(agent)
                     return
@@ -1297,8 +1302,8 @@ class MinecraftLauncherApp(console_ui.Pages):
         """A small helper on the public port. It comes back by itself if it ever ends early."""
         program = [sys.executable] if getattr(sys, "frozen", False) else [sys.executable, str(Path(__file__).resolve())]
         try:
-            relay = subprocess.Popen(program + ["--relay", str(self.active_port), str(inner), str(APP_DIR)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                                     stderr=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW)
+            relay = subprocess.Popen(program + ["--relay", str(self.active_port), str(inner), str(APP_DIR)], stdin=subprocess.PIPE if system.MAC else subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                     stderr=subprocess.DEVNULL, **system.SILENT)
         except OSError as exc:
             self.log(f"The living entry could not start. {exc}\n")
             return
@@ -1452,9 +1457,12 @@ class MinecraftLauncherApp(console_ui.Pages):
                 bufsize=1,
                 encoding="utf-8",
                 errors="replace",
-                creationflags=subprocess.CREATE_NO_WINDOW,
+                **system.SILENT,
             )
-            if not assign_process_to_job(self.server_job, self.process):
+            if system.MAC:
+                system.tie(self.process)
+                system.stay_awake(self.process)
+            elif not assign_process_to_job(self.server_job, self.process):
                 self.console_lines.append(
                     f"[{time.strftime('%H:%M:%S')}] Warning: Minecraft may keep running if this console closes unexpectedly.\n"
                 )
@@ -1812,11 +1820,44 @@ def self_test(root):
     return "ok " + version.VERSION
 
 
+def open_files(paths):
+    """Files opened in the Finder. Each one lies in the folder of its server."""
+    for path in paths:
+        try:
+            hosting.open_console(Path(path).parent)
+        except (ValueError, OSError) as exc:
+            neon.ask(tk._default_root, "This server cannot be opened", trust.explain(exc), kind="danger")
+
+
+def from_finder(root):
+    """Whether this start on a Mac only passes a double-clicked server on. macOS names the file a moment after the start."""
+    meant = []
+    frame.follow(root, meant.extend)
+    root.withdraw()  # Until the page is built. Nobody wants to see an empty window grow.
+    if not sys.argv[1:]:
+        until = time.time() + .4
+        while not meant and time.time() < until:
+            root.update()
+            time.sleep(.01)
+        try:
+            for path in meant:
+                hosting.open_console(Path(path).parent)
+        except (ValueError, OSError) as exc:
+            neon.notice("This server cannot be opened", trust.explain(exc), "danger")
+        if meant:
+            return True
+    root.after(1, root.deiconify)
+    frame.follow(root, lambda paths: root.after(1, open_files, paths))
+    return False
+
+
 def run():
     global SERVER_GAME_VERSION, SERVER_MOD_LOADER
     ctk.set_appearance_mode("dark")
     ctk.set_default_color_theme("blue")
     root = ctk.CTk(fg_color=neon.BG)
+    if system.MAC and from_finder(root):
+        return
     if "--uninstall" in sys.argv[1:]:
         installer.farewell()
         return

@@ -9,7 +9,9 @@ import zipfile
 from datetime import datetime
 from pathlib import Path
 
+import cursepack
 import hosting
+import system
 
 
 class Byte(int):
@@ -118,11 +120,11 @@ def newer(version, server):
 
 def places():
     """Folders in which launchers keep singleplayer worlds: folder, name of the launcher or pack."""
-    roaming, home = Path(os.environ.get("APPDATA", "")), Path.home()
-    yield roaming / ".minecraft/saves", "Minecraft"
-    for base, inner in ((home / "curseforge/minecraft/Instances", ("saves",)), (roaming / "ModrinthApp/profiles", ("saves",)), (roaming / "com.modrinth.theseus/profiles", ("saves",)),
+    roaming = system.programs_data()
+    yield roaming / ("minecraft/saves" if system.MAC else ".minecraft/saves"), "Minecraft"
+    for base, inner in ((cursepack.INSTANCES, ("saves",)), (roaming / "ModrinthApp/profiles", ("saves",)), (roaming / "com.modrinth.theseus/profiles", ("saves",)),
                         (roaming / "PrismLauncher/instances", (".minecraft/saves", "minecraft/saves")), (roaming / "MultiMC/instances", (".minecraft/saves", "minecraft/saves")),
-                        (roaming / ".technic/modpacks", ("saves",)), (roaming / "ATLauncher/instances", ("saves",))):
+                        (roaming / ("technic/modpacks" if system.MAC else ".technic/modpacks"), ("saves",)), (roaming / "ATLauncher/instances", ("saves",))):
         try:
             profiles = [path for path in base.iterdir() if path.is_dir()]
         except OSError:
@@ -161,16 +163,22 @@ def inside(folder):
     raise ValueError("There is no Minecraft world in there. A world folder contains a file named level.dat.")
 
 
+def zipped(archive):
+    """All files in an opened ZIP with their names, and the folder of the world in it. Preview and import both ask here, so they always mean the same world."""
+    entries = [(entry, entry.filename.replace("\\", "/")) for entry in archive.infolist() if not entry.is_dir()]
+    roots = {name[:-len("level.dat")] for _, name in entries if name.rsplit("/", 1)[-1] == "level.dat"}
+    roots = [root for root in roots if not any(root != other and root.startswith(other) for other in roots)]  # A copy inside a world belongs to that world.
+    if not roots:
+        raise ValueError("There is no Minecraft world in there. A world folder contains a file named level.dat.")
+    return entries, min(roots, key=lambda name: (name.rstrip("/").split("/")[-1] != "world", name.count("/"), name))
+
+
 def unpack(archive, folder, status=lambda text: None):
     """Take the world out of a ZIP and return its folder."""
     try:
         with zipfile.ZipFile(archive) as z:
-            entries = [(entry, entry.filename.replace("\\", "/")) for entry in z.infolist() if not entry.is_dir()]
-            roots = sorted((name[:-len("level.dat")] for _, name in entries if name == "level.dat" or name.endswith("/level.dat")), key=lambda name: (name.count("/"), name))
-            if not roots:
-                raise ValueError("There is no Minecraft world in there. A world folder contains a file named level.dat.")
+            entries, root = zipped(z)
             # Servers of the Bukkit family keep the Nether and the End next to the world.
-            root = next((name for name in roots if name.rstrip("/").split("/")[-1] == "world"), roots[0])
             family = [root] + [root.rstrip("/") + end for end in ("_nether/", "_the_end/")] if root else [root]
             size = sum(entry.file_size for entry, name in entries if any(name.startswith(part) for part in family))
             if size > shutil.disk_usage(folder).free - 2 ** 30:
@@ -202,11 +210,9 @@ def peek(source):
         return info
     try:
         with zipfile.ZipFile(source) as z:
-            names = sorted((name for name in z.namelist() if name.replace("\\", "/").split("/")[-1] == "level.dat"), key=lambda name: (name.count("/"), name))
-            if not names:
-                raise ValueError("There is no Minecraft world in there. A world folder contains a file named level.dat.")
+            entries, root = zipped(z)
             with tempfile.TemporaryDirectory() as work:
-                (Path(work) / "level.dat").write_bytes(z.read(names[0]))
+                (Path(work) / "level.dat").write_bytes(z.read(next(entry for entry, name in entries if name == root + "level.dat")))
                 info = about(Path(work))
     except (zipfile.BadZipFile, NotImplementedError, RuntimeError, OSError):
         raise ValueError("This ZIP is damaged or locked with a password. Unpack it yourself and choose the folder instead.")

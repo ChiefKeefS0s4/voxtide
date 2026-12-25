@@ -12,6 +12,7 @@ import zipfile
 from pathlib import Path
 import cursepack
 import modrinth_pack
+import system
 import trust
 import version
 
@@ -164,12 +165,11 @@ def install(folder, preset, source, java, status):
         args.insert(3,preset["loader_version"])
     with (folder / "installer.log").open("wb") as log:
         proc = subprocess.run([java, "-jar", jar.name] + args, cwd=folder, stdout=log,
-                              stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                              creationflags=subprocess.CREATE_NO_WINDOW)
+                              stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, **system.SILENT)
     if proc.returncode:
         raise RuntimeError(f"The installer of {loader} stopped with an error. Usually the internet dropped or an antivirus held a file back. Try again.\nDetails: {folder / 'installer.log'}")
     if action == "forge":
-        files = list((folder / "libraries").rglob("win_args.txt"))
+        files = list((folder / "libraries").rglob("win_args.txt" if system.WINDOWS else "unix_args.txt"))
         if len(files) == 1:
             return ["@" + files[0].relative_to(folder).as_posix(), "nogui"]
         files = [p for p in folder.glob("forge-*.jar") if "installer" not in p.name]
@@ -194,7 +194,7 @@ def create(root, preset, source, java, address, agent, exe, status, pack=None, p
         raise ValueError(f"There is already a folder with this name. Choose another name for the server.\n{folder}")
     if not shutil.which(java):
         raise ValueError("Java is missing. Minecraft runs on it. Choose Automatic under Options, then try again.")
-    if agent and (not Path(agent).is_file() or Path(agent).suffix.lower() != ".exe"):
+    if agent and (not Path(agent).is_file() or system.WINDOWS and Path(agent).suffix.lower() != ".exe"):
         raise ValueError("Select your playit executable or leave automatic startup off.")
     if address and not re.fullmatch(r"[\w.-]+(:\d{1,5})?", address):
         raise ValueError("Enter only the public hostname and optional port from Playit.")
@@ -232,10 +232,13 @@ def finish_setup(folder,preset,source,java,address,agent,exe,status,staging=None
         (console / "host.json").write_text(json.dumps(config, indent=2))
         if staging:  # The import has sorted these mods already.
             (console / "care.json").write_text(json.dumps(dict(kept=sorted(path.name for path in (folder / "mods").glob("*.jar")))), encoding="utf-8")
-        shutil.copyfile(exe, console / "Server Console.exe")
-        import hosting
-        (console / "build.txt").write_text(str(hosting.BUILD))
-        (folder / "Open Console.bat").write_text('@echo off\nstart "" "%~dp0Console\\Server Console.exe"\n')
+        if system.WINDOWS:
+            shutil.copyfile(exe, console / "Server Console.exe")
+            import hosting
+            (console / "build.txt").write_text(str(hosting.BUILD))
+            (folder / system.OPENER).write_text('@echo off\nstart "" "%~dp0Console\\Server Console.exe"\n')
+        else:  # Voxtide opens the folder this file lies in.
+            (folder / system.OPENER).write_text("Double-click this file to open the console of this server.\n")
         return folder
     except Exception as exc:
         # Keep installer diagnostics, but don't block retry with the same server name.
@@ -265,7 +268,8 @@ def export(dest, preset, source, exe, docs, pack=None):
             pack_handler(pack).write_export(pack, Path(temp)/filename)
             shared[provider] = True
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=2) as z:
-            z.write(exe, "Voxtide.exe")
+            if system.WINDOWS:  # The program of a Mac is of no use to friends with Windows. They drop the ZIP onto their own Voxtide.
+                z.write(exe, "Voxtide.exe")
             z.writestr("preset.json", json.dumps(shared, indent=2))
             if source:
                 z.write(source, "loader.jar")

@@ -12,6 +12,7 @@ from PIL import Image
 import hosting
 import lang
 import neon
+import system
 import trust
 import worlds
 from lang import t
@@ -81,7 +82,7 @@ class WorldsPage:
     def open_backups(self):
         path = self.folder / "backups/worlds"
         path.mkdir(parents=True, exist_ok=True)
-        os.startfile(str(path))
+        system.show(path)
 
     def backup(self):
         if not self.backing_up:

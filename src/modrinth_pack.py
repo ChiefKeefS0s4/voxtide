@@ -95,6 +95,13 @@ class Pack(cursepack.Pack):
 
 
 def inspect(path):
+    try:
+        return read(path)
+    except (AttributeError, TypeError, KeyError, IndexError, json.JSONDecodeError, UnicodeError) as exc:  # Its list of mods is not built the way it has to be.
+        raise ValueError(trust.PACK) from exc
+
+
+def read(path):
     stamp = cursepack.stamp(path)
     with zipfile.ZipFile(path) as archive:
         if len(archive.infolist())>100000 or archive.namelist().count("modrinth.index.json")!=1:
@@ -114,15 +121,19 @@ def inspect(path):
             raise ValueError("Unsupported loader build in this pack.")
         downloads, layers = {}, {"overrides":{}, "server-overrides":{}}
         total = 0
+        if not isinstance(index.get("files",[]),list):
+            raise ValueError(trust.PACK)
         for item in index.get("files",[]):
             parts = cursepack.safe_parts(item["path"])
             if not cursepack.allowed(parts) or (item.get("env") or {}).get("server","required")!="required":
                 continue
-            key = "/".join(parts).casefold()
+            key = cursepack.path_key("/".join(parts))
             if key in downloads:
                 raise ValueError(f"Duplicate Modrinth file: {key}")
             if type(item.get("fileSize")) is not int or not 0 < item["fileSize"] <= 1024**3:
                 raise ValueError(f"Unsupported file size: {key}")
+            if not isinstance(item.get("hashes"),dict) or not isinstance(item.get("downloads"),list) or not all(isinstance(url,str) for url in item["downloads"]):
+                raise ValueError(trust.PACK)
             total += item["fileSize"]
             downloads[key] = dict(item,path="/".join(parts))
         for info in archive.infolist():
@@ -135,9 +146,9 @@ def inspect(path):
                 continue
             dest = "/".join(parts[1:])
             layer = layers[parts[0]]
-            if dest.casefold() in layer:
+            if cursepack.path_key(dest) in layer:
                 raise ValueError("Duplicate override: "+dest)
-            layer[dest.casefold()] = (info.filename,dest)
+            layer[cursepack.path_key(dest)] = (info.filename,dest)
             total += info.file_size
         entries = dict(layers["overrides"])
         entries.update(layers["server-overrides"])

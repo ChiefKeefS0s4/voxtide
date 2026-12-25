@@ -1,7 +1,10 @@
 """Voxtide's look: deep black, clear glass that catches the pointer's light, and living scenes behind it.
 
-Animations run only while something moves or the window is in use, and they respect
-the Windows "Animation effects" setting. Minecraft keeps the CPU the rest of the time.
+Animations run only while something moves or the window is in use, and they respect the system's
+own setting for less movement. Minecraft keeps the CPU the rest of the time.
+
+Widgets count in Tk's pixels, scaled by `s`. Their pictures count in dots, scaled by `d`. Both are
+the same on Windows. On a Mac with a fine screen, Tk counts every second dot, and K is 2.
 """
 import ctypes
 import json
@@ -25,7 +28,11 @@ import motion
 import version
 import trust
 from lang import t
-from motion import Ticker
+from motion import MAC, WINDOWS, Ticker
+
+if MAC:
+    import mac
+K = mac.fine() if MAC else 1  # Dots of a picture for one of Tk's pixels.
 
 # Primary, secondary, accent.
 COLORWAYS = {
@@ -54,7 +61,7 @@ SAVED = version.HOME / "look.json"
 LIME = "#39FF9C"  # Ready
 AMBER = "#FFC22E"  # Busy
 RED = "#FF3860"  # Stopped by a problem
-MONO = "Consolas"
+MONO = "Menlo" if MAC else "Consolas"
 
 
 def rgb(color):
@@ -67,8 +74,10 @@ def mix(a, b, amount):
 
 
 def motion_allowed():
+    if MAC:
+        return not mac.calm()
     enabled = ctypes.c_int(1)
-    if sys.platform == "win32":
+    if WINDOWS:
         ctypes.windll.user32.SystemParametersInfoW(0x1042, 0, ctypes.byref(enabled), 0)
     return bool(enabled.value)
 
@@ -155,7 +164,10 @@ def fonts_folder():
 
 def load_fonts():
     """Chakra Petch comes with the launcher and is only visible to it."""
-    if sys.platform == "win32":
+    if MAC:  # There, all weights belong to one family. With just these two, normal text gets the medium one.
+        for weight in ("Medium", "Bold"):
+            mac.add_font(fonts_folder() / f"ChakraPetch-{weight}.ttf")
+    if WINDOWS:
         for file in fonts_folder().glob("*.ttf"):
             ctypes.windll.gdi32.AddFontResourceExW(str(file), 0x10, 0)
 
@@ -164,7 +176,10 @@ def speak(language=None):
     """Switch the language. Chinese and Russian need fonts that have their letters."""
     global HEAD, FONT
     lang.use(language)
-    HEAD, FONT = {"zh": ("Microsoft YaHei UI",) * 2, "ru": ("Bahnschrift", "Segoe UI")}.get(lang.NOW, ("Chakra Petch", "Chakra Petch Medium"))
+    if MAC:
+        HEAD, FONT = {"zh": ("PingFang SC",) * 2, "ru": ("Helvetica Neue",) * 2}.get(lang.NOW, ("Chakra Petch",) * 2)
+    else:
+        HEAD, FONT = {"zh": ("Microsoft YaHei UI",) * 2, "ru": ("Bahnschrift", "Segoe UI")}.get(lang.NOW, ("Chakra Petch", "Chakra Petch Medium"))
 
 
 def save_look():
@@ -289,8 +304,8 @@ def pushed(low, x, y, power, reach):
 
 
 def scene(width, height, clock, first, second, s, power=.62, veil=None, touch=None):
-    """The living background of a colorway. touch is where the pointer is and how strongly it counts."""
-    cell = 2 if MOTIF == "Facets" else 4  # Gems need sharp edges, everything else is soft anyway.
+    """The living background of a colorway, in dots. touch is where the pointer is and how strongly it counts."""
+    cell = (2 if MOTIF == "Facets" else 4) * K  # Gems need sharp edges, everything else is soft anyway.
     low = Image.new("L", (width // cell + 1, height // cell + 1))
     paint, blur = MOTIFS[MOTIF]
     unit = 212 / cell * s
@@ -301,7 +316,7 @@ def scene(width, height, clock, first, second, s, power=.62, veil=None, touch=No
         if MOTIF in ("Liquid", "Bubbles"):  # A drop of its own that melts into the others.
             r = unit * .13 * touch[2]
             ImageDraw.Draw(low).ellipse([x - r, y - r, x + r, y + r], fill=255)
-    field = low.filter(ImageFilter.GaussianBlur(blur * s)).resize((width, height), Image.BICUBIC).point(LIGHT)
+    field = low.filter(ImageFilter.GaussianBlur(blur * s / K)).resize((width, height), Image.BICUBIC).point(LIGHT)
     if veil is not None:
         field = ImageChops.multiply(field, veil)
     result = Image.new("RGB", (width, height), BG)
@@ -310,12 +325,12 @@ def scene(width, height, clock, first, second, s, power=.62, veil=None, touch=No
 
 
 def sky(widget, width, height, room=0):
-    """What lies behind the glass at this place, with some room around it. All panes of a window look onto the same scene."""
+    """What lies behind the glass at this place, with some room around it, in dots. All panes of a window look onto the same scene."""
     root = widget.winfo_toplevel()
-    size = max(width, root.winfo_width(), 300), max(height, root.winfo_height(), 200)
+    size = max(width, root.winfo_width() * K, 300), max(height, root.winfo_height() * K, 200)
     if getattr(root, "sky_key", None) != (size, LOOK):
-        root.sky_key, root.sky = (size, LOOK), scene(*size, 31.0, CYAN, MAGENTA, scale_of(root) * 1.25, .34)
-    x, y = widget.winfo_rootx() - root.winfo_rootx(), widget.winfo_rooty() - root.winfo_rooty()
+        root.sky_key, root.sky = (size, LOOK), scene(*size, 31.0, CYAN, MAGENTA, scale_of(root) * K * 1.25, .34)
+    x, y = (widget.winfo_rootx() - root.winfo_rootx()) * K, (widget.winfo_rooty() - root.winfo_rooty()) * K
     x, y = min(size[0] - width, max(0, x)), min(size[1] - height, max(0, y))
     return root.sky.crop((x - room, y - room, x + width + room, y + height + room))
 
@@ -416,6 +431,10 @@ def logo(size, colors=None, tilt=0, halo=False):
 
 def dress_window(window):
     """No title bar. The taskbar keeps the name and the logo."""
+    if MAC:
+        mac.dress(window, rgb(BG))
+        frame.settle(window)
+        return
     frame.undress(window)
     try:
         handle = frame.handle_of(window)
@@ -433,8 +452,11 @@ def setup(root):
     both = lambda **colors: {key: [value, value] for key, value in colors.items()}
     ctk.ThemeManager.theme["CTkScrollbar"].update(both(button_color=mix(SOFT, "#FFFFFF", .10), button_hover_color=CYAN))
     root._iconbitmap_method_called = True  # Otherwise CustomTkinter puts its own blue icon here.
-    root.signs = [ImageTk.PhotoImage(logo(size, halo=True)) for size in (256, 64, 48, 32, 24, 16)]
-    root.iconphoto(True, *root.signs)
+    if MAC:
+        frame.menu(root)
+    else:  # On a Mac, the app itself brings the icon.
+        root.signs = [ImageTk.PhotoImage(logo(size, halo=True)) for size in (256, 64, 48, 32, 24, 16)]
+        root.iconphoto(True, *root.signs)
 
     def mapped(event):
         if event.widget is root:
@@ -471,15 +493,21 @@ FACES = {}
 
 def face(text, size):
     """The heading font as Pillow needs it, with letters for this text."""
-    windows = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+    if MAC:  # File, number of the font in it.
+        chinese, other = ("/System/Library/Fonts/Hiragino Sans GB.ttc", 2), ("/System/Library/Fonts/HelveticaNeue.ttc", 1)
+    else:
+        windows = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+        chinese, other = (windows / "msyhbd.ttc", 0), (windows / "segoeuib.ttf", 0)
     high = max(map(ord, text), default=0)
-    file = windows / "msyhbd.ttc" if any(0x2E80 <= ord(c) < 0xFB00 or 0xFF00 <= ord(c) < 0xFFF0 for c in text) else windows / "segoeuib.ttf" if 0x370 <= high < 0x1E00 or high > 0x2300 \
-        else fonts_folder() / "ChakraPetch-Bold.ttf"
+    file, number = chinese if any(0x2E80 <= ord(c) < 0xFB00 or 0xFF00 <= ord(c) < 0xFFF0 for c in text) else other if 0x370 <= high < 0x1E00 or high > 0x2300 \
+        else (fonts_folder() / "ChakraPetch-Bold.ttf", 0)
     if (file, size) not in FACES:
-        try:
-            FACES[file, size] = ImageFont.truetype(str(file), size)
-        except OSError:
-            FACES[file, size] = ImageFont.truetype(str(windows / "segoeuib.ttf"), size)
+        for name, index in ((file, number), other, (fonts_folder() / "ChakraPetch-Bold.ttf", 0)):
+            try:
+                FACES[file, size] = ImageFont.truetype(str(name), size, index)
+                break
+            except OSError:
+                pass
     return FACES[file, size]
 
 
@@ -492,6 +520,11 @@ def slash(picture, x, y, wide, tall, s):
     picture.paste(gradient(form.height, form.width, CYAN, MAGENTA).rotate(-90, expand=True).resize(form.size), (round(x), round(y)), form)
 
 
+def photo(picture):
+    """A picture for Tk. It is drawn in dots."""
+    return mac.Picture(picture, tk._default_root.tk, K) if MAC and mac.TK else ImageTk.PhotoImage(picture)
+
+
 def push(parent, text, command, kind="secondary", width=110, height=38):
     return NeonButton(parent, kind, text, command, width, height)
 
@@ -500,13 +533,20 @@ def field(parent, var=None, hint="", size=14, height=40):
     return GlassField(parent, var, hint, size, height)
 
 
+def rolled(event, notch):
+    """How far a turn of the wheel goes down, and whether it is smooth already. `notch` is the way for one click of a wheel."""
+    if MAC:
+        return mac.rolled(event.delta, notch)
+    return -event.delta / 120 * notch, False
+
+
 class Roll(ctk.CTkScrollableFrame, Ticker):
     """A page that may be longer than the window. It rolls softly, and its bar is only there when it is needed."""
 
     def __init__(self, parent):
         super().__init__(parent, fg_color=BG)
-        self.at, self.goal, self.part = 0.0, None, (0.0, 1.0)
-        self._parent_canvas.configure(yscrollcommand=self.moved)
+        self.at, self.goal, self.part, self.direct = 0.0, None, (0.0, 1.0), False
+        self._parent_canvas.configure(yscrollcommand=self.moved, yscrollincrement=1)
         self._scrollbar._canvas.update_idletasks = lambda: None  # It would lay out the whole window again with every stroke.
 
     def moved(self, first, last):
@@ -527,7 +567,8 @@ class Roll(ctk.CTkScrollableFrame, Ticker):
         canvas = self._parent_canvas
         if self.goal is None:
             self.at = self.goal = canvas.canvasy(0)
-        self.goal = min(canvas.bbox("all")[3] - canvas.winfo_height(), max(0, self.goal - event.delta / 120 * 96 * scale_of(self)))
+        way, self.direct = rolled(event, 96 * scale_of(self))
+        self.goal = min(canvas.bbox("all")[3] - canvas.winfo_height(), max(0, self.goal + way))
         self.wake()
 
     def frame(self, dt):
@@ -535,7 +576,7 @@ class Roll(ctk.CTkScrollableFrame, Ticker):
         if self.goal is None or abs(canvas.canvasy(0) - self.at) > 3:  # Somebody took the bar meanwhile.
             self.goal = None
             return False
-        self.at += (self.goal - self.at) * (1 - math.exp(-dt * (14 if MOTION else 1000)))
+        self.at += (self.goal - self.at) * (1 - math.exp(-dt * (14 if MOTION and not self.direct else 1000)))
         done = abs(self.goal - self.at) < .6
         if done:
             self.at = self.goal
@@ -744,7 +785,7 @@ class Shown:
 
     def show(self, picture, whole=False):
         if self.last is None or self.last.size != picture.size:
-            self.photo = ImageTk.PhotoImage(picture)
+            self.photo = photo(picture)
             self.canvas.itemconfigure(self.item, image=self.photo)
         elif picture is not self.last:
             box = (0, 0, *picture.size) if whole else ImageChops.difference(self.last, picture).getbbox()
@@ -756,6 +797,9 @@ class Shown:
 
     def patch(self, part, box):
         """Replace one part of the picture."""
+        if hasattr(self.photo, "patch"):
+            self.photo.patch(part, box)
+            return
         root, (wide, tall) = self.canvas.winfo_toplevel(), part.size
         patch = getattr(root, "patch", None)
         if patch is None or patch.width() < wide or patch.height() < tall:
@@ -825,7 +869,7 @@ class Lamp(Ticker):
                     reach = 200 * getattr(sheet, "s", 1)
                     near = any(place[0] - reach < p[0] < place[0] + place[2] + reach and place[1] - reach < p[1] < place[1] + place[3] + reach for p in (self.a, self.b))
                 if near:
-                    sheet.lamps, sheet.power = [(self.b[0] - place[0], self.b[1] - place[1], MAGENTA), (self.a[0] - place[0], self.a[1] - place[1], CYAN)], self.power
+                    sheet.lamps, sheet.power = [((spot_at[0] - place[0]) * K, (spot_at[1] - place[1]) * K, color) for spot_at, color in ((self.b, MAGENTA), (self.a, CYAN))], self.power
                     clock.paint(sheet)
                 elif sheet.power:
                     sheet.lamps, sheet.power = (), 0.0
@@ -837,7 +881,7 @@ class Lamp(Ticker):
 
 class Glass(tk.Canvas):
     """A canvas the lamp shines on. Subclasses draw themselves in paint()."""
-    lamps, power, shown, room = (), 0.0, None, None  # room: the size it was given
+    lamps, power, shown, room = (), 0.0, None, None  # room: the size it was given. Like the lamps' places, it is in dots.
 
     def __init__(self, master, **options):
         super().__init__(master, highlightthickness=0, bd=0, **options)
@@ -863,10 +907,10 @@ class Glass(tk.Canvas):
         if not self.power or not self.lamps or not MOTION:
             return 0.0, 0.0
         x, y, _ = self.lamps[-1]
-        wide, tall = max(1, self.winfo_width() / 2), max(1, self.winfo_height() / 2)
+        wide, tall = max(1, self.winfo_width() * K / 2), max(1, self.winfo_height() * K / 2)
         x, y = x - wide, y - tall
         away = math.hypot(max(0, abs(x) - wide), max(0, abs(y) - tall))
-        force = self.power * max(0, 1 - away / (reach * getattr(self, "s", 1)))
+        force = self.power * max(0, 1 - away / (reach * getattr(self, "s", 1) * K))
         return max(-1, min(1, x / wide)) * force, max(-1, min(1, y / tall)) * force
 
     def put(self, item, picture, whole=False):
@@ -913,11 +957,11 @@ class Title(Glass):
             return super().configure(**options)
 
     def render(self, given=0):
-        text, s = self.text if self.raw else t(self.text), self.s
+        text, s, given = self.text if self.raw else t(self.text), self.s * K, given * K
         font = face(text, round(self.size * s))
         plain = self.color or self.wrap
         side = 0 if plain or self.size >= 20 else round(14 * s)
-        room = (given if given > 40 else 10 ** 6) if self.fit else round((self.wrap or self.limit) * s) or 10 ** 6
+        room = (given if given > 40 * K else 10 ** 6) if self.fit else round((self.wrap or self.limit) * s) or 10 ** 6
         pad = round(3 * s)
         lines = []
         for part in text.split("\n"):
@@ -932,7 +976,7 @@ class Title(Glass):
         up, down = font.getmetrics()
         step = up + down
         foot = round(9 * s) if self.size >= 20 and not plain else 0
-        width, height = max(wide, given if self.fit and given > 40 else 0), step * len(lines) + foot
+        width, height = max(wide, given if self.fit and given > 40 * K else 0), step * len(lines) + foot
         state = (text, width, LOOK)
         if state == self.drawn:
             return
@@ -951,14 +995,14 @@ class Title(Glass):
             slash(picture, pad, step * .5 - self.size * .30 * s, 4 * s, self.size * .62 * s, s)
         self.still, self.letters, self.line = picture, mask, (foot, pad, wide)
         self.paint()
-        super().configure(height=height, **({} if self.fit else dict(width=width)))
+        super().configure(height=math.ceil(height / K), **({} if self.fit else dict(width=math.ceil(width / K))))
 
     still = None
 
     def paint(self):
         if self.still is None:
             return
-        s, picture, (foot, pad, wide) = self.s, self.still.copy(), self.line
+        s, picture, (foot, pad, wide) = self.s * K, self.still.copy(), self.line
         width, height = picture.size
         long = min(wide, 74 * s)
         if self.power > .02:
@@ -989,14 +1033,14 @@ class Panel(Glass):
 
     def resized(self, event):
         if event.width > 20 and event.height > 12:
-            self.room = event.width, event.height
+            self.room = event.width * K, event.height * K
             self.later()
 
     def paint(self):
         if self.room is None:
             return
         if self.pane is None or self.pane.size != self.room:
-            self.pane = Pane(*self.room, self.behind, self.fill, body=0, s=self.s)
+            self.pane = Pane(*self.room, self.behind, self.fill, body=0, s=self.s * K)
         pane, lamps = self.pane, self.lamps if self.power > .02 else ()
         if self.shown is None or self.lay is not pane:
             self.lay, self.lights = pane, pane.reached(lamps)
@@ -1168,19 +1212,19 @@ class NeonButton(Glass, Ticker):
         return moving
 
     def paint(self):
-        width, height, s = self.winfo_width(), self.winfo_height(), self.s
+        width, height, s, d = self.winfo_width(), self.winfo_height(), self.s, self.s * K
         if width < 20 or height < 10:
             return
         _, _, text, hot = BUTTONS[self._kind]
-        off = self._state == "disabled"
+        off, size = self._state == "disabled", (width * K, height * K)
         if self.pane is None:
-            self.pane = Pane(width, height, self["bg"], self["bg"], inset=1, s=s, body=0 if off else .2, shine=0)
-            self.rest = chip(width, height, self._kind, s, off)
+            self.pane = Pane(*size, self["bg"], self["bg"], inset=1, s=d, body=0 if off else .2, shine=0)
+            self.rest = chip(*size, self._kind, d, off)
             self.pane.still.paste(self.rest, (0, 0), self.rest)
         level, picture = min(1, self._level), None
         if self._level > .01 and not off:
-            picture = Image.new("RGB", (width, height), self["bg"])
-            full = chip(width, height, self._kind, s, level=self._level, clock=self._clock)
+            picture = Image.new("RGB", size, self["bg"])
+            full = chip(*size, self._kind, d, level=self._level, clock=self._clock)
             picture.paste(full, (0, 0), full)
         self.put(self.picture, self.pane.lit(self.lamps, 0 if off else self.power, picture))
         self.itemconfigure(self.label, fill=mix(MUTED, BG, .45) if off else mix(text, hot, level))
@@ -1233,10 +1277,10 @@ class GlassField(Glass, Ticker):
     def resized(self, event):
         if event.width < 40:
             return
-        self.pane = Pane(event.width, event.height, self["bg"], self.fill, inset=1, body=0, s=self.s)
-        self.colors = gradient(event.width, event.height, CYAN, VIOLET, MAGENTA)
+        self.pane = Pane(event.width * K, event.height * K, self["bg"], self.fill, inset=1, body=0, s=self.s * K)
+        self.colors = gradient(event.width * K, event.height * K, CYAN, VIOLET, MAGENTA)
         foot = Image.new("L", self.pane.size)
-        foot.paste(self.pane.shape, (0, -max(1, round(1.8 * self.s))))
+        foot.paste(self.pane.shape, (0, -max(1, round(1.8 * self.s * K))))
         self.foot = ImageChops.subtract(self.pane.shape, foot)
         self.pane.still.paste(self.colors, mask=self.foot.point([v * .5 for v in range(256)]))
         self.itemconfigure(self.window, width=round(event.width - 36 * self.s))
@@ -1307,7 +1351,7 @@ class Picker(Glass, Ticker):
         self.wake()
 
     def resized(self, event):
-        self.pane = Pane(event.width, event.height, self["bg"], mix(CYAN, VIOLET, .5), inset=1, s=self.s, veil=.09)
+        self.pane = Pane(event.width * K, event.height * K, self["bg"], mix(CYAN, VIOLET, .5), inset=1, s=self.s * K, veil=.09)
         self.paint()
 
     def frame(self, dt):
@@ -1319,7 +1363,7 @@ class Picker(Glass, Ticker):
     def paint(self):
         if self.pane is None:
             return
-        s, (width, height) = self.s, self.pane.size
+        s, (width, height) = self.s, (side / K for side in self.pane.size)
         self.put(self.picture, self.pane.lit(self.lamps, self.power))
         lean, dip = self.pull(80)
         self.coords(self.label, 18 * s + lean * 4 * s, height / 2 + dip * 2 * s)
@@ -1370,12 +1414,12 @@ class Choices(Glass):
         self.s, self.values, self.value, self.done, self.step = scale_of(root), values, value, done, step
         self.high = step * shown + round(16 * self.s)
         super().__init__(root, bg=BG, width=wide, height=self.high, cursor="hand2", takefocus=1)
-        self.pane = Pane(wide, self.high, BG, mix(BG, SOFT, .8), inset=1, s=self.s)
+        self.pane, self.turned = Pane(wide * K, self.high * K, BG, mix(BG, SOFT, .8), inset=1, s=self.s * K), 0.0
         self.first, self.fits, self.over = max(0, min(values.index(value) - 2, len(values) - shown)) if value in values else 0, shown, None
         self.picture = self.create_image(0, 0, anchor="nw")
         self.bind("<Motion>", self.move)
         self.bind("<Button-1>", self.press)
-        self.bind("<MouseWheel>", lambda event: self.scroll(-1 if event.delta > 0 else 1))
+        self.bind("<MouseWheel>", self.roll)
         self.bind("<Up>", lambda event: self.step_to(-1))
         self.bind("<Down>", lambda event: self.step_to(1))
         self.bind("<Return>", lambda event: self.over is not None and self.done(self.values[self.over]))
@@ -1393,6 +1437,13 @@ class Choices(Glass):
 
     def press(self, event):
         self.done(self.values[self.at(event.y)])
+
+    def roll(self, event):
+        self.turned += rolled(event, self.step)[0]
+        rows = int(self.turned / self.step)
+        if rows:
+            self.turned -= rows * self.step
+            self.scroll(rows)
 
     def scroll(self, way):
         self.first = min(len(self.values) - self.fits, max(0, self.first + way))
@@ -1457,8 +1508,8 @@ class LiquidNav(Glass, Ticker):
             x += wide
         self.width = x + self.pad + round(4 * s)
         tk.Canvas.configure(self, width=self.width)
-        self.pane = Pane(self.width, self.height, bg, mix(CYAN, VIOLET, .6), inset=round(5 * s), s=s, veil=.07, shine=.5)
-        self.colors = gradient(self.width, self.height, CYAN, VIOLET, MAGENTA)
+        self.pane = Pane(self.width * K, self.height * K, bg, mix(CYAN, VIOLET, .6), inset=round(5 * s * K), s=s * K, veil=.07, shine=.5)
+        self.colors = gradient(self.width * K, self.height * K, CYAN, VIOLET, MAGENTA)
         a, b = self.spans[self.index()]
         self.left, self.right, self.drop = [a, 0.0], [b, 0.0], [(a + b) / 2, 0.0]  # Position, speed.
         self.trace = self.variable.trace_add("write", lambda *_: self.wake())
@@ -1514,22 +1565,22 @@ class LiquidNav(Glass, Ticker):
         return moving
 
     def paint(self):
-        s, h = self.s, self.height
-        left, right = sorted((self.left[0], self.right[0]))
-        a, b = self.spans[self.index()]
+        s, h, spans = self.s * K, self.height * K, [(a * K, b * K) for a, b in self.spans]
+        left, right = sorted((self.left[0] * K, self.right[0] * K))
+        (a, b), drop = spans[self.index()], self.drop[0] * K
         squeeze = min(1, max(.5, ((b - a) / max(1, right - left)) ** .6))
         half = (h / 2 - 8 * s) * squeeze
-        mask = Image.new("L", (self.width, h))
+        mask = Image.new("L", (self.width * K, h))
         draw = ImageDraw.Draw(mask)
         draw.rounded_rectangle([left, h / 2 - half, right, h / 2 + half], radius={"Cut": 3 * s, "Soft": 8 * s, "Round": half}[CORNER], fill=255)
-        away = max(0, max(left - self.drop[0], self.drop[0] - right) + 12 * s)
+        away = max(0, max(left - drop, drop - right) + 12 * s)
         size = min(9 * s, away * .35)
         if size > 2:
-            draw.ellipse([self.drop[0] - size, h / 2 - size, self.drop[0] + size, h / 2 + size], fill=255)
+            draw.ellipse([drop - size, h / 2 - size, drop + size, h / 2 + size], fill=255)
         lean, dip = self.pull(40) if self.enabled else (0, 0)
         near = max(abs(lean), abs(dip)) and min(1, self.power * (1 - max(0, abs(self.lamps[-1][1] - h / 2) - h / 2) / (40 * s)))
         if near > .05:  # A drop under the pointer that melts into the big one.
-            x, r = min(self.width - self.pad - 9 * s, max(self.pad + 9 * s, self.lamps[-1][0])), 8.5 * s * near
+            x, r = min((self.width - self.pad) * K - 9 * s, max(self.pad * K + 9 * s, self.lamps[-1][0])), 8.5 * s * near
             draw.ellipse([x - r * 1.35, h / 2 - r + dip * 4 * s, x + r * 1.35, h / 2 + r + dip * 4 * s], fill=round(150 + 105 * near))
         mask = mask.filter(ImageFilter.GaussianBlur((2.2 if CORNER == "Cut" else 3.2) * s)).point(GOO)
         strength = 1 if self.enabled else .35
@@ -1539,16 +1590,19 @@ class LiquidNav(Glass, Ticker):
         shine = ImageChops.subtract(mask, ImageChops.offset(mask, 0, max(1, round(2 * s))))
         picture.paste((255, 255, 255), mask=shine.point(lambda v: v * .6 * strength))
         self.put(self.picture, picture)
-        for item, (x1, x2) in zip(self.labels, self.spans):
+        for item, (x1, x2) in zip(self.labels, spans):
             covered = max(0, min(right, x2) - max(left, x1)) / (x2 - x1)
             self.itemconfigure(item, fill=mix(TEXT_SOFT, INK, (covered - .3) * 2.5) if self.enabled else MUTED)
             close = near and near * max(0, 1 - abs(self.lamps[-1][0] - (x1 + x2) / 2) / (x2 - x1))
-            self.coords(item, (x1 + x2) / 2 + (self.lamps[-1][0] - (x1 + x2) / 2) * .09 * close if close else (x1 + x2) / 2, h // 2 - 1.6 * s * close)
+            x = (x1 + x2) / 2 + (self.lamps[-1][0] - (x1 + x2) / 2) * .09 * close if close else (x1 + x2) / 2
+            self.coords(item, x / K, self.height // 2 - 1.6 * self.s * close)
 
 
 def snapshot(widget):
-    """Picture of a widget as Windows shows it, even when another window covers it. None if unavailable."""
-    if sys.platform != "win32":
+    """Picture of a widget as the screen shows it, in dots, even when another window covers it. None if unavailable."""
+    if MAC:
+        return mac.look(widget, K)
+    if not WINDOWS:
         return None
     sheet = motion.grab(widget)
     try:
@@ -1588,7 +1642,7 @@ class Stage(tk.Frame):
     def sized(self, event):
         before, self.size = self.size, (self.winfo_width(), self.winfo_height())
         self.soon(30 if self.outer is not None and self.outer.aside else 400)
-        if MOTION and before and before != self.size and self.outer is None and self.current and frame.handle_of(self.winfo_toplevel()) in frame.HELD:
+        if MOTION and before and before != self.size and self.outer is None and self.current and frame.in_hand(self.winfo_toplevel()):
             # Someone drags the edge of the window. A picture takes the place of the page until the hand rests. That follows without delay.
             if self.kept is None:
                 if self.old is not None:
@@ -1716,12 +1770,12 @@ ICONS = {}
 
 
 def icon(name, color, size):
-    """Tinted Lucide icon as a Tk picture. `size` is in real pixels."""
+    """Tinted Lucide icon as a Tk picture. `size` is in Tk's pixels."""
     key = (name, color, round(size))
     if key not in ICONS:
         base = Path(getattr(sys, "_MEIPASS", Path(__file__).parent))
         with Image.open(base / "design/rendered/icons/light" / f"{name}.png") as source:
-            ICONS[key] = ImageTk.PhotoImage(tinted(source.convert("RGBA"), color).resize((round(size),) * 2, Image.LANCZOS))
+            ICONS[key] = photo(tinted(source.convert("RGBA"), color).resize((round(size) * K,) * 2, Image.LANCZOS))
     return ICONS[key]
 
 
@@ -1733,17 +1787,18 @@ class LiquidRail(tk.Canvas, Steady, Ticker):
         self.wide = round(width * s)
         super().__init__(master, bg=BG, highlightthickness=0, bd=0, width=self.wide, cursor="hand2", takefocus=1)
         self.items, self.command, self.choice = list(items), command, items[0][0]
-        self.step, self.top = round(46 * s), round(top * s)
+        self.head = round(24 * s) if MAC else 0  # The window's three buttons sit above the sign.
+        self.step, self.top = round(46 * s), round(top * s) + self.head
         self.clock, self.speed, self.fade, self.due = 0.0, 1.0, 1.0, 0.0
         self.old = self.now = self.goal = (CYAN, MAGENTA)
         self.shown = self.lava = self.drawn = None
         self.picture = self.create_image(0, 0, anchor="nw")
-        self.signs = {0: ImageTk.PhotoImage(logo(round(46 * s)))}
-        self.sign = self.create_image(20 * s, 40 * s, image=self.signs[0], anchor="w")
+        self.signs = {0: photo(logo(round(46 * s * K)))}
+        self.sign = self.create_image(20 * s, self.head + 40 * s, image=self.signs[0], anchor="w")
         self.look = [0.0, 0.0, 0.0, 0.0]  # The sign's way toward the pointer and its speed.
-        self.create_text(22 * s, 88 * s, text=title if len(title) < 30 else title[:28] + "…", anchor="w", fill=TEXT,
+        self.create_text(22 * s, self.head + 88 * s, text=title if len(title) < 30 else title[:28] + "…", anchor="w", fill=TEXT,
                          font=(HEAD, -round((21 if len(title) < 15 else 16) * s), "bold"), width=self.wide - 34 * s)
-        self.create_text(22 * s, 114 * s, text=t(subtitle), anchor="w", fill=TEXT_SOFT, font=(FONT, -round(13 * s)))
+        self.create_text(22 * s, self.head + 114 * s, text=t(subtitle), anchor="w", fill=TEXT_SOFT, font=(FONT, -round(13 * s)))
         self.labels = []
         for index, (name, symbol) in enumerate(self.items):
             y = self.top + index * self.step + self.step / 2
@@ -1760,9 +1815,9 @@ class LiquidRail(tk.Canvas, Steady, Ticker):
         self.bind("<Configure>", self.resized)
         self.bind("<Motion>", self.hover)
         self.bind("<Leave>", lambda event: self.hover(None))
-        self.tag_back = self.create_image(74 * s, 40 * s, anchor="w")
-        self.tag_text = self.create_text(86 * s, 40 * s, anchor="w", font=(HEAD, -round(13 * s), "bold"))
-        self.tag, self.tag_hot, self.tag_command, self.tag_photo = [74 * s, 40 * s], False, None, None
+        self.tag_back = self.create_image(74 * s, self.head + 40 * s, anchor="w")
+        self.tag_text = self.create_text(86 * s, self.head + 40 * s, anchor="w", font=(HEAD, -round(13 * s), "bold"))
+        self.tag, self.tag_hot, self.tag_command, self.tag_photo = [74 * s, 74 * s], False, None, None  # Where it begins and ends.
         self.bind("<Button-1>", self.clicked)
         self.bind("<Double-Button-1>", lambda event: event.y < self.top - 10 * s and frame.ask(self.winfo_toplevel(), frame.ZOOM))
         self.bind("<Up>", lambda event: self.pick(self.items[max(0, self.index() - 1)][0]))
@@ -1778,11 +1833,11 @@ class LiquidRail(tk.Canvas, Steady, Ticker):
         self.itemconfigure(self.tag_text, text=text, fill="#FFFFFF" if hot else MUTED)
         left, _, right, _ = self.bbox(self.tag_text)
         self.tag[1] = left + (right - left) + 12 * s
-        self.tag_photo = ImageTk.PhotoImage(chip(right - left + 24 * s, 30 * s, "primary", s, level=.9)) if hot else None
+        self.tag_photo = photo(chip((right - left + 24 * s) * K, 30 * s * K, "primary", s * K, level=.9)) if hot else None
         self.itemconfigure(self.tag_back, image=self.tag_photo or "")
 
     def on_tag(self, event):
-        return self.tag_command is not None and self.tag[0] <= event.x <= self.tag[1] and abs(event.y - 40 * self.s) < 18 * self.s
+        return self.tag_command is not None and self.tag[0] <= event.x <= self.tag[1] and abs(event.y - self.head - 40 * self.s) < 18 * self.s
 
     def clicked(self, event):
         if self.on_tag(event):
@@ -1838,7 +1893,7 @@ class LiquidRail(tk.Canvas, Steady, Ticker):
         self.shown = Shown(self, self.picture)
         veil = Image.new("L", (5, 1))
         veil.putdata([255, 235, 190, 120, 0])
-        self.veil = veil.resize((self.wide, self.high), Image.BILINEAR)
+        self.veil = veil.resize((self.wide * K, self.high * K), Image.BILINEAR)
         self.coords(self.state_text, 46 * self.s, self.high - 30 * self.s)
         self.flow()
         self.render()
@@ -1890,19 +1945,19 @@ class LiquidRail(tk.Canvas, Steady, Ticker):
     rested, touch, before = False, None, None
 
     def finger(self):
-        """The pointer over the liquid: place and strength. It fades out beside the bar."""
+        """The pointer over the liquid: place in dots, and strength. It fades out beside the bar."""
         lamp = getattr(self.winfo_toplevel(), "lamp", None)
         if lamp is None or not lamp.power:
             return None
         x, y = lamp.a[0] - self.winfo_rootx(), lamp.a[1] - self.winfo_rooty()
-        return round(x), round(y), lamp.power * max(0, 1 - max(0, x - self.wide * .8) / (110 * self.s))
+        return round(x * K), round(y * K), lamp.power * max(0, 1 - max(0, x - self.wide * .8) / (110 * self.s))
 
     def follow(self, dt):
         """The sign turns to the pointer, wherever it is in the window, and its liquid swings along."""
         lamp, s, look = getattr(self.winfo_toplevel(), "lamp", None), self.s, self.look
         goal = 0.0, 0.0
         if lamp is not None and lamp.power:
-            x, y = lamp.a[0] - self.winfo_rootx() - 43 * s, lamp.a[1] - self.winfo_rooty() - 40 * s
+            x, y = lamp.a[0] - self.winfo_rootx() - 43 * s, lamp.a[1] - self.winfo_rooty() - self.head - 40 * s
             far = math.hypot(x, y) + 90 * s
             goal = x / far * lamp.power, y / far * lamp.power
         for _ in range(3):
@@ -1911,31 +1966,32 @@ class LiquidRail(tk.Canvas, Steady, Ticker):
                 look[axis] += look[axis + 2] * dt / 3
         tilt = max(-5, min(5, round(look[0] * 4 + look[2] * .35)))
         if tilt not in self.signs:
-            self.signs[tilt] = ImageTk.PhotoImage(logo(round(46 * s), tilt=tilt / 5))
-        self.turn(self.sign, round(20 * s + look[0] * 4 * s, 1), round(40 * s + look[1] * 4 * s, 1), image=self.signs[tilt])
+            self.signs[tilt] = photo(logo(round(46 * s * K), tilt=tilt / 5))
+        self.turn(self.sign, round(20 * s + look[0] * 4 * s, 1), round(self.head + 40 * s + look[1] * 4 * s, 1), image=self.signs[tilt])
 
     def flow(self):
         """Draw the liquid in the background."""
         self.now = tuple(mix(a, b, self.fade) for a, b in zip(self.old, self.goal))
-        self.lava = scene(self.wide, self.high, self.clock, *self.now, self.s, veil=self.veil, touch=self.touch)
+        self.lava = scene(self.wide * K, self.high * K, self.clock, *self.now, self.s * K, veil=self.veil, touch=self.touch)
 
     def droplet(self, top, bottom, first, second):
-        """The drop behind the chosen page: where it begins, and the layers it is made of. Drawn anew only when it moves."""
-        key = round(top, 1), round(bottom, 1), round(self.drop[0], 1), first, second
+        """The drop behind the chosen page: where it begins, and the layers it is made of, in dots. Drawn anew only when it moves."""
+        drop = self.drop[0] * K
+        key = round(top, 1), round(bottom, 1), round(drop, 1), first, second
         if self.drawn is None or self.drawn[0] != key:
-            s, w = self.s, self.wide
-            squeeze = min(1, max(.62, (self.step / max(1, bottom - top)) ** .5))
+            s, w = self.s * K, self.wide * K
+            squeeze = min(1, max(.62, (self.step * K / max(1, bottom - top)) ** .5))
             left, right = 12 * s, w - 12 * s
             half = (right - left) / 2 * squeeze
-            middle, r = left + half, min(11 * s, max(0, max(top - self.drop[0], self.drop[0] - bottom) + 14 * s) * .35)
+            middle, r = left + half, min(11 * s, max(0, max(top - drop, drop - bottom) + 14 * s) * .35)
             y0, y1 = self.span
-            y0, y1 = max(y0, round(min(top, self.drop[0] - r) - 42 * s)), min(y1, round(max(bottom, self.drop[0] + r) + 42 * s))
+            y0, y1 = max(y0, round(min(top, drop - r) - 42 * s)), min(y1, round(max(bottom, drop + r) + 42 * s))
             area = (w, max(1, y1 - y0))
             mask = Image.new("L", area)
             draw = ImageDraw.Draw(mask)
             draw.rounded_rectangle([middle - half, top - y0 + 3 * s, middle + half, bottom - y0 - 3 * s], radius={"Cut": 4 * s, "Soft": 10 * s, "Round": 17 * s}[CORNER], fill=255)
             if r > 2:
-                draw.ellipse([middle - r, self.drop[0] - y0 - r, middle + r, self.drop[0] - y0 + r], fill=255)
+                draw.ellipse([middle - r, drop - y0 - r, middle + r, drop - y0 + r], fill=255)
             mask = mask.filter(ImageFilter.GaussianBlur((2.4 if CORNER == "Cut" else 3.4) * s)).point(GOO)
             shine = ImageChops.subtract(mask, ImageChops.offset(mask, 0, max(1, round(2 * s)))).point(dimmed(.55))
             colors = gradient(w, self.span[1] - self.span[0], first, mix(first, second, .75)).crop((0, 0, *area))
@@ -1943,18 +1999,19 @@ class LiquidRail(tk.Canvas, Steady, Ticker):
         return self.drawn[1:]
 
     def render(self, fresh=True):
-        s, w = self.s, self.wide
+        s, d, w = self.s, self.s * K, self.wide * K
         first, second = self.now
         picture = self.lava.copy()
         top, bottom = sorted((self.a[0], self.b[0]))
-        self.span = round(self.top - 14 * s), round(self.top + self.step * len(self.items) + 14 * s)
+        self.span = round(self.top * K - 14 * d), round((self.top + self.step * len(self.items)) * K + 14 * d)
         if self.lamp[1] > .02:
-            y0, y1 = max(self.span[0], round(self.lamp[0] - 52 * s)), min(self.span[1], round(self.lamp[0] + 52 * s))
+            at = self.lamp[0] * K
+            y0, y1 = max(self.span[0], round(at - 52 * d)), min(self.span[1], round(at + 52 * d))
             if y1 > y0:
                 glow = Image.new("L", (w, y1 - y0))
-                ImageDraw.Draw(glow).ellipse([18 * s, self.lamp[0] - y0 - 17 * s, w - 42 * s, self.lamp[0] - y0 + 17 * s], fill=round(120 * self.lamp[1]))
-                picture.paste(gradient(w, y1 - y0, second, VIOLET), (0, y0), glow.filter(ImageFilter.GaussianBlur(10 * s)))
-        y0, layers = self.droplet(top, bottom, first, second)
+                ImageDraw.Draw(glow).ellipse([18 * d, at - y0 - 17 * d, w - 42 * d, at - y0 + 17 * d], fill=round(120 * self.lamp[1]))
+                picture.paste(gradient(w, y1 - y0, second, VIOLET), (0, y0), glow.filter(ImageFilter.GaussianBlur(10 * d)))
+        y0, layers = self.droplet(top * K, bottom * K, first, second)
         for color, mask in layers:
             picture.paste(color, (0, y0, w, y0 + mask.height), mask)
         self.shown.show(picture, whole=fresh)
@@ -1978,6 +2035,7 @@ class LiquidOrb(tk.Canvas, Steady, Ticker):
     def __init__(self, master, size=170, bg=None, command=None):
         self.s = scale_of(master)
         self.size = round(size * self.s)
+        self.fine = self.size * K  # The same in dots.
         self.ground = bg or BG
         super().__init__(master, width=self.size, height=self.size, bg=self.ground, highlightthickness=0, bd=0)
         self.command, self.clock, self.spin = command, 0.0, 0.0
@@ -1985,23 +2043,23 @@ class LiquidOrb(tk.Canvas, Steady, Ticker):
         self.level = self.level_goal = .5
         self.heat = self.heat_goal = 0.0
         self.busy, self.symbol, self.enabled = command is None, "", True
-        self.k = 2 if size < 200 else 1.5
-        self.big = round(self.size * self.k)
+        self.k = (2 if size < 200 else 1.5) if K == 1 else 1.25  # It is drawn larger than it is shown, for soft edges.
+        self.big = round(self.fine * self.k)
         inset = round(self.big * .115)
         self.box = [inset, inset, self.big - inset, self.big - inset]
         ball = Image.new("L", (self.big, self.big))
         ImageDraw.Draw(ball).ellipse(self.box, fill=255)
-        self.ball = ball.resize((self.size, self.size), Image.BILINEAR)
-        self.halo = self.ball.filter(ImageFilter.GaussianBlur(self.size * .05))
+        self.ball = ball.resize((self.fine, self.fine), Image.BILINEAR)
+        self.halo = self.ball.filter(ImageFilter.GaussianBlur(self.fine * .05))
         self.view = self.create_image(0, 0, anchor="nw")
         self.shown, self.tones = Shown(self, self.view), {}
         # Only the part of the large picture is drawn that the ball needs.
-        ratio, edge = self.big / self.size, math.floor(inset / (self.big / self.size)) - 3
+        ratio, edge = self.big / self.fine, math.floor(inset / (self.big / self.fine)) - 3
         self.from_, self.side = math.floor(edge * ratio) - 3, self.big - 2 * (math.floor(edge * ratio) - 3)
-        self.cut = (edge * ratio - self.from_, edge * ratio - self.from_, (self.size - edge) * ratio - self.from_, (self.size - edge) * ratio - self.from_)
-        self.edge, self.inner = edge, self.ball.crop((edge, edge, self.size - edge, self.size - edge))
+        self.cut = (edge * ratio - self.from_, edge * ratio - self.from_, (self.fine - edge) * ratio - self.from_, (self.fine - edge) * ratio - self.from_)
+        self.edge, self.inner = edge, self.ball.crop((edge, edge, self.fine - edge, self.fine - edge))
         self.hoop = Image.new("L", (self.big, self.big))
-        ImageDraw.Draw(self.hoop).ellipse(self.box, outline=255, width=round(3.4 * self.k * self.s))
+        ImageDraw.Draw(self.hoop).ellipse(self.box, outline=255, width=round(3.4 * self.k * self.s * K))
         self.lean = [0.0, 0.0, 0.0, 0.0]  # Way toward the pointer and speed.
         self.shape = [0] * 6
         self.sign = self.create_polygon(0, 0, 0, 0, 0, 0, fill="#FFFFFF", outline="#FFFFFF", joinstyle="round", width=round(6 * self.s), state="hidden")
@@ -2081,14 +2139,14 @@ class LiquidOrb(tk.Canvas, Steady, Ticker):
         if (first, second) not in self.tones:
             big, side = self.big, self.from_
             colors = gradient(64, 64, first, mix(first, second, .5), second).rotate(-50, Image.BILINEAR, fillcolor=rgb(mix(first, second, .5))).resize((big, big), Image.BILINEAR)
-            small = colors.resize((self.size, self.size))
+            small = colors.resize((self.fine, self.fine))
             if len(self.tones) > 8:
                 self.tones.clear()
             self.tones[first, second] = colors.crop((side, side, big - side, big - side)), small, small.point([min(255, v + 40) for v in range(256)] * 3)
         return self.tones[first, second]
 
     def render(self):
-        big, t, k, side, off, size = self.big, self.clock, self.k * self.s, self.side, self.from_, self.size
+        big, t, k, side, off, size = self.big, self.clock, self.k * self.s * K, self.side, self.from_, self.fine
         slope = -(self.lean[0] * .13 + self.lean[2] * .035)
         first, second = self.colors
         colors, small, bright = self.tone(first, second)
@@ -2133,10 +2191,10 @@ class LiquidOrb(tk.Canvas, Steady, Ticker):
 
     def gloss(self, picture):
         """Light on the glass, on the side the pointer is on."""
-        size, lamp = self.size, getattr(self.winfo_toplevel(), "lamp", None)
+        size, lamp = self.fine, getattr(self.winfo_toplevel(), "lamp", None)
         dx, dy = -.32, -.55
         if lamp is not None and lamp.power:
-            x, y = lamp.a[0] - self.winfo_rootx() - size / 2, lamp.a[1] - self.winfo_rooty() - size / 2
+            x, y = (lamp.a[0] - self.winfo_rootx()) * K - size / 2, (lamp.a[1] - self.winfo_rooty()) * K - size / 2
             far = max(size * .75, math.hypot(x, y))
             dx, dy = dx + (x / far - dx) * lamp.power, dy + (y / far - dy) * lamp.power
         for reach, push_out, strong in ((.13, .66, .42), (.30, .50, .20)):
@@ -2183,7 +2241,7 @@ class LitTile(Glass, Ticker):
         need = max(self.least, round(self.bbox(self.note)[3] + 14 * s))  # Longer languages need another line.
         if need != int(self["height"]):
             self.configure(height=need)
-        self.room = event.width, event.height
+        self.room = event.width * K, event.height * K
         self.later()
 
     def frame(self, dt):
@@ -2199,9 +2257,9 @@ class LitTile(Glass, Ticker):
     def paint(self):
         if self.room is None:
             return
-        (width, height), s, (x, y) = self.room, self.s, self.pull(90)
+        (width, height), s, d, (x, y) = self.room, self.s, self.s * K, self.pull(90)
         if self.pane is None or self.pane.size != self.room:
-            self.pane = Pane(width, height, self["bg"], mix(CYAN, VIOLET, .6), inset=round(3 * s), s=s, veil=.07, fade=True, view=sky(self, width, height, round(11 * s)))
+            self.pane = Pane(width, height, self["bg"], mix(CYAN, VIOLET, .6), inset=round(3 * d), s=d, veil=.07, fade=True, view=sky(self, width, height, round(11 * d)))
         behind = self.pane.seen(-x, -y)
         picture = self.pane.lit(self.lamps, self.power, behind)
         if picture is behind:
@@ -2210,13 +2268,13 @@ class LitTile(Glass, Ticker):
         self.coords(self.title, 22 * s + x * 5 * s, 28 * s + y * 2.5 * s)
         self.coords(self.note, 22 * s + x * 3 * s, 40 * s + y * 1.5 * s)
         if self.level > .02:  # Light from the liquid falls on the glass.
-            reach = round(130 * s)
-            left, top = round(width - 50 * s) - reach, height // 2 - reach
+            reach = round(130 * d)
+            left, top = round(width - 50 * d) - reach, height // 2 - reach
             box = (max(0, left), max(0, top), min(width, left + 2 * reach), min(height, top + 2 * reach))
             pool = ImageChops.multiply(spot(reach).crop((box[0] - left, box[1] - top, box[2] - left, box[3] - top)), self.pane.shape.crop(box))
             picture.paste(MAGENTA, box, pool.point(dimmed(round(.17 * min(1, self.level), 3))))
-        switch = capsule(s, min(1, max(0, self.level + (.5 - self.level) * .42 * self.peek)))
-        picture.paste(switch, (round(width - 84 * s + x * 4 * s), round((height - switch.height) / 2 + y * 3 * s)), switch)
+        switch = capsule(d, min(1, max(0, self.level + (.5 - self.level) * .42 * self.peek)))
+        picture.paste(switch, (round(width - 84 * d + x * 4 * d), round((height - switch.height) / 2 + y * 3 * d)), switch)
         self.put(self.picture, picture, moved)
 
     behind = None
@@ -2305,15 +2363,15 @@ class LiquidSlider(tk.Canvas, Ticker):
 
     def track(self):
         """The parts that only depend on the size."""
-        s, self.ready = self.s, self.wide
-        self.tall = round(40 * s)
+        s, wide, self.ready = self.s * K, self.wide * K, self.wide
+        self.tall = round(40 * self.s) * K
         self.shown = Shown(self, self.picture)
-        self.colors = gradient(self.wide, self.tall, CYAN, VIOLET, MAGENTA)
-        track = Image.new("L", (self.wide * 3, self.tall * 3))
-        ImageDraw.Draw(track).rounded_rectangle([12 * s * 3, 17 * s * 3, (self.wide - 12 * s) * 3, 23 * s * 3], radius=9 * s, fill=255)
-        self.base = Image.new("RGB", (self.wide, self.tall), self["bg"])
-        self.base.paste(rgb(mix(SOFT, "#FFFFFF", .05)), mask=track.resize((self.wide, self.tall), Image.LANCZOS))
-        self.coords(self.number, self.wide - 10 * s, 22 * s)
+        self.colors = gradient(wide, self.tall, CYAN, VIOLET, MAGENTA)
+        track = Image.new("L", (wide * 3, self.tall * 3))
+        ImageDraw.Draw(track).rounded_rectangle([12 * s * 3, 17 * s * 3, (wide - 12 * s) * 3, 23 * s * 3], radius=9 * s, fill=255)
+        self.base = Image.new("RGB", (wide, self.tall), self["bg"])
+        self.base.paste(rgb(mix(SOFT, "#FFFFFF", .05)), mask=track.resize((wide, self.tall), Image.LANCZOS))
+        self.coords(self.number, self.wide - 10 * self.s, 22 * self.s)
 
     def frame(self, dt):
         goal = self.share()
@@ -2336,14 +2394,14 @@ class LiquidSlider(tk.Canvas, Ticker):
             return
         if self.ready != self.wide:
             self.track()
-        s, h = self.s, self.tall / 2
-        left, right = 18 * s, self.wide - 18 * s
+        s, h = self.s * K, self.tall / 2
+        left, right = 18 * s, self.wide * K - 18 * s
         x = left + (right - left) * min(1.02, max(-.02, self.spot[0]))
-        mask = Image.new("L", (self.wide, self.tall))
+        mask = Image.new("L", (self.wide * K, self.tall))
         draw = ImageDraw.Draw(mask)
         draw.rounded_rectangle([left - 6 * s, h - 4.4 * s, max(left, x), h + 4.4 * s], radius=4 * s, fill=255)
         if self.near[2] > .04:
-            size, at = 6.5 * s * self.near[2], min(right, max(left, self.near[0]))
+            size, at = 6.5 * s * self.near[2], min(right, max(left, self.near[0] * K))
             draw.ellipse([at - size, h - size, at + size, h + size], fill=255)
             x += max(-7 * s, min(7 * s, (at - x) * .10)) * self.near[2]  # The big drop reaches for it.
         speed = max(-1, min(1, self.spot[1] * .5))
@@ -2389,7 +2447,7 @@ class Rows(tk.Canvas, Ticker):
         self.parts, self.used, self.hand = [], 0, ""
         self.bold, self.widths = tkfont.Font(self, (HEAD, -round(13 * s), "bold")), {}
         self.bind("<Configure>", self.resized)
-        self.bind("<MouseWheel>", lambda event: self.scroll(-event.delta / 120 * self.step * 1.5))
+        self.bind("<MouseWheel>", self.roll)
         self.bind("<Motion>", self.move)
         self.bind("<Leave>", lambda event: self.move(None))
         self.bind("<Button-1>", self.press)
@@ -2408,8 +2466,14 @@ class Rows(tk.Canvas, Ticker):
     def limit(self):
         return max(0, len(self.rows) * self.step - self.high)
 
-    def scroll(self, amount):
-        self.to = min(self.limit(), max(0, self.to + amount))
+    def roll(self, event):
+        amount, self.direct = rolled(event, self.step * 1.5)
+        return self.scroll(amount, self.direct)
+
+    direct = False  # The hand on the touchpad already moves softly.
+
+    def scroll(self, amount, direct=False):
+        self.to, self.direct = min(self.limit(), max(0, self.to + amount)), direct
         self.wake()
         return "break" if self.limit() else None  # Otherwise the page around it rolls.
 
@@ -2441,7 +2505,7 @@ class Rows(tk.Canvas, Ticker):
         if not self.wide:
             return False
         rate = 1 - math.exp(-dt * (15 if MOTION else 1000))
-        shift = (self.to - self.offset) * rate
+        shift = (self.to - self.offset) * (1 if self.direct else rate)
         self.offset = self.to if abs(self.to - self.offset) < .5 else self.offset + shift
         over = self.under()
         shown, beam = self.light[2], self.beam
@@ -2472,37 +2536,36 @@ class Rows(tk.Canvas, Ticker):
 
     def picture(self, *key):
         if key not in self.cache:
-            s = self.s
+            d = self.s * K
             if key[0] == "rest":
                 image = self.sheet()
             elif key[0] == "button":
-                image = chip(key[2], 34 * s, key[1], s, level=1.0 if key[3] else 0)
+                image = chip(key[2] * K, 34 * d, key[1], d, level=1.0 if key[3] else 0)
             else:
-                image = capsule(s, key[1] / 8)
-            self.cache[key] = ImageTk.PhotoImage(image)
+                image = capsule(d, key[1] / 8)
+            self.cache[key] = photo(image)
         return self.cache[key]
 
     def sheet(self):
         """A row at rest: hardly there, on a line that fades out."""
-        wide, s = round(self.wide - 12 * self.s), self.s
-        picture = Pane(wide, self.step, self.ground, mix(CYAN, VIOLET, .6), inset=round(3 * s), s=s, veil=.06, fade=True, shine=.28).still
+        wide, tall, s = round(self.wide - 12 * self.s) * K, self.step * K, self.s * K
+        picture = Pane(wide, tall, self.ground, mix(CYAN, VIOLET, .6), inset=round(3 * s), s=s, veil=.06, fade=True, shine=.28).still
         line = gradient(wide - round(40 * s), max(1, round(s)), mix(self.ground, CYAN, .5), mix(self.ground, MAGENTA, .28), self.ground)
-        picture.paste(line, (round(18 * s), self.step - round(3 * s) - line.height))
+        picture.paste(line, (round(18 * s), tall - round(3 * s) - line.height))
         return picture
 
     def slab(self):
         """The glass under the pointer, lit where the pointer is."""
-        s = self.s
-        size = (round(self.wide - 12 * s), self.step)
+        s = self.s * K
+        size = (round(self.wide - 12 * self.s) * K, self.step * K)
         if self.glass is None or self.glass.size != size:
             self.glass = Pane(*size, self.ground, mix(CYAN, VIOLET, .6), inset=round(3 * s), s=s, veil=.13, view=sky(self, *size, round(12 * s)), shine=.9)
             self.still = self.sheet()
-        x, y = self.beam
-        y += self.offset - self.light[0]
+        x, y = self.beam[0] * K, (self.beam[1] + self.offset - self.light[0]) * K
         side = (1 - 2 * x / size[0], max(-1, min(1, 1 - 2 * y / size[1]))) if MOTION else (0, 0)
         picture = Image.blend(self.still, self.glass.lit([(x, y, CYAN)], 1.0, self.glass.seen(*side)), min(1, self.light[2]))
         if self.slab_photo is None or (self.slab_photo.width(), self.slab_photo.height()) != size:
-            self.slab_photo = ImageTk.PhotoImage(picture)
+            self.slab_photo = photo(picture)
         else:
             self.slab_photo.paste(picture)
         return self.slab_photo
@@ -2593,12 +2656,12 @@ class Rows(tk.Canvas, Ticker):
             x, middle = x + near * (5 + 5 * self.beam[0] / max(1, self.wide)) * s, middle + dip
             if row.art is not None:
                 if row.photo is None:
-                    side = round(self.step - 26 * s)
+                    side = round(self.step - 26 * s) * K
                     art = row.art.convert("RGBA").resize((side, side), Image.LANCZOS)
                     corner = Image.new("L", (side * 3, side * 3))
-                    ImageDraw.Draw(corner).rounded_rectangle([0, 0, side * 3 - 1, side * 3 - 1], radius=27 * s, fill=255)
+                    ImageDraw.Draw(corner).rounded_rectangle([0, 0, side * 3 - 1, side * 3 - 1], radius=27 * s * K, fill=255)
                     art.putalpha(ImageChops.multiply(art.getchannel("A"), corner.resize((side, side), Image.LANCZOS)))
-                    row.photo = ImageTk.PhotoImage(art)
+                    row.photo = photo(art)
                 self.part("image", x, middle, image=row.photo, anchor="w")
                 x += self.step - 10 * s
             elif row.symbol:
@@ -2733,37 +2796,38 @@ class Cover(Glass, Ticker):
         super().__init__(root, bg=BG)
         self.s, self.color, self.pane, self.t = scale_of(root), color, None, 0.0
         self.old = veil(root)
-        size = max(2, root.winfo_width()), max(2, root.winfo_height())
+        size = max(2, root.winfo_width()) * K, max(2, root.winfo_height()) * K
         picture = safe_snapshot(root)
         if picture is None:
             self.ice = Image.new("RGB", size, BG)
         else:
-            soft = picture.resize((picture.width // 4 + 1, picture.height // 4 + 1), Image.BILINEAR).filter(ImageFilter.GaussianBlur(4))
+            soft = picture.resize((picture.width // (4 * K) + 1, picture.height // (4 * K) + 1), Image.BILINEAR).filter(ImageFilter.GaussianBlur(4))
             self.ice = Image.blend(soft.resize(picture.size, Image.BICUBIC), Image.new("RGB", picture.size, BG), .55)
-        self.back = ImageTk.PhotoImage(self.ice)
+        self.back = photo(self.ice)
         self.create_image(0, 0, anchor="nw", image=self.back)
         self.sheet = self.create_image(0, 0, anchor="center")
 
     def show(self, card):
-        s, pad = self.s, round(26 * self.s)
+        s, d, pad = self.s, self.s * K, round(26 * self.s)
         self.card = self.create_window(0, 0, window=card, anchor="center")
         self.place(x=0, y=0, relwidth=1, relheight=1)
         self.tk.call("raise", self._w)
-        frame.Buttons(self).place(relx=1, y=0, anchor="ne")
+        if not MAC:
+            frame.Buttons(self).place(relx=1, y=0, anchor="ne")
         self.bind("<Button-1>", lambda event: event.y < 40 * s and frame.grab(event))
         card.update_idletasks()
-        wide, high = card.winfo_reqwidth() + 2 * pad, card.winfo_reqheight() + 2 * pad
+        wide, high = (card.winfo_reqwidth() + 2 * pad) * K, (card.winfo_reqheight() + 2 * pad) * K
         x, y = self.ice.width / 2, self.ice.height * .47
-        left, top = round(x - wide / 2), round(max(4, y - high / 2))
+        left, top = round(x - wide / 2), round(max(4 * K, y - high / 2))
         y = top + high / 2
         behind = self.ice.crop((left, top, left + wide, top + high))
         glow = Image.new("L", (wide, high))
-        ImageDraw.Draw(glow).rounded_rectangle([12 * s, 12 * s, wide - 12 * s, high - 12 * s], radius=30 * s, fill=255)
-        behind.paste(gradient(wide, high, self.color, MAGENTA if self.color == CYAN else self.color), mask=glow.filter(ImageFilter.GaussianBlur(8 * s)).point(lambda v: v * .45))
-        self.pane = Pane(wide, high, behind, CARD, inset=round(11 * s), body=0, s=s, shine=.9)
-        self.measured, self.spot_at = time.perf_counter() + 1e9, (self.winfo_toplevel().winfo_rootx() + left, self.winfo_toplevel().winfo_rooty() + top, wide, high)
+        ImageDraw.Draw(glow).rounded_rectangle([12 * d, 12 * d, wide - 12 * d, high - 12 * d], radius=30 * d, fill=255)
+        behind.paste(gradient(wide, high, self.color, MAGENTA if self.color == CYAN else self.color), mask=glow.filter(ImageFilter.GaussianBlur(8 * d)).point(lambda v: v * .45))
+        self.pane = Pane(wide, high, behind, CARD, inset=round(11 * d), body=0, s=d, shine=.9)
+        self.measured, self.spot_at = time.perf_counter() + 1e9, (self.winfo_toplevel().winfo_rootx() + left / K, self.winfo_toplevel().winfo_rooty() + top / K, wide / K, high / K)
         self.paint()
-        self.goal = x, y
+        self.goal = x / K, y / K
         self.t = 0.0 if MOTION else 1.0
         self.pose()
         self.update_idletasks()
@@ -2778,7 +2842,7 @@ class Cover(Glass, Ticker):
             self.coords(item, x, y + 60 * self.s * (1 - self.t) ** 3)
 
     def frame(self, dt):
-        if self.old is not None and self.old.window is not None and self.old.hold:
+        if self.old is not None and self.old.layer is not None and self.old.hold:
             return True  # Not visible yet.
         self.t = min(1.0, self.t + dt / .26)
         self.pose()

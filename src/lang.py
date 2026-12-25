@@ -6,16 +6,29 @@ The English text is the key, so the code reads normally and anything without a t
 import ctypes
 import re
 
+import system
 import texts
 
 NAMES = {"en": "English", "de": "Deutsch", "es": "Español", "fr": "Français", "pt": "Português", "ru": "Русский", "zh": "中文"}
 ORDER = list(NAMES)
 NOW = "en"
 WORDS, SHAPES, SEEN = {}, [], {}
+# The texts are written for Windows. These words are different on a Mac, in every language.
+MAC_WORDS = [(re.compile(old), new) for old, new in ((r"\bPCs?\b|ПК", "Mac"), (r"\bWindows\b", "macOS"), (r"\bjava\.exe\b", "Java"), (r"\bplayit\.exe\b", "Playit"), (r"Open Console\.bat", system.OPENER))]
 
 
-def windows():
-    """The language Windows is shown in."""
+def here(text):
+    """A text the way it has to read on this computer."""
+    for old, new in MAC_WORDS if system.MAC else ():
+        text = old.sub(new, text)
+    return text
+
+
+def computer():
+    """The language Windows or macOS is shown in."""
+    if system.MAC:
+        import mac
+        return mac.language()[:2].lower()
     try:
         name = ctypes.create_unicode_buffer(85)
         ctypes.windll.kernel32.LCIDToLocaleName(ctypes.windll.kernel32.GetUserDefaultUILanguage(), name, 85, 0)
@@ -25,27 +38,30 @@ def windows():
 
 
 def use(code=None):
-    """None means the language of Windows."""
+    """None means the language of the computer."""
     global NOW
-    code = code if code in NAMES else windows()
+    code = code if code in NAMES else computer()
     NOW = code if code in NAMES else "en"
     WORDS.clear()
     SHAPES.clear()
     SEEN.clear()
-    if NOW == "en":
+    if NOW == "en" and not system.MAC:
         return
     column = ORDER.index(NOW)
     for block in texts.TEXTS.strip().split("\n\n"):
         lines = [line.replace("\\n", "\n") for line in block.split("\n")]
-        WORDS[lines[0]] = lines[column]
+        words = here(lines[column])
+        if words == lines[0]:  # English that is right as it is.
+            continue
+        WORDS[lines[0]] = words
         if "{}" in lines[0]:
-            SHAPES.append((re.compile("(.+?)".join(re.escape(part) for part in lines[0].split("{}")), re.S), lines[column], len(lines[0])))
+            SHAPES.append((re.compile("(.+?)".join(re.escape(part) for part in lines[0].split("{}")), re.S), words, len(lines[0])))
     SHAPES.sort(key=lambda shape: -shape[2])  # The most specific sentence wins.
 
 
 def t(text):
     """The text in the chosen language, with names and numbers kept."""
-    if NOW == "en" or not text:
+    if not WORDS or not text:
         return text
     key = str(text)
     if key in WORDS:
@@ -71,6 +87,9 @@ def shaped(text):
 
 def day(when):
     """Date and time the way this language writes them."""
+    if system.MAC:
+        import mac
+        return f"{mac.day(when.timestamp(), NOW)}, {when:%H:%M}"
     class Time(ctypes.Structure):
         _fields_ = [(name, ctypes.c_uint16) for name in ("year", "month", "weekday", "day", "hour", "minute", "second", "rest")]
     try:

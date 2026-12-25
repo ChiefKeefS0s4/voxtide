@@ -9,7 +9,7 @@ import neon
 from lang import t
 
 PICTURES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif"}
-SYMBOLS = dict(mods="package", pictures="image", world="globe", server="server", data="file-text", pack="package")
+SYMBOLS = dict(mods="package", pictures="image", world="globe", server="server", setup="server", data="file-text", pack="package")
 # Kind, title, explanation. Everything a window does not list for itself gets these.
 REFUSED = {
     "resource": ("This belongs in the game", "Resource packs and shaders go into each player's own Minecraft, not onto the server."),
@@ -45,6 +45,8 @@ def inside_zip(path):
             names = [name.replace("\\", "/") for name in z.namelist()]
             low = {name.lower() for name in names}
             jars = [name for name in low if name.endswith(".jar")]
+            if "preset.json" in low and b"minecraft_version" in z.read("preset.json")[:100000]:  # Made with "Make a setup ZIP for a friend".
+                return "setup"
             if "modrinth.index.json" in low or "manifest.json" in low and b"minecraftModpack" in z.read(next(name for name in names if name.lower() == "manifest.json"))[:4000000]:
                 return "pack"
     except (OSError, zipfile.BadZipFile, RuntimeError, NotImplementedError, KeyError):

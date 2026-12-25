@@ -7,6 +7,7 @@ window never slows the game down.
 import asyncio
 import base64
 import json
+import os
 import random
 import re
 import socket
@@ -133,10 +134,13 @@ def text_packet(text, kind=0):
 
 
 class Relay:
+    MAX_PENDING = 128
+
     def __init__(self, port, inner, folder):
         self.port, self.inner, self.folder = port, inner, Path(folder)
         self.turns, self.stamp, self.data, self.icons = {}, None, load(folder), []
         self.last, self.asked = None, 0.0
+        self.pending = 0
 
     def refresh(self):
         """Changes in the launcher count at once."""
@@ -178,10 +182,17 @@ class Relay:
                 nonlocal data
                 while True:
                     size, at = unpack(data)
-                    if size is not None and len(data) >= at + size:
-                        _, at = unpack(data, at)
-                        length, at = unpack(data, at)
-                        return json.loads(data[at:at + length].decode("utf-8"))
+                    if size is not None:
+                        if not 2 <= size <= 512 * 1024:
+                            raise ValueError("Invalid status size")
+                        if len(data) >= at + size:
+                            end = at + size
+                            kind, at = unpack(data, at)
+                            length, at = unpack(data, at)
+                            if kind != 0 or length is None or at + length != end:
+                                raise ValueError("Incomplete status")
+                            result = json.loads(data[at:end].decode("utf-8"))
+                            return result if isinstance(result, dict) else None
                     more = await reader.read(65536)
                     if not more:
                         raise ValueError("closed")
@@ -198,7 +209,16 @@ class Relay:
 
     async def serve(self, reader, writer):
         try:
-            await self.talk(reader, writer)
+            # Only the initial exchange has a deadline. An active game can run all day.
+            if self.pending >= self.MAX_PENDING:
+                return
+            self.pending += 1
+            try:
+                join = await asyncio.wait_for(self.talk(reader, writer), 30)
+            finally:
+                self.pending -= 1
+            if join:
+                await self.join(reader, writer, *join)
         except (OSError, ValueError, asyncio.TimeoutError, asyncio.IncompleteReadError, struct.error):
             pass
         finally:
@@ -214,7 +234,7 @@ class Relay:
             while True:
                 size, at = unpack(data)
                 if size is not None:
-                    if size > 4096:
+                    if not 1 <= size <= 4096:
                         raise ValueError("too long")
                     if len(data) >= at + size:
                         whole, data = data[:at + size], data[at + size:]
@@ -227,24 +247,27 @@ class Relay:
         if not data:
             return
         if data[0] == 0xFE:  # Very old versions ask in another way. Minecraft answers them itself.
-            await self.join(reader, writer, data)
-            return
+            return (data, 2)
         whole, at = await packet()
         kind, at = unpack(whole, at)
         protocol, at = unpack(whole, at)
         length, at = unpack(whole, at)
+        if kind != 0 or protocol is None or length is None or at + length + 2 >= len(whole):
+            return
         goal, _ = unpack(whole, at + length + 2)
-        if kind != 0 or goal is None:
+        if goal is None:
             return
         if goal != 1:
-            await self.join(reader, writer, whole + data, goal)
-            return
-        while True:
+            return (whole + data, goal)
+        # A normal list refresh consists of one status request and an optional ping.
+        for index in range(2):
             request, at = await packet()
             kind, at = unpack(request, at)
             if kind == 1:  # Measures the delay.
                 writer.write(request)
                 await writer.drain()
+                return
+            if kind != 0 or index:
                 return
             answer = dict(await self.real(protocol) or dict(version=dict(name="Starting…", protocol=-1), players=dict(max=0, online=0)))
             answer["description"], icon = self.entry(host, protocol)
@@ -285,20 +308,65 @@ class Relay:
                 target.close()
         await asyncio.gather(pour(reader, inner_writer), pour(inner_reader, writer))
 
+    def listener(self):
+        """Prefer a dual-stack socket. Some computers have IPv6 turned off."""
+        option = socket.SO_REUSEADDR if sys.platform == "darwin" else socket.SO_EXCLUSIVEADDRUSE
+        for family, address in ((socket.AF_INET6, "::"), (socket.AF_INET, "0.0.0.0")):
+            door = None
+            try:
+                door = socket.socket(family, socket.SOCK_STREAM)
+                if family == socket.AF_INET6:
+                    door.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+                door.setsockopt(socket.SOL_SOCKET, option, 1)
+                door.bind((address, self.port))
+                return door
+            except OSError:
+                if door is not None:
+                    door.close()
+                if family == socket.AF_INET:
+                    raise
+
+    async def wait_for_console(self):
+        """On macOS the console owns the write end of the relay's stdin pipe."""
+        loop = asyncio.get_running_loop()
+        closed = asyncio.Event()
+
+        def readable():
+            try:
+                if os.read(0, 4096):
+                    return
+            except BlockingIOError:
+                return
+            except OSError:
+                pass
+            closed.set()
+
+        loop.add_reader(0, readable)
+        try:
+            await closed.wait()
+        finally:
+            loop.remove_reader(0)
+
     async def run(self):
         self.refresh()
+        door = self.listener()
         try:
-            door = socket.socket(socket.AF_INET6, socket.SOCK_STREAM)
-            door.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
-            door.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-            door.bind(("::", self.port))
-        except OSError:  # IPv6 is turned off on some computers.
-            door = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            door.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-            door.bind(("0.0.0.0", self.port))
-        server = await asyncio.start_server(self.serve, sock=door, backlog=128)
+            server = await asyncio.start_server(self.serve, sock=door, backlog=128)
+        except BaseException:
+            door.close()
+            raise
         async with server:
-            await server.serve_forever()
+            if sys.platform == "darwin":
+                # start_server is already accepting connections. Leaving this block closes it.
+                try:
+                    await self.wait_for_console()
+                finally:
+                    # Since Python 3.12 closing the server also waits for connected players.
+                    server.close()
+                    if hasattr(server, "abort_clients"):
+                        server.abort_clients()
+            else:
+                await server.serve_forever()
 
 
 def main(arguments):

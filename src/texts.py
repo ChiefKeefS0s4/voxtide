@@ -3697,7 +3697,7 @@ Extraindo Java {}…
 正在解压 Java {}…
 
 Couldn't download Java {}. Select a compatible java.exe under Options or check your connection.\n{}
-Java {} konnte nicht geladen werden. Wähle unter Optionen eine passende java.exe oder prüfe deine Verbindung.\n{}
+Java {} konnte nicht geladen werden. Wähle unter Optionen ein passendes Java oder prüfe deine Verbindung.\n{}
 No se pudo descargar Java {}. Elige un java.exe en Opciones o revisa tu conexión.\n{}
 Impossible de télécharger Java {}. Choisis un java.exe dans Options ou vérifie ta connexion.\n{}
 Não foi possível baixar o Java {}. Escolha um java.exe em Opções ou confira a conexão.\n{}
@@ -4265,7 +4265,7 @@ Windows не смогла защитить ключ.
 Windows 无法加密保存密钥。
 
 Select java.exe under Options for this custom Minecraft version.
-Wähle unter Optionen eine java.exe für diese besondere Minecraft-Version.
+Wähle unter Optionen ein Java für diese besondere Minecraft-Version.
 Elige java.exe en Opciones para esta versión especial.
 Choisis java.exe dans Options pour cette version spéciale.
 Escolha java.exe em Opções para esta versão especial.
@@ -4273,7 +4273,7 @@ Escolha java.exe em Opções para esta versão especial.
 请在“选项”中为此特殊版本选择 java.exe。
 
 Select a working 64-bit java.exe (Java {} or newer) or go back to automatic Java under Options.
-Wähle unter Optionen eine funktionierende 64-Bit-java.exe (Java {} oder neuer) oder stell Java wieder auf automatisch.
+Wähle unter Optionen ein funktionierendes 64-Bit-Java (Java {} oder neuer) oder stell Java wieder auf automatisch.
 Elige en Opciones un java.exe de 64 bits (Java {} o superior) o vuelve al automático.
 Choisis dans Options un java.exe 64 bits (Java {} ou plus) ou reviens à l'automatique.
 Escolha em Opções um java.exe de 64 bits (Java {} ou mais novo) ou volte ao automático.
@@ -5977,7 +5977,7 @@ O Java escolhido não serve. Este Minecraft precisa do Java {} de 64 bits ou mai
 所选 Java 不合适。此 Minecraft 需要 64 位 Java {} 或更高版本。请在“选项”中恢复自动。
 
 The launcher does not know which Java this Minecraft version needs. Choose a java.exe under Options.
-Der Launcher weiß nicht, welches Java diese Minecraft-Version braucht. Wähle unter Optionen eine java.exe.
+Der Launcher weiß nicht, welches Java diese Minecraft-Version braucht. Wähle unter Optionen ein Java.
 El launcher no sabe qué Java necesita esta versión de Minecraft. Elige un java.exe en Opciones.
 Le launcher ne sait pas quel Java il faut pour cette version de Minecraft. Choisis un java.exe dans Options.
 O launcher não sabe qual Java esta versão do Minecraft precisa. Escolha um java.exe em Opções.
@@ -7255,4 +7255,108 @@ Pas pour ton serveur
 Não é para seu servidor
 Не для вашего сервера
 不适用于你的服务器
+
+Drop to use your friend's setup
+Loslassen, um das Setup deines Freundes zu nutzen
+Suelta para usar la configuración de tu amigo
+Relâche pour utiliser la configuration de ton ami
+Solte para usar a configuração do seu amigo
+Отпустите, чтобы взять настройки друга
+松开即可使用朋友的设置
+
+This setup ZIP cannot be used. Something in it is missing or damaged. Ask your friend to make a new one.
+Dieses Setup-ZIP ist nicht nutzbar. Darin fehlt etwas, oder etwas ist beschädigt. Bitte deinen Freund, ein neues zu machen.
+Este ZIP de configuración no se puede usar. Falta algo o algo está dañado. Pídele a tu amigo que cree uno nuevo.
+Ce ZIP de configuration est inutilisable. Il manque quelque chose ou un fichier est abîmé. Demande à ton ami d'en créer un nouveau.
+Este ZIP de configuração não pode ser usado. Falta algo nele ou algo está danificado. Peça ao seu amigo para criar um novo.
+Этот ZIP с настройками нельзя использовать. В нём чего-то не хватает или что-то повреждено. Попросите друга создать новый.
+无法使用这个设置 ZIP。其中有内容缺失或损坏。请让朋友重新制作一个。
+
+Name, version and mods are filled in for you.
+Name, Version und Mods werden für dich eingetragen.
+El nombre, la versión y los mods se rellenan solos.
+Le nom, la version et les mods sont remplis pour toi.
+O nome, a versão e os mods são preenchidos para você.
+Название, версия и моды заполнятся сами.
+名称、版本和模组会自动填好。
+
+The ZIP is ready. Your friend drops it onto the window of Voxtide.
+Das ZIP ist fertig. Dein Freund zieht es auf das Fenster von Voxtide.
+El ZIP está listo. Tu amigo lo suelta sobre la ventana de Voxtide.
+Le ZIP est prêt. Ton ami le dépose sur la fenêtre de Voxtide.
+O ZIP está pronto. Seu amigo o solta na janela do Voxtide.
+ZIP готов. Друг перетащит его на окно Voxtide.
+ZIP 已完成。你的朋友把它拖到 Voxtide 窗口上即可。
+
+Voxtide is open in another window. Close it there first, then the new version can be installed.
+Voxtide ist noch in einem anderen Fenster offen. Schließe es dort zuerst, dann kann die neue Version installiert werden.
+Voxtide está abierto en otra ventana. Ciérralo allí primero y después se podrá instalar la nueva versión.
+Voxtide est ouvert dans une autre fenêtre. Ferme-la d'abord, ensuite la nouvelle version pourra être installée.
+O Voxtide está aberto em outra janela. Feche-a primeiro, depois a nova versão pode ser instalada.
+Voxtide открыт в другом окне. Сначала закройте его, затем можно будет установить новую версию.
+Voxtide 还在另一个窗口中打开。请先关闭那个窗口，然后才能安装新版本。
+
+Drag Voxtide into your Applications folder first and open it there. From here it cannot update itself.
+Zieh Voxtide zuerst in deinen Ordner Programme und öffne es dort. Von hier aus kann es sich nicht aktualisieren.
+Arrastra primero Voxtide a tu carpeta Aplicaciones y ábrelo allí. Desde aquí no puede actualizarse.
+Fais d'abord glisser Voxtide dans ton dossier Applications et ouvre-le là. D'ici, il ne peut pas se mettre à jour.
+Arraste primeiro o Voxtide para a pasta Aplicativos e abra-o lá. Daqui ele não consegue se atualizar.
+Сначала перетащите Voxtide в папку «Программы» и откройте его там. Отсюда он не может обновиться.
+请先把 Voxtide 拖到“应用程序”文件夹并从那里打开。在当前位置它无法自行更新。
+
+Voxtide may not replace itself here. The new version is open in the Finder. Close Voxtide, drag the new one into Applications and replace the old one.
+Voxtide darf sich hier nicht selbst ersetzen. Die neue Version ist im Finder geöffnet. Schließe Voxtide, zieh die neue in den Ordner Programme und ersetze die alte.
+Voxtide no puede reemplazarse aquí. La nueva versión está abierta en el Finder. Cierra Voxtide, arrastra la nueva a Aplicaciones y reemplaza la anterior.
+Voxtide ne peut pas se remplacer ici. La nouvelle version est ouverte dans le Finder. Ferme Voxtide, fais glisser la nouvelle dans Applications et remplace l'ancienne.
+O Voxtide não pode se substituir aqui. A nova versão está aberta no Finder. Feche o Voxtide, arraste a nova para Aplicativos e substitua a antiga.
+Voxtide не может заменить себя здесь. Новая версия открыта в Finder. Закройте Voxtide, перетащите новую в папку «Программы» и замените старую.
+Voxtide 无法在这里替换自己。新版本已在“访达”中打开。请关闭 Voxtide，把新版本拖到“应用程序”并替换旧版本。
+
+macOS did not open Voxtide. Open it yourself from your Applications folder.
+macOS hat Voxtide nicht geöffnet. Öffne es selbst aus deinem Ordner Programme.
+macOS no abrió Voxtide. Ábrelo tú desde tu carpeta Aplicaciones.
+macOS n'a pas ouvert Voxtide. Ouvre-le toi-même depuis ton dossier Applications.
+O macOS não abriu o Voxtide. Abra-o você mesmo na pasta Aplicativos.
+macOS не открыла Voxtide. Откройте его сами из папки «Программы».
+macOS 没有打开 Voxtide。请从“应用程序”文件夹中手动打开。
+
+This server cannot be opened
+Dieser Server lässt sich nicht öffnen
+Este servidor no se puede abrir
+Ce serveur ne peut pas être ouvert
+Este servidor não pode ser aberto
+Этот сервер не открывается
+无法打开此服务器
+
+Edit
+Bearbeiten
+Edición
+Édition
+Editar
+Правка
+编辑
+
+Paste
+Einsetzen
+Pegar
+Coller
+Colar
+Вставить
+粘贴
+
+Select all
+Alles auswählen
+Seleccionar todo
+Tout sélectionner
+Selecionar tudo
+Выделить всё
+全选
+
+Window
+Fenster
+Ventana
+Fenêtre
+Janela
+Окно
+窗口
 """

@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -14,10 +15,11 @@ from datetime import datetime
 from pathlib import Path
 
 import lang
+import system
 import version
 
 API = f"https://api.github.com/repos/{version.REPO}/releases?per_page=60"
-FILE = version.NAME + "-Setup.exe"  # Setup and program are the same file.
+FILE = version.NAME + ("-Setup.exe" if system.WINDOWS else "-Mac-Apple-chip.dmg" if system.APPLE_CHIP else "-Mac-Intel.dmg")  # On Windows, setup and program are the same file.
 MEMORY = version.HOME / "updates.json"
 EXE = Path(sys.executable).resolve()
 Release = namedtuple("Release", "version date notes url size digest")
@@ -43,8 +45,10 @@ def understand(data):
     """GitHub's answer as releases. Only files from this project's own release pages count."""
     result = []
     for item in data if isinstance(data, list) else ():
-        name = str(item.get("tag_name") or "").lstrip("vV")
-        if item.get("draft") or item.get("prerelease") or not re.fullmatch(r"\d+\.\d+\.\d+", name):
+        name = str(item.get("tag_name") or "")
+        trial = system.MAC and name.startswith("mac-")  # The Mac version is still being tested, so its releases are marked as such.
+        name = (name[4:] if trial else name).lstrip("vV")
+        if item.get("draft") or item.get("prerelease") and not trial or not re.fullmatch(r"\d+\.\d+\.\d+", name):
             continue
         file = next((asset for asset in item.get("assets") or () if asset.get("name") == FILE), {})
         url, digest = file.get("browser_download_url") or "", file.get("digest") or ""
@@ -92,7 +96,7 @@ def mine(notes):
 
 def story(found):
     """Every version with its notes, newest first, as one text."""
-    known = {item.version: item for item in found}
+    known = {item.version: item for item in sorted(found, key=lambda item: bool(item.url))}  # A Mac's own release comes first.
     known.update({item.version: item for item in bundled()})  # Their wording may have been improved since.
     here, result = version.number(version.VERSION), []
     for item in sorted(known.values(), key=lambda item: version.number(item.version), reverse=True):
@@ -107,7 +111,7 @@ def download(release, note):
     """Fetch a release and check that it arrived as GitHub has it. note(percent) shows the progress."""
     folder = MEMORY.parent / "updates"
     folder.mkdir(parents=True, exist_ok=True)
-    target, digest = folder / f"{version.NAME}-{release.version}.exe", hashlib.sha256()
+    target, digest = folder / f"{version.NAME}-{release.version}{Path(FILE).suffix}", hashlib.sha256()
     partial = target.with_suffix(".part")
     request = urllib.request.Request(release.url, headers={"User-Agent": version.AGENT})
     try:
@@ -156,11 +160,14 @@ def swap(fresh, exe=None):
 
 def start(exe, *arguments):
     environment = dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT="1")
-    subprocess.Popen([str(exe), *arguments], cwd=str(Path(exe).parent), env=environment, creationflags=subprocess.CREATE_NO_WINDOW)
+    subprocess.Popen([str(exe), *arguments], cwd=str(Path(exe).parent), env=environment, **system.SILENT)
 
 
 def replace(fresh, *arguments):
     """Swap the program and open the new one. If Windows refuses to open it, the old one comes back."""
+    if system.MAC:
+        replace_app(fresh, arguments)
+        return
     before = set(EXE.parent.glob(EXE.stem + ".old*"))
     exe = swap(fresh)
     try:
@@ -171,11 +178,60 @@ def replace(fresh, *arguments):
         raise
 
 
+def replace_app(fresh, arguments):
+    """The same on a Mac, where the program is a folder on a disk image."""
+    app = system.bundle()
+    if system.other_windows():
+        raise ValueError("Voxtide is open in another window. Close it there first, then the new version can be installed.")
+    if not system.moved_in():
+        raise ValueError("Drag Voxtide into your Applications folder first and open it there. From here it cannot update itself.")
+    old, new = (app.with_name(f".{version.NAME}-{word}-{int(time.time())}") for word in ("old", "new"))
+    try:
+        with tempfile.TemporaryDirectory(prefix="voxtide-") as place:
+            run("/usr/bin/hdiutil", "attach", "-nobrowse", "-noautoopen", "-readonly", "-mountpoint", place, str(fresh))
+            try:
+                run("/usr/bin/ditto", f"{place}/{version.NAME}.app", str(new))
+            finally:
+                run("/usr/bin/hdiutil", "detach", "-force", place)
+        app.rename(old)
+        try:
+            new.rename(app)
+        except OSError:
+            old.rename(app)
+            raise
+    except OSError:  # The folder belongs to someone else, or macOS guards it. Then a hand has to do it.
+        shutil.rmtree(new, ignore_errors=True)
+        system.show(fresh)
+        raise ValueError("Voxtide may not replace itself here. The new version is open in the Finder. Close Voxtide, drag the new one into Applications and replace the old one.")
+    folder = system.console_folder()
+    try:
+        system.start_app(app, *(["--console", str(folder.parent)] if folder else []), *arguments)
+    except (OSError, ValueError):  # Better the old version than none.
+        app.rename(new)
+        old.rename(app)
+        shutil.rmtree(new, ignore_errors=True)
+        raise
+
+
+def run(*command):
+    try:
+        failed = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300).returncode
+    except subprocess.TimeoutExpired:
+        failed = True
+    if failed:
+        raise OSError(f"{Path(command[0]).name} failed.")
+
+
 def tidy():
     """Remove what an update left behind. The old program may need a moment to end."""
     if not getattr(sys, "frozen", False):
         return
-    leftovers = [*EXE.parent.glob(EXE.stem + ".old*"), EXE.with_name(EXE.stem + ".new"), 
+    if system.MAC:
+        for folder in system.bundle().parent.glob(f".{version.NAME}-*"):
+            ours = re.fullmatch(rf"\.{version.NAME}-(old|new)-(\d{{10}})", folder.name)  # The names replace_app() gives.
+            if ours and time.time() - int(ours[2]) > (60 if ours[1] == "old" else 3600):  # Another window may be in the middle of it.
+                shutil.rmtree(folder, ignore_errors=True)
+    leftovers = [*(() if system.MAC else EXE.parent.glob(EXE.stem + ".old*")), EXE.with_name(EXE.stem + ".new"),
                  *(file for file in (MEMORY.parent / "updates").glob("*") if time.time() - file.stat().st_mtime > 3600)]  # Another window may be updating.
     for _ in range(20):
         for file in list(leftovers):

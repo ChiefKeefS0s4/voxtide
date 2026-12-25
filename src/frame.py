@@ -1,14 +1,18 @@
 """A window without a title bar. The page reaches the top edge, and moving, resizing and snapping still come from Windows.
 
 Windows is only asked for things from inside its own message handler. Calling it from a Tk callback could run
-other callbacks in the middle of that one, which Python's Tk cannot do.
+other callbacks in the middle of that one, which Python's Tk cannot do. On a Mac, mac.py does all of this.
 """
 import ctypes
-import sys
 import tkinter as tk
 from ctypes import wintypes
 
+import lang
 import neon
+from motion import MAC, WINDOWS
+
+if MAC:
+    import mac
 
 ASK = 0x8000 + 77  # Our own message: 1 to 18 grab that part of the frame, the rest see below.
 REDRAW, MINIMIZE, ZOOM = 100, 101, 102
@@ -25,13 +29,32 @@ class Sizes(ctypes.Structure):
     _fields_ = [("area", wintypes.RECT * 3), ("place", ctypes.c_void_p)]
 
 
+def open_at(root, width, height, least):
+    """The first size of a window: what it would like to have, or what the screen has room for."""
+    room = mac.room() if MAC else None
+    if not room:
+        root.geometry(f"{min(width, max(least, root.winfo_screenwidth() - 60))}x{min(height, max(600, root.winfo_screenheight() - 95))}")
+        return
+    left, top, wide, high = room
+    width, height = min(width, max(least, wide - 24)), min(height, max(600, high - 12))
+    root.wish = f"+{left + max(0, wide - width) // 2}+{top + max(0, high - height) // 3}"
+    root.geometry(f"{width}x{height}{root.wish}")
+
+
+def settle(root):
+    """When the title bar goes, macOS tells Tk where the window lies now, and Tk forgets where it was meant to go. So say it once more."""
+    wish, root.wish = getattr(root, "wish", None), None
+    if wish:
+        root.tk.call("wm", "geometry", root, wish)
+
+
 def handle_of(window):
     return ctypes.windll.user32.GetParent(window.winfo_id())
 
 
 def undress(window):
     """Take the title bar away."""
-    if sys.platform != "win32":
+    if not WINDOWS:
         return
     try:
         user, handle = ctypes.WinDLL("user32"), handle_of(window)
@@ -162,8 +185,15 @@ def become_target(handle):
     return True
 
 
+def in_hand(window):
+    """Whether someone is moving or resizing this window right now."""
+    return WINDOWS and handle_of(window) in HELD
+
+
 def accept_files(window):
-    if sys.platform != "win32":
+    if MAC:
+        mac.accept_files(window)
+    if not WINDOWS:
         return
     handle = handle_of(window)
     try:
@@ -176,15 +206,43 @@ def accept_files(window):
 
 def hovering(window):
     """Files held over the window right now, or None."""
+    if MAC:
+        return tuple(mac.files(window, 0) or ()) or None
     return HOVER.get(handle_of(window)) if HOVER else None
 
 
 def dropped(window):
     """Files dropped since the last call."""
+    if MAC:
+        return mac.files(window, 1) or []
     return DROPS.pop(handle_of(window), []) if DROPS else []
 
 
+def menu(window):
+    """The menu at the top of a Mac's screen. macOS fills the first and the last part itself, among others with Hide and Quit."""
+    bar = tk.Menu(window, tearoff=0)
+    edit = tk.Menu(bar, tearoff=0)
+    for text, event, key in (("Cut", "<<Cut>>", "X"), ("Copy", "<<Copy>>", "C"), ("Paste", "<<Paste>>", "V"), ("Select all", "<<SelectAll>>", "A")):
+        edit.add_command(label=lang.t(text), accelerator="Command-" + key, command=lambda event=event: (window.focus_get() or window).event_generate(event))
+    bar.add_cascade(menu=tk.Menu(bar, name="apple", tearoff=0))
+    bar.add_cascade(label=lang.t("Edit"), menu=edit)
+    bar.add_cascade(label=lang.t("Window"), menu=tk.Menu(bar, name="window", tearoff=0))
+    window.tk.call(window, "configure", "-menu", bar)
+
+
+def follow(window, opened):
+    """What macOS tells the app: that it should quit, and which files were opened in the Finder."""
+    def leave():  # The same way as with the red button, so a running server saves its world first.
+        command = window.protocol("WM_DELETE_WINDOW")
+        window.after(1, lambda: window.tk.call(command) if command else window.destroy())
+    window.tk.createcommand("tk::mac::Quit", leave)
+    window.tk.createcommand("tk::mac::OpenDocument", lambda *paths: opened(paths))
+
+
 def ask(window, what):
+    if MAC:
+        mac.ask(window, {ZOOM: 1, MINIMIZE: 2}.get(what, 0))
+        return
     handle = handle_of(window)
     if handle in OPEN:
         point = wintypes.POINT()
@@ -264,5 +322,6 @@ class Bar(tk.Frame):
     def __init__(self, master):
         super().__init__(master, bg=neon.BG, height=round(34 * neon.scale_of(master)))
         self.pack_propagate(False)
-        Buttons(self).pack(side="right")
+        if not MAC:  # A Mac has its own three on the left.
+            Buttons(self).pack(side="right")
         handle(self)

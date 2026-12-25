@@ -7,7 +7,7 @@ import uuid
 from tkinter import filedialog
 from tkinter import font as tkfont
 
-from PIL import Image, ImageOps, ImageSequence, ImageTk
+from PIL import Image, ImageOps, ImageSequence
 
 import listing
 import neon
@@ -55,7 +55,8 @@ class Preview(tk.Canvas, neon.Ticker):
         self.delete("all")
         key = (width, height, neon.LOOK)
         if self.photo is None or self.photo[0] != key:
-            self.photo = key, ImageTk.PhotoImage(neon.Pane(width, height, neon.BG, NIGHT, inset=round(3 * s), s=s, shine=1).still)
+            d = s * neon.K
+            self.photo = key, neon.photo(neon.Pane(width * neon.K, height * neon.K, neon.BG, NIGHT, inset=round(3 * d), s=d, shine=1).still)
         self.create_image(0, 0, image=self.photo[1], anchor="nw")
         side = round(92 * s)
         picture = pictures[self.turn % len(pictures)] if pictures else None
@@ -187,6 +188,7 @@ class ListPage:
         s = neon.scale_of(master)
         width, height, lean = round(wide * s), round(30 * s), round(8 * s)
         canvas = tk.Canvas(master, width=width, height=height, bg=neon.BG, highlightthickness=0, bd=0, cursor="hand2")
+        width, height, lean, s = width * neon.K, height * neon.K, lean * neon.K, s * neon.K  # From here on in dots.
         shape = Image.new("L", (width * 3, height * 3))
         neon.ImageDraw.Draw(shape).polygon([(lean * 3, 9), (width * 3 - 6, 9), ((width - lean) * 3 - 6, height * 3 - 9), (0, height * 3 - 9)], fill=255)
         shape = shape.resize((width, height), Image.LANCZOS)
@@ -197,7 +199,7 @@ class ListPage:
             if glow:
                 picture.paste(paint, mask=shape.filter(neon.ImageFilter.GaussianBlur(3 * s)))
             picture.paste(paint, mask=shape)
-            pictures.append(ImageTk.PhotoImage(picture))
+            pictures.append(neon.photo(picture))
         item = canvas.create_image(0, 0, anchor="nw", image=pictures[0])
         canvas.bind("<Enter>", lambda event: canvas.itemconfigure(item, image=pictures[1]))
         canvas.bind("<Leave>", lambda event: canvas.itemconfigure(item, image=pictures[0]))
@@ -371,7 +373,7 @@ class ListPage:
     def show_icons(self):
         for child in self.strip.winfo_children():
             child.destroy()
-        s = neon.scale_of(self.root)
+        s = neon.scale_of(self.root) * neon.K
         self.thumbs, self.icons = [], listing.pictures(self.console_folder(), self.entry)
         self.picture_at = min(self.picture_at, max(0, len(self.icons) - 1))
         for index, path in enumerate(self.icons):
@@ -385,9 +387,9 @@ class ListPage:
                 scaled = picture.resize((side, side), Image.LANCZOS)
                 back.paste(scaled, mask=scaled)
                 if side == round(92 * s):
-                    self.thumbs.append(ImageTk.PhotoImage(back))
+                    self.thumbs.append(neon.photo(back))
             label = tk.Label(self.strip, bd=0, bg=neon.CYAN if index == self.picture_at else neon.BG, cursor="hand2", padx=2, pady=2)
-            label.photo = ImageTk.PhotoImage(back)
+            label.photo = neon.photo(back)
             label.configure(image=label.photo)
             label.grid(row=index // 12, column=index % 12, padx=3, pady=3)
             label.bind("<Button-1>", lambda event, index=index: (setattr(self, "picture_at", index), self.show_icons(), setattr(self.preview, "turn", index)))

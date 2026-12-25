@@ -6,7 +6,7 @@ import random
 import tkinter as tk
 from functools import lru_cache
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageTk
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 import neon
 from lang import t
@@ -56,8 +56,8 @@ class LookCard(neon.Glass, neon.Ticker):
         return self.alive
 
     def paint(self):
-        width, height, s = self.winfo_width(), self.winfo_height(), self.s
-        if width < 60:
+        width, height, s = self.winfo_width() * neon.K, self.winfo_height() * neon.K, self.s * neon.K
+        if width < 60 * neon.K:
             return
         page, gap = self["bg"], round(5 * s)
         with wearing(*self.look):
@@ -192,10 +192,11 @@ class Mixer(tk.Frame):
         self.slots.pack()
         self.field.pack(pady=8)
         self.hue.pack()
-        self.across = Image.linear_gradient("L").rotate(90).resize((self.wide, self.tall))
-        self.down = ImageChops.invert(Image.linear_gradient("L")).resize((self.wide, self.tall))
-        full = lambda value: Image.new("L", (self.wide, self.low), value)
-        self.rainbow = Image.merge("HSV", (self.across.resize((self.wide, self.low)), full(190), full(255))).convert("RGB")
+        area, strip = (self.wide * neon.K, self.tall * neon.K), (self.wide * neon.K, self.low * neon.K)
+        self.across = Image.linear_gradient("L").rotate(90).resize(area)
+        self.down = ImageChops.invert(Image.linear_gradient("L")).resize(area)
+        full = lambda value: Image.new("L", strip, value)
+        self.rainbow = Image.merge("HSV", (self.across.resize(strip), full(190), full(255))).convert("RGB")
         self.slots.bind("<Button-1>", self.slot)
         for part, function in ((self.field, self.shade), (self.hue, self.turn)):
             part.bind("<Button-1>", function)
@@ -204,13 +205,13 @@ class Mixer(tk.Frame):
 
     def framed(self, picture):
         result = Image.new("RGB", picture.size, self["bg"])
-        result.paste(picture, mask=neon.outline(*picture.size, 0, neon.corner(picture.height, self.s)))
-        return ImageTk.PhotoImage(result)
+        result.paste(picture, mask=neon.outline(*picture.size, 0, neon.corner(picture.height, self.s * neon.K)))
+        return neon.photo(result)
 
     def paint(self):
         s, wide, tall, field, hue = self.s, self.wide, self.tall, self.field, self.hue
         h, sat, value = self.colors[self.at]
-        field.photo = self.framed(Image.merge("HSV", (Image.new("L", (wide, tall), round(h * 255)), self.across, self.down)).convert("RGB"))
+        field.photo = self.framed(Image.merge("HSV", (Image.new("L", self.across.size, round(h * 255)), self.across, self.down)).convert("RGB"))
         field.delete("all")
         field.create_image(0, 0, anchor="nw", image=field.photo)
         r = 7 * s
@@ -221,16 +222,17 @@ class Mixer(tk.Frame):
         hue.create_image(0, 0, anchor="nw", image=hue.photo)
         x = min(wide - 5 * s, max(4 * s, h * wide))
         hue.create_line(x, 1, x, self.low - 1, fill="#FFFFFF", width=round(4 * s))
-        art = Image.new("RGB", (wide, self.tile), self["bg"])
+        s, wide, tile = s * neon.K, wide * neon.K, self.tile * neon.K  # The rest is one picture, so it counts in dots.
+        art = Image.new("RGB", (wide, tile), self["bg"])
         step = wide / len(self.colors)
         for index, name in enumerate(self.names):
             color, chosen = code(self.colors[index]), index == self.at
-            pane = neon.Pane(step - 8 * s, self.tile, self["bg"], color, s=s, veil=1 if chosen else .45, shine=1)
+            pane = neon.Pane(step - 8 * s, tile, self["bg"], color, s=s, veil=1 if chosen else .45, shine=1)
             art.paste(pane.still, (round(index * step + 4 * s), 0))
             dark = sum(a * b for a, b in zip(neon.rgb(color), (.3, .59, .11))) < 130 or not chosen
-            ImageDraw.Draw(art).text(((index + .5) * step, self.tile / 2), t(name) if name else color, font=neon.face(t(name) if name else color, round(15 * s)),
+            ImageDraw.Draw(art).text(((index + .5) * step, tile / 2), t(name) if name else color, font=neon.face(t(name) if name else color, round(15 * s)),
                                      fill="#FFFFFF" if dark else "#000000", anchor="mm")
-        self.slots.photo = ImageTk.PhotoImage(art)
+        self.slots.photo = neon.photo(art)
         self.slots.create_image(0, 0, anchor="nw", image=self.slots.photo)
 
     def slot(self, event):
@@ -273,7 +275,8 @@ def design(widget):
         s, base = neon.scale_of(widget), card["bg"]
         top = tk.Frame(card, bg=base)
         top.pack(padx=8, pady=(12, 0))
-        wide, high = round(392 * s), round(238 * s)
+        d = s * neon.K
+        wide, high = round(392 * d), round(238 * d)
         show = tk.Label(top, bg=base, bd=0)
         show.pack(side="left", padx=(2, 18))
         right = tk.Frame(top, bg=base)
@@ -301,12 +304,12 @@ def design(widget):
                 return
             state["clock"] += .16 if neon.MOTION else 0
             with wearing("Your own", *look()):
-                picture = mock(wide, high, state["clock"], s)
-                shape = neon.outline(wide, high, 0, neon.corner(high, s))
+                picture = mock(wide, high, state["clock"], d)
+                shape = neon.outline(wide, high, 0, neon.corner(high, d))
             result = Image.new("RGB", (wide, high), base)
             result.paste(picture, mask=shape)
             if getattr(show, "photo", None) is None:
-                show.photo = ImageTk.PhotoImage(result)
+                show.photo = neon.photo(result)
                 show.configure(image=show.photo)
             else:
                 show.photo.paste(result)

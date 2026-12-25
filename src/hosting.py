@@ -1,4 +1,4 @@
-"""Windows host helpers. No local paths or host settings enter a setup export."""
+"""Helpers around the computer that hosts: Java, ports, memory, consoles, backups. No local paths or settings enter a setup export."""
 import ctypes
 import hashlib
 import json
@@ -8,6 +8,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import urllib.request
@@ -16,6 +17,7 @@ from datetime import datetime
 from pathlib import Path
 
 import cursepack
+import system
 import trust
 import version
 from provision import fetch
@@ -44,6 +46,8 @@ def protect(data, decrypt=False):
 
 
 def load_key():
+    if system.MAC:
+        return system.read_key()
     try:
         return protect(KEYFILE.read_bytes(), True).decode("utf-8")
     except (OSError, ValueError):
@@ -52,7 +56,9 @@ def load_key():
 
 def save_key(key):
     """Remember the host's own CurseForge key on this PC. An empty key forgets it."""
-    if key:
+    if system.MAC:
+        system.keep_key(key)
+    elif key:
         KEYFILE.parent.mkdir(parents=True, exist_ok=True)
         KEYFILE.write_bytes(protect(key.encode("utf-8")))
     elif KEYFILE.exists():
@@ -71,20 +77,14 @@ def java_target(game):
     if version >= (1, 18):
         return 17
     if version >= (1, 17):
-        return 16
+        return 17 if system.APPLE_CHIP else 16  # Java 16 was never made for Apple's chips.
     return 8
 
 
 def memory_gb():
-    class Memory(ctypes.Structure):
-        _fields_ = [("length", ctypes.c_uint32), ("load", ctypes.c_uint32),
-                    ("total", ctypes.c_uint64), ("available", ctypes.c_uint64),
-                    ("other", ctypes.c_uint64 * 5)]
-    stats = Memory()
-    stats.length = ctypes.sizeof(stats)
-    if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stats)):
-        return round(stats.total / 2**30), int(stats.available / 2**30)
-    return 8, 4
+    """All memory and the free part of it, in GB."""
+    found = system.memory()
+    return (round(found[0] / 2**30), int(found[1] / 2**30)) if found else (8, 4)
 
 
 def suggested_ram(loader, memory):
@@ -94,6 +94,17 @@ def suggested_ram(loader, memory):
 
 
 def free_port(port):
+    if system.MAC:  # There, a port may look free although a server listens on another kind of address. So knock as well.
+        try:
+            for family, address in ((socket.AF_INET, ""), (socket.AF_INET6, "::")):
+                with socket.socket(family) as sock:
+                    sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                    sock.bind((address, port))
+            with socket.socket() as sock:
+                sock.settimeout(.3)
+                return sock.connect_ex(("127.0.0.1", port)) != 0
+        except (OSError, OverflowError):
+            return False
     try:
         with socket.socket() as sock:
             sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
@@ -114,11 +125,11 @@ def java_version(path):
     try:
         info = subprocess.run([str(path), "-XshowSettings:properties", "-version"],
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                              creationflags=subprocess.CREATE_NO_WINDOW,
-                              stdin=subprocess.DEVNULL, timeout=8)
+                              stdin=subprocess.DEVNULL, timeout=8, **system.SILENT)
         text = info.stdout.decode("utf-8", "replace")
         match = re.search(r"java\.specification\.version = (?:1\.)?(\d+)", text)
-        if info.returncode == 0 and match and "sun.arch.data.model = 64" in text:
+        native = not system.APPLE_CHIP or "os.arch = aarch64" in text  # Made for Intel it would run, but slowly.
+        if info.returncode == 0 and match and native and "sun.arch.data.model = 64" in text:
             return int(match[1])
     except (OSError, subprocess.TimeoutExpired):
         pass
@@ -127,11 +138,19 @@ def java_version(path):
 
 def candidates():
     if os.getenv("JAVA_HOME"):
-        yield Path(os.environ["JAVA_HOME"]) / "bin/java.exe"
+        yield Path(os.environ["JAVA_HOME"]) / "bin" / system.JAVA
     for folder in os.environ.get("PATH", "").split(os.pathsep):
         path = Path(folder.strip('"'))
-        if path.is_absolute():
-            yield path / "java.exe"
+        if path.is_absolute() and path != Path("/usr/bin"):  # Apple's own only says that Java is missing.
+            yield path / system.JAVA
+    if system.MAC:
+        support = system.programs_data()
+        for base, place in ((Path("/Library/Java/JavaVirtualMachines"), "*/Contents/Home/bin/java"), (Path.home() / "Library/Java/JavaVirtualMachines", "*/Contents/Home/bin/java"),
+                            (Path("/opt/homebrew/opt"), "openjdk*/bin/java"), (Path("/usr/local/opt"), "openjdk*/bin/java"),
+                            (support / "ModrinthApp/meta/java_versions", "**/bin/java"), (support / "PrismLauncher/java", "**/bin/java"),
+                            (support / "minecraft/runtime", "**/bin/java")):
+            yield from sorted(base.glob(place), reverse=True)
+        return
     apps = Path(os.environ["ProgramFiles"])
     roaming = Path(os.environ["APPDATA"])
     for base in (apps / "Java", apps / "Eclipse Adoptium", apps / "Microsoft", apps / "Zulu",
@@ -146,7 +165,7 @@ def candidates():
 def find_java(major):
     seen = set()
     cache = CACHE / str(major)
-    for path in [*cache.glob("*/bin/java.exe"), *candidates()]:
+    for path in [*(cache.glob("**/Contents/Home/bin/java") if system.MAC else cache.glob("*/bin/java.exe")), *candidates()]:
         if path in seen or not path.is_file():
             continue
         seen.add(path)
@@ -162,27 +181,47 @@ def find_java(major):
     return None
 
 
-def download_java(major, status):
+def java_offer(major):
+    """Where this Java comes from: address, size and fingerprint."""
+    if major == 8 and system.APPLE_CHIP:  # Temurin starts later there. Azul makes the same Java for these Macs.
+        api, wanted = "https://api.azul.com/metadata/v1/zulu/packages/", ("?java_version=8&os=macos&arch=arm&archive_type=tar.gz&java_package_type=jre"
+                                                                         "&latest=true&release_status=ga&javafx_bundled=false&availability_types=CA")
+        found = max(json.loads(fetch(api + wanted)), key=lambda item: item["java_version"])
+        info = json.loads(fetch(api + found["package_uuid"]))
+        url, size, digest = info["download_url"], int(info["size"]), "sha256:" + info["sha256_hash"]
+        if not url.startswith("https://cdn.azul.com/zulu/bin/"):
+            raise ValueError("Unexpected download location.")
+        return url, size, digest
     repo = f"https://github.com/adoptium/temurin{major}-binaries"
-    api = repo.replace("github.com", "api.github.com/repos") + "/releases/latest"
+    kind = "jdk" if major == 16 else "jre"
+    chip = "aarch64" if system.APPLE_CHIP else "x64"
+    try:
+        files = json.loads(fetch(repo.replace("github.com", "api.github.com/repos") + "/releases/latest"))["assets"]
+        computer = r"x64_windows_hotspot_.+\.zip" if system.WINDOWS else chip + r"_mac_hotspot_.+\.tar\.gz"
+        asset = next(f for f in files if re.fullmatch(rf"OpenJDK{major}U-{kind}_{computer}", f["name"]))
+        url, size, digest = asset["browser_download_url"], asset["size"], asset.get("digest") or ""
+        if not digest:
+            digest = "sha256:" + fetch(url+".sha256.txt").decode().split()[0]
+    except (OSError, ValueError, LookupError, StopIteration):  # GitHub only answers so many questions an hour. Adoptium knows the same files.
+        answer = fetch(f"https://api.adoptium.net/v3/assets/latest/{major}/hotspot?vendor=eclipse&image_type={kind}"
+                       + ("&os=windows&architecture=x64" if system.WINDOWS else f"&os=mac&architecture={chip}"))
+        package = json.loads(answer)[0]["binary"]["package"]
+        url, size, digest = package["link"], package["size"], "sha256:" + package["checksum"]
+    if not url.startswith(repo + "/releases/download/") or not re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
+        raise ValueError("Unexpected download location.")
+    return url, int(size), digest
+
+
+def download_java(major, status):
     status(f"Finding a 64-bit Temurin Java {major} runtime…")
     try:
-        files = json.loads(fetch(api))["assets"]
-        kind = "jdk" if major == 16 else "jre"
-        asset = next(f for f in files if re.fullmatch(
-            rf"OpenJDK{major}U-{kind}_x64_windows_hotspot_.+\.zip", f["name"]))
-        url, digest = asset["browser_download_url"], asset.get("digest") or ""
-        if not url.startswith(repo + "/releases/download/"):
-            raise ValueError("Unexpected download location.")
-        if not re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
-            digest = "sha256:" + fetch(url+".sha256.txt").decode().split()[0]
+        url, total, digest = java_offer(major)
         CACHE.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=CACHE) as temp:
-            archive = Path(temp) / "java.zip"
+            archive = Path(temp) / "java.archive"
             request = urllib.request.Request(url, headers={"User-Agent": version.AGENT})
             fingerprint = hashlib.sha256()
             with urllib.request.urlopen(request, timeout=90) as response, archive.open("wb") as file:
-                total = int(asset["size"])
                 for block in iter(lambda: response.read(1024*1024), b""):
                     fingerprint.update(block)
                     file.write(block)
@@ -191,19 +230,24 @@ def download_java(major, status):
                 raise ValueError("The download arrived damaged. Try again.")
             status(f"Unpacking Java {major} for this user…")
             stage = Path(temp) / "runtime"
-            with zipfile.ZipFile(archive) as z:
-                z.extractall(stage)
-            java = next(stage.glob("*/bin/java.exe"))
+            if system.MAC:
+                with tarfile.open(archive) as t:
+                    t.extractall(stage, filter="data")
+                java = next(stage.glob("**/Contents/Home/bin/java"))
+            else:
+                with zipfile.ZipFile(archive) as z:
+                    z.extractall(stage)
+                java = next(stage.glob("*/bin/java.exe"))
             if java_version(java) != major:
                 raise ValueError("The new Java does not start on this PC. An antivirus may have stopped it.")
             target = CACHE / str(major)
             target.mkdir(exist_ok=True)
-            package = java.parent.parent
-            dest = target / package.name
+            inside = java.relative_to(stage)  # The first folder in it is the whole package.
+            dest = target / inside.parts[0]
             if not dest.exists():
-                package.rename(dest)
-            if java_version(dest / "bin/java.exe") == major:
-                return str(dest / "bin/java.exe")
+                (stage / inside.parts[0]).rename(dest)
+            if java_version(target / inside) == major:
+                return str(target / inside)
             raise ValueError("The new Java does not start on this PC. An antivirus may have stopped it.")
     except Exception as exc:
         raise RuntimeError(f"Java {major} could not be installed. Minecraft runs on it. {trust.explain(exc)}") from exc
@@ -213,7 +257,7 @@ def resolve_java(game, manual, status):
     major = java_target(game)
     if manual:
         java = shutil.which(manual)
-        detected = java_version(java) if java and Path(java).name.lower() == "java.exe" else None
+        detected = java_version(java) if java and Path(java).name.lower() == system.JAVA else None
         if not detected or (major and detected < major):
             raise ValueError(f"The chosen Java does not fit. This Minecraft needs a 64-bit Java {major or 8} or newer. Choose Automatic under Options.")
         return java
@@ -224,6 +268,8 @@ def resolve_java(game, manual, status):
 
 
 def playit_path():
+    if system.MAC:
+        return next((str(path) for path in map(Path, ("/usr/local/bin/playit", "/opt/homebrew/bin/playit", "/opt/playit/playit")) if path.is_file()), "") or shutil.which("playit") or ""
     for key in ("ProgramFiles", "LOCALAPPDATA", "ProgramFiles(x86)"):
         if key not in os.environ:
             continue
@@ -252,8 +298,9 @@ def remember(folder):
 
 
 def console_path(folder):
+    """The console of a server. On a Mac the app itself is every server's console, so there is no file to look for."""
     path = folder / "Console/Server Console.exe"
-    if not path.is_file() or not (folder / "Console/host.json").is_file() or not (folder / "server-preset.json").is_file():
+    if system.WINDOWS and not path.is_file() or not (folder / "Console/host.json").is_file() or not (folder / "server-preset.json").is_file():
         raise ValueError("This folder is not a Voxtide server, or parts of it are missing. Choose the folder with Open Console.bat in it.")
     return path
 
@@ -275,7 +322,7 @@ def update_console(exe):
 def mark_console(folder):
     """A console that updated itself notes its number, so an older launcher does not put its own version back."""
     try:
-        if getattr(sys, "frozen", False):
+        if getattr(sys, "frozen", False) and system.WINDOWS:
             (folder / "build.txt").write_text(str(BUILD))
     except OSError:
         pass
@@ -283,10 +330,13 @@ def mark_console(folder):
 
 def open_console(folder, start=False):
     exe = console_path(folder)
-    update_console(exe)
-    args = [str(exe)] + (["--start"] if start else [])
-    env = dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT="1")
-    subprocess.Popen(args, cwd=folder, env=env, creationflags=subprocess.CREATE_NO_WINDOW)
+    if system.MAC:
+        system.start_console(folder, start)
+    else:
+        update_console(exe)
+        args = [str(exe)] + (["--start"] if start else [])
+        env = dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT="1")
+        subprocess.Popen(args, cwd=folder, env=env, **system.SILENT)
     try:
         remember(folder)
     except OSError:
@@ -296,7 +346,12 @@ def open_console(folder, start=False):
 def lan_addresses():
     try:
         import ipaddress
-        addresses = socket.gethostbyname_ex(socket.gethostname())[2]
+        if system.MAC:  # Its own name often leads nowhere, and asking for it can take seconds.
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as route:
+                route.connect(("192.0.2.1", 9))
+                addresses = [route.getsockname()[0]]
+        else:
+            addresses = socket.gethostbyname_ex(socket.gethostname())[2]
         networks = [ipaddress.ip_network(prefix) for prefix in
                     ("192.168.0.0/16", "10.0.0.0/8", "172.16.0.0/12")]
         options = sorted(set(ip for ip in addresses if any(ipaddress.ip_address(ip) in net for net in networks)))
@@ -329,7 +384,7 @@ def backup_world(server, name, status):
                 directory = Path(base)
                 for child in dirs + files:
                     path = directory / child
-                    if path.lstat().st_file_attributes & 0x400:
+                    if system.linked(path):
                         raise ValueError(f"Cannot back up a linked file or folder: {child}")
                 for child in files:
                     if child != "session.lock":
@@ -389,12 +444,8 @@ def raise_walk_error(error):
 
 def console_lock(folder):
     """Prevent two consoles from editing or starting the same server."""
-    import msvcrt
     lock = (folder / ".console.lock").open("a+b")
-    try:
-        lock.seek(0)
-        msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-    except OSError:
-        lock.close()
-        return None
-    return lock
+    if system.lock(lock):
+        return lock
+    lock.close()
+    return None

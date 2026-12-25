@@ -30,6 +30,7 @@ import provision
 import quick
 import rules_page
 import studio
+import system
 import trust
 import update
 import update_page
@@ -725,7 +726,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         nav = neon.LiquidNav(top, ["Installed", "Get mods"], command=self.show_mod_tab, size=15)
         nav.pack(side="left")
         neon.push(top, "Add a file", self.import_local_mod, "secondary", 100).pack(side="right")
-        neon.push(top, "Open folder", lambda: os.startfile(str(self.core.get_mods_dir(self.folder))), "quiet", 100).pack(side="right", padx=6)
+        neon.push(top, "Open folder", lambda: system.show(self.core.get_mods_dir(self.folder)), "quiet", 100).pack(side="right", padx=6)
         self.mod_stage = neon.Stage(page)
         self.mod_stage.grid(row=1, column=0, sticky="nsew")
         mine, shop = self.mod_stage.add("Installed"), self.mod_stage.add("Get mods")
@@ -1002,7 +1003,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         neon.words(page, "Playit is a free service that gives your PC a public address. You do this once.", 14, neon.TEXT_SOFT, fit=True).grid(
             row=3, column=0, sticky="ew", padx=8, pady=(2, 10))
         self.tunnel_text = tk.StringVar()
-        steps = [("Install Playit and link it to your free account.", [("Get Playit", "https://playit.gg/download/windows")]),
+        steps = [("Install Playit and link it to your free account.", [("Get Playit", "https://playit.gg/download/" + ("macos" if system.MAC else "windows"))]),
                  (None, [("Copy target", None), ("Open tunnels", "https://playit.gg/account/tunnels")])]
         for number, (text, buttons) in enumerate(steps, 1):
             card = neon.Panel(page, neon.CARD)
@@ -1050,7 +1051,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         if self.auto_start_playit_var.get():
             path = self.playit_path_var.get().strip()
             if not Path(path).is_file():
-                path = hosting.playit_path() or filedialog.askopenfilename(parent=self.root, title=t("Where is playit.exe?"), filetypes=[("Playit", "*.exe")])
+                path = hosting.playit_path() or filedialog.askopenfilename(parent=self.root, title=t("Where is playit.exe?"), filetypes=[("Playit", "*.exe" if system.WINDOWS else "*")])
             if not path:
                 self.auto_start_playit_var.set(False)
                 self.say("Install Playit first.", neon.AMBER)
@@ -1097,7 +1098,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
                 return
             try:  # The new console waits until this one has closed.
                 update.replace(file, "--updated", *(["--start"] if self.was_on else []))
-            except OSError as error:
+            except (OSError, ValueError) as error:
                 self.update_failed(error)
                 return
             self.on_close()

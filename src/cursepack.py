@@ -7,6 +7,7 @@ import re
 import shutil
 import stat
 import tempfile
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -15,10 +16,11 @@ from dataclasses import dataclass
 from pathlib import Path, PureWindowsPath
 
 import sides
+import system
 import trust  # Applies certificate handling to all urllib requests.
 import version
 
-INSTANCES = Path.home() / "curseforge/minecraft/Instances"
+INSTANCES = Path.home() / ("Documents" if system.MAC else "") / "curseforge/minecraft/Instances"
 LOADERS = {"forge": "Forge", "fabric": "Fabric", "neoforge": "NeoForge", "quilt": "Quilt"}
 FOLDERS = {"mods", "config", "defaultconfigs", "kubejs", "scripts", "global_packs",
            "openloader", "globalpacks", "datapacks", "paxi", "resources", "patchouli_books",
@@ -52,6 +54,11 @@ class Pack:
 def stamp(path):
     item = path.stat()
     return item.st_size, item.st_mtime_ns
+
+
+def path_key(text):
+    """The same for all spellings that a drive may take for one file: upper and lower case, and letters like ü in one or two parts."""
+    return unicodedata.normalize("NFC", text).casefold()
 
 
 def safe_parts(text):
@@ -151,9 +158,9 @@ def inspect(path):
             if not allowed(rest):
                 continue
             dest = "/".join(rest)
-            if dest.casefold() in seen:
+            if path_key(dest) in seen:
                 raise ValueError("Duplicate path in modpack: "+dest)
-            seen.add(dest.casefold())
+            seen.add(path_key(dest))
             size += info.file_size
             if size > 12*1024**3 or info.file_size > 1024**3:
                 raise ValueError("Modpack contents exceed the size limit.")
@@ -297,9 +304,9 @@ def prepare(pack, target, profile, token, status):
             skipped.append(f"Non-JAR entry {key[0]}/{key[1]}")
             continue
         name = record[0]
-        if len(safe_parts(name))!=1 or name.casefold() in used:
+        if len(safe_parts(name))!=1 or path_key(name) in used:
             raise ValueError(f"Invalid or duplicate mod filename: {name}")
-        used.add(name.casefold())
+        used.add(path_key(name))
         jobs.append((record,mods/name))
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         futures = {pool.submit(copy_mod,record,dest):record[0] for record,dest in jobs}

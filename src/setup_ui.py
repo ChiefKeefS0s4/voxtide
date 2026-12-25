@@ -25,6 +25,7 @@ import installer
 import neon
 import provision
 import studio
+import system
 import trust
 import update
 import update_page
@@ -51,7 +52,7 @@ class Setup(update_page.UpdatePage, drops.Drops):
     def __init__(self, root):
         self.root = root
         root.title("Voxtide")
-        root.geometry(f"{min(1120, max(980, root.winfo_screenwidth() - 60))}x{min(740, max(600, root.winfo_screenheight() - 95))}")
+        frame.open_at(root, 1120, 740, 1060)
         root.minsize(1060, 600)
         root.protocol("WM_DELETE_WINDOW", self.close)
         neon.guard(root)
@@ -81,7 +82,7 @@ class Setup(update_page.UpdatePage, drops.Drops):
         self.ram = tk.StringVar(value=str(data.get("max_ram_gb", 4)))
         self.port = tk.StringVar(value=str(self.seed_port))
         self.launch = tk.BooleanVar(value=True)
-        self.pack = self.pack_temp = self.watch = None
+        self.pack = self.pack_temp = self.setup_temp = self.watch = None
         self.pack_profile = ""
         self.world = None  # A world to put into the new server: (path, name, version)
         self.directory = None
@@ -179,12 +180,13 @@ class Setup(update_page.UpdatePage, drops.Drops):
     # Dropped files
 
     def takes(self):
-        return "pack", "world", "server"
+        return "pack", "world", "server", "setup"
 
     def drop_words(self, kind):
         return dict(pack=("Drop to use this modpack", "It becomes a new server."),
                     world=("Drop to make a server with this world", "The world is copied. The original stays where it is."),
                     server=("Drop to open this server", "Its console opens."),
+                    setup=("Drop to use your friend's setup", "Name, version and mods are filled in for you."),
                     mods=("Mods belong to a server", "Open the server, then drop them onto its window."),
                     data=("Data packs belong to a server", "Open the server, then drop them onto its window."),
                     pictures=("Pictures belong to a server", "Open the server, then drop them onto its window."),
@@ -197,8 +199,49 @@ class Setup(update_page.UpdatePage, drops.Drops):
             self.load_pack(paths[0])
         elif kind == "server":
             self.open_server(paths[0])
+        elif kind == "setup":
+            self.use_setup(paths[0])
         else:
             self.use_world(paths[0])
+
+    def use_setup(self, path):
+        """A setup ZIP from a friend. What the friend decided is filled in, the rest is chosen for this computer."""
+        temp = tempfile.TemporaryDirectory(prefix="VoxtideSetup-")
+        base, pack = Path(temp.name), None
+        try:
+            with zipfile.ZipFile(path) as z:
+                for name in {"preset.json", "loader.jar", "modrinth.mrpack", "curseforge.zip"} & set(z.namelist()):
+                    z.extract(name, base)
+            try:
+                data = json.loads((base / "preset.json").read_text(encoding="utf-8-sig"))
+                wishes = str(data["server_name"]), str(data["minecraft_version"]), data["loader"], int(data.get("port", 25565)), int(data.get("max_ram_gb", 4))
+                parts = [base / name for key, name in (("local_jar", "loader.jar"), ("modrinth", "modrinth.mrpack"), ("curseforge", "curseforge.zip")) if data.get(key)]
+                if not all(part.is_file() for part in parts):
+                    raise ValueError("incomplete")
+            except (AttributeError, KeyError, TypeError, ValueError) as exc:
+                raise ValueError("This setup ZIP cannot be used. Something in it is missing or damaged. Ask your friend to make a new one.") from exc
+            preset = provision.validate(*wishes)
+            if data.get("modrinth") or data.get("curseforge"):
+                pack = self.read_pack(parts[-1])
+        except Exception as exc:
+            temp.cleanup()
+            self.say(trust.explain(exc, path.name), neon.RED)
+            return
+        if self.pack:
+            self.remove_pack()
+        if self.setup_temp:
+            self.setup_temp.cleanup()
+        self.setup_temp = temp
+        self.loader, self.game, self.jar = preset["loader"], preset["minecraft_version"], str(base / "loader.jar") if data.get("local_jar") else ""
+        self.auto_ram.set(data.get("auto_ram", False))
+        self.ram.set(str(preset["max_ram_gb"]))
+        self.auto_port, self.seed_port = data.get("auto_port", False), preset["port"]
+        self.port.set(str(preset["port"]))
+        self.pick_port()
+        self.name.set(self.free_name(preset["server_name"]))
+        if pack:
+            self.use_pack(pack, shared=True)
+        self.go("New server")
 
     def use_world(self, path):
         """The new server starts with this world, in the version it was played in."""
@@ -243,7 +286,7 @@ class Setup(update_page.UpdatePage, drops.Drops):
                 pass
             rows.append(row)
         self.server_rows = neon.Rows(page, on_button=lambda row: self.open_server(row.data, True), on_open=lambda row: self.open_server(row.data),
-                                     on_extra=lambda row: os.startfile(str(row.data)), height=84, raw=True,
+                                     on_extra=lambda row: system.show(row.data), height=84, raw=True,
                                      empty="No servers yet. Open New server and press Create.")
         self.server_rows.grid(row=1, column=0, sticky="nsew")
         self.server_rows.set(rows)
@@ -431,7 +474,7 @@ class Setup(update_page.UpdatePage, drops.Drops):
                 self.auto_port = False
                 self.port.set(str(int(answer[1])))
         elif key == "java":
-            self.java.set(filedialog.askopenfilename(parent=self.root, title=t("Choose java.exe, or cancel for automatic"), filetypes=[("Java", "java.exe")]))
+            self.java.set(filedialog.askopenfilename(parent=self.root, title=t("Choose java.exe, or cancel for automatic"), filetypes=[("Java", system.JAVA)]))
         elif key == "profile":
             path = filedialog.askdirectory(parent=self.root, title=t("Choose the profile folder with minecraftinstance.json"), mustexist=True)
             if path and not (Path(path) / "minecraftinstance.json").is_file():
@@ -780,7 +823,7 @@ class Setup(update_page.UpdatePage, drops.Drops):
 
     def exported(self, path):
         self.set_free("New server")
-        self.say("The ZIP is ready. Your friend extracts it and opens Voxtide.", neon.LIME, "Show it", lambda: os.startfile(str(Path(path).parent)))
+        self.say("The ZIP is ready. Your friend extracts it and opens Voxtide." if system.WINDOWS else "The ZIP is ready. Your friend drops it onto the window of Voxtide.", neon.LIME, "Show it", lambda: system.show(Path(path).parent))
 
     def created(self, folder, start):
         self.set_free("New server")
@@ -804,12 +847,14 @@ class Setup(update_page.UpdatePage, drops.Drops):
         if self.watch:
             self.watch.stop()
         self.cleanup_pack()
+        if self.setup_temp:
+            self.setup_temp.cleanup()
         self.root.destroy()
 
     def finish_update(self, file):
         try:
             update.replace(file, "--updated")
-        except OSError as error:
+        except (OSError, ValueError) as error:
             self.update_failed(error)
             return
         self.shut()

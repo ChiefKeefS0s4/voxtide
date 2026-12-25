@@ -2,7 +2,7 @@
 
 Windows' normal timers fire about every 16 ms, and never evenly. Movement driven by them stutters on any screen.
 Here a thread waits for the screen itself and strikes once per picture. Whatever moves is worked out and drawn within
-that one strike, so all parts of a window change together.
+that one strike, so all parts of a window change together. On a Mac, mac.py brings the clock and the layer.
 """
 import ctypes
 import math
@@ -15,6 +15,10 @@ from ctypes import wintypes
 from functools import lru_cache
 
 from PIL import Image, ImageChops, ImageDraw
+
+from system import MAC, WINDOWS
+if MAC:
+    import mac
 
 QUICKEST = 1 / 150  # Screens that are faster than this get every second or third picture.
 AMBIENT = 1 / 66  # For things that drift slowly. On a slow PC the pause gets longer, so they never take much of it.
@@ -89,7 +93,10 @@ class Beat:
     # In the thread
 
     def flush(self):
-        """Wait until Windows has put a picture on the screen."""
+        """Wait until the system has put a picture on the screen."""
+        if MAC:
+            self.screen = mac.beat() or self.screen
+            return time.perf_counter()
         before = time.perf_counter()
         try:
             failed = ctypes.windll.dwmapi.DwmFlush()
@@ -105,12 +112,14 @@ class Beat:
         last, rest, check = time.perf_counter(), 0.0, 0.0
         while self.alive and number == self.round:
             if rest > .05:
+                if MAC and rest > .2:
+                    mac.rest()
                 self.again.wait(rest)
             now = self.flush()
             step = self.screen if self.light else self.step  # After a strike that drew nothing the next one may follow at once.
             while now - last < (step if self.again.is_set() else max(step, rest)) - self.screen * .5:
                 now = self.flush()
-            if now > check:
+            if now > check and WINDOWS:
                 check, self.screen = now + 3, refresh_time() or self.screen
             self.time += max(1, round((now - last) / self.screen)) * self.screen
             last = now
@@ -219,7 +228,7 @@ class Blend(ctypes.Structure):
 
 
 HANDLE, COPY, OR, BLACK = ctypes.c_void_p, 0x00CC0020, 0x00EE0086, 0x00000042
-if sys.platform == "win32":
+if WINDOWS:
     user, gdi, blending = ctypes.WinDLL("user32"), ctypes.WinDLL("gdi32"), ctypes.WinDLL("msimg32")
     INT, UINT, DWORD = ctypes.c_int, ctypes.c_uint, wintypes.DWORD
     for call, result, wants in (
@@ -307,19 +316,14 @@ def grab(widget):
     return sheet
 
 
-class Veil(Ticker):
-    """The old view on a see-through window of its own, right above the launcher's.
+class Layer:
+    """The old view of a widget on a see-through window of its own, right above the launcher's. Clicks go straight through to the new view."""
+    k = 1  # Dots of the picture for one of Tk's.
 
-    The new view is drawn completely underneath before anything moves, so nothing half-drawn ever shows. The old one then
-    pours away behind a glowing wave, or fades. Clicks go straight through to the new view.
-    """
-    HOLD = 3  # Pictures to wait, so that everything underneath has arrived.
-
-    def __init__(self, widget, s, colors):
-        self.widget, self.s, self.colors, self.window, self.done = widget, s, colors, None, None
-        self.view = self.band = None
+    def __init__(self, widget):
+        self.widget, self.window, self.view, self.band = widget, None, None, None
         self.old = grab(widget)
-        self.width, self.height = self.old.width, self.old.height
+        self.size = self.width, self.height = self.old.width, self.old.height
         try:
             solid = Sheet(self.width, 64)  # Windows leaves its pictures see-through. This makes them solid.
             solid.fill(b"\0\0\0\xff" * self.width * 64)
@@ -338,14 +342,6 @@ class Veil(Ticker):
             self.close()
             raise
 
-    def winfo_toplevel(self):
-        return self.widget.winfo_toplevel()
-
-    def winfo_exists(self):
-        if self.window is not None and not self.widget.winfo_exists():
-            self.close()
-        return self.window is not None
-
     def show(self, sheet=None, alpha=255):
         blend = ctypes.byref(Blend(0, 0, alpha, 1))
         if sheet is None:
@@ -355,34 +351,35 @@ class Veil(Ticker):
         gdi.GdiFlush()
         user.UpdateLayeredWindow(self.window, None, ctypes.byref(at), ctypes.byref(size), sheet.canvas, ctypes.byref(start), 0, blend, 2)
 
-    def pour(self, way=1, seconds=.52, done=None):
-        """Flow away to the left (1) or to the right (-1)."""
-        s, height = self.s, self.height
-        self.way, self.seconds, self.done, self.draw = way, seconds, done, self.wave
-        self.swing = 21.8 * s
-        self.reach = round(self.swing + 30 * s)  # From the middle of the wave to where its light ends.
-        self.view, self.band = Sheet(self.width, height), Sheet(2 * self.reach, height)
-        self.lines = light(4 * self.reach, s, self.colors)
-        # Two waves run through each other. Time only moves the place where they are read.
-        a, b = 52 * s, 23 * s
-        self.slow = [(.62 * math.sin(y / a), .62 / a * math.cos(y / a)) for y in range(height + math.ceil(9.5 * a))]
-        self.fast = [(.38 * math.sin((y - 13.5 * b) / b), .38 / b * math.cos((y - 13.5 * b) / b)) for y in range(height + math.ceil(13.5 * b) + 1)]
-        gdi.SelectObject(self.view.canvas, HANDLE(gdi.GetStockObject(4)))  # Black inside,
-        gdi.SelectObject(self.view.canvas, HANDLE(gdi.GetStockObject(8)))  # no line around it.
-        self.begin()
-
-    def fade(self, seconds=.16, done=None):
-        self.seconds, self.done, self.draw = seconds, done, lambda: self.show(alpha=round(255 * (1 - self.t) ** 1.5))
-        self.begin()
+    def alpha(self, value):
+        self.show(alpha=round(255 * value))
 
     def follow(self, width, height):
-        """Stay on a widget whose size changes. The picture is good up to this width and height, and never larger than the widget."""
+        """The picture is good up to this width and height, and never larger than the widget."""
         self.width, self.height = min(width, self.old.width, self.widget.winfo_width()), min(height, self.old.height, self.widget.winfo_height())
         self.show(self.old)
 
-    def begin(self):
-        self.t, self.hold, self.seat = 0.0, self.HOLD, (self.widget.winfo_width(), self.widget.winfo_height())
-        self.wake()
+    def ready(self, reach):
+        """Get the sheets for a wave whose light reaches this far."""
+        self.view, self.band = Sheet(self.width, self.height), Sheet(2 * reach, self.height)
+        gdi.SelectObject(self.view.canvas, HANDLE(gdi.GetStockObject(4)))  # Black inside,
+        gdi.SelectObject(self.view.canvas, HANDLE(gdi.GetStockObject(8)))  # no line around it.
+
+    def wave(self, light, reach, left, shift, places, forward):
+        """The old view up to the wave, nothing behind it, and the light on top. places are sixteenths of a pixel from the left end of the light."""
+        width, height, right, view, old = self.width, self.height, left + 2 * reach, self.view.canvas, self.old.canvas
+        self.band.fill(light)
+        a, b = (0, min(width, right)) if forward else (max(0, left), width)
+        gdi.BitBlt(view, a, 0, b - a, height, old, a - shift, 0, COPY)
+        if forward:
+            gdi.PatBlt(view, max(0, right), 0, width, height, BLACK)
+        else:
+            gdi.PatBlt(view, 0, 0, max(0, left), height, BLACK)
+        side = right + 1 if forward else left - 1
+        outline = [side, -1] + [value for y in range(0, height, 3) for value in (left + (places[y] >> 4), y)] + [left + (places[-1] >> 4), height + 1, side, height + 1]
+        gdi.Polygon(view, (ctypes.c_long * len(outline))(*outline), len(outline) // 2)
+        blending.AlphaBlend(view, left, 0, 2 * reach, height, self.band.canvas, 0, 0, 2 * reach, height, Blend(0, 0, 255, 1))
+        self.show(self.view)
 
     def close(self):
         for sheet in (self.old, self.view, self.band):
@@ -393,6 +390,60 @@ class Veil(Ticker):
             user.DestroyWindow(self.window)
             self.window = None
 
+
+class Veil(Ticker):
+    """The old view on top of the new one.
+
+    The new view is drawn completely underneath before anything moves, so nothing half-drawn ever shows. The old one then
+    pours away behind a glowing wave, or fades.
+    """
+    HOLD = 3  # Pictures to wait, so that everything underneath has arrived.
+    hold = 0
+
+    def __init__(self, widget, s, colors):
+        self.widget, self.colors, self.done = widget, colors, None
+        self.layer = (mac.Layer if MAC else Layer)(widget)
+        self.s = s * self.layer.k
+
+    def winfo_toplevel(self):
+        return self.widget.winfo_toplevel()
+
+    def winfo_exists(self):
+        if self.layer is not None and not self.widget.winfo_exists():
+            self.close()
+        return self.layer is not None
+
+    def pour(self, way=1, seconds=.52, done=None):
+        """Flow away to the left (1) or to the right (-1)."""
+        s, (self.width, self.height) = self.s, self.layer.size
+        self.way, self.seconds, self.done, self.draw = way, seconds, done, self.wave
+        self.swing = 21.8 * s
+        self.reach = round(self.swing + 30 * s)  # From the middle of the wave to where its light ends.
+        self.layer.ready(self.reach)
+        self.lines = light(4 * self.reach, s, self.colors)
+        # Two waves run through each other. Time only moves the place where they are read.
+        a, b, height = 52 * s, 23 * s, self.height
+        self.slow = [(.62 * math.sin(y / a), .62 / a * math.cos(y / a)) for y in range(height + math.ceil(9.5 * a))]
+        self.fast = [(.38 * math.sin((y - 13.5 * b) / b), .38 / b * math.cos((y - 13.5 * b) / b)) for y in range(height + math.ceil(13.5 * b) + 1)]
+        self.begin()
+
+    def fade(self, seconds=.16, done=None):
+        self.seconds, self.done, self.draw = seconds, done, lambda: self.layer.alpha((1 - self.t) ** 1.5)
+        self.begin()
+
+    def follow(self, width, height):
+        """Stay on a widget whose size changes."""
+        self.layer.follow(width, height)
+
+    def begin(self):
+        self.t, self.hold, self.seat = 0.0, self.HOLD, (self.widget.winfo_width(), self.widget.winfo_height())
+        self.wake()
+
+    def close(self):
+        if self.layer is not None:
+            self.layer.close()
+            self.layer = None
+
     def finish(self):
         """End now, wherever the movement is."""
         done, self.done = self.done, None
@@ -401,7 +452,7 @@ class Veil(Ticker):
             done()
 
     def frame(self, dt):
-        if self.window is None:
+        if self.layer is None:
             return False
         if self.hold:
             self.hold -= 1
@@ -420,8 +471,6 @@ class Veil(Ticker):
         forward, way = self.way > 0, (width + 2 * reach) * done
         middle = width + reach - way if forward else way - reach  # It starts and ends outside.
         shift = round(width * .12 * done) * (-1 if forward else 1)  # The old view is dragged along a little.
-        left = round(middle) - reach
-        right, view, old = left + 2 * reach, self.view.canvas, self.old.canvas
         # Where the wave is in every line, in sixteenths of a pixel, and how steep it is there.
         swing = self.swing * math.sin(math.pi * min(1, .25 + t))
         slow, fast = round(t * 9 * 52 * s), round((13.5 - 13 * t) * 23 * s)
@@ -430,25 +479,13 @@ class Veil(Ticker):
         places = [int(base + swing * STEPS * (a[0] + b[0])) for a, b in pairs]
         bends = [min(BENDS - 1, int(slope * (a[1] + b[1]) ** 2 + .5)) for a, b in pairs]
         lines, size, start = self.lines, 8 * reach, 2 * reach
-        self.band.fill(b"".join([lines[bend][place & 15][(start - (place >> 4)) * 4:(start - (place >> 4)) * 4 + size] for place, bend in zip(places, bends)]))
-        # The old view up to the wave, nothing behind it, and the light on top.
-        a, b = (0, min(width, right)) if forward else (max(0, left), width)
-        gdi.BitBlt(view, a, 0, b - a, height, old, a - shift, 0, COPY)
-        if forward:
-            gdi.PatBlt(view, max(0, right), 0, width, height, BLACK)
-        else:
-            gdi.PatBlt(view, 0, 0, max(0, left), height, BLACK)
-        side = right + 1 if forward else left - 1
-        outline = [side, -1] + [value for y in range(0, height, 3) for value in (left + (places[y] >> 4), y)] + [left + (places[-1] >> 4), height + 1, side, height + 1]
-        gdi.Polygon(view, (ctypes.c_long * len(outline))(*outline), len(outline) // 2)
-        blending.AlphaBlend(view, left, 0, 2 * reach, height, self.band.canvas, 0, 0, 2 * reach, height, Blend(0, 0, 255, 1))
-        self.show(self.view)
-
+        light = b"".join([lines[bend][place & 15][(start - (place >> 4)) * 4:(start - (place >> 4)) * 4 + size] for place, bend in zip(places, bends)])
+        self.layer.wave(light, reach, round(middle) - reach, shift, places, forward)
 
 def cover(widget, s, colors):
     """The present view of a widget as a layer on top of it. None where that is not possible, then the view just changes."""
     try:
-        if sys.platform == "win32" and widget.winfo_viewable() and widget.winfo_width() > 50:
+        if (WINDOWS or MAC) and widget.winfo_viewable() and widget.winfo_width() > 50:
             return Veil(widget, s, colors)
     except (OSError, ValueError, tk.TclError):
         pass

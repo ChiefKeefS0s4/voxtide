@@ -10,7 +10,6 @@ import time
 import tkinter as tk
 import urllib.parse
 import webbrowser
-import winreg
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -18,8 +17,12 @@ import article
 import catalog
 import hosting
 import neon
+import system
 import trust
 from lang import t
+
+if system.WINDOWS:
+    import winreg
 
 PICTURES = {}
 LOADERS = ThreadPoolExecutor(max_workers=4)
@@ -28,6 +31,8 @@ CONSOLE = "https://console.curseforge.com/"
 
 
 def downloads_folder():
+    if system.MAC:
+        return Path.home() / "Downloads"
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders") as key:
             return Path(os.path.expandvars(winreg.QueryValueEx(key, "{374DE290-123F-4565-9164-39C4925E467B}")[0]))
@@ -501,9 +506,10 @@ def portrait(parent, project, side=64):
     if art is None:
         label.photo = neon.icon("package", neon.CYAN, side * .6)
     else:
+        side *= neon.K
         art = art.convert("RGBA").resize((side, side), neon.Image.LANCZOS)
-        art.putalpha(neon.ImageChops.multiply(art.getchannel("A"), neon.Pane(side, side, "#000000", "#000000").shape))
-        label.photo = neon.ImageTk.PhotoImage(art)
+        art.putalpha(neon.ImageChops.multiply(art.getchannel("A"), neon.Pane(side, side, "#000000", "#000000", s=neon.K).shape))
+        label.photo = neon.photo(art)
     label.configure(image=label.photo)
     return label
 
