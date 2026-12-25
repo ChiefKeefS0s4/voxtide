@@ -1,90 +1,96 @@
-VOXTIDE   /   Windows x64
+VOXTIDE   /   Minecraft servers for you and your friends, on your own PC
 
-1. Extract the entire ZIP into a writable folder. Open Voxtide.exe.
-2. On New server, type a name, choose a mod loader and a Minecraft version,
-   then press CREATE. Java, memory and the port are chosen for you.
-   For a finished modpack, open Modpacks and press Install instead.
-3. Read the Minecraft EULA at https://www.minecraft.net/eula. The host decides
-   whether to accept it on the first start. Wait until Home says that your
-   server is online.
+FIRST STEPS
+1. If you got Voxtide as a ZIP, extract all of it into a folder where you may
+   save files. Then open Voxtide.exe.
+2. Go to New server, type a name, choose a mod loader and a Minecraft version,
+   and press CREATE. Java, memory and the port are chosen for you.
+   If you want a finished modpack, open Modpacks and press Install instead.
+3. At the first start you are asked about the Minecraft EULA. Read it at
+   https://www.minecraft.net/eula and decide for yourself. Then wait until
+   Home says that your server is online.
 4. In Minecraft Java Edition, open Multiplayer, then Direct Connection, and
-   paste an address from Home. Everyone needs the same Minecraft version and
-   usually the same mods. Keep the host PC awake while you play.
+   paste an address from Home. Everybody needs the same Minecraft version and
+   usually the same mods. Your PC has to stay awake while you play.
+
+The guides with pictures are at https://github.com/ChiefKeefS0s4/voxtide
 
 MODPACKS
-Use packs you trust. Mods and scripts can run code on the host computer.
-Modrinth needs no account. Click a pack to see all its versions.
+Mods and scripts are programs that run on your PC, so only use packs you trust.
+Modrinth works without an account. Click a pack to see all of its versions.
 Import a file takes a Modrinth .mrpack or a CurseForge .zip as it is. You can
 also drop the file onto the window.
-On this PC lists packs installed in the CurseForge app.
+On this PC lists the packs you installed with the CurseForge app.
 
 CURSEFORGE
-Connect CurseForge once and it works like Modrinth: search, pictures, one press
-to install. The launcher opens CurseForge's own page in your browser. Sign in,
-open API keys and copy your key. The launcher notices it. The key is encrypted
-for your Windows account, stays on this PC and is never exported. CurseForge
-does not allow sharing a key, so every host needs their own. It is free.
-Without a key, the website opens in your browser. Press Download there and the
-launcher installs the file by itself, for the next 30 minutes. For modpacks,
-download the Server Pack. The normal version only lists its mods, so it also
-needs the pack installed in the CurseForge app or a connected key.
+Connect CurseForge once and it works just like Modrinth. Voxtide opens the
+CurseForge page for keys in your browser. Sign in, open API keys and copy your
+key. Voxtide notices it on the clipboard. The key is encrypted for your Windows
+account, stays on this PC and is never exported. CurseForge does not allow
+sharing a key, so every host needs their own. It is free.
+Without a key, the website opens in your browser. Press Download there, and
+Voxtide installs the file for you. It watches for it for 30 minutes. For a
+modpack, download the Server Pack. The normal version is only a list of mods,
+so it also needs the pack installed in the CurseForge app or a connected key.
 
-Mods that only work in a player's game would crash a server, so pack imports
-move them to the skipped-client-mods folder. This uses what each mod declares
-and Modrinth's listing for the same file. If a mod was moved by mistake, stop
-the server and put it back into mods. curseforge-import.json or
-modrinth-import.json in the server folder lists what happened.
+Some mods only work in a player's game and would crash a server. Voxtide moves
+them to the skipped-client-mods folder when it installs a pack. It goes by what
+each mod says about itself and by what Modrinth lists for the same file. If one
+was moved by mistake, stop the server and put it back into mods. The file
+curseforge-import.json or modrinth-import.json in the server folder lists what
+happened.
 
 MODS
-Open Mods, then Get mods, and press Install. Mods it needs come along. If the
-server is running, the launcher asks once, restarts it and installs the mod.
-Get mods only shows what fits your server. The two menus beside the search let
-you look around in other Minecraft versions and loaders. Click a mod and open
-Versions to install an older one. The file it replaces is kept in backups.
-Installed shows every mod with a switch and a bin. Clicking one opens its page.
+Open Mods, then Get mods, and press Install. Other mods it needs are installed
+along with it. If the server is running, Voxtide asks once, restarts it and
+installs the mod.
+Get mods only shows what fits your server. With the two menus beside the search
+you can look around in other Minecraft versions and loaders. Click a mod and
+open Versions to install an older one. The file it replaces is kept in backups.
+Installed shows every mod with a switch and a bin. Click one to open its page.
 Names, pictures and descriptions come from the file and from Modrinth, which
 only receives the file's fingerprint. Removed mods are kept in backups.
 
 DRAG AND DROP
-Hold files over the window and it says what will happen with them.
+Hold files over the window and Voxtide says what it would do with them.
 Console    Mods or a folder of mods, a world, data packs, pictures.
 Launcher   A modpack, a world for a new server, or a server folder.
 
-PROBLEMS AT THE START
-Before every start the launcher looks at the mods. It turns off damaged files,
-second copies, mods for another loader and mods that only players need, and
-installs mods that others are missing. If Minecraft still stops during the
-start, the launcher reads why, repairs what it can and tries again by itself.
-That includes a wrong or missing Java, too little memory and damaged settings
-files. Home lists what was done, and each mod in the list says why it is off.
-Nothing is deleted. A mod you turn on again by hand stays on. If a mod that
-worked before fails, or there is no safe repair, Home says what is wrong and
-what you can do. Launcher, Fix start problems by itself turns all this off.
+IF THE SERVER DOES NOT START
+Voxtide looks through the mods before every start. It turns off files that are
+damaged, there twice, made for another loader or only useful to players, and
+installs mods that others are missing. If Minecraft still crashes, Voxtide
+reads the reason, repairs what it can and tries again. That includes the wrong
+Java, missing Java, too little memory and damaged settings files. Home lists
+what was done, and each mod in the list says why it is off. Nothing is deleted.
+A mod you turn on again by hand stays on. If a mod that worked before crashes,
+or if there is no safe repair, Home says what is wrong and what you can do.
+To switch all of this off, use Fix start problems by itself under Launcher.
 
 THE CONSOLE
-Home         Start, stop, addresses. After a crash, the likely cause and a fix.
-Console      Everything the server says. Quick commands below, for the world,
-             the players and the server. Own keeps your own commands.
+Home         Start, stop and addresses. After a crash, the likely reason.
+Console      Everything the server says. Below it are quick commands for the
+             world, the players and the server, and under Own your own ones.
 Players      Operators, invitations, bans. Also works while the server is off.
 Rules        Game mode, difficulty, every game rule, all server settings.
-Server list  Texts, colors and pictures that friends see.
+Server list  Texts, colors and pictures that friends see before they join.
 Friends      Addresses for your Wi-Fi and, with Playit, for the internet.
 Worlds       Backups, and bringing your own world.
 Launcher     Colors, language, memory, start command, CurseForge.
 
 WORLDS
-Worlds, Bring a world lists the worlds on this PC, from Minecraft, CurseForge,
-Modrinth and your other servers. Press Use, or choose a ZIP or a folder, or
-drop one onto the window. The world is copied and the original stays where it
-is. The world your server had moves to the backups, where you can restore it.
-Older worlds are updated by Minecraft at the first start. Worlds from a newer
-version than the server usually do not open, so the launcher warns you.
+Bring a world lists the worlds on this PC, from Minecraft, CurseForge, Modrinth
+and your other servers. Press Use, choose a ZIP or a folder, or drop one onto
+the window. Voxtide works with a copy, so the original stays as it is. The
+world your server had moves to the backups, where you can restore it.
+Minecraft updates older worlds at the first start. Worlds from a newer version
+than your server usually do not open, so Voxtide warns you.
 
 GAME RULES
-Rules, Game rules shows every rule of your version and of your mods, with its
-official name. While the server runs, a change counts at once. While it is off,
-the rule waits and is set at the next start. Rules shown there but added by a
-mod need the mod to stay installed.
+Game rules under Rules shows every rule of your version and of your mods, with
+its official name. While the server runs, a change counts at once. While it is
+off, Voxtide sets the rule at the next start. Rules that come from a mod need
+that mod to stay installed.
 
 SERVER LIST AND THE LIVING ENTRY
 Write one or several texts and add pictures or a GIF. Without the living entry,
@@ -93,57 +99,57 @@ With the living entry, the next text and picture appear at every refresh, any
 color works, and changes count without a restart. Minecraft asks a server only
 once per refresh, so nothing can change while a friend just looks at the list.
 Only letters with Flicker move all the time.
-A small helper then answers on your server's port and passes players on to
-Minecraft. Windows may ask once whether it may use the network. Minecraft sees
-all players at the address 127.0.0.1, so ban players by name, not by address.
-It does not work with servers that start through a .bat file.
+For this, a small helper answers on your server's port and passes players on to
+Minecraft. Windows may ask once whether it may use the network. Minecraft then
+sees all players at the address 127.0.0.1, so ban players by name, not by
+address. It does not work with servers that start through a .bat file.
 
 LANGUAGE AND COLORS
-The launcher starts in the language of Windows. Launcher, Language switches
-between English, German, Spanish, French, Portuguese, Russian and Chinese.
-Launcher has eight looks. Customize this look changes colors, background, corner
-shape, light and tint, with a preview.
-These choices count for setup and every server console.
-Animations pause while you use another window. To turn them off, open Windows
-Settings, Accessibility, Visual effects and disable Animation effects.
+Voxtide starts in the language of Windows. Under Launcher you can switch to
+English, German, Spanish, French, Portuguese, Russian or Chinese.
+There are eight looks in the same place. Customize this look changes colors,
+background, corners, light and tint, with a preview. Your choice counts for the
+launcher and for every server console.
+Animations pause while you use another window. To turn them off, open the
+Windows settings, Accessibility, Visual effects, and disable Animation effects.
 
-NEXT TIME
-Open Voxtide.exe and press Start under My servers, or run Open Console.bat
-in the server folder. Opening a server from setup also updates its console.
+THE NEXT TIME
+Open Voxtide.exe and press Start under My servers, or run Open Console.bat in
+the server folder. Opening a server from Voxtide also updates its console.
 Closing the console saves the world and stops the server.
 
 OPTIONS
-On New server, Options has the folder, port, memory, Java and your own server
+Options on New server has the folder, port, memory, Java and your own server
 JAR. Make a setup ZIP for a friend saves your choices for another PC. It leaves
 out worlds, accounts, keys, Java and your EULA decision. It includes a chosen
 modpack's settings and bundled mods, so only share what its author allows.
 
-FRIENDS ANYWHERE (Playit.gg, optional)
+FRIENDS WHO LIVE ELSEWHERE (Playit.gg, optional)
 Open Friends in the console and follow its two steps with your own Playit
-account. Paste the public address from Playit. Playit's Windows service can
-keep running after the console closes. Manage tunnels in your Playit account.
+account. Then paste the public address from Playit. Playit's Windows service
+can keep running after the console closes. You manage your tunnels in your
+Playit account.
 
-IF WINDOWS BLOCKS THE LAUNCHER
-The launcher has no paid signature, so Windows does not know it. There are
+IF WINDOWS BLOCKS VOXTIDE
+Voxtide has no paid signature, so Windows does not know who made it. There are
 three different messages:
 - "Windows protected your PC", a blue window. This is SmartScreen. It appears
-  for programs few people use. If you trust where you got the file, press
+  for programs that few people use. If you trust where you got the file, press
   More info, then Run anyway.
 - "Smart App Control blocked an app that may be unsafe". This is part of
-  Windows 11 and has no exception for a single program. Only a signed launcher
+  Windows 11 and has no exception for a single program. Only a signed program
   runs with it. It can be switched off in Windows Security, App and browser
   control, but then it protects you from no other program either, and Windows
   may not let you switch it on again. That is your decision. Another way is to
   host the server on a different PC.
-- Windows Security or an antivirus reports a threat. Do not start the file.
-  Delete it and get it again from the person who gave it to you. If the new
-  file is reported too, ask them to have Microsoft check it at
-  https://www.microsoft.com/wdsi/filesubmission.
+- Windows Security or an antivirus reports a threat. Do not open the file.
+  Delete it and download it again from the page above. If the new file is
+  reported too, please open an issue there with the name of the threat.
 
-IF SOMETHING FAILS
+IF SOMETHING ELSE FAILS
 Every message says what is wrong, why it usually happens and what helps.
-"The download server could not be verified": check the Windows date and time
+"The download server could not be verified": check the date and time of Windows
 and any antivirus that reads connections, then try again.
-Details of launcher errors are in %LOCALAPPDATA%\Voxtide\problems.txt.
-Setup downloads Eclipse Temurin Java if this PC has no matching one. It does
-not change the system Java.
+Details of errors in Voxtide are in %LOCALAPPDATA%\Voxtide\problems.txt.
+If this PC has no matching Java, Voxtide downloads Eclipse Temurin for its own
+use. It does not change the Java that is already installed.

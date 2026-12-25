@@ -136,7 +136,7 @@ class Drops:
     def close_sheet(self):
         if self.sheet is not None:
             if self.sheet.winfo_exists():
-                self.sheet.destroy()
+                self.sheet.leave()
             self.sheet = None
 
     def dropped(self, kind, paths):
@@ -144,6 +144,6 @@ class Drops:
         self.close_sheet()
         good, title, note = self.words_for(kind)
         if good:
-            self.root.after_idle(lambda: self.take_drop(kind, paths))
+            self.root.after(1, lambda: self.take_drop(kind, paths))
         else:
             self.say(t(title) + "\n" + t(note), neon.AMBER, seconds=6)

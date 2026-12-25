@@ -92,8 +92,8 @@ def mine(notes):
 
 def story(found):
     """Every version with its notes, newest first, as one text."""
-    known = {item.version: item for item in bundled()}
-    known.update({item.version: item for item in found if item.notes.strip() or item.version not in known})
+    known = {item.version: item for item in found}
+    known.update({item.version: item for item in bundled()})  # Their wording may have been improved since.
     here, result = version.number(version.VERSION), []
     for item in sorted(known.values(), key=lambda item: version.number(item.version), reverse=True):
         at = version.number(item.version)

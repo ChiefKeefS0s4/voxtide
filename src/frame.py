@@ -18,6 +18,7 @@ DROPS = {}  # Handle: paths that wait to be collected
 HOVER = {}  # Handle: paths that are held over the window right now
 TARGETS = {}  # Handle: everything Windows needs to stay in memory
 OPEN = {}  # Handle: (function kept alive, Windows' own function)
+HELD = set()  # Handles of windows that someone is moving or resizing right now
 
 
 class Sizes(ctypes.Structure):
@@ -49,6 +50,10 @@ def undress(window):
                 user.CallWindowProcW(usual, hwnd, message, first, second)
                 area.top = top + (area.left - left if user.IsZoomed(hwnd) else 0)
                 return 0
+            if message == 0x231:
+                HELD.add(hwnd)
+            elif message == 0x232:
+                HELD.discard(hwnd)
             if message == 0x233:  # Files were dropped.
                 DROPS.setdefault(hwnd, []).extend(names_of(first))
                 ctypes.WinDLL("shell32").DragFinish(ctypes.c_void_p(first))
@@ -234,7 +239,7 @@ class Buttons(tk.Canvas, neon.Ticker):
         root, index = self.winfo_toplevel(), int(event.x // self.step)
         if index == 2:
             command = root.protocol("WM_DELETE_WINDOW")
-            self.after_idle(lambda: self.tk.call(command) if command else root.destroy())
+            self.after(1, lambda: self.tk.call(command) if command else root.destroy())
         else:
             ask(root, (MINIMIZE, ZOOM)[index])
 

@@ -45,6 +45,8 @@ SET = re.compile(r"\]: (?:\[[^\]]*: )?Game ?rule (\S+) is now set to: (\S+?)\]?\
 
 
 class RulesPage:
+    rule_texts = None, {}  # Language, then names and explanations of the game rules
+
     def rule(self, key, default):
         moved = MOVED.get(key)
         value = self.game_rules().get(moved) if moved else None
@@ -56,12 +58,13 @@ class RulesPage:
 
     def _page_rules(self, page):
         self.read_rules = None
+        self.port_text = tk.StringVar(value=f"Port {self.get_server_port()}")
         nav = neon.LiquidNav(page, ["Play", "World", "Access", "Game rules", "Everything"], command=self.show_rules, size=15)
         nav.pack(anchor="w", pady=(0, 12))
-        self.rule_stage = neon.Stage(page)
+        self.rule_stage, self.rules_made = neon.Stage(page, make=self.make_rules), set()
         self.rule_stage.pack(fill="both", expand=True)
         for name in ("Play", "World", "Access"):
-            self._rules(neon.scroller(self.rule_stage.add(name)), name)
+            self.rule_stage.add(name)
         self._game_rules(self.rule_stage.add("Game rules"))
         last = self.rule_stage.add("Everything")
         last.grid_columnconfigure(0, weight=1)
@@ -74,7 +77,13 @@ class RulesPage:
         self.rule_rows.grid(row=1, column=0, sticky="nsew")
         self.show_rules("Play")
 
+    def make_rules(self, name):
+        if name in SWITCHES and name not in self.rules_made:
+            self.rules_made.add(name)
+            self._rules(neon.scroller(self.rule_stage.pages[name]), name)
+
     def show_rules(self, name):
+        self.make_rules(name)
         if name == "Everything":
             self.list_rules()
         elif name == "Game rules":
@@ -119,7 +128,6 @@ class RulesPage:
         if name == "Access":
             line = tk.Frame(page, bg=neon.BG)
             line.grid(row=row, column=0, columnspan=2, sticky="ew", padx=10, pady=(16, 0))
-            self.port_text = tk.StringVar(value=f"Port {self.get_server_port()}")
             neon.words(line, var=self.port_text, size=16, bold=True).pack(side="left")
             neon.push(line, "Change port", self.change_port, "secondary", 110).pack(side="right")
 
@@ -281,7 +289,7 @@ class RulesPage:
     def need_rule_texts(self):
         """Names and explanations in the chosen language, read in the background."""
         key = neon.lang.NOW
-        if getattr(self, "rule_texts", (None,))[0] == key:
+        if self.rule_texts[0] == key:
             return
         self.rule_texts = key, {}
         game, mods = self.core.SERVER_GAME_VERSION, self.core.get_mods_dir(self.folder)

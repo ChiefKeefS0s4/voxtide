@@ -4,6 +4,7 @@ import contextlib
 import math
 import random
 import tkinter as tk
+from functools import lru_cache
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageTk
 
@@ -22,6 +23,14 @@ def wearing(name, colors=None, style=None):
         neon.use(*before)
 
 
+@lru_cache(maxsize=4)
+def shade(width, height):
+    """Makes a picture darker at the bottom, where the name stands."""
+    strip = Image.new("L", (1, 4))
+    strip.putdata([0, 0, 150, 235])
+    return strip.resize((width, height), Image.BILINEAR)
+
+
 class LookCard(neon.Glass, neon.Ticker):
     """A colorway with its own scene, which comes alive under the pointer."""
 
@@ -29,6 +38,7 @@ class LookCard(neon.Glass, neon.Ticker):
         self.s = s = neon.scale_of(master)
         super().__init__(master, bg=neon.BG, width=10, height=round(118 * s), cursor="hand2", takefocus=1)
         self.name, self.look, self.chosen, self.clock, self.alive = name, look, chosen, 12.0, False
+        self.pane = self.seen = None
         self.picture = self.create_image(0, 0, anchor="nw")
         self.bind("<Configure>", lambda event: self.paint())
         self.bind("<Enter>", lambda event: self.live(True))
@@ -42,7 +52,7 @@ class LookCard(neon.Glass, neon.Ticker):
 
     def frame(self, dt):
         self.clock += dt * 2.2
-        self.paint()
+        self.later()
         return self.alive
 
     def paint(self):
@@ -52,17 +62,23 @@ class LookCard(neon.Glass, neon.Ticker):
         page, gap = self["bg"], round(5 * s)
         with wearing(*self.look):
             touch = (self.lamps[-1][0], self.lamps[-1][1], self.power) if self.lamps and self.alive else None
-            view = neon.scene(width, height, self.clock, neon.CYAN, neon.MAGENTA, s * .62, .95, touch=touch)
-            shade = Image.new("L", (1, 4))
-            shade.putdata([0, 0, 150, 235])
-            view.paste(neon.BG, (0, 0), shade.resize((width, height), Image.BILINEAR))
-            pane = neon.Pane(width, height, page, neon.CYAN, inset=gap, s=s, veil=.05, shine=1, view=view)
-            picture = pane.lit(self.lamps, self.power).copy()
+            if self.pane is None or self.pane.size != (width, height) or self.seen != (self.clock, touch):
+                self.seen = self.clock, touch
+                view = neon.scene(width, height, self.clock, neon.CYAN, neon.MAGENTA, s * .62, .95, touch=touch)
+                view.paste(neon.BG, (0, 0), shade(width, height))
+                if self.pane is None or self.pane.size != (width, height):
+                    self.pane = neon.Pane(width, height, page, neon.CYAN, inset=gap, s=s, veil=.05, shine=1, view=view)
+                    self.edge = neon.gradient(width, height, neon.CYAN, neon.VIOLET, neon.MAGENTA)
+                    self.halo = self.pane.shape.filter(ImageFilter.GaussianBlur(3 * s)).point(neon.dimmed(.5))
+                else:
+                    self.pane.look_at(view)
+            pane = self.pane
+            lit = pane.lit(self.lamps, self.power)
+            picture = lit.copy()
             if self.chosen:
-                edge = neon.gradient(width, height, neon.CYAN, neon.VIOLET, neon.MAGENTA)
-                picture.paste(edge, mask=pane.shape.filter(ImageFilter.GaussianBlur(3 * s)).point(lambda v: v * .5))
-                picture.paste(pane.lit(self.lamps, self.power), mask=pane.shape)
-                picture.paste(edge, mask=pane.rim)
+                picture.paste(self.edge, mask=self.halo)
+                picture.paste(lit, mask=pane.shape)
+                picture.paste(self.edge, mask=pane.rim)
             draw, name = ImageDraw.Draw(picture), t(self.name)
             font = neon.face(name, round(17 * s))
             low, (lean, dip) = height - 34 * s, self.pull(60)
@@ -100,7 +116,7 @@ class ColorCards(tk.Frame):
         else:
             neon.use(name)
         neon.save_look()
-        self.after_idle(self.changed)
+        self.after(1, self.changed)
 
 
 def code(hsv):

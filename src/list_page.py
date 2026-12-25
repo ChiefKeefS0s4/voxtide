@@ -37,8 +37,7 @@ class Preview(tk.Canvas, neon.Ticker):
 
     def frame(self, dt):
         if not self.winfo_viewable():
-            self._job = self.after(400, self._step)
-            return False
+            return .4
         frames, pictures = self.get()
         self.rest += dt
         if self.rest > 2.4 and (len(frames) > 1 or len(pictures) > 1):
@@ -46,8 +45,7 @@ class Preview(tk.Canvas, neon.Ticker):
             self.draw()
         elif neon.MOTION and any("§k" in frame for frame in frames):
             self.draw()
-        self._job = self.after(90, self._step)
-        return False
+        return .09
 
     def draw(self):
         width, height, s = self.winfo_width(), self.winfo_height(), self.s

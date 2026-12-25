@@ -100,20 +100,19 @@ class Setup(update_page.UpdatePage, drops.Drops):
 
     # Window
 
-    def build(self, keep=None):
+    def build(self):
         for child in self.root.winfo_children():
-            if child is not keep:
-                child.destroy()
+            child.destroy()
         neon.setup(self.root)
         self.root.configure(fg_color=neon.BG)
         self.rail = neon.LiquidRail(self.root, "Voxtide", "Minecraft servers", PAGES, self.show_page)
         self.rail.pack(side="left", fill="y")
         self.mark_version()
         frame.Bar(self.root).pack(fill="x")
-        self.stage = neon.Stage(self.root)
+        self.stage = neon.Stage(self.root, make=self.build_early)
         self.stage.pack(fill="both", expand=True)
         self.toast = neon.Toast(self.stage)
-        self.built = set()
+        self.built, self.early = set(), None
         for name in [name for name, _ in PAGES] + ["Options", "Pack", "Updates", "Working"]:
             self.stage.add(name)
         self.rail.choice = self.page
@@ -131,8 +130,23 @@ class Setup(update_page.UpdatePage, drops.Drops):
         inner.pack(fill="both", expand=True, padx=(22, 20), pady=(6, 14))
         return inner
 
+    def stamp(self):
+        """What the Launcher page is made from."""
+        return bool(hosting.load_key()), self.directory, self.fresh_release
+
+    def build_early(self, name):
+        """In a quiet moment, before anyone opens the page."""
+        if name == "Launcher" and name not in self.built:
+            self.built.add(name)
+            self.draw_launcher(self.fresh(name))
+            self.early = self.stamp()
+
     def show_page(self, name):
         self.page = name
+        if name == "Launcher" and self.early is not None:
+            if self.early != self.stamp():  # Something changed since. Make it again.
+                self.built.discard(name)
+            self.early = None
         draw = {"My servers": self.draw_library, "New server": self.draw_new, "Modpacks": self.draw_packs, "Launcher": self.draw_launcher}[name]
         if name not in self.built or name in ("My servers", "New server"):
             self.built.add(name)
@@ -329,7 +343,7 @@ class Setup(update_page.UpdatePage, drops.Drops):
                 self.say(f"Minecraft {typed} does not exist as a release. Check the number, for example 1.21.1.", neon.RED)
             elif typed:
                 self.game = typed
-            self.root.after_idle(self.draw_versions)
+            self.root.after(1, self.draw_versions)
         else:
             self.game = version
         self.sum_up()

@@ -288,10 +288,10 @@ class Market(tk.Frame):
             try:
                 found = self.finder(*params, key=key)
             except Exception as exc:
-                self.post(lambda message=trust.explain(exc): self.failed(message, number))
+                self.post(lambda message=trust.explain(exc): self.stage.then(lambda: self.failed(message, number)))
             else:
                 self.memory["found"][params] = found
-                self.post(lambda: self.show(*found, number))
+                self.post(lambda: self.stage.then(lambda: self.show(*found, number)))
         threading.Thread(target=work, daemon=True).start()
 
     def failed(self, message, number):
@@ -330,7 +330,7 @@ class Market(tk.Frame):
             PICTURES.clear()
         PICTURES[address] = image
         if image is not None:
-            self.post(lambda: self.arrived(address))
+            self.post(lambda: self.stage.then(lambda: self.arrived(address)))
 
     alive = True
 
@@ -427,7 +427,7 @@ class Market(tk.Frame):
                     self.found_builds, rows.empty = found, message
                     self.dress_button()
                     self.list_builds()
-            self.post(show)
+            self.post(lambda: self.stage.then(show))
         threading.Thread(target=work, daemon=True).start()
 
     found_builds = build_rows = None

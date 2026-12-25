@@ -68,10 +68,9 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
     def folder(self):
         return Path(self.server_dir_var.get().strip())
 
-    def _build_ui(self, keep=None):
+    def _build_ui(self):
         for child in self.root.winfo_children():
-            if child is not keep:
-                child.destroy()
+            child.destroy()
         neon.setup(self.root)
         self.root.configure(fg_color=neon.BG)
         page = getattr(self, "page", "Home")
@@ -81,11 +80,11 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         self.rail.pack(side="left", fill="y")
         self.mark_version()
         frame.Bar(self.root).pack(fill="x")
-        self.stage = neon.Stage(self.root)
+        self.stage = neon.Stage(self.root, make=self.build_early)
         self.stage.pack(fill="both", expand=True)
         self.toast = neon.Toast(self.stage)
         self.toast.lift = self.above_chips
-        self.built = set()
+        self.built, self.early = set(), {}
         for name, _ in PAGES:
             self.stage.add(name)
         self.stage.add("Updates")
@@ -105,8 +104,23 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
             page.pack(fill="both", expand=True, padx=(22, 20), pady=(6, 14))
             getattr(self, "_page_" + name.lower().replace(" ", "_"))(page)
 
+    def stamp(self):
+        """What the pages are made from."""
+        files = [file for folder in (self.folder, self.console_folder()) if folder.is_dir() for file in os.scandir(folder) if file.name.endswith((".json", ".properties", ".txt"))]
+        return sorted((file.path, file.stat().st_mtime_ns) for file in files), self.process is None, self.active_port, tuple(self.lan)
+
+    def build_early(self, name):
+        """In a quiet moment, before anyone opens the page. Not when that would search the internet."""
+        if name not in self.built and name != "Updates" and not (name == "Mods" and self.mod_tab == "Get mods"):
+            self.build_page(name)
+            self.early[name] = self.stamp()
+
     def show_page(self, name):
         self.page = name
+        if name in self.early and self.early.pop(name) != self.stamp():  # Something changed since. Make it again.
+            self.built.discard(name)
+            for child in self.stage.pages[name].winfo_children():
+                child.destroy()
         self.build_page(name)
         refresh = {"Players": self.refresh_players, "Worlds": self.refresh_worlds, "Mods": self.refresh_mods, "Friends": self.refresh_join}.get(name)
         if refresh:
@@ -808,7 +822,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
                 self._post_ui(self.render_mods)
                 if modinfo.complete([self.mod_info[modinfo.name_of(mod)] for mod in fresh]):
                     self._post_ui(self.render_mods)
-            threading.Thread(target=work, daemon=True).start()
+            self.root.after(600, threading.Thread(target=work, daemon=True).start)  # When the page has flowed in.
         self.render_mods()
 
     def render_mods(self, keep=True):
