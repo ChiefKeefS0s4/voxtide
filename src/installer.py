@@ -23,6 +23,7 @@ from PIL import Image, ImageChops
 import frame
 import lang
 import neon
+import remote
 import system
 import trust
 import update
@@ -97,8 +98,8 @@ def links():
     return special(0x02) / (version.NAME + ".lnk"), special(0x10) / (version.NAME + ".lnk")  # Start menu, desktop
 
 
-def shortcut(path, target, note):
-    """Write a .lnk file through Windows' own shell object."""
+def shortcut(path, target, note, words=""):
+    """Write a .lnk file through Windows' own shell object. words go to the program when it starts."""
     ole, pointer = ctypes.OleDLL("ole32"), ctypes.c_void_p
     guid = lambda text: (ctypes.c_byte * 16).from_buffer_copy(uuid.UUID(text).bytes_le)
 
@@ -112,6 +113,8 @@ def shortcut(path, target, note):
         call(link, 20, [ctypes.c_wchar_p], str(target))
         call(link, 9, [ctypes.c_wchar_p], str(Path(target).parent))
         call(link, 7, [ctypes.c_wchar_p], note)
+        if words:
+            call(link, 11, [ctypes.c_wchar_p], words)
         call(link, 17, [ctypes.c_wchar_p, ctypes.c_int], str(target), 0)
         call(link, 0, [pointer, pointer], ctypes.cast(guid("0000010b-0000-0000-C000-000000000046"), pointer), ctypes.cast(ctypes.byref(file), pointer))
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -122,6 +125,37 @@ def shortcut(path, target, note):
                 table = ctypes.cast(thing, ctypes.POINTER(ctypes.POINTER(pointer)))[0]
                 ctypes.WINFUNCTYPE(ctypes.c_ulong, pointer)(table[2])(thing)
         ole.CoUninitialize()
+
+
+# Ready for a phone after the computer was restarted
+
+def waker():
+    """What makes Windows or macOS start the service when this user signs in."""
+    return Path.home() / f"Library/LaunchAgents/io.github.{version.REPO.split('/')[0].lower()}.voxtide.phone.plist" if system.MAC else special(0x07) / (version.NAME + " Phone.lnk")
+
+
+def can_wake():
+    """Only for a program that stays where it is."""
+    if system.MAC:
+        return system.bundle() is not None and system.moved_in()
+    return FROZEN and not system.STORE and bool(registered()) and (home() / FILE).is_file()
+
+
+def wakes():
+    return waker().is_file()
+
+
+def wake(on):
+    file = waker()
+    if not on:
+        if file.exists():
+            file.unlink()
+    elif system.MAC:
+        import plistlib
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(plistlib.dumps(dict(Label=file.stem, ProgramArguments=[str(system.PROGRAM), "--phone"], RunAtLoad=True, ProcessType="Interactive")))
+    else:
+        shortcut(file, home() / FILE, lang.t("Listens for your phone"), "--phone")
 
 
 def register(folder):
@@ -175,7 +209,10 @@ def install(folder=None, desktop=True):
         table.unlink()
     register(folder)
     if before and before.is_dir() and not os.path.samefile(before, folder):
+        remote.rest()  # The service for phones comes back from the new folder.
         clear(before)
+    if wakes():
+        wake(True)
 
 
 def clear(folder):
@@ -192,7 +229,10 @@ def clear(folder):
 def remove():
     """Take the app away. Servers, worlds and settings stay."""
     own, folder = installed(), home()
-    for link in links():
+    if remote.settings()["on"]:  # Nothing listens for a phone when the program is gone.
+        remote.change(on=False)
+    remote.rest()
+    for link in (*links(), waker()):
         try:
             link.unlink()
         except OSError:

@@ -1,0 +1,41 @@
+# Builds the app for iPhone and iPad after every change, for the simulator and for real devices.
+# Nothing is published here: Apple only lets signed apps run, so everybody builds the app for their own device.
+name: iPhone app
+
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", "tools/app_texts.py", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["ios/**", "tools/app_texts.py", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest Xcode
+        run: |
+          newest=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|_rc' | sort -V | tail -1)
+          echo "DEVELOPER_DIR=$newest/Contents/Developer" >> "$GITHUB_ENV"
+
+      - name: Build the app and its tour for the simulator
+        run: xcodebuild -quiet -project ios/Voxtide.xcodeproj -scheme Voxtide -destination "generic/platform=iOS Simulator" -derivedDataPath build build-for-testing
+
+      - name: Build it for iPhone and iPad
+        run: xcodebuild -quiet -project ios/Voxtide.xcodeproj -scheme Voxtide -configuration Release -destination generic/platform=iOS -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+      - name: Every text has a translation
+        run: |
+          xcodebuild -quiet -exportLocalizations -project ios/Voxtide.xcodeproj -localizationPath texts -exportLanguage de -exportLanguage es -exportLanguage fr -exportLanguage pt-BR -exportLanguage ru -exportLanguage zh-Hans
+          python3 tools/app_texts.py texts

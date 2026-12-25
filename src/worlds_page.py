@@ -84,10 +84,10 @@ class WorldsPage:
         path.mkdir(parents=True, exist_ok=True)
         system.show(path)
 
-    def backup(self):
+    def backup(self, sure=False):
         if not self.backing_up:
             self.when_stopped("Back up now?", "The server saves the world, makes the copy and starts again.", "Restart and back up",
-                              lambda: self.world_job("Backing up your world…", hosting.backup_world, lambda path: "Backup made and checked."))
+                              lambda: self.world_job("Backing up your world…", hosting.backup_world, lambda path: "Backup made and checked."), sure=sure)
 
     def restore(self, row):
         if neon.ask(self.root, "Go back to this backup?", f"{row.title}\n\nYour current world is moved to the backups folder, not deleted.", ("Restore", "Cancel")) == 0:

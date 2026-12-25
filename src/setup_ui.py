@@ -23,6 +23,7 @@ import modrinth_pack
 import frame
 import installer
 import neon
+import phone_page
 import provision
 import studio
 import system
@@ -36,7 +37,7 @@ from lang import t
 EXE = Path(sys.executable).resolve()
 BASE = EXE.parent if getattr(sys, "frozen", False) else Path(__file__).parent
 DOCS = Path(getattr(sys, "_MEIPASS", BASE))
-PAGES = [("My servers", "server"), ("New server", "play"), ("Modpacks", "package"), ("Launcher", "wrench")]
+PAGES = [("My servers", "server"), ("New server", "play"), ("Modpacks", "package"), ("Phone", "smartphone"), ("Launcher", "wrench")]
 KINDS = {"No mods": "Vanilla", "Fabric": "Fabric", "Forge": "Forge", "NeoForge": "NeoForge", "Quilt": "Quilt"}
 NOTES = {"Vanilla": "Plain Minecraft. Friends join with the normal game.",
          "Fabric": "Light and fast. Has most newer mods.",
@@ -48,7 +49,7 @@ MODDED = "1.20.1"  # The version most mods exist for.
 SHORT = ["1.21.1", "1.20.1", "1.19.2", "1.16.5"]
 
 
-class Setup(update_page.UpdatePage, drops.Drops):
+class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops):
     def __init__(self, root):
         self.root = root
         root.title("Voxtide")
@@ -95,6 +96,7 @@ class Setup(update_page.UpdatePage, drops.Drops):
         self.build()
         installer.refresh()
         self.watch_updates()
+        self.watch_phone()
         threading.Thread(target=self.find_releases, daemon=True).start()
         frame.accept_files(root)
         root.after(100, self.poll)
@@ -148,11 +150,13 @@ class Setup(update_page.UpdatePage, drops.Drops):
             if self.early != self.stamp():  # Something changed since. Make it again.
                 self.built.discard(name)
             self.early = None
-        draw = {"My servers": self.draw_library, "New server": self.draw_new, "Modpacks": self.draw_packs, "Launcher": self.draw_launcher}[name]
-        if name not in self.built or name in ("My servers", "New server"):
+        draw = {"My servers": self.draw_library, "New server": self.draw_new, "Modpacks": self.draw_packs, "Phone": self.draw_phone, "Launcher": self.draw_launcher}[name]
+        if name not in self.built or name in ("My servers", "New server", "Phone"):
             self.built.add(name)
             draw(self.fresh(name))
         self.stage.show(name)
+        if name == "Phone":
+            self.show_code()
 
     def go(self, name):
         if self.page == name:
@@ -858,6 +862,7 @@ class Setup(update_page.UpdatePage, drops.Drops):
 
     def shut(self):
         self.closed = True
+        self.phone_line.close()
         if self.watch:
             self.watch.stop()
         self.cleanup_pack()

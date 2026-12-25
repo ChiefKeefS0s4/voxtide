@@ -8,6 +8,11 @@ if __name__ == "__main__" and "--relay" in sys.argv:  # The server list's helper
     listing.main(sys.argv[sys.argv.index("--relay") + 1:])
     sys.exit()
 
+if __name__ == "__main__" and "--phone" in sys.argv:  # Neither does the connection to paired phones.
+    import remote
+    remote.main()
+    sys.exit()
+
 import hosting
 import lang
 import catalog
@@ -594,6 +599,7 @@ class MinecraftLauncherApp(console_ui.Pages):
         self._schedule_queue_poll()
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
         self.watch_updates()
+        self.watch_phone(dict(folder=str(self.folder)))
         self.root.after(2500, self.tell_commands)
         if self.is_server_reachable():
             self.root.after(0, lambda: self.start_ai_service(Path(self.server_dir_var.get().strip())))
@@ -644,6 +650,7 @@ class MinecraftLauncherApp(console_ui.Pages):
             self.refresh_join()
         if text != "FAILED":
             self.show_trouble()
+        self.tell_phone()
 
     def persist_config(self):
         try:
@@ -682,8 +689,8 @@ class MinecraftLauncherApp(console_ui.Pages):
         self.refresh_join()
         return True
 
-    def when_stopped(self, title, text, yes, job, cancel=None):
-        """Run a job that needs the server off. If it is on: ask once, stop, do the job, start again."""
+    def when_stopped(self, title, text, yes, job, cancel=None, sure=False):
+        """Run a job that needs the server off. If it is on: ask once, stop, do the job, start again. sure means someone already said yes."""
         if self.checking:
             self.say("One moment. The launcher is still checking your mods.", neon.AMBER)
             if cancel:
@@ -697,7 +704,7 @@ class MinecraftLauncherApp(console_ui.Pages):
                 job()
         elif self._shutdown_process is not None:
             self.after_stop.append(job)
-        elif neon.ask(self.root, title, text, (yes, "Not now")) == 0:
+        elif sure or neon.ask(self.root, title, text, (yes, "Not now")) == 0:
             self.after_stop.append(job)
             if self.process is None:  # It stopped while the question was open.
                 self.run_after_stop()
@@ -801,6 +808,7 @@ class MinecraftLauncherApp(console_ui.Pages):
         if time.time() - self.last_runtime_probe < 1:
             return
         self.last_runtime_probe = time.time()
+        self.tell_phone()
         if self.process is not None:
             if self.process.poll() is None and self._shutdown_process is None:
                 seconds = int(time.time() - self.server_started_at)
@@ -1492,9 +1500,9 @@ class MinecraftLauncherApp(console_ui.Pages):
                 env=dict(os.environ, JAVA_TOOL_OPTIONS=option) if option else None,
                 **system.SILENT,
             )
+            system.stay_awake(self.process)
             if system.MAC:
                 system.tie(self.process)
-                system.stay_awake(self.process)
             elif not assign_process_to_job(self.server_job, self.process):
                 self.console_lines.append(
                     f"[{time.strftime('%H:%M:%S')}] Warning: Minecraft may keep running if this console closes unexpectedly.\n"
@@ -1775,7 +1783,12 @@ class MinecraftLauncherApp(console_ui.Pages):
         if self._shutdown_process is process and self._shutdown_mode == "force":
             self.set_status("KILLING", "Already force stopping.")
             return
-        if not messagebox.askyesno("Force stop","Anything since the last save is lost. Only do this if saving hangs.", "Force stop", "Cancel", danger=True):
+        if messagebox.askyesno("Force stop","Anything since the last save is lost. Only do this if saving hangs.", "Force stop", "Cancel", danger=True):
+            self.force_stop()
+
+    def force_stop(self):
+        process = self.process
+        if process is None or process.poll() is not None or self._shutdown_mode == "force":
             return
         self._shutdown_process = process
         self._shutdown_mode = "force"
@@ -1819,6 +1832,7 @@ class MinecraftLauncherApp(console_ui.Pages):
                 self.stop_server()
             return
         self.persist_config()
+        self.phone_line.close()
         self._closing = True
         self.stop_playit()
         self.stop_relay()

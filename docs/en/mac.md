@@ -10,8 +10,8 @@ Open the Apple menu in the top left corner and choose **About This Mac**.
 
 | It says | Download |
 | --- | --- |
-| **Chip** Apple M1, M2, M3 or another M | [Voxtide-Mac-Apple-chip.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.4.0/Voxtide-Mac-Apple-chip.dmg) |
-| **Processor** Intel | [Voxtide-Mac-Intel.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.4.0/Voxtide-Mac-Intel.dmg) |
+| **Chip** Apple M1, M2, M3 or another M | [Voxtide-Mac-Apple-chip.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.5.0/Voxtide-Mac-Apple-chip.dmg) |
+| **Processor** Intel | [Voxtide-Mac-Intel.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.5.0/Voxtide-Mac-Intel.dmg) |
 
 Open the file and drag **Voxtide** onto the **Applications** folder next to it. After that you can eject the disk image and throw the download away.
 
@@ -34,7 +34,7 @@ You only do this once, also for later updates. The exception is for Voxtide alon
 > [!IMPORTANT]
 > If macOS says that the app is damaged or contains malware, don't open it. Delete it, download it again from this page, and [tell us](https://github.com/ChiefKeefS0s4/voxtide/issues) if the message comes back.
 
-If you want to be sure that the download is the file GitHub built, compare its fingerprint. Type `shasum -a 256` and a space into the Terminal, drag the file into the window and press Return. The same long number has to be on the [release page](https://github.com/ChiefKeefS0s4/voxtide/releases/tag/mac-v1.4.0).
+If you want to be sure that the download is the file GitHub built, compare its fingerprint. Type `shasum -a 256` and a space into the Terminal, drag the file into the window and press Return. The same long number has to be on the [release page](https://github.com/ChiefKeefS0s4/voxtide/releases/tag/mac-v1.5.0).
 
 ## What's different from Windows
 
@@ -54,6 +54,8 @@ Setting up a server works exactly as in [the first guide](first-server.md). A fe
 
 **Playit**, for [friends who live elsewhere](friends.md), also has a version for the Mac. Voxtide takes you to it.
 
+**Your iPhone** can control the servers on your Mac, and with Xcode on the same Mac you also have what you need to get the app. [This guide](phone.md) shows how.
+
 **Friends with Windows** can play on your server, and you can give them your setup. Under **New server**, **Options**, the button **Make a setup ZIP for a friend instead** creates a small file, which they drop onto their own Voxtide. It works in the other direction too.
 
 ## Help us test it
@@ -71,7 +73,7 @@ If you have ten minutes, this covers the most important parts:
 
 Voxtide updates itself on the Mac as well. When there is a new version, the number next to the logo starts to glow.
 
-To remove it, drag Voxtide from your Applications folder to the Trash. Your servers and worlds stay where they are. If you want those and the settings gone too, delete `Voxtide Servers` and `~/Library/Application Support/Voxtide`.
+To remove it, drag Voxtide from your Applications folder to the Trash. If you control it from your phone, turn that off first on the page **Phone**, and **Ready after a restart** too. Your servers and worlds stay where they are. If you want those and the settings gone too, delete `Voxtide Servers` and `~/Library/Application Support/Voxtide`.
 
 ## When something goes wrong
 

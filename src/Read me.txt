@@ -12,7 +12,8 @@ FIRST STEPS
    Home says that your server is online.
 4. In Minecraft Java Edition, open Multiplayer, then Direct Connection, and
    paste an address from Home. Everybody needs the same Minecraft version and
-   usually the same mods. Your PC has to stay awake while you play.
+   usually the same mods. While a server runs, Voxtide keeps the PC awake. The
+   screen may turn off. A laptop still falls asleep when you close the lid.
 
 The guides with pictures are at https://github.com/ChiefKeefS0s4/voxtide
 
@@ -62,6 +63,20 @@ that shows a text, or runs a server command if it starts with /. All players
 can use your own commands, so think about what they do.
 Operators also have /restart, /backup, /broadcast, /setspawn and /setwarp.
 If a mod has a command with the same name, the mod's command stays.
+
+CONTROL FROM YOUR PHONE
+There is an app for iPhone and iPad. It starts and stops your servers, shows
+the console and helps with players. Open Phone in the launcher, turn on Control
+from your phone and scan the code with the app. Each code works once. Only
+devices that scanned one can connect, and the connection is encrypted. Remove
+locks a device out at once.
+Voxtide then waits in the background, also when its windows are closed. Ready
+after a restart does the same as soon as you sign in to Windows. While no
+server runs, the PC may fall asleep, and then the app cannot reach it. Change
+that in the energy settings of Windows if you like. For the way from outside your Wi-Fi, make a TCP tunnel in Playit and
+paste its address on the same page.
+The app is not in the App Store. How you get it onto your phone with a Mac is at
+https://github.com/ChiefKeefS0s4/voxtide/blob/main/docs/en/phone.md
 
 DATA PACKS AND TEXTURE PACKS
 Both have a tab of their own under Mods, with Modrinth and CurseForge. A data
