@@ -74,6 +74,25 @@ final class Tour: XCTestCase {
         app.buttons["newest"].tap()
         gone(app.buttons["newest"], "the way back to the newest line")
 
+        // However the list is moved, with few lines and with many, the app goes on answering.
+        for many in [false, true] {
+            if many {
+                field.tap()
+                field.typeText("say fill the console\n")
+                see(words("Line 400"), "many lines", 30)
+            }
+            let log = app.scrollViews["log"]
+            for turn in 1...4 {
+                log.swipeDown(velocity: turn.isMultiple(of: 2) ? .fast : .slow)
+                log.swipeDown()
+                log.swipeUp(velocity: turn.isMultiple(of: 2) ? .slow : .fast)
+            }
+            if app.buttons["newest"].exists { app.buttons["newest"].tap() }
+            gone(app.buttons["newest"], "the way back after moving the list")
+        }
+        see(words("Line 400"), "the newest line")
+        shot("many-lines")
+
         // The players.
         if app.buttons["hide"].exists { app.buttons["hide"].tap() }
         until("the pages are back") { self.app.buttons["tab-players"].isHittable }

@@ -1,33 +1,60 @@
 import SwiftUI
 
-/// Knows whether a finger moves the lines at this moment. Only a finger may stop the console from following the newest one,
-/// because the end of the list also leaves the screen when the keyboard opens or many lines arrive at once.
-@MainActor
-private final class Finger {
-    weak var list: UIScrollView?
+/// Follows the newest line until a finger moves the list away from it. Only a finger may do that, because the end of the list
+/// also leaves the screen when the keyboard opens or many lines arrive at once. The list itself is measured for this. A mark at
+/// its end that switches something whenever it appears or disappears can chase itself for ever.
+@MainActor @Observable
+private final class Follower {
+    private(set) var follows = true
+    @ObservationIgnored private weak var list: UIScrollView?
+    @ObservationIgnored private var offset: NSKeyValueObservation?
+    @ObservationIgnored private var waits = false
+
     var moves: Bool { list.map { $0.isTracking || $0.isDragging || $0.isDecelerating } ?? false }
+
+    func watch(_ found: UIScrollView) {
+        guard found !== list else { return }
+        found.scrollsToTop = false
+        list = found
+        offset = found.observe(\.contentOffset) { [weak self] _, _ in
+            MainActor.assumeIsolated { self?.moved() }
+        }
+    }
+
+    func again() { follows = true }
+
+    private func moved() {
+        guard moves, !waits else { return }
+        waits = true
+        Task {  // A moment later, because the list may be in the middle of its layout.
+            waits = false
+            guard let list else { return }
+            let left = list.contentSize.height + list.adjustedContentInset.bottom - list.bounds.height - list.contentOffset.y
+            let now = left < (follows ? 60 : 8)
+            if now != follows { follows = now }
+        }
+    }
 }
 
-/// Finds the list on the screen for the finger above. SwiftUI only tells this itself since iOS 18.
+/// Finds the list on the screen for the class above. SwiftUI only tells this itself since iOS 18.
 private struct Touch: UIViewRepresentable {
-    let finger: Finger
+    let follower: Follower
 
     final class Probe: UIView {
-        var finger: Finger?
+        var follower: Follower?
 
         override func didMoveToWindow() {
             super.didMoveToWindow()
             var above = superview
             while let view = above, !(view is UIScrollView) { above = view.superview }
             guard let list = above as? UIScrollView else { return }
-            list.scrollsToTop = false
-            finger?.list = list
+            follower?.watch(list)
         }
     }
 
     func makeUIView(context: Context) -> Probe {
         let probe = Probe()
-        probe.finger = finger
+        probe.follower = follower
         probe.isUserInteractionEnabled = false
         return probe
     }
@@ -48,8 +75,7 @@ struct ConsoleView: View {
     @State private var command = ""
     @State private var search = ""
     @State private var searching = false
-    @State private var following = true
-    @State private var finger = Finger()
+    @State private var follower = Follower()
     @AppStorage("commands") private var before = ""
 
     private struct Quick: Identifiable {
@@ -104,10 +130,10 @@ struct ConsoleView: View {
                     ForEach(lines) { line in
                         row(line)
                     }
-                    Color.clear.frame(height: 1).id("end").onAppear { following = true }.onDisappear { if finger.moves { following = false } }
+                    Color.clear.frame(height: 1).id("end")
                 }
                 .padding(12)
-                .background(Touch(finger: finger))
+                .background(Touch(follower: follower))
             }
             .accessibilityIdentifier("log")
             .scrollDismissesKeyboard(.interactively)
@@ -119,8 +145,8 @@ struct ConsoleView: View {
                 }
             }
             .overlay(alignment: .bottomTrailing) {
-                if !following || spoken {
-                    Button { withAnimation { reader.scrollTo("end", anchor: .bottom) } } label: {
+                if !follower.follows || spoken {
+                    Button { follower.again(); withAnimation { reader.scrollTo("end", anchor: .bottom) } } label: {
                         Image(systemName: "arrow.down").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.night).frame(width: 44, height: 44).background(Circle().fill(look.hues.a)).glow(look.hues.a, 8)
                     }
                     .accessibilityLabel("To the newest line")
@@ -139,7 +165,7 @@ struct ConsoleView: View {
                 }
             }
             .onChange(of: computer.lines.last?.id) { stay(reader) }
-            .onChange(of: following) { stay(reader) }
+            .onChange(of: follower.follows) { withAnimation { stay(reader) } }
             .onChange(of: focused) {
                 Task {  // The keyboard takes a moment to open or close.
                     try? await Task.sleep(for: .milliseconds(450))
@@ -147,16 +173,16 @@ struct ConsoleView: View {
                 }
             }
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { _ in stay(reader) }
-            .animation(.spring(duration: 0.3), value: following)
+            .animation(.spring(duration: 0.3), value: follower.follows)
         }
         .frame(maxHeight: .infinity)
         .clipShape(Cut(corner: 16))
         .glass(16)
     }
 
-    /// To the newest line, unless somebody reads further up. VoiceOver reads line by line, so there the list never jumps.
+    /// To the newest line, unless somebody reads further up or moves the list right now. VoiceOver reads line by line, so there the list never jumps.
     private func stay(_ reader: ScrollViewProxy) {
-        if following, !spoken { reader.scrollTo("end", anchor: .bottom) }
+        if follower.follows, !follower.moves, !spoken { reader.scrollTo("end", anchor: .bottom) }
     }
 
     private func row(_ line: Line) -> some View {
@@ -271,7 +297,7 @@ struct ConsoleView: View {
                     let old = before.split(separator: "\n").map(String.init).filter { $0 != clean }
                     before = ([String(clean)] + old).prefix(8).joined(separator: "\n")
                 }
-                following = true
+                follower.again()
             } catch {
                 notice = (error as? Trouble)?.text
             }
