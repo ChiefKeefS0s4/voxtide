@@ -1,0 +1,59 @@
+# Builds the program on every push to main. When src/version.py names a version that has no release yet,
+# the build is published. Every Voxtide out there then offers it as an update.
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.8.10"
+
+      - name: Install the packages
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Check
+        run: python tools/check.py
+
+      - name: Build
+        run: python -m PyInstaller --noconfirm --clean --log-level WARN voxtide.spec
+
+      - name: Start the finished program once
+        run: |
+          $program = Start-Process dist\Voxtide.exe -ArgumentList '--self-test', "$env:RUNNER_TEMP\answer.txt" -PassThru
+          if (-not $program.WaitForExit(90000)) { $program.Kill(); throw 'The program did not answer.' }
+          $answer = Get-Content "$env:RUNNER_TEMP\answer.txt" -Raw
+          if ($answer.Trim() -ne "ok $(python tools/check.py version)") { throw $answer }
+
+      - name: Publish a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = python tools/check.py version
+          $known = gh release list --limit 200 --json tagName --jq '.[].tagName'
+          if ($LASTEXITCODE) { throw 'The releases could not be read.' }
+          if ($known -contains "v$version") { "Version $version is already published."; exit 0 }
+          Copy-Item dist\Voxtide.exe dist\Voxtide-Setup.exe
+          Copy-Item dist\Voxtide.exe dist\Voxtide-Portable.exe
+          python tools/check.py notes | Set-Content notes.md -Encoding utf8
+          gh release create "v$version" dist\Voxtide-Setup.exe dist\Voxtide-Portable.exe --target $env:GITHUB_SHA --title "Voxtide $version" --notes-file notes.md
