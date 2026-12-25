@@ -80,6 +80,7 @@ def downloads(project):
 
 
 def website(kind, query="", game="", loader=""):
+    """The address of a search on CurseForge's website. `kind` is its name for a category."""
     params = {"class": kind, "search": query, "version": game, "gameVersionTypeId": catalog.LOADERS.get(loader, "")}
     return "https://www.curseforge.com/minecraft/search?" + urllib.parse.urlencode({k: v for k, v in params.items() if v})
 
@@ -174,9 +175,10 @@ class Market(tk.Frame):
     """memory keeps the search across rebuilds. look(project) gives a row's button, badge and kind."""
 
     def __init__(self, master, memory, sources, finder, look, install, post, say, opened=None, outside=None,
-                 filters=(), hint="Search", home=None, builds=None):
-        """home names the filter values that suit the server, builds(project) brings the page with all versions."""
+                 filters=(), hint="Search", home=None, builds=None, mods=True):
+        """home names the filter values that suit the server, builds(project) brings the page with all versions. Packs have no loader, so mods=False."""
         super().__init__(master, bg=neon.BG)
+        self.mods = mods
         self.home, self.builds = home or {}, builds
         self.memory, self.finder, self.look, self.post, self.say = memory, finder, look, post, say
         self.outside = outside
@@ -251,7 +253,8 @@ class Market(tk.Frame):
             neon.push(self.strip, "Back to my server", lambda: self.filter({name: good[0] for name, good in self.home.items()}), "primary", 150, 34).pack(side="right")
             neon.words(self.strip, f"Just looking around. Your server runs {server}.", 13.5, neon.AMBER).pack(side="left", padx=4)
         else:
-            neon.words(self.strip, f"Matched to your server: {server}. Change the version or loader above to look around.", 13, neon.MUTED).pack(side="left", padx=4)
+            neon.words(self.strip, f"Matched to your server: {server}. Change the version or loader above to look around." if self.mods else
+                       f"Matched to your server: {server}. Change the version above to look around.", 13, neon.MUTED).pack(side="left", padx=4)
 
     def locked(self):
         """CurseForge needs the host's own key."""
@@ -423,7 +426,7 @@ class Market(tk.Frame):
 
         def work():
             try:
-                found, message = self.builds.load(project), "This mod has no versions for mod loaders."
+                found, message = self.builds.load(project), "This mod has no versions for mod loaders." if self.mods else "Its author has not uploaded any file for this."
             except Exception as exc:
                 found, message = None, trust.explain(exc)
 
@@ -464,7 +467,7 @@ class Market(tk.Frame):
 
     def dress_button(self):
         look = self.look(self.project)
-        ready = look.get("button") == "Install"
+        ready = look.get("button") in ("Install", "Add")
         if ready and self.build_rows is not None and (self.found_builds is not None or self.away()):
             good = self.found_builds is not None and any(self.builds.suits(build) for build in self.found_builds)
             if not good:
@@ -492,9 +495,10 @@ class Market(tk.Frame):
         neon.words(box, "Then you search and install from CurseForge right here, like from Modrinth. It is free and takes about a minute.",
                    15, neon.TEXT_SOFT, wrap=500).pack(pady=(8, 20))
         neon.push(box, "Connect", self.connect, "primary", 190, 48).pack()
-        neon.words(box, "Without connecting: open the website and press Download there. The launcher installs the file by itself.",
-                   13, neon.MUTED, wrap=440).pack(pady=(30, 10))
-        neon.push(box, "Open CurseForge", lambda: self.outside(self.memory["query"]), "secondary", 170).pack()
+        if self.outside is not None:
+            neon.words(box, "Without connecting: open the website and press Download there. The launcher installs the file by itself.",
+                       13, neon.MUTED, wrap=440).pack(pady=(30, 10))
+            neon.push(box, "Open CurseForge", lambda: self.outside(self.memory["query"]), "secondary", 170).pack()
         self.stage.show("Gate")
 
 

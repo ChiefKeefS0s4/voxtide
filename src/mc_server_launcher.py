@@ -48,6 +48,8 @@ import doctor
 import frame
 import installer
 import neon
+import commander
+import players
 from doctor import Cause, diagnose
 
 
@@ -151,6 +153,14 @@ DEFAULT_PLAYIT_ADDRESS = ""
 PROFILE = APP_DIR.parent / "server-preset.json"
 SERVER_GAME_VERSION = ""
 SERVER_MOD_LOADER = ""
+
+
+def preset_value(name):
+    """Something setup has noted about this server."""
+    try:
+        return json.loads(PROFILE.read_text(encoding="utf-8-sig")).get(name) or ""
+    except (OSError, ValueError, AttributeError):
+        return ""
 
 
 def lights(state):
@@ -572,6 +582,9 @@ class MinecraftLauncherApp(console_ui.Pages):
         self.mods_cache, self.mod_info = [], {}
         self.mod_record = self.load_note("mods.json")
         self.mod_tab, self.mod_memory = "Installed", {}
+        self.pack_record, self.pack_memory, self.pack_info, self.data_packs = self.load_note("packs.json"), {}, {}, []
+        self.wish = self.wishes()  # What goes into the modpack for friends.
+        self.commander, self.known, self.backup_too = self.make_commander(), set(), False
         self.mod_loader = None
         self.install_queue, self.install_states = [], {}
         self.installing_mods = False
@@ -581,6 +594,7 @@ class MinecraftLauncherApp(console_ui.Pages):
         self._schedule_queue_poll()
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
         self.watch_updates()
+        self.root.after(2500, self.tell_commands)
         if self.is_server_reachable():
             self.root.after(0, lambda: self.start_ai_service(Path(self.server_dir_var.get().strip())))
 
@@ -603,6 +617,9 @@ class MinecraftLauncherApp(console_ui.Pages):
     def remember_mod(self, project, files):
         self.mod_record[f"{project.provider}:{project.id}"] = [item.name for item in files]
         self.save_note("mods.json", self.mod_record)
+        numbers = {item.name: list(item.ids) for item in files if item.ids}
+        if numbers:  # A modpack for friends names these mods by their numbers.
+            self.save_note("curseforge-files.json", dict(self.load_note("curseforge-files.json"), **numbers))
 
     def set_status(self, text, summary=None, color=None):
         self.status_var.set(text)
@@ -743,6 +760,11 @@ class MinecraftLauncherApp(console_ui.Pages):
                 lines.append(self.output_queue.get_nowait())
             except queue.Empty:
                 break
+        try:
+            lines = self.commander.hear(lines) if lines else lines
+            self.commander.tick()
+        except Exception as exc:  # The console goes on, whatever a player typed.
+            neon.log(exc)
         if lines:
             self.console_lines += lines
             if len(self.console_lines) > 6000:
@@ -769,6 +791,7 @@ class MinecraftLauncherApp(console_ui.Pages):
                 names = line.split("players online:", 1)[1].split(",")
                 self.online = {name.strip(): True for name in names if re.fullmatch(r"\w{2,16}", name.strip())}
         if set(self.online) != before:
+            self.meet(before)
             if self.quick_picker is not None:
                 self.show_quick(self.quick_group)
             if self.page == "Players":
@@ -815,6 +838,9 @@ class MinecraftLauncherApp(console_ui.Pages):
         self._shutdown_process = None
         self._shutdown_mode = None
         self.ready = False
+        while not self.output_queue.empty():
+            self.console_lines += self.commander.hear([self.output_queue.get_nowait()])
+        self.commander.stopped()
         self.online = {}
         self.stop_playit()
         self.stop_relay()
@@ -824,10 +850,13 @@ class MinecraftLauncherApp(console_ui.Pages):
         for key, value in self.kept_rules.items():
             self.update_property_value(key, value)
         self.kept_rules = {}
-        while not self.output_queue.empty():
-            self.console_lines.append(self.output_queue.get_nowait())
         self.render_console()
         self.causes = diagnose(self.session_output() + self.crash_report(since), self.name_of_mod) if failed else []
+        if failed and early and self.commander.on and re.search(r"voxtide[.-]", self.session_output()):  # Never seen, but a server matters more than commands.
+            self.commander.change(on=False)
+            self.log("The commands for players did not get along with this server, so they are off now.\n")
+            self.launch()
+            return
         if failed and early and self.causes and self.auto_repair_var.get() and self.rounds < 12 and not self.after_stop and not self.close_after_stop:
             self.mend()
             return
@@ -1078,6 +1107,7 @@ class MinecraftLauncherApp(console_ui.Pages):
         self.ready=True
         self.set_status("READY", "Your server is online")
         self.send_rules()
+        self.commander.started()
         self.care.started()
         self.rounds = 0
         self.show_trouble()
@@ -1444,6 +1474,8 @@ class MinecraftLauncherApp(console_ui.Pages):
         self.persist_config()
         self.console_lines.append(f"\n[{time.strftime('%H:%M:%S')}] Boot sequence start\n")
         self.console_lines.append(f"$ {' '.join(command)}\n")
+        command, option = self.with_commands(command, server_dir)
+        self.known = {entry["name"].lower() for entry in players.read(server_dir, "seen")}
         self.render_console()
         try:
             self.start_ai_service(server_dir)
@@ -1457,6 +1489,7 @@ class MinecraftLauncherApp(console_ui.Pages):
                 bufsize=1,
                 encoding="utf-8",
                 errors="replace",
+                env=dict(os.environ, JAVA_TOOL_OPTIONS=option) if option else None,
                 **system.SILENT,
             )
             if system.MAC:
@@ -1815,6 +1848,8 @@ def self_test(root):
                 return "Not every menu opened."
             root.update()
         setup.shut()
+        if not (DESIGN_DIR / "server" / commander.JAR).is_file():
+            return "The helper for the commands in the game is missing."
     except Exception:
         return traceback.format_exc()
     return "ok " + version.VERSION

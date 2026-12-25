@@ -12,7 +12,7 @@ PICTURES = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif"}
 SYMBOLS = dict(mods="package", pictures="image", world="globe", server="server", setup="server", data="file-text", pack="package")
 # Kind, title, explanation. Everything a window does not list for itself gets these.
 REFUSED = {
-    "resource": ("This belongs in the game", "Resource packs and shaders go into each player's own Minecraft, not onto the server."),
+    "resource": ("This belongs in the game", "Shaders go into each player's own Minecraft. A texture pack for everyone is under Mods, Texture packs."),
     "zipped": ("These mods are still packed", "Unpack the ZIP first, then drop the mod files."),
     "mixed": ("One kind at a time", "Drop mods, pictures and worlds one after the other."),
 }

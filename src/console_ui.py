@@ -15,8 +15,10 @@ from tkinter import filedialog
 import customtkinter as ctk
 
 import catalog
+import commands_page
 import doctor
 import drops
+import export_page
 import hosting
 import list_page
 import gamerules
@@ -25,6 +27,7 @@ import mod_catalog
 import modinfo
 import frame
 import neon
+import packs_page
 import players
 import provision
 import quick
@@ -58,7 +61,7 @@ STATES = {
 GAMES = ["1.21.1", "1.20.1", "1.19.2", "1.18.2", "1.16.5", "1.12.2", "1.7.10"]  # Until the full list has arrived.
 
 
-class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, update_page.UpdatePage, drops.Drops):
+class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, packs_page.PacksPage, export_page.ExportPage, commands_page.CommandsPage, update_page.UpdatePage, drops.Drops):
     """Mixed into MinecraftLauncherApp."""
 
     @property
@@ -436,7 +439,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         """Warn everyone in the chat, then restart. A second press calls it off."""
         if left is None and self.counting:
             self.root.after_cancel(self.counting)
-            self.counting = None
+            self.counting, self.backup_too = None, False
             self.dispatch_server_command("say " + t("The restart is called off."), "The restart is called off.")
         elif self.process is None or not self.ready or self._shutdown_process is not None:
             self.counting = None
@@ -444,6 +447,9 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
                 self.dispatch_server_command("list") if self.process is None else self.say("Wait until the server is online.", neon.AMBER)
         elif left == 0:
             self.counting = None
+            if self.backup_too:
+                self.after_stop.append(lambda: self.world_job("Backing up your world…", hosting.backup_world, lambda path: "Backup made and checked."))
+            self.backup_too = False
             self.restart_server()
         else:
             left = left or 60
@@ -474,40 +480,17 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
             self.go("Mods")
             self.mod_nav.pick("Installed")
             self.add_files(paths)
+        elif kind == "data":
+            self.go("Mods")
+            self.mod_nav.pick("Installed")
+            self.add_data_packs(paths)
         elif kind == "pictures":
             self.go("Server list")
             self.add_pictures(paths)
-        elif kind == "data":
-            self.add_data_packs(paths)
         else:
             self.go("Worlds")
             self.world_nav.pick("Bring a world")
             self.use_world(paths[0])
-
-    def add_data_packs(self, paths):
-        if (1,) < worlds.number(self.core.SERVER_GAME_VERSION) < (1, 13):
-            self.say("Data packs need Minecraft 1.13 or newer.", neon.RED)
-            return
-        folder = self.world_folder() / "datapacks"
-        try:
-            folder.mkdir(parents=True, exist_ok=True)
-            for path in paths:
-                target, fresh = folder / path.name, folder / (path.name + ".new")
-                if path.resolve() == target.resolve():
-                    continue
-                shutil.rmtree(fresh, ignore_errors=True)
-                shutil.copytree(path, fresh) if path.is_dir() else shutil.copyfile(path, fresh)
-                if target.exists():
-                    shutil.move(str(target), str(self.new_mod_backup_dir("data-pack") / target.name))
-                fresh.rename(target)
-        except OSError as exc:
-            self.say(trust.explain(exc, "datapacks"), neon.RED)
-            return
-        if self.process is not None and self.ready:
-            self.dispatch_server_command("reload")
-            self.say("Data pack added. Some only count after a restart.", neon.LIME, "Restart now", self.restart_server, 8)
-        else:
-            self.say("Data pack added. It counts from the next start.", neon.LIME)
 
     def wanted(self, line):
         view, text = self.view_nav.values[self.view_nav.index()], self.filter_entry.get().strip().lower()
@@ -573,6 +556,18 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
     # Players
 
     def _page_players(self, page):
+        top = tk.Frame(page, bg=neon.BG)
+        top.pack(fill="x", pady=(0, 12))
+        self.player_stage = neon.Stage(page)
+        self.player_nav = neon.LiquidNav(top, ["Players", "Commands"], command=self.player_stage.show, size=15)
+        self.player_nav.pack(side="left")
+        self.own_button = neon.push(top, "Your own command", self.add_own, "primary", 160, 42)
+        self.player_stage.pack(fill="both", expand=True)
+        self._people(self.player_stage.add("Players"))
+        self._commands(self.player_stage.add("Commands"))
+        self.player_stage.show("Players")
+
+    def _people(self, page):
         page.grid_columnconfigure(0, weight=3, uniform="p")
         page.grid_columnconfigure(1, weight=2, uniform="p")
         page.grid_rowconfigure(1, weight=1)
@@ -713,64 +708,70 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         page.grid_columnconfigure(0, weight=1)
         page.grid_rowconfigure(1, weight=1)
         self.mod_frame = page
-        loader = next((name for name in catalog.LOADERS if name.lower() == self.core.SERVER_MOD_LOADER), None)
-        self.mod_loader = loader
-        if not loader:
-            box = tk.Frame(page, bg=neon.BG)
-            box.place(relx=.5, rely=.45, anchor="center")
-            neon.words(box, "This server runs without mods", 26, bold=True).pack()
-            neon.words(box, "Make a Fabric, Forge, NeoForge or Quilt server in Voxtide to add mods.", 14, neon.TEXT_SOFT, wrap=440).pack(pady=8)
-            return
+        self.mod_loader = loader = next((name for name in catalog.LOADERS if name.lower() == self.core.SERVER_MOD_LOADER), None)
+        tabs = ["Installed"] + (["Get mods"] if loader else []) + self.pack_tabs() + (["Modpack"] if self.pack_loader() else [])
         top = tk.Frame(page, bg=neon.BG)
         top.grid(row=0, column=0, sticky="ew", pady=(0, 12))
-        nav = neon.LiquidNav(top, ["Installed", "Get mods"], command=self.show_mod_tab, size=15)
+        self.mod_nav = nav = neon.LiquidNav(top, tabs, command=self.show_mod_tab, size=15, gap=28 if len(tabs) > 4 else 36)
         nav.pack(side="left")
-        neon.push(top, "Add a file", self.import_local_mod, "secondary", 100).pack(side="right")
-        neon.push(top, "Open folder", lambda: system.show(self.core.get_mods_dir(self.folder)), "quiet", 100).pack(side="right", padx=6)
         self.mod_stage = neon.Stage(page)
         self.mod_stage.grid(row=1, column=0, sticky="nsew")
-        mine, shop = self.mod_stage.add("Installed"), self.mod_stage.add("Get mods")
+        mine = self.mod_stage.add("Installed")
+        self.shops, self.markets = {name: self.mod_stage.add(name) for name in tabs[1:]}, {}
         mine.grid_columnconfigure(0, weight=1)
         mine.grid_rowconfigure(1, weight=1)
         line = tk.Frame(mine, bg=neon.BG)
         line.grid(row=0, column=0, sticky="ew", padx=4, pady=(0, 10))
-        neon.words(line, "Or just drop mod files here.", 13.5, neon.TEXT_SOFT).pack(side="right", padx=(16, 8))
-        self.mod_filter = neon.field(line, hint="Find an installed mod", size=15, height=44)
+        neon.push(line, "Add a file", self.import_local_mod, "secondary", 100).pack(side="right", padx=(6, 4))
+        neon.push(line, "Open folder", self.open_mod_folder, "quiet", 100).pack(side="right", padx=(10, 0))
+        self.mod_filter = neon.field(line, hint="Find an installed mod" if loader else "Find an installed pack", size=15, height=44)
         self.mod_filter.pack(side="left", fill="x", expand=True)
         self.mod_filter.bind("<KeyRelease>", lambda event: self.render_mods(keep=False))
-        self.mod_rows = neon.Rows(mine, on_toggle=lambda row: self.toggle_mod(row.data), on_extra=lambda row: self.remove_mod(row.data), on_open=self.open_mod, height=76, raw=True,
-                                  empty="No mods yet. Open Get mods and press Install on anything you like.")
+        self.mod_rows = neon.Rows(mine, on_toggle=lambda row: self.toggle_pack(row.data) if row.data.get("kind") else self.toggle_mod(row.data),
+                                  on_extra=lambda row: self.remove_pack(row.data) if row.data.get("kind") else self.remove_mod(row.data),
+                                  on_open=self.open_mod, on_button=self.pack_pressed, height=76, raw=True)
         self.mod_rows.grid(row=1, column=0, sticky="nsew")
-        self.market = None
-        self.shop = shop
-        self.mod_nav = nav
-        if self.mod_tab == "Get mods":
-            nav.pick("Get mods")
+        neon.words(mine, "You can also just drop files here: mods, data packs, worlds and pictures." if loader else "You can also just drop files here: data packs, worlds and pictures.",
+                   13, neon.MUTED).grid(row=2, column=0, sticky="w", padx=8, pady=(8, 0))
+        if self.mod_tab in tabs[1:]:
+            nav.pick(self.mod_tab)
         else:
             self.show_mod_tab("Installed")
 
+    def open_mod_folder(self):
+        folder = self.core.get_mods_dir(self.folder) if self.mod_loader else self.world_folder() / "datapacks"
+        folder.mkdir(parents=True, exist_ok=True)
+        system.show(folder)
+
     def show_mod_tab(self, name):
         self.mod_tab = name
-        if name == "Get mods":
-            self.need_market()
+        if name in self.shops:
+            self.need_market(name)
         self.mod_stage.show(name)
 
-    def need_market(self):
-        if self.market is None:
-            game, loader = self.core.SERVER_GAME_VERSION, self.mod_loader
-            good = mod_catalog.family(loader, game)
-            self.market = market.Market(self.shop, self.mod_memory, [catalog.MR, catalog.CF], self.find_mods, self.mod_look, self.install_project, self._post_ui,
-                                        self.say, outside=self.browse_curseforge, hint="Search mods", home=dict(game=[game], kind=good), builds=Builds(self),
-                                        filters=(("game", self.mod_games()), ("kind", [loader, "Any loader"] + [name for name in catalog.LOADERS if name != loader])))
-            self.market.pack(fill="both", expand=True)
+    def need_market(self, name):
+        if name not in self.markets:
+            if name == "Modpack":
+                self.markets[name] = self
+                self.build_export(self.shops[name])
+                return
+            self.markets[name] = self.mod_market(self.shops[name]) if name == "Get mods" else self.pack_market(name)
             if not self.all_games:
                 threading.Thread(target=self.find_games, daemon=True).start()
+
+    def mod_market(self, page):
+        game, loader = self.core.SERVER_GAME_VERSION, self.mod_loader
+        shop = market.Market(page, self.mod_memory, [catalog.MR, catalog.CF], self.find_mods, self.mod_look, self.install_project, self._post_ui, self.say,
+                             outside=self.browse_curseforge, hint="Search mods", home=dict(game=[game], kind=mod_catalog.family(loader, game)), builds=Builds(self),
+                             filters=(("game", self.mod_games()), ("kind", [loader, "Any loader"] + [name for name in catalog.LOADERS if name != loader])))
+        shop.pack(fill="both", expand=True)
+        return shop
 
     all_games = ()
 
     def mod_games(self):
         """The server's version first, then any, then all others."""
-        return list(dict.fromkeys([self.core.SERVER_GAME_VERSION, "Any version", *(self.all_games or GAMES)]))
+        return [game for game in dict.fromkeys([self.core.SERVER_GAME_VERSION, "Any version", *(self.all_games or GAMES)]) if game]
 
     def find_games(self):
         try:
@@ -780,21 +781,25 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
 
         def arrived():
             self.all_games = found
-            if self.market is not None and self.market.winfo_exists():
-                self.market.filters["game"].values = self.mod_games()
+            for name, shop in self.markets.items():
+                if name != "Modpack" and shop.winfo_exists():
+                    shop.filters["game"].values = self.mod_games()
         self._post_ui(arrived)
 
     def open_mod(self, row):
-        """Pictures and description of an installed mod."""
+        """Pictures and description of an installed mod or pack."""
+        if row.data.get("kind"):
+            self.open_pack(row.data)
+            return
         known = (self.mod_info.get(modinfo.name_of(row.data)) or {}).get("online")
         self.mod_nav.pick("Get mods")
         if known:
             project = modinfo.project(known)
             if row.art is not None:
                 market.PICTURES.setdefault(project.icon, row.art)
-            self.market.open(project, back=lambda: self.mod_nav.pick("Installed"))
+            self.markets["Get mods"].open(project, back=lambda: self.mod_nav.pick("Installed"))
         else:
-            self.market.look_up(row.title)
+            self.markets["Get mods"].look_up(row.title)
 
     def find_mods(self, provider, query, offset, game, loader, key=""):
         return mod_catalog.search(provider, query, game, loader, key, offset, True)
@@ -812,7 +817,8 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         return dict(button="Install", kind="primary")
 
     def refresh_mods(self):
-        self.mods_cache = self.core.list_mod_files(self.folder)
+        self.mods_cache = self.core.list_mod_files(self.folder) if self.core.SERVER_MOD_LOADER != "vanilla" else []
+        self.refresh_packs()
         fresh = [mod for mod in self.mods_cache if modinfo.name_of(mod) not in self.mod_info]
         for mod in fresh:
             self.mod_info[modinfo.name_of(mod)] = {}
@@ -827,10 +833,10 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         self.render_mods()
 
     def render_mods(self, keep=True):
-        if "Mods" not in self.built or not self.mod_loader:
+        if "Mods" not in self.built:
             return
         text, rows = self.mod_filter.get().strip().lower(), []
-        old = {row.data["path"]: row for row in self.mod_rows.rows}
+        old = {row.data["path"]: row for row in self.mod_rows.rows if "path" in row.data}
         for mod in self.mods_cache:
             info = self.mod_info.get(modinfo.name_of(mod)) or {}
             file = mod["name"] if mod["enabled"] else mod["name"][:-9]
@@ -841,14 +847,17 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
             if not mod["enabled"] and file in self.care.off:
                 note = [t(self.care.off[file])]
             row = neon.Row(name, "  ·  ".join(part for part in note if part), art=info.get("art"), symbol="package", toggle=mod["enabled"], extra="trash-2", data=mod)
-            if mod["path"] in old and old[mod["path"]].art is row.art:
-                row.photo = old[mod["path"]].photo
             rows.append(row)
-        rows.sort(key=lambda row: row.title.lower())
-        self.mod_rows.empty = "No installed mod matches." if text else "No mods yet. Open Get mods and press Install on anything you like."
+        rows = self.pack_rows(text) + sorted(rows, key=lambda row: row.title.lower())
+        for row in rows:
+            before = old.get(row.data.get("path"))
+            if before is not None and before.art is row.art:
+                row.photo = before.photo
+        self.mod_rows.empty = ("Nothing installed matches." if text else "No mods yet. Open Get mods and press Install on anything you like." if self.mod_loader else
+                               "This server runs without mods. Data packs and texture packs work all the same, and players need to install nothing.")
         self.mod_rows.set(rows, keep)
-        if self.market is not None:
-            self.market.refresh()
+        for name, shop in self.markets.items():
+            self.show_export() if name == "Modpack" else shop.refresh()
 
     def toggle_mod(self, mod):
         def job():
@@ -884,9 +893,9 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         self.when_stopped("Remove this mod?", "The server restarts without it.", "Restart now", job)
 
     def import_local_mod(self):
-        paths = filedialog.askopenfilenames(parent=self.root, title=t("Choose mod files"), filetypes=[("Mods", "*.jar")])
+        paths = filedialog.askopenfilenames(parent=self.root, title=t("Choose mods or data packs"), filetypes=[("Mods, ZIP", ("*.jar", "*.zip"))])
         if paths:
-            self.add_files([Path(path) for path in paths])
+            self.sort_out(tuple(paths), self.dropped)
 
     def add_files(self, paths):
         """Check and add JAR files, plus what they need when Modrinth knows them."""
@@ -1024,6 +1033,15 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, up
         neon.push(line, "Copy invitation", self.copy_invitation, "pink", 130, 46).pack(side="left")
         neon.LitTile(page, "Start Playit with the server", "Turn this on if Playit does not already start with Windows.", self.auto_start_playit_var, self.switch_playit).grid(
             row=8, column=0, sticky="ew", padx=0, pady=(6, 0))
+        if self.core.SERVER_MOD_LOADER in ("fabric", "forge", "neoforge", "quilt"):
+            card = neon.Panel(page, neon.CARD)
+            card.grid(row=9, column=0, sticky="ew", padx=4, pady=(8, 4))
+            neon.push(card, "Make a modpack", self.open_export, "pink", 150).pack(side="right", padx=12)
+            neon.words(card, "Your server has mods, so friends need the same ones. One file brings them everything.", 14, fit=True).pack(side="left", fill="x", expand=True, padx=(20, 10), pady=16)
+
+    def open_export(self):
+        self.go("Mods")
+        self.mod_nav.pick("Modpack")
 
     def copy_target(self):
         self.copy(f"127.0.0.1:{self.active_port or self.get_server_port()}")

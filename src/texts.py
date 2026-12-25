@@ -7367,4 +7367,1828 @@ Fenêtre
 Janela
 Окно
 窗口
+
+Voxtide goes to
+Voxtide kommt nach
+Voxtide se instala en
+Voxtide s'installe dans
+O Voxtide vai para
+Папка для Voxtide
+Voxtide 安装到
+
+New servers are saved in
+Neue Server kommen nach
+Los servidores nuevos se guardan en
+Les nouveaux serveurs vont dans
+Novos servidores ficam em
+Новые серверы сохраняются в
+新服务器保存到
+
+Where should Voxtide go?
+Wohin soll Voxtide?
+¿Dónde instalar Voxtide?
+Où installer Voxtide ?
+Onde instalar o Voxtide?
+Куда установить Voxtide?
+将 Voxtide 安装到哪里？
+
+Where should your servers go?
+Wohin sollen deine Server?
+¿Dónde guardar tus servidores?
+Où enregistrer tes serveurs ?
+Onde guardar os seus servidores?
+Где хранить твои серверы?
+服务器保存到哪里？
+
+Windows does not let Voxtide write to {}. Choose another folder, for example one on another drive or in your user folder.
+Windows lässt Voxtide nicht in {} schreiben. Wähle einen anderen Ordner, zum Beispiel auf einem anderen Laufwerk oder in deinem Benutzerordner.
+Windows no deja que Voxtide escriba en {}. Elige otra carpeta, por ejemplo en otra unidad o en tu carpeta de usuario.
+Windows n'autorise pas Voxtide à écrire dans {}. Choisis un autre dossier, par exemple sur un autre disque ou dans ton dossier utilisateur.
+O Windows não deixa o Voxtide gravar em {}. Escolha outra pasta, por exemplo em outra unidade ou na sua pasta de usuário.
+Windows не разрешает Voxtide записывать в {}. Выбери другую папку, например на другом диске или в папке пользователя.
+Windows 不允许 Voxtide 写入 {}。请选择其他文件夹，例如其他磁盘或你的用户文件夹。
+
+Data packs
+Datenpakete
+Paquetes de datos
+Packs de données
+Pacotes de dados
+Наборы данных
+数据包
+
+Texture packs
+Texturpakete
+Paquetes de texturas
+Packs de textures
+Pacotes de texturas
+Наборы текстур
+材质包
+
+Data pack
+Datenpaket
+Paquete de datos
+Pack de données
+Pacote de dados
+Набор данных
+数据包
+
+Texture pack
+Texturpaket
+Paquete de texturas
+Pack de textures
+Pacote de texturas
+Набор текстур
+材质包
+
+Shaders
+Shader
+Shaders
+Shaders
+Shaders
+Шейдеры
+光影
+
+Shader
+Shader
+Shader
+Shader
+Shader
+Шейдер
+光影
+
+Mod
+Mod
+Mod
+Mod
+Mod
+Мод
+模组
+
+Modpack
+Modpack
+Modpack
+Modpack
+Modpack
+Сборка
+整合包
+
+Search data packs
+Datenpakete suchen
+Buscar paquetes de datos
+Chercher des packs de données
+Buscar pacotes de dados
+Поиск наборов данных
+搜索数据包
+
+Search texture packs
+Texturpakete suchen
+Buscar paquetes de texturas
+Chercher des packs de textures
+Buscar pacotes de texturas
+Поиск наборов текстур
+搜索材质包
+
+Search shaders
+Shader suchen
+Buscar shaders
+Chercher des shaders
+Buscar shaders
+Поиск шейдеров
+搜索光影
+
+Search mods for players
+Mods für Spieler suchen
+Buscar mods para jugadores
+Chercher des mods pour les joueurs
+Buscar mods para jogadores
+Поиск модов для игроков
+搜索玩家模组
+
+Not in use
+Nicht in Gebrauch
+Sin usar
+Pas utilisé
+Sem uso
+Не используется
+未使用
+
+Nobody joins without it
+Ohne kommt niemand herein
+Nadie entra sin él
+Personne n'entre sans lui
+Ninguém entra sem ele
+Без него никто не зайдёт
+没有它就无法加入
+
+Players are asked when they join
+Spieler werden beim Beitreten gefragt
+Se pregunta a los jugadores al entrar
+Les joueurs choisissent en arrivant
+Os jogadores escolhem ao entrar
+Игроков спрашивают при входе
+玩家加入时会被询问
+
+Let players choose
+Spieler wählen lassen
+Dejar elegir
+Laisser le choix
+Deixar escolher
+Дать выбор
+让玩家选择
+
+Make it a must
+Zur Pflicht machen
+Hacerlo obligatorio
+Rendre obligatoire
+Tornar obrigatório
+Сделать обязательным
+设为必需
+
+Unexpected file name: {}
+Unerwarteter Dateiname: {}
+Nombre de archivo inesperado: {}
+Nom de fichier inattendu : {}
+Nome de arquivo inesperado: {}
+Неожиданное имя файла: {}
+意外的文件名：{}
+
+{} is too large to be sent to players. Minecraft {} allows {} MB. Look for a version with a lower resolution.
+{} ist zu groß, um es an Spieler zu schicken. Minecraft {} erlaubt {} MB. Suche eine Version mit niedrigerer Auflösung.
+{} es demasiado grande para enviarlo a los jugadores. Minecraft {} permite {} MB. Busca una versión con menos resolución.
+{} est trop lourd pour être envoyé aux joueurs. Minecraft {} autorise {} Mo. Cherche une version en plus basse résolution.
+{} é grande demais para ser enviado aos jogadores. O Minecraft {} permite {} MB. Procure uma versão com resolução menor.
+{} слишком велик, чтобы отправить его игрокам. Minecraft {} допускает {} МБ. Найдите версию с меньшим разрешением.
+{} 太大，无法发送给玩家。Minecraft {} 最多允许 {} MB。请找一个分辨率较低的版本。
+
+The author of {} only allows downloads from CurseForge's website. So the server cannot send it to players. Choose another texture pack.
+{} darf man nur auf der Website von CurseForge herunterladen, so will es der Autor. Der Server kann es deshalb nicht an Spieler schicken. Nimm ein anderes Texturpaket.
+El autor de {} solo permite descargas desde la web de CurseForge. Por eso el servidor no puede enviarlo a los jugadores. Elige otro paquete de texturas.
+L'auteur de {} n'autorise que les téléchargements depuis le site de CurseForge. Le serveur ne peut donc pas l'envoyer aux joueurs. Choisis un autre pack de textures.
+O autor de {} só permite downloads pelo site do CurseForge. Por isso o servidor não pode enviá-lo aos jogadores. Escolha outro pacote de texturas.
+Автор {} разрешает скачивать только с сайта CurseForge. Поэтому сервер не может отправить его игрокам. Выберите другой набор текстур.
+{} 的作者只允许从 CurseForge 网站下载，因此服务器无法把它发送给玩家。请选择其他材质包。
+
+The authors only allow downloads from the website: {}.
+Diese Autoren erlauben Downloads nur auf der Website: {}.
+Los autores solo permiten descargas desde la web: {}.
+Les auteurs n'autorisent que les téléchargements depuis le site : {}.
+Os autores só permitem downloads pelo site: {}.
+Авторы разрешают скачивать только с сайта: {}.
+作者只允许从网站下载：{}。
+
+Press Download on the page that opens. The launcher adds the file by itself.
+Drück auf der Seite, die sich öffnet, auf Download. Der Launcher fügt die Datei selbst hinzu.
+Pulsa Download en la página que se abre. El launcher añade el archivo solo.
+Appuie sur Download sur la page qui s'ouvre. Le launcher ajoute le fichier tout seul.
+Aperte Download na página que abrir. O launcher adiciona o arquivo sozinho.
+Нажмите Download на открывшейся странице. Лаунчер сам добавит файл.
+在打开的页面上按 Download。启动器会自动添加文件。
+
+Press Download on the website. New data packs are added by themselves for the next 30 minutes.
+Drück auf der Website auf Download. Neue Datenpakete werden in den nächsten 30 Minuten von selbst hinzugefügt.
+Pulsa Download en la web. Durante los próximos 30 minutos, los paquetes de datos nuevos se añaden solos.
+Appuie sur Download sur le site. Pendant 30 minutes, les nouveaux packs de données s'ajoutent tout seuls.
+Aperte Download no site. Nos próximos 30 minutos, novos pacotes de dados são adicionados sozinhos.
+Нажмите Download на сайте. В ближайшие 30 минут новые наборы данных добавятся сами.
+在网站上按 Download。接下来 30 分钟内，新的数据包会自动添加。
+
+{} contains no data pack. Read on its page how it is meant to be installed.
+In {} ist kein Datenpaket. Lies auf der Seite nach, wie es installiert werden soll.
+{} no contiene ningún paquete de datos. Lee en su página cómo se instala.
+{} ne contient pas de pack de données. Regarde sur sa page comment l'installer.
+{} não contém um pacote de dados. Veja na página como ele deve ser instalado.
+В {} нет набора данных. Прочитайте на его странице, как его устанавливать.
+{} 中没有数据包。请在它的页面上查看安装方法。
+
+The data packs are installed.
+Die Datenpakete sind installiert.
+Los paquetes de datos están instalados.
+Les packs de données sont installés.
+Os pacotes de dados estão instalados.
+Наборы данных установлены.
+数据包已安装。
+
+It also needs {}. Add that as well.
+Es braucht auch {}. Füge das ebenfalls hinzu.
+También necesita {}. Añádelo también.
+Il lui faut aussi {}. Ajoute-le également.
+Também precisa de {}. Adicione isso também.
+Ему также нужен {}. Добавьте и его.
+它还需要 {}。请一并添加。
+
+It changes how the world is made. Places that already exist stay as they are.
+Es verändert, wie die Welt entsteht. Orte, die es schon gibt, bleiben, wie sie sind.
+Cambia cómo se crea el mundo. Los lugares que ya existen se quedan como están.
+Il change la façon dont le monde est créé. Les lieux déjà existants restent tels quels.
+Ele muda como o mundo é criado. Lugares que já existem ficam como estão.
+Он меняет то, как создаётся мир. Уже существующие места останутся прежними.
+它会改变世界的生成方式。已有的地方保持不变。
+
+Replace this data pack?
+Dieses Datenpaket ersetzen?
+¿Reemplazar este paquete de datos?
+Remplacer ce pack de données ?
+Substituir este pacote de dados?
+Заменить этот набор данных?
+替换这个数据包？
+
+The server saves the world, swaps the file and starts again.
+Der Server speichert die Welt, tauscht die Datei und startet wieder.
+El servidor guarda el mundo, cambia el archivo y arranca de nuevo.
+Le serveur sauvegarde le monde, échange le fichier et redémarre.
+O servidor salva o mundo, troca o arquivo e inicia de novo.
+Сервер сохранит мир, заменит файл и запустится снова.
+服务器会保存世界、替换文件并重新启动。
+
+Turn this data pack off?
+Dieses Datenpaket ausschalten?
+¿Desactivar este paquete de datos?
+Désactiver ce pack de données ?
+Desativar este pacote de dados?
+Выключить этот набор данных?
+关闭这个数据包？
+
+Remove this data pack?
+Dieses Datenpaket entfernen?
+¿Quitar este paquete de datos?
+Retirer ce pack de données ?
+Remover este pacote de dados?
+Удалить этот набор данных?
+移除这个数据包？
+
+Everyone who joins is offered {}.
+Wer beitritt, bekommt {} angeboten.
+A quien entra se le ofrece {}.
+{} est proposé à tous ceux qui rejoignent.
+Quem entra recebe a oferta de {}.
+Всем, кто заходит, предлагается {}.
+加入的玩家会收到 {}。
+
+Players keep their own textures.
+Spieler behalten ihre eigenen Texturen.
+Los jugadores conservan sus texturas.
+Les joueurs gardent leurs propres textures.
+Os jogadores mantêm suas próprias texturas.
+У игроков остаются свои текстуры.
+玩家保留自己的材质。
+
+That counts from the next start.
+Das gilt ab dem nächsten Start.
+Cuenta a partir del próximo inicio.
+Cela compte dès le prochain démarrage.
+Vale a partir do próximo início.
+Это начнёт действовать со следующего запуска.
+下次启动后生效。
+
+Players can join without the texture pack.
+Spieler können auch ohne das Texturpaket beitreten.
+Los jugadores pueden entrar sin el paquete de texturas.
+Les joueurs peuvent rejoindre sans le pack de textures.
+Os jogadores podem entrar sem o pacote de texturas.
+Игроки могут заходить и без набора текстур.
+玩家无需材质包也能加入。
+
+Who declines the texture pack cannot join.
+Wer das Texturpaket ablehnt, kann nicht beitreten.
+Quien rechace el paquete de texturas no puede entrar.
+Qui refuse le pack de textures ne peut pas rejoindre.
+Quem recusar o pacote de texturas não pode entrar.
+Кто откажется от набора текстур, не сможет зайти.
+拒绝材质包的玩家无法加入。
+
+This version is for Minecraft {}. Your server runs {}. Parts of it may be missing or look wrong. You can turn it off under Installed.
+Diese Version ist für Minecraft {}. Auf deinem Server läuft {}. Teile davon könnten fehlen oder falsch aussehen. Unter Installiert kannst du sie ausschalten.
+Esta versión es para Minecraft {}. Tu servidor usa {}. Puede que falten partes o se vean mal. Puedes desactivarla en Instalados.
+Cette version est pour Minecraft {}. Ton serveur tourne sous {}. Des parties peuvent manquer ou s'afficher mal. Tu peux la désactiver sous Installés.
+Esta versão é para o Minecraft {}. Seu servidor usa {}. Partes dela podem faltar ou aparecer erradas. Você pode desativá-la em Instalados.
+Эта версия для Minecraft {}. На вашем сервере {}. Чего-то может не хватать или оно будет выглядеть неправильно. Её можно выключить в разделе установленного.
+这个版本适用于 Minecraft {}。你的服务器运行 {}。部分内容可能缺失或显示异常。你可以在“已安装”中将其关闭。
+
+The file of {} contains no data pack. Its author packed something else. Open its page to read how it is meant to be installed.
+In der Datei von {} ist kein Datenpaket. Der Autor hat etwas anderes hineingepackt. Öffne die Seite und lies nach, wie es installiert werden soll.
+El archivo de {} no contiene ningún paquete de datos. Su autor empaquetó otra cosa. Abre su página para leer cómo se instala.
+Le fichier de {} ne contient pas de pack de données. Son auteur y a mis autre chose. Ouvre sa page pour lire comment l'installer.
+O arquivo de {} não contém um pacote de dados. O autor colocou outra coisa. Abra a página para ler como instalar.
+В файле {} нет набора данных. Автор упаковал что-то другое. Откройте страницу и прочитайте, как это устанавливать.
+{} 的文件中没有数据包。作者放入了其他内容。请打开它的页面查看安装方法。
+
+The file of {} contains no texture pack. Its author packed something else. Open its page to read how it is meant to be installed.
+In der Datei von {} ist kein Texturpaket. Der Autor hat etwas anderes hineingepackt. Öffne die Seite und lies nach, wie es installiert werden soll.
+El archivo de {} no contiene ningún paquete de texturas. Su autor empaquetó otra cosa. Abre su página para leer cómo se instala.
+Le fichier de {} ne contient pas de pack de textures. Son auteur y a mis autre chose. Ouvre sa page pour lire comment l'installer.
+O arquivo de {} não contém um pacote de texturas. O autor colocou outra coisa. Abra a página para ler como instalar.
+В файле {} нет набора текстур. Автор упаковал что-то другое. Откройте страницу и прочитайте, как это устанавливать.
+{} 的文件中没有材质包。作者放入了其他内容。请打开它的页面查看安装方法。
+
+The file of {} contains no shader. Its author packed something else. Open its page to read how it is meant to be installed.
+In der Datei von {} ist kein Shader. Der Autor hat etwas anderes hineingepackt. Öffne die Seite und lies nach, wie es installiert werden soll.
+El archivo de {} no contiene ningún shader. Su autor empaquetó otra cosa. Abre su página para leer cómo se instala.
+Le fichier de {} ne contient pas de shader. Son auteur y a mis autre chose. Ouvre sa page pour lire comment l'installer.
+O arquivo de {} não contém um shader. O autor colocou outra coisa. Abra a página para ler como instalar.
+В файле {} нет шейдера. Автор упаковал что-то другое. Откройте страницу и прочитайте, как это устанавливать.
+{} 的文件中没有光影。作者放入了其他内容。请打开它的页面查看安装方法。
+
+{} is not a complete ZIP. The download probably stopped too early. Try again.
+{} ist keine vollständige ZIP-Datei. Der Download ist wohl zu früh abgebrochen. Versuche es noch einmal.
+{} no es un ZIP completo. Seguramente la descarga se cortó. Inténtalo de nuevo.
+{} n'est pas un ZIP complet. Le téléchargement s'est sans doute arrêté trop tôt. Réessaie.
+{} não é um ZIP completo. O download provavelmente parou antes do fim. Tente de novo.
+{} — неполный ZIP. Скорее всего, загрузка прервалась. Попробуйте ещё раз.
+{} 不是完整的 ZIP 文件。下载可能提前中断了。请重试。
+
+{} has no version for Minecraft {}. Its author has not made one. Look for a similar one, or open it and try another version.
+Von {} gibt es keine Version für Minecraft {}. Der Autor hat keine gemacht. Suche etwas Ähnliches, oder öffne es und probiere eine andere Version.
+{} no tiene versión para Minecraft {}. Su autor no la ha hecho. Busca algo parecido, o ábrelo y prueba otra versión.
+{} n'a pas de version pour Minecraft {}. Son auteur n'en a pas fait. Cherche quelque chose de similaire, ou ouvre-le et essaie une autre version.
+{} não tem versão para o Minecraft {}. O autor não fez uma. Procure algo parecido, ou abra e tente outra versão.
+У {} нет версии для Minecraft {}. Автор её не сделал. Найдите что-то похожее или откройте страницу и попробуйте другую версию.
+{} 没有适用于 Minecraft {} 的版本，作者没有制作。请寻找类似的内容，或打开它尝试其他版本。
+
+Its author has not uploaded any file for this.
+Der Autor hat dafür noch keine Datei hochgeladen.
+Su autor no ha subido ningún archivo para esto.
+Son auteur n'a pas encore mis de fichier en ligne.
+O autor não enviou nenhum arquivo para isto.
+Автор ещё не загрузил для этого ни одного файла.
+作者尚未上传任何文件。
+
+Matched to your server: {}. Change the version above to look around.
+Passend zu deinem Server: {}. Ändere oben die Version, um dich umzusehen.
+Ajustado a tu servidor: {}. Cambia la versión arriba para curiosear.
+Adapté à ton serveur : {}. Change la version en haut pour regarder ailleurs.
+Combinado com seu servidor: {}. Mude a versão acima para explorar.
+Подобрано под ваш сервер: {}. Измените версию выше, чтобы посмотреть другое.
+已匹配你的服务器：{}。更改上方的版本可浏览其他内容。
+
+Add
+Hinzufügen
+Añadir
+Ajouter
+Adicionar
+Добавить
+添加
+
+Find an installed pack
+Installiertes Paket suchen
+Buscar un paquete instalado
+Chercher un pack installé
+Buscar um pacote instalado
+Найти установленный набор
+查找已安装的包
+
+You can also just drop files here: mods, data packs, worlds and pictures.
+Du kannst Dateien auch einfach hierher ziehen: Mods, Datenpakete, Welten und Bilder.
+También puedes soltar archivos aquí: mods, paquetes de datos, mundos e imágenes.
+Tu peux aussi déposer des fichiers ici : mods, packs de données, mondes et images.
+Você também pode soltar arquivos aqui: mods, pacotes de dados, mundos e imagens.
+Файлы можно просто перетащить сюда: моды, наборы данных, миры и картинки.
+你也可以把文件直接拖到这里：模组、数据包、世界和图片。
+
+You can also just drop files here: data packs, worlds and pictures.
+Du kannst Dateien auch einfach hierher ziehen: Datenpakete, Welten und Bilder.
+También puedes soltar archivos aquí: paquetes de datos, mundos e imágenes.
+Tu peux aussi déposer des fichiers ici : packs de données, mondes et images.
+Você também pode soltar arquivos aqui: pacotes de dados, mundos e imagens.
+Файлы можно просто перетащить сюда: наборы данных, миры и картинки.
+你也可以把文件直接拖到这里：数据包、世界和图片。
+
+Nothing installed matches.
+Nichts Installiertes passt dazu.
+Nada de lo instalado coincide.
+Rien d'installé ne correspond.
+Nada do que está instalado corresponde.
+Среди установленного ничего не найдено.
+没有匹配的已安装内容。
+
+This server runs without mods. Data packs and texture packs work all the same, and players need to install nothing.
+Dieser Server läuft ohne Mods. Datenpakete und Texturpakete gehen trotzdem, und Spieler müssen nichts installieren.
+Este servidor funciona sin mods. Los paquetes de datos y de texturas funcionan igual, y los jugadores no instalan nada.
+Ce serveur tourne sans mods. Les packs de données et de textures marchent quand même, et les joueurs n'ont rien à installer.
+Este servidor roda sem mods. Pacotes de dados e de texturas funcionam do mesmo jeito, e os jogadores não instalam nada.
+Этот сервер работает без модов. Наборы данных и текстур всё равно действуют, и игрокам ничего не нужно устанавливать.
+这个服务器没有模组。数据包和材质包照样可用，玩家无需安装任何东西。
+
+Choose mods or data packs
+Mods oder Datenpakete auswählen
+Elegir mods o paquetes de datos
+Choisir des mods ou des packs de données
+Escolher mods ou pacotes de dados
+Выбрать моды или наборы данных
+选择模组或数据包
+
+Make a modpack
+Modpack machen
+Crear un modpack
+Faire un modpack
+Criar um modpack
+Сделать сборку
+制作整合包
+
+Your server has mods, so friends need the same ones. One file brings them everything.
+Dein Server hat Mods, also brauchen Freunde dieselben. Eine Datei bringt ihnen alles.
+Tu servidor tiene mods, así que tus amigos necesitan los mismos. Un archivo les da todo.
+Ton serveur a des mods, tes amis ont donc besoin des mêmes. Un seul fichier leur apporte tout.
+Seu servidor tem mods, então os amigos precisam dos mesmos. Um arquivo leva tudo a eles.
+На вашем сервере есть моды, и друзьям нужны те же. Один файл принесёт им всё.
+你的服务器有模组，朋友们也需要同样的模组。一个文件就能给他们全部。
+
+Shaders go into each player's own Minecraft. A texture pack for everyone is under Mods, Texture packs.
+Shader gehören in das Minecraft jedes Spielers. Ein Texturpaket für alle findest du unter Mods, Texturpakete.
+Los shaders van en el Minecraft de cada jugador. Un paquete de texturas para todos está en Mods, Paquetes de texturas.
+Les shaders vont dans le Minecraft de chaque joueur. Un pack de textures pour tous se trouve sous Mods, Packs de textures.
+Shaders vão no Minecraft de cada jogador. Um pacote de texturas para todos fica em Mods, Pacotes de texturas.
+Шейдеры ставятся в Minecraft каждого игрока. Набор текстур для всех находится в разделе модов, на вкладке наборов текстур.
+光影要装进每位玩家自己的 Minecraft。给所有人的材质包在“模组”的“材质包”里。
+
+Mods for players
+Mods für Spieler
+Mods para jugadores
+Mods pour les joueurs
+Mods para jogadores
+Моды для игроков
+玩家模组
+
+Modrinth and Prism
+Modrinth und Prism
+Modrinth y Prism
+Modrinth et Prism
+Modrinth e Prism
+Modrinth и Prism
+Modrinth 和 Prism
+
+CurseForge app
+CurseForge-App
+App de CurseForge
+Appli CurseForge
+App do CurseForge
+Приложение CurseForge
+CurseForge 应用
+
+A modpack for your friends
+Ein Modpack für deine Freunde
+Un modpack para tus amigos
+Un modpack pour tes amis
+Um modpack para seus amigos
+Сборка для ваших друзей
+给朋友们的整合包
+
+One file with everything they need to join: the same mods and settings, plus whatever you add for their game. They open it in the launcher they already use.
+Eine Datei mit allem, was sie zum Beitreten brauchen: dieselben Mods und Einstellungen, dazu alles, was du für ihr Spiel ergänzt. Sie öffnen sie in dem Launcher, den sie schon haben.
+Un archivo con todo lo que necesitan para entrar: los mismos mods y ajustes, más lo que añadas para su juego. Lo abren en el launcher que ya usan.
+Un fichier avec tout ce qu'il faut pour rejoindre : les mêmes mods et réglages, plus ce que tu ajoutes pour leur jeu. Ils l'ouvrent dans le launcher qu'ils utilisent déjà.
+Um arquivo com tudo o que eles precisam para entrar: os mesmos mods e ajustes, mais o que você adicionar para o jogo deles. Eles abrem no launcher que já usam.
+Один файл со всем, что нужно для входа: те же моды и настройки плюс то, что вы добавите для их игры. Они откроют его в лаунчере, которым уже пользуются.
+一个文件包含加入所需的一切：相同的模组和设置，以及你为他们的游戏添加的内容。他们用自己现有的启动器打开即可。
+
+Save modpack
+Modpack speichern
+Guardar modpack
+Enregistrer le modpack
+Salvar modpack
+Сохранить сборку
+保存整合包
+
+Name of the modpack
+Name des Modpacks
+Nombre del modpack
+Nom du modpack
+Nome do modpack
+Название сборки
+整合包名称
+
+Only for their game
+Nur für ihr Spiel
+Solo para su juego
+Seulement pour leur jeu
+Só para o jogo deles
+Только для их игры
+仅用于他们的游戏
+
+Add mods, textures or shaders
+Mods, Texturen oder Shader hinzufügen
+Añadir mods, texturas o shaders
+Ajouter mods, textures ou shaders
+Adicionar mods, texturas ou shaders
+Добавить моды, текстуры, шейдеры
+添加模组、材质或光影
+
+Nothing yet. Shaders, texture packs, a minimap or a mod for more FPS: your server does not need them, but your friends like them.
+Noch nichts. Shader, Texturpakete, eine Minimap oder ein Mod für mehr FPS: Dein Server braucht sie nicht, aber deine Freunde freuen sich.
+Aún nada. Shaders, paquetes de texturas, un minimapa o un mod para más FPS: tu servidor no los necesita, pero a tus amigos les gustan.
+Rien pour l'instant. Shaders, packs de textures, une mini-carte ou un mod pour plus de FPS : ton serveur n'en a pas besoin, mais tes amis aiment ça.
+Nada ainda. Shaders, pacotes de texturas, um minimapa ou um mod para mais FPS: seu servidor não precisa, mas seus amigos gostam.
+Пока ничего. Шейдеры, наборы текстур, миникарта или мод для большего FPS: серверу они не нужны, а друзьям понравятся.
+还没有内容。光影、材质包、小地图或提升帧率的模组：服务器不需要，但朋友们会喜欢。
+
+{} mods from this server
+{} Mods von diesem Server
+{} mods de este servidor
+{} mods de ce serveur
+{} mods deste servidor
+Модов с этого сервера: {}
+来自本服务器的 {} 个模组
+
+Mods that only work on the server stay out by themselves.
+Mods, die nur auf dem Server arbeiten, bleiben von selbst draußen.
+Los mods que solo funcionan en el servidor se quedan fuera solos.
+Les mods qui ne servent qu'au serveur restent dehors tout seuls.
+Mods que só funcionam no servidor ficam de fora sozinhos.
+Моды, которые работают только на сервере, не попадут в сборку.
+只在服务器上运行的模组会自动排除。
+
+Fabric for Minecraft {}
+Fabric für Minecraft {}
+Fabric para Minecraft {}
+Fabric pour Minecraft {}
+Fabric para Minecraft {}
+Fabric для Minecraft {}
+适用于 Minecraft {} 的 Fabric
+
+Your server has no mods. With this loader, friends can still use shaders and mods for their game.
+Dein Server hat keine Mods. Mit diesem Loader können Freunde trotzdem Shader und Mods für ihr Spiel nutzen.
+Tu servidor no tiene mods. Con este cargador, tus amigos pueden usar shaders y mods para su juego.
+Ton serveur n'a pas de mods. Avec ce chargeur, tes amis peuvent quand même utiliser des shaders et des mods pour leur jeu.
+Seu servidor não tem mods. Com este carregador, os amigos ainda podem usar shaders e mods no jogo deles.
+На сервере нет модов. С этим загрузчиком друзья всё равно смогут использовать шейдеры и моды для своей игры.
+你的服务器没有模组。有了这个加载器，朋友们仍可使用光影和客户端模组。
+
+Settings of the mods
+Einstellungen der Mods
+Ajustes de los mods
+Réglages des mods
+Ajustes dos mods
+Настройки модов
+模组设置
+
+Files with a password or key inside stay out, and you are told which.
+Dateien mit einem Passwort oder Schlüssel bleiben draußen, und du erfährst, welche.
+Los archivos con una contraseña o clave se quedan fuera, y te decimos cuáles.
+Les fichiers contenant un mot de passe ou une clé restent dehors, et tu sais lesquels.
+Arquivos com senha ou chave ficam de fora, e você fica sabendo quais.
+Файлы с паролем или ключом не попадут в сборку, и вы узнаете какие.
+含有密码或密钥的文件会被排除，并告诉你是哪些。
+
+{} mods from the original modpack
+{} Mods aus dem ursprünglichen Modpack
+{} mods del modpack original
+{} mods du modpack d'origine
+{} mods do modpack original
+Модов из исходной сборки: {}
+来自原整合包的 {} 个模组
+
+Your server left them out because only players need them.
+Dein Server hat sie weggelassen, weil nur Spieler sie brauchen.
+Tu servidor los dejó fuera porque solo los necesitan los jugadores.
+Ton serveur les a laissés de côté, car seuls les joueurs en ont besoin.
+Seu servidor os deixou de fora porque só os jogadores precisam deles.
+Сервер их не взял, потому что они нужны только игрокам.
+服务器没有装它们，因为只有玩家需要。
+
+Your server in their list
+Dein Server in ihrer Liste
+Tu servidor en su lista
+Ton serveur dans leur liste
+Seu servidor na lista deles
+Ваш сервер в их списке
+你的服务器在他们的列表中
+
+They see {} under Multiplayer right after the first start.
+Sie sehen {} gleich nach dem ersten Start unter Mehrspieler.
+Ven {} en Multijugador justo después del primer inicio.
+Ils voient {} sous Multijoueur dès le premier démarrage.
+Eles veem {} em Multijogador logo após o primeiro início.
+Они увидят {} в сетевой игре сразу после первого запуска.
+首次启动后，他们就能在“多人游戏”中看到 {}。
+
+This needs an address that works over the internet.
+Dafür braucht es eine Adresse, die über das Internet geht.
+Hace falta una dirección que funcione por internet.
+Il faut une adresse qui marche par internet.
+Isso precisa de um endereço que funcione pela internet.
+Для этого нужен адрес, доступный из интернета.
+这需要一个可通过互联网访问的地址。
+
+In the modpack
+Im Modpack
+En el modpack
+Dans le modpack
+No modpack
+В сборке
+已在整合包中
+
+Already on the server
+Schon auf dem Server
+Ya está en el servidor
+Déjà sur le serveur
+Já está no servidor
+Уже на сервере
+服务器上已有
+
+{} is in the modpack.
+{} ist im Modpack.
+{} está en el modpack.
+{} est dans le modpack.
+{} está no modpack.
+{} теперь в сборке.
+{} 已加入整合包。
+
+{} came along, because the game needs it to show shaders.
+{} kam dazu, weil das Spiel es braucht, um Shader zu zeigen.
+También se añadió {}, porque el juego lo necesita para mostrar shaders.
+{} a été ajouté aussi, car le jeu en a besoin pour afficher les shaders.
+{} veio junto, porque o jogo precisa dele para mostrar shaders.
+Добавлен и {}: без него игра не показывает шейдеры.
+同时加入了 {}，因为游戏需要它来显示光影。
+
+To show shaders, the game needs a mod such as Iris or Oculus. There is none for this version.
+Um Shader zu zeigen, braucht das Spiel einen Mod wie Iris oder Oculus. Für diese Version gibt es keinen.
+Para mostrar shaders, el juego necesita un mod como Iris u Oculus. No hay ninguno para esta versión.
+Pour afficher des shaders, le jeu a besoin d'un mod comme Iris ou Oculus. Il n'y en a pas pour cette version.
+Para mostrar shaders, o jogo precisa de um mod como Iris ou Oculus. Não há nenhum para esta versão.
+Чтобы показывать шейдеры, игре нужен мод вроде Iris или Oculus. Для этой версии такого нет.
+要显示光影，游戏需要 Iris 或 Oculus 之类的模组。这个版本没有可用的。
+
+The author of {} only allows downloads from CurseForge's website. Friends have to add it themselves.
+{} darf man nur auf der Website von CurseForge herunterladen, so will es der Autor. Freunde müssen es selbst hinzufügen.
+El autor de {} solo permite descargas desde la web de CurseForge. Tus amigos tienen que añadirlo ellos mismos.
+L'auteur de {} n'autorise que les téléchargements depuis le site de CurseForge. Tes amis doivent l'ajouter eux-mêmes.
+O autor de {} só permite downloads pelo site do CurseForge. Os amigos precisam adicioná-lo por conta própria.
+Автор {} разрешает скачивать только с сайта CurseForge. Друзьям придётся добавить его самим.
+{} 的作者只允许从 CurseForge 网站下载。朋友们需要自己添加。
+
+plus {} it needs
+plus {}, die es braucht
+más {} que necesita
+plus {} dont il a besoin
+mais {} de que precisa
+и ещё {}, нужных ему
+另含所需的 {} 个
+
+On from the start
+Von Anfang an eingeschaltet
+Activado desde el inicio
+Activé dès le départ
+Ligado desde o início
+Включено сразу
+默认开启
+
+In the pack, but off
+Im Paket, aber ausgeschaltet
+En el paquete, pero desactivado
+Dans le pack, mais désactivé
+No pacote, mas desligado
+В сборке, но выключено
+已包含，但未开启
+
+Your modpack is ready
+Dein Modpack ist fertig
+Tu modpack está listo
+Ton modpack est prêt
+Seu modpack está pronto
+Ваша сборка готова
+整合包已完成
+
+In the CurseForge app, friends choose Create Custom Profile and then Import.
+In der CurseForge-App wählen Freunde Create Custom Profile und dann Import.
+En la app de CurseForge, tus amigos eligen Create Custom Profile y luego Import.
+Dans l'appli CurseForge, tes amis choisissent Create Custom Profile puis Import.
+No app do CurseForge, os amigos escolhem Create Custom Profile e depois Import.
+В приложении CurseForge друзья выбирают Create Custom Profile, затем Import.
+在 CurseForge 应用中，朋友们选择 Create Custom Profile，然后选择 Import。
+
+Friends open the file with the Modrinth app, or drag it into Prism.
+Freunde öffnen die Datei mit der Modrinth-App oder ziehen sie in Prism.
+Tus amigos abren el archivo con la app de Modrinth o lo arrastran a Prism.
+Tes amis ouvrent le fichier avec l'appli Modrinth ou le glissent dans Prism.
+Os amigos abrem o arquivo com o app do Modrinth ou o arrastam para o Prism.
+Друзья открывают файл в приложении Modrinth или перетаскивают его в Prism.
+朋友们用 Modrinth 应用打开文件，或把它拖进 Prism。
+
+{} files travel inside the pack itself. Before you publish it for everyone, check that their authors allow that. Among friends there is nothing to do.
+{} Dateien liegen im Paket selbst. Bevor du es für alle veröffentlichst, prüfe, ob ihre Autoren das erlauben. Unter Freunden musst du nichts tun.
+{} archivos van dentro del propio paquete. Antes de publicarlo para todos, comprueba que sus autores lo permiten. Entre amigos no hay que hacer nada.
+{} fichiers voyagent dans le pack lui-même. Avant de le publier pour tous, vérifie que leurs auteurs l'autorisent. Entre amis, il n'y a rien à faire.
+{} arquivos vão dentro do próprio pacote. Antes de publicar para todos, confira se os autores permitem. Entre amigos não é preciso fazer nada.
+Файлов внутри самой сборки: {}. Прежде чем публиковать её для всех, проверьте, разрешают ли это авторы. Для друзей ничего делать не нужно.
+有 {} 个文件直接放在整合包中。公开发布前，请确认作者允许这样做。朋友之间分享则无需处理。
+
+Left out, because a password or key may be inside: {}
+Weggelassen, weil ein Passwort oder Schlüssel darin sein könnte: {}
+Se dejó fuera porque puede contener una contraseña o clave: {}
+Laissé de côté, car un mot de passe ou une clé peut s'y trouver : {}
+Ficou de fora porque pode conter senha ou chave: {}
+Не вошло, потому что внутри может быть пароль или ключ: {}
+已排除，因为其中可能含有密码或密钥：{}
+
+Show the file
+Datei zeigen
+Mostrar el archivo
+Montrer le fichier
+Mostrar o arquivo
+Показать файл
+显示文件
+
+The exact version of {} could not be found on this server. Start the server once, then try again.
+Die genaue Version von {} war auf diesem Server nicht zu finden. Starte den Server einmal und versuche es dann noch einmal.
+No se encontró la versión exacta de {} en este servidor. Inicia el servidor una vez e inténtalo de nuevo.
+La version exacte de {} est introuvable sur ce serveur. Démarre le serveur une fois, puis réessaie.
+A versão exata de {} não foi encontrada neste servidor. Inicie o servidor uma vez e tente de novo.
+Точная версия {} на этом сервере не найдена. Запустите сервер один раз и попробуйте снова.
+在这个服务器上找不到 {} 的确切版本。请先启动一次服务器，然后重试。
+
+Looking for your mods on CurseForge
+Deine Mods werden bei CurseForge gesucht
+Buscando tus mods en CurseForge
+Recherche de tes mods sur CurseForge
+Procurando seus mods no CurseForge
+Ищем ваши моды на CurseForge
+正在 CurseForge 上查找你的模组
+
+Looking at your mods
+Deine Mods werden angesehen
+Revisando tus mods
+Examen de tes mods
+Verificando seus mods
+Просматриваем ваши моды
+正在检查你的模组
+
+Looking for your mods in the stores
+Deine Mods werden in den Stores gesucht
+Buscando tus mods en las tiendas
+Recherche de tes mods dans les boutiques
+Procurando seus mods nas lojas
+Ищем ваши моды в каталогах
+正在商店中查找你的模组
+
+Writing the modpack
+Das Modpack wird geschrieben
+Escribiendo el modpack
+Écriture du modpack
+Gravando o modpack
+Записываем сборку
+正在写入整合包
+
+Downloading {}
+{} wird heruntergeladen
+Descargando {}
+Téléchargement de {}
+Baixando {}
+Загрузка {}
+正在下载 {}
+
+Modrinth did not answer, so the pack could not name its mods. Check the internet and try again.
+Modrinth hat nicht geantwortet, also konnte das Paket seine Mods nicht benennen. Prüfe das Internet und versuche es noch einmal.
+Modrinth no respondió, así que el paquete no pudo nombrar sus mods. Revisa internet e inténtalo de nuevo.
+Modrinth n'a pas répondu, le pack n'a donc pas pu nommer ses mods. Vérifie internet et réessaie.
+O Modrinth não respondeu, então o pacote não pôde listar seus mods. Verifique a internet e tente de novo.
+Modrinth не ответил, поэтому сборка не смогла назвать свои моды. Проверьте интернет и попробуйте снова.
+Modrinth 没有响应，因此整合包无法列出模组。请检查网络后重试。
+
+Packing
+Wird gepackt
+Empaquetando
+Création
+Empacotando
+Упаковка
+打包中
+
+Adding
+Kommt dazu
+Añadiendo
+Ajout
+Adicionando
+Добавление
+添加中
+
+Commands
+Befehle
+Comandos
+Commandes
+Comandos
+Команды
+命令
+
+Commands for everyone
+Befehle für alle
+Comandos para todos
+Commandes pour tous
+Comandos para todos
+Команды для всех
+所有人的命令
+
+Players type them in the chat, such as /home. They work on every server, and nobody has to install anything.
+Spieler tippen sie in den Chat, zum Beispiel /home. Sie gehen auf jedem Server, und niemand muss etwas installieren.
+Los jugadores los escriben en el chat, por ejemplo /home. Funcionan en cualquier servidor y nadie tiene que instalar nada.
+Les joueurs les tapent dans le chat, par exemple /home. Elles marchent sur chaque serveur, et personne n'a rien à installer.
+Os jogadores digitam no chat, por exemplo /home. Funcionam em qualquer servidor, e ninguém precisa instalar nada.
+Игроки вводят их в чат, например /home. Они работают на любом сервере, и никому ничего не нужно устанавливать.
+玩家在聊天中输入，例如 /home。它们适用于任何服务器，没有人需要安装任何东西。
+
+With the switch above, players can go home, visit each other, vote and more.
+Mit dem Schalter oben können Spieler nach Hause gehen, sich besuchen, abstimmen und mehr.
+Con el interruptor de arriba, los jugadores pueden ir a casa, visitarse, votar y más.
+Avec l'interrupteur du haut, les joueurs peuvent rentrer chez eux, se rendre visite, voter et plus encore.
+Com a chave acima, os jogadores podem ir para casa, visitar uns aos outros, votar e mais.
+Переключатель выше позволит игрокам возвращаться домой, ходить в гости, голосовать и многое другое.
+打开上方的开关后，玩家可以回家、互相拜访、投票等等。
+
+They are there from the next start. Type /menu in the game to see them all.
+Sie sind ab dem nächsten Start da. Tippe im Spiel /menu, um alle zu sehen.
+Estarán desde el próximo inicio. Escribe /menu en el juego para verlos todos.
+Elles seront là au prochain démarrage. Tape /menu dans le jeu pour toutes les voir.
+Eles estarão lá a partir do próximo início. Digite /menu no jogo para ver todos.
+Они появятся со следующего запуска. Введите /menu в игре, чтобы увидеть все.
+下次启动后即可使用。在游戏中输入 /menu 查看全部。
+
+New: players can type /home, /spawn, /vote and more. Nobody has to install anything.
+Neu: Spieler können /home, /spawn, /vote und mehr tippen. Niemand muss etwas installieren.
+Nuevo: los jugadores pueden escribir /home, /spawn, /vote y más. Nadie tiene que instalar nada.
+Nouveau : les joueurs peuvent taper /home, /spawn, /vote et plus. Personne n'a rien à installer.
+Novo: os jogadores podem digitar /home, /spawn, /vote e mais. Ninguém precisa instalar nada.
+Новое: игроки могут вводить /home, /spawn, /vote и другое. Никому ничего не нужно устанавливать.
+新功能：玩家可以输入 /home、/spawn、/vote 等命令，无需安装任何东西。
+
+Have a look
+Ansehen
+Echar un vistazo
+Voir
+Dar uma olhada
+Посмотреть
+看一看
+
+A mod has it too
+Auch in einem Mod
+También en un mod
+Aussi dans un mod
+Também em um mod
+Есть и в моде
+模组也有
+
+Homes
+Zuhause
+Casas
+Maisons
+Casas
+Дома
+家
+
+/sethome saves a place, /home brings the player back to it.
+/sethome merkt sich einen Ort, /home führt dorthin zurück.
+/sethome guarda un lugar, /home lleva al jugador de vuelta.
+/sethome enregistre un lieu, /home y ramène le joueur.
+/sethome salva um lugar, /home leva o jogador de volta.
+/sethome запоминает место, /home возвращает туда игрока.
+/sethome 保存一个地点，/home 带玩家回去。
+
+Spawn
+Startpunkt
+Punto de inicio
+Point de départ
+Ponto inicial
+Место появления
+出生点
+
+/spawn leads to the start of the world. Operators can move it with /setspawn.
+/spawn führt zum Anfang der Welt. Operatoren können ihn mit /setspawn verlegen.
+/spawn lleva al inicio del mundo. Los operadores pueden moverlo con /setspawn.
+/spawn mène au début du monde. Les opérateurs peuvent le déplacer avec /setspawn.
+/spawn leva ao início do mundo. Operadores podem mudá-lo com /setspawn.
+/spawn ведёт к началу мира. Операторы могут перенести его командой /setspawn.
+/spawn 通往世界起点。管理员可用 /setspawn 移动它。
+
+Warps
+Reiseziele
+Destinos
+Destinations
+Destinos
+Общие места
+传送点
+
+/warp leads to places for everyone. Operators add them with /setwarp.
+/warp führt zu Orten für alle. Operatoren legen sie mit /setwarp an.
+/warp lleva a lugares para todos. Los operadores los añaden con /setwarp.
+/warp mène à des lieux pour tous. Les opérateurs les ajoutent avec /setwarp.
+/warp leva a lugares para todos. Operadores os adicionam com /setwarp.
+/warp ведёт в места для всех. Операторы добавляют их командой /setwarp.
+/warp 通往大家共用的地点。管理员用 /setwarp 添加。
+
+Visits
+Besuche
+Visitas
+Visites
+Visitas
+Гости
+拜访
+
+/tpa asks another player: may I come over?
+/tpa fragt einen anderen Spieler: Darf ich zu dir kommen?
+/tpa pregunta a otro jugador: ¿puedo ir contigo?
+/tpa demande à un autre joueur : je peux venir ?
+/tpa pergunta a outro jogador: posso ir até você?
+/tpa спрашивает другого игрока: можно к тебе?
+/tpa 询问另一位玩家：我可以过来吗？
+
+Way back
+Zurück
+Volver
+Retour
+Voltar
+Обратный путь
+返回
+
+/back leads to where the player died or came from.
+/back führt dorthin, wo der Spieler gestorben oder hergekommen ist.
+/back lleva adonde el jugador murió o de donde vino.
+/back mène là où le joueur est mort ou d'où il vient.
+/back leva para onde o jogador morreu ou de onde veio.
+/back ведёт туда, где игрок погиб или откуда пришёл.
+/back 回到玩家死亡或离开的地方。
+
+Daily gift
+Tägliches Geschenk
+Regalo diario
+Cadeau du jour
+Presente diário
+Ежедневный подарок
+每日礼物
+
+/daily has a gift every day. It gets better day after day.
+/daily hat jeden Tag ein Geschenk. Es wird Tag für Tag besser.
+/daily da un regalo cada día. Mejora día tras día.
+/daily offre un cadeau chaque jour. Il devient meilleur jour après jour.
+/daily dá um presente por dia. Fica melhor a cada dia.
+/daily дарит подарок каждый день. С каждым днём он лучше.
+/daily 每天送一份礼物，一天比一天好。
+
+Votes
+Abstimmungen
+Votaciones
+Votes
+Votações
+Голосования
+投票
+
+/vote lets everyone decide on day, night and weather.
+Mit /vote entscheiden alle über Tag, Nacht und Wetter.
+/vote deja que todos decidan sobre el día, la noche y el tiempo.
+/vote laisse tout le monde décider du jour, de la nuit et de la météo.
+/vote deixa todos decidirem sobre dia, noite e clima.
+/vote позволяет всем вместе решать, быть дню или ночи и какой погоде.
+/vote 让大家决定白天、黑夜和天气。
+
+Fun
+Spaß
+Diversión
+Amusement
+Diversão
+Развлечения
+趣味
+
+/hug, /dice, /firework, and /here to say where you are.
+/hug, /dice, /firework, und /here sagt, wo du bist.
+/hug, /dice, /firework, y /here para decir dónde estás.
+/hug, /dice, /firework, et /here pour dire où tu es.
+/hug, /dice, /firework, e /here para dizer onde você está.
+/hug, /dice, /firework, а /here говорит, где вы.
+/hug、/dice、/firework，以及用 /here 告诉大家你在哪里。
+
+Playing time
+Spielzeit
+Tiempo de juego
+Temps de jeu
+Tempo de jogo
+Время в игре
+游戏时长
+
+/playtime shows the hours of a player and the top three.
+/playtime zeigt die Stunden eines Spielers und die besten drei.
+/playtime muestra las horas de un jugador y los tres primeros.
+/playtime montre les heures d'un joueur et le trio de tête.
+/playtime mostra as horas de um jogador e os três primeiros.
+/playtime показывает часы игрока и первую тройку.
+/playtime 显示玩家的时长和前三名。
+
+Welcome
+Begrüßung
+Bienvenida
+Accueil
+Boas-vindas
+Приветствие
+欢迎
+
+A greeting on the screen for everyone who joins. New players are introduced.
+Ein Gruß auf dem Bildschirm für alle, die beitreten. Neue Spieler werden vorgestellt.
+Un saludo en pantalla para quien entra. Los jugadores nuevos se presentan.
+Un message à l'écran pour tous ceux qui rejoignent. Les nouveaux joueurs sont présentés.
+Uma saudação na tela para quem entra. Novos jogadores são apresentados.
+Приветствие на экране для каждого, кто заходит. Новых игроков представляют остальным.
+为每位加入的玩家显示问候。新玩家会被介绍给大家。
+
+For operators
+Für Operatoren
+Para operadores
+Pour les opérateurs
+Para operadores
+Для операторов
+管理员专用
+
+/restart, /backup and /broadcast work right in the game.
+/restart, /backup und /broadcast gehen direkt im Spiel.
+/restart, /backup y /broadcast funcionan dentro del juego.
+/restart, /backup et /broadcast marchent directement dans le jeu.
+/restart, /backup e /broadcast funcionam dentro do jogo.
+/restart, /backup и /broadcast работают прямо в игре.
+/restart、/backup 和 /broadcast 可直接在游戏中使用。
+
+How many places may every player save?
+Wie viele Orte darf sich jeder Spieler merken?
+¿Cuántos lugares puede guardar cada jugador?
+Combien de lieux chaque joueur peut-il enregistrer ?
+Quantos lugares cada jogador pode salvar?
+Сколько мест может сохранить каждый игрок?
+每位玩家可以保存多少个地点？
+
+Type a number from 1 to 99.
+Gib eine Zahl von 1 bis 99 ein.
+Escribe un número del 1 al 99.
+Tape un nombre de 1 à 99.
+Digite um número de 1 a 99.
+Введите число от 1 до 99.
+请输入 1 到 99 之间的数字。
+
+One gift for each day in a row, with commas between them. After the last one, that one is given every day. Use the English names.
+Ein Geschenk für jeden Tag in Folge, mit Kommas dazwischen. Nach dem letzten gibt es jeden Tag dieses. Nimm die englischen Namen.
+Un regalo por cada día seguido, separados por comas. Después del último, se da ese cada día. Usa los nombres en inglés.
+Un cadeau par jour d'affilée, séparés par des virgules. Après le dernier, celui-ci est donné chaque jour. Utilise les noms anglais.
+Um presente para cada dia seguido, separados por vírgulas. Depois do último, ele é dado todos os dias. Use os nomes em inglês.
+По одному подарку на каждый день подряд, через запятую. После последнего он выдаётся каждый день. Используйте английские названия.
+连续每天一份礼物，用逗号分隔。到最后一份后，每天都送这一份。请使用英文名称。
+
+{} is not a gift. Write the English name of the item and how many, such as bread 8.
+{} ist kein Geschenk. Schreib den englischen Namen des Gegenstands und die Anzahl, zum Beispiel bread 8.
+{} no es un regalo. Escribe el nombre en inglés del objeto y la cantidad, por ejemplo bread 8.
+{} n'est pas un cadeau. Écris le nom anglais de l'objet et la quantité, par exemple bread 8.
+{} não é um presente. Escreva o nome em inglês do item e a quantidade, por exemplo bread 8.
+{} не подходит как подарок. Напишите английское название предмета и количество, например bread 8.
+{} 不是礼物。请写物品的英文名称和数量，例如 bread 8。
+
+Write at least one gift, such as bread 8.
+Schreib mindestens ein Geschenk, zum Beispiel bread 8.
+Escribe al menos un regalo, por ejemplo bread 8.
+Écris au moins un cadeau, par exemple bread 8.
+Escreva pelo menos um presente, por exemplo bread 8.
+Напишите хотя бы один подарок, например bread 8.
+请至少写一份礼物，例如 bread 8。
+
+Your line below the greeting. Leave it empty for the greeting alone.
+Deine Zeile unter dem Gruß. Lass sie leer, dann steht der Gruß allein.
+Tu línea debajo del saludo. Déjala vacía para mostrar solo el saludo.
+Ta ligne sous le message d'accueil. Laisse-la vide pour l'accueil seul.
+Sua linha abaixo da saudação. Deixe vazia para mostrar só a saudação.
+Ваша строка под приветствием. Оставьте пустой, если хватит приветствия.
+问候语下方的一行字。留空则只显示问候。
+
+What should players type? One word, such as discord or rules.
+Was sollen Spieler tippen? Ein Wort, zum Beispiel discord oder rules.
+¿Qué deben escribir los jugadores? Una palabra, por ejemplo discord o rules.
+Que doivent taper les joueurs ? Un mot, par exemple discord ou rules.
+O que os jogadores devem digitar? Uma palavra, por exemplo discord ou rules.
+Что должны вводить игроки? Одно слово, например discord или rules.
+玩家应该输入什么？一个单词，例如 discord 或 rules。
+
+Next
+Weiter
+Siguiente
+Suivant
+Avançar
+Далее
+下一步
+
+A command is one word of 2 to 24 small letters, numbers and dashes.
+Ein Befehl ist ein Wort aus 2 bis 24 kleinen Buchstaben ohne Umlaute, Zahlen und Strichen.
+Un comando es una palabra de 2 a 24 letras minúsculas sin acentos, números y guiones.
+Une commande est un mot de 2 à 24 lettres minuscules sans accent, chiffres et tirets.
+Um comando é uma palavra de 2 a 24 letras minúsculas sem acento, números e traços.
+Команда — это одно слово из 2–24 строчных латинских букв, цифр и дефисов.
+命令是一个由 2 到 24 个小写英文字母、数字和连字符组成的单词。
+
+/{} already exists here. Choose another word.
+/{} gibt es hier schon. Nimm ein anderes Wort.
+/{} ya existe aquí. Elige otra palabra.
+/{} existe déjà ici. Choisis un autre mot.
+/{} já existe aqui. Escolha outra palavra.
+/{} здесь уже есть. Выберите другое слово.
+/{} 在这里已经存在。请换一个词。
+
+Write the text the player gets, with links if you like. Or start with / and write a server command. ; separates several, and <player> stands for whoever typed it.
+Schreib den Text, den der Spieler bekommt, gern mit Links. Oder beginne mit / und schreib einen Serverbefehl. ; trennt mehrere, und <player> steht für den, der ihn tippt.
+Escribe el texto que recibe el jugador, con enlaces si quieres. O empieza con / y escribe un comando del servidor. ; separa varios, y <player> es quien lo escribe.
+Écris le texte que reçoit le joueur, avec des liens si tu veux. Ou commence par / et écris une commande du serveur. ; en sépare plusieurs, et <player> désigne celui qui la tape.
+Escreva o texto que o jogador recebe, com links se quiser. Ou comece com / e escreva um comando do servidor. ; separa vários, e <player> é quem digitou.
+Напишите текст для игрока, можно со ссылками. Или начните с / и напишите команду сервера. ; разделяет несколько команд, а <player> — это тот, кто её ввёл.
+写下玩家会收到的文字，可以包含链接。也可以用 / 开头写服务器命令。用 ; 分隔多条，<player> 代表输入命令的人。
+
+The commands for players did not get along with this server, so they are off now.
+Die Befehle für Spieler haben sich mit diesem Server nicht vertragen, deshalb sind sie jetzt aus.
+Los comandos para jugadores no se llevaron bien con este servidor, así que ahora están desactivados.
+Les commandes pour les joueurs ne s'entendaient pas avec ce serveur, elles sont donc désactivées.
+Os comandos para jogadores não se deram bem com este servidor, então agora estão desligados.
+Команды для игроков не поладили с этим сервером, поэтому теперь они выключены.
+玩家命令与这个服务器不兼容，因此现已关闭。
+
+Back to a place of yours
+Zurück an einen deiner Orte
+Volver a un lugar tuyo
+Retour à un de tes lieux
+Voltar a um lugar seu
+Вернуться в своё место
+回到你的地点
+
+Save the place where you stand
+Merkt sich den Ort, an dem du stehst
+Guardar el lugar donde estás
+Enregistrer l'endroit où tu es
+Salvar o lugar onde você está
+Запомнить место, где вы стоите
+保存你所在的地点
+
+Forget one of your places
+Vergisst einen deiner Orte
+Olvidar uno de tus lugares
+Oublier un de tes lieux
+Esquecer um dos seus lugares
+Забыть одно из ваших мест
+忘记你的一个地点
+
+To the start of the world
+Zum Anfang der Welt
+Al inicio del mundo
+Au début du monde
+Para o início do mundo
+К началу мира
+前往世界起点
+
+Let /spawn lead here
+/spawn führt ab jetzt hierher
+Hacer que /spawn lleve aquí
+Faire mener /spawn ici
+Fazer /spawn levar até aqui
+Пусть /spawn ведёт сюда
+让 /spawn 通往这里
+
+To a place for everyone
+Zu einem Ort für alle
+A un lugar para todos
+Vers un lieu pour tous
+Para um lugar de todos
+В место для всех
+前往公共地点
+
+Make this a place for everyone
+Macht das zu einem Ort für alle
+Convertir esto en un lugar para todos
+En faire un lieu pour tous
+Tornar este um lugar de todos
+Сделать это местом для всех
+将这里设为公共地点
+
+Remove a place for everyone
+Entfernt einen Ort für alle
+Quitar un lugar para todos
+Retirer un lieu pour tous
+Remover um lugar de todos
+Убрать место для всех
+移除公共地点
+
+Ask a player whether you may come over
+Fragt einen Spieler, ob du kommen darfst
+Preguntar a un jugador si puedes ir
+Demander à un joueur si tu peux venir
+Perguntar a um jogador se você pode ir
+Спросить игрока, можно ли к нему
+询问玩家你能否过去
+
+Let the player come
+Lässt den Spieler kommen
+Dejar venir al jugador
+Laisser venir le joueur
+Deixar o jogador vir
+Разрешить игроку прийти
+让玩家过来
+
+Say no to the player
+Sagt dem Spieler ab
+Decir que no al jugador
+Dire non au joueur
+Dizer não ao jogador
+Отказать игроку
+拒绝玩家
+
+To where you died or came from
+Dorthin, wo du gestorben oder hergekommen bist
+Adonde moriste o de donde viniste
+Là où tu es mort ou d'où tu viens
+Para onde você morreu ou de onde veio
+Туда, где вы погибли или откуда пришли
+回到你死亡或离开的地方
+
+Your gift of the day
+Dein Geschenk des Tages
+Tu regalo del día
+Ton cadeau du jour
+Seu presente do dia
+Ваш подарок дня
+你的今日礼物
+
+Let everyone decide on day, night or weather
+Alle entscheiden über Tag, Nacht oder Wetter
+Que todos decidan sobre el día, la noche o el tiempo
+Laisser tout le monde décider du jour, de la nuit ou de la météo
+Deixar todos decidirem sobre dia, noite ou clima
+Пусть все решат: день, ночь или погода
+让大家决定白天、黑夜或天气
+
+Hug somebody
+Umarmt jemanden
+Abrazar a alguien
+Faire un câlin
+Abraçar alguém
+Обнять кого-нибудь
+拥抱某人
+
+Roll the dice
+Würfelt
+Tirar el dado
+Lancer le dé
+Rolar o dado
+Бросить кубик
+掷骰子
+
+Light a firework
+Zündet ein Feuerwerk
+Lanzar un cohete
+Tirer un feu d'artifice
+Soltar um foguete
+Запустить фейерверк
+放烟花
+
+Tell everyone where you are
+Sagt allen, wo du bist
+Decir a todos dónde estás
+Dire à tous où tu es
+Dizer a todos onde você está
+Сказать всем, где вы
+告诉大家你在哪里
+
+How long you have played
+Wie lange du gespielt hast
+Cuánto has jugado
+Depuis combien de temps tu joues
+Quanto tempo você jogou
+Сколько вы наиграли
+你玩了多久
+
+Warn everyone and restart in a minute
+Warnt alle und startet in einer Minute neu
+Avisar a todos y reiniciar en un minuto
+Prévenir tout le monde et redémarrer dans une minute
+Avisar a todos e reiniciar em um minuto
+Предупредить всех и перезапустить через минуту
+提醒大家并在一分钟后重启
+
+Restart in a minute and back up the world
+Startet in einer Minute neu und sichert die Welt
+Reiniciar en un minuto y copiar el mundo
+Redémarrer dans une minute et sauvegarder le monde
+Reiniciar em um minuto e fazer backup do mundo
+Перезапустить через минуту и сохранить копию мира
+一分钟后重启并备份世界
+
+A big title for everyone
+Ein großer Titel für alle
+Un título grande para todos
+Un grand titre pour tous
+Um título grande para todos
+Крупный заголовок для всех
+给所有人的大标题
+
+Everything you can do here
+Alles, was du hier tun kannst
+Todo lo que puedes hacer aquí
+Tout ce que tu peux faire ici
+Tudo o que você pode fazer aqui
+Всё, что здесь можно делать
+你在这里能做的一切
+
+Make it day?
+Soll es Tag werden?
+¿Que se haga de día?
+Faire lever le jour ?
+Fazer amanhecer?
+Сделать день?
+变成白天？
+
+Make it night?
+Soll es Nacht werden?
+¿Que se haga de noche?
+Faire tomber la nuit ?
+Fazer anoitecer?
+Сделать ночь?
+变成黑夜？
+
+Clear the sky?
+Soll der Himmel klar werden?
+¿Despejar el cielo?
+Dégager le ciel ?
+Limpar o céu?
+Разогнать тучи?
+让天空放晴？
+
+Let it rain?
+Soll es regnen?
+¿Que llueva?
+Faire pleuvoir ?
+Fazer chover?
+Пусть пойдёт дождь?
+下雨吗？
+
+Bring a thunderstorm?
+Soll ein Gewitter kommen?
+¿Traer una tormenta?
+Faire venir un orage ?
+Trazer uma tempestade?
+Устроить грозу?
+来一场雷暴？
+
+{} asks everyone: {}
+{} fragt alle: {}
+{} pregunta a todos: {}
+{} demande à tous : {}
+{} pergunta a todos: {}
+{} спрашивает всех: {}
+{} 问大家：{}
+
+{} is switched off at the moment.
+{} ist gerade ausgeschaltet.
+{} está desactivado en este momento.
+{} est désactivé pour le moment.
+{} está desligado no momento.
+{} сейчас выключено.
+{} 目前已关闭。
+
+That did not work. Try again in a moment.
+Das hat nicht geklappt. Versuche es gleich noch einmal.
+No ha funcionado. Inténtalo de nuevo en un momento.
+Ça n'a pas marché. Réessaie dans un instant.
+Não funcionou. Tente de novo em um instante.
+Не получилось. Попробуйте ещё раз чуть позже.
+没有成功。请稍后再试。
+
+Where to?
+Wohin?
+¿Adónde?
+Où ça ?
+Para onde?
+Куда?
+去哪里？
+
+There is no place called {} here.
+Hier gibt es keinen Ort namens {}.
+Aquí no hay ningún lugar llamado {}.
+Il n'y a pas de lieu nommé {} ici.
+Não há nenhum lugar chamado {} aqui.
+Здесь нет места с названием {}.
+这里没有名为 {} 的地点。
+
+You have no home yet. Stand where it should be and press here.
+Du hast noch kein Zuhause. Stell dich dorthin, wo es sein soll, und klick hier.
+Aún no tienes casa. Ponte donde debería estar y pulsa aquí.
+Tu n'as pas encore de maison. Place-toi où elle doit être et clique ici.
+Você ainda não tem casa. Fique onde ela deve ser e clique aqui.
+У вас ещё нет дома. Встаньте там, где он должен быть, и нажмите здесь.
+你还没有家。站到想设为家的地方，然后点击这里。
+
+You have no home yet.
+Du hast noch kein Zuhause.
+Aún no tienes casa.
+Tu n'as pas encore de maison.
+Você ainda não tem casa.
+У вас ещё нет дома.
+你还没有家。
+
+Welcome home, {}.
+Willkommen zu Hause, {}.
+Bienvenido a casa, {}.
+Bienvenue chez toi, {}.
+Bem-vindo de volta à sua casa, {}.
+С возвращением домой, {}.
+欢迎回家，{}。
+
+You already have {} homes. Remove one first.
+Du hast schon {} Zuhause. Entferne zuerst eines.
+Ya tienes {} casas. Quita una primero.
+Tu as déjà {} maisons. Retires-en une d'abord.
+Você já tem {} casas. Remova uma primeiro.
+У вас уже есть дома: {}. Сначала уберите один.
+你已经有 {} 个家。请先移除一个。
+
+This is now your home {}.
+Das ist jetzt dein Zuhause {}.
+Esta es ahora tu casa {}.
+C'est maintenant ta maison {}.
+Esta agora é sua casa {}.
+Теперь это ваш дом {}.
+这里现在是你的家 {}。
+
+Your home {} is gone.
+Dein Zuhause {} ist weg.
+Tu casa {} ya no está.
+Ta maison {} n'existe plus.
+Sua casa {} foi removida.
+Дома {} больше нет.
+你的家 {} 已移除。
+
+Welcome to the spawn.
+Willkommen am Startpunkt.
+Bienvenido al punto de inicio.
+Bienvenue au point de départ.
+Bem-vindo ao ponto inicial.
+Добро пожаловать к началу мира.
+欢迎来到出生点。
+
+Nobody has chosen the spawn yet. An operator can do it with {}.
+Noch niemand hat den Startpunkt festgelegt. Ein Operator kann das mit {} tun.
+Nadie ha elegido aún el punto de inicio. Un operador puede hacerlo con {}.
+Personne n'a encore choisi le point de départ. Un opérateur peut le faire avec {}.
+Ninguém escolheu o ponto inicial ainda. Um operador pode fazer isso com {}.
+Место появления ещё не выбрано. Оператор может сделать это командой {}.
+还没有人设置出生点。管理员可以用 {} 设置。
+
+{} now leads here.
+{} führt jetzt hierher.
+{} ahora lleva aquí.
+{} mène maintenant ici.
+{} agora leva até aqui.
+{} теперь ведёт сюда.
+{} 现在通往这里。
+
+There are no warps yet. An operator can add one with /setwarp.
+Es gibt noch keine Reiseziele. Ein Operator kann mit /setwarp eines anlegen.
+Aún no hay destinos. Un operador puede añadir uno con /setwarp.
+Il n'y a pas encore de destinations. Un opérateur peut en ajouter avec /setwarp.
+Ainda não há destinos. Um operador pode adicionar um com /setwarp.
+Общих мест пока нет. Оператор может добавить их командой /setwarp.
+还没有传送点。管理员可以用 /setwarp 添加。
+
+Welcome to {}.
+Willkommen bei {}.
+Bienvenido a {}.
+Bienvenue à {}.
+Bem-vindo a {}.
+Добро пожаловать: {}.
+欢迎来到 {}。
+
+Give the place a name, such as {}.
+Gib dem Ort einen Namen, zum Beispiel {}.
+Ponle un nombre al lugar, por ejemplo {}.
+Donne un nom au lieu, par exemple {}.
+Dê um nome ao lugar, por exemplo {}.
+Дайте месту название, например {}.
+给这个地点起个名字，例如 {}。
+
+There is a new place for everyone: {}
+Es gibt einen neuen Ort für alle: {}
+Hay un lugar nuevo para todos: {}
+Il y a un nouveau lieu pour tous : {}
+Há um novo lugar para todos: {}
+Появилось новое место для всех: {}
+有一个新的公共地点：{}
+
+The warp {} is gone.
+Das Reiseziel {} ist weg.
+El destino {} ya no está.
+La destination {} n'existe plus.
+O destino {} foi removido.
+Места {} больше нет.
+传送点 {} 已移除。
+
+There is no way back yet.
+Es gibt noch keinen Weg zurück.
+Aún no hay camino de vuelta.
+Il n'y a pas encore de chemin de retour.
+Ainda não há caminho de volta.
+Возвращаться пока некуда.
+还没有可以返回的地方。
+
+Here is the place where you died. Good luck.
+Hier bist du gestorben. Viel Glück.
+Aquí es donde moriste. Suerte.
+C'est ici que tu es mort. Bonne chance.
+Foi aqui que você morreu. Boa sorte.
+Здесь вы погибли. Удачи.
+你就是在这里死亡的。祝你好运。
+
+You are back.
+Du bist zurück.
+Has vuelto.
+Te revoilà.
+Você voltou.
+Вы вернулись.
+你回来了。
+
+{} is not online.
+{} ist nicht online.
+{} no está en línea.
+{} n'est pas en ligne.
+{} não está online.
+{} не в сети.
+{} 不在线。
+
+Who do you mean?
+Wen meinst du?
+¿A quién te refieres?
+Qui veux-tu dire ?
+Quem você quer dizer?
+Кого вы имеете в виду?
+你指的是谁？
+
+Nobody else is online.
+Sonst ist niemand online.
+No hay nadie más en línea.
+Personne d'autre n'est en ligne.
+Não há mais ninguém online.
+Больше никого нет в сети.
+没有其他人在线。
+
+{} has been asked.
+{} wurde gefragt.
+Se ha preguntado a {}.
+La question est posée à {}.
+{} recebeu o pedido.
+Запрос отправлен игроку {}.
+已询问 {}。
+
+{} wants to come to you.
+{} möchte zu dir kommen.
+{} quiere ir contigo.
+{} veut venir te voir.
+{} quer ir até você.
+{} хочет прийти к вам.
+{} 想来你这里。
+
+Accept
+Annehmen
+Aceptar
+Accepter
+Aceitar
+Принять
+接受
+
+Nobody is waiting for your answer.
+Niemand wartet auf deine Antwort.
+Nadie espera tu respuesta.
+Personne n'attend ta réponse.
+Ninguém está esperando sua resposta.
+Никто не ждёт вашего ответа.
+没有人在等你的回答。
+
+You are now with {}.
+Du bist jetzt bei {}.
+Ahora estás con {}.
+Tu es maintenant avec {}.
+Agora você está com {}.
+Теперь вы рядом с {}.
+你现在和 {} 在一起。
+
+{} is on the way.
+{} ist unterwegs.
+{} está de camino.
+{} est en route.
+{} está a caminho.
+{} уже в пути.
+{} 正在过来。
+
+{} would rather be alone right now.
+{} möchte gerade lieber allein sein.
+{} prefiere estar a solas ahora.
+{} préfère être seul en ce moment.
+{} prefere ficar só agora.
+{} сейчас хочет побыть без гостей.
+{} 现在想一个人待着。
+
+{} knows.
+{} weiß Bescheid.
+{} ya lo sabe.
+{} est au courant.
+{} já sabe.
+{} уже знает.
+{} 已收到。
+
+{} hugs {}.
+{} umarmt {}.
+{} abraza a {}.
+{} fait un câlin à {}.
+{} abraça {}.
+{} обнимает {}.
+{} 拥抱了 {}。
+
+{} rolls the dice (1 to {}): {}
+{} würfelt (1 bis {}): {}
+{} tira el dado (1 a {}): {}
+{} lance le dé (1 à {}) : {}
+{} rola o dado (1 a {}): {}
+{} бросает кубик (от 1 до {}): {}
+{} 掷骰子（1 到 {}）：{}
+
+The next rocket needs a moment.
+Die nächste Rakete braucht einen Moment.
+El próximo cohete necesita un momento.
+La prochaine fusée a besoin d'un instant.
+O próximo foguete precisa de um momento.
+Следующей ракете нужно немного времени.
+下一枚烟花需要稍等。
+
+{} is at {}
+{} ist bei {}
+{} está en {}
+{} est à {}
+{} está em {}
+{} находится здесь: {}
+{} 位于 {}
+
+What should everyone vote on?
+Worüber sollen alle abstimmen?
+¿Sobre qué deben votar todos?
+Sur quoi tout le monde doit-il voter ?
+Sobre o que todos devem votar?
+О чём голосуем?
+大家要对什么投票？
+
+One vote is still going on. Wait until it is over.
+Eine Abstimmung läuft noch. Warte, bis sie vorbei ist.
+Aún hay una votación en curso. Espera a que termine.
+Un vote est encore en cours. Attends qu'il soit fini.
+Ainda há uma votação em andamento. Espere terminar.
+Одно голосование ещё идёт. Дождитесь его конца.
+还有一个投票在进行。请等它结束。
+
+Decided: {} for it, {} against it.
+Entschieden: {} dafür, {} dagegen.
+Decidido: {} a favor, {} en contra.
+Décidé : {} pour, {} contre.
+Decidido: {} a favor, {} contra.
+Решено: за — {}, против — {}.
+已决定：{} 票赞成，{} 票反对。
+
+Not enough votes: {} for it, {} against it.
+Nicht genug Stimmen: {} dafür, {} dagegen.
+No hay votos suficientes: {} a favor, {} en contra.
+Pas assez de voix : {} pour, {} contre.
+Votos insuficientes: {} a favor, {} contra.
+Не хватило голосов: за — {}, против — {}.
+票数不足：{} 票赞成，{} 票反对。
+
+You already have your gift of today. Come back tomorrow.
+Du hast dein Geschenk von heute schon. Komm morgen wieder.
+Ya tienes tu regalo de hoy. Vuelve mañana.
+Tu as déjà ton cadeau d'aujourd'hui. Reviens demain.
+Você já recebeu o presente de hoje. Volte amanhã.
+Сегодняшний подарок вы уже получили. Приходите завтра.
+你已领取今天的礼物。明天再来吧。
+
+Your gift is in your inventory. Days in a row: {}
+Dein Geschenk ist in deinem Inventar. Tage in Folge: {}
+Tu regalo está en tu inventario. Días seguidos: {}
+Ton cadeau est dans ton inventaire. Jours d'affilée : {}
+Seu presente está no inventário. Dias seguidos: {}
+Подарок у вас в инвентаре. Дней подряд: {}
+礼物已放入物品栏。连续天数：{}
+
+{} h {} min
+{} Std. {} Min.
+{} h {} min
+{} h {} min
+{} h {} min
+{} ч {} мин
+{} 小时 {} 分钟
+
+{} has not played here yet.
+{} hat hier noch nicht gespielt.
+{} aún no ha jugado aquí.
+{} n'a pas encore joué ici.
+{} ainda não jogou aqui.
+{} здесь ещё не играл.
+{} 还没有在这里玩过。
+
+{} has played for {}.
+{} hat {} gespielt.
+{} ha jugado {}.
+{} a joué {}.
+{} jogou {}.
+Игрок {} наиграл {}.
+{} 已玩 {}。
+
+Most played: {}
+Am meisten gespielt: {}
+Los que más han jugado: {}
+Le plus de temps : {}
+Quem mais jogou: {}
+Больше всех наиграли: {}
+游戏时长最多：{}
+
+Welcome, {}
+Willkommen, {}
+Te damos la bienvenida, {}
+Bienvenue, {}
+Boas-vindas, {}
+Добро пожаловать, {}
+欢迎，{}
+
+Welcome back, {}
+Willkommen zurück, {}
+Qué bien verte de nuevo, {}
+Bon retour, {}
+Que bom ver você de novo, {}
+С возвращением, {}
+欢迎回来，{}
+
+See what you can do here:
+Sieh dir an, was du hier tun kannst:
+Mira lo que puedes hacer aquí:
+Regarde ce que tu peux faire ici :
+Veja o que você pode fazer aqui:
+Посмотрите, что здесь можно делать:
+看看你在这里能做什么：
+
+{} is here for the first time. Say hello!
+{} ist zum ersten Mal hier. Sag hallo!
+{} está aquí por primera vez. ¡Saluda!
+{} est ici pour la première fois. Dis bonjour !
+{} está aqui pela primeira vez. Diga olá!
+{} здесь впервые. Поздоровайтесь!
+{} 第一次来这里。打个招呼吧！
+
+Click on what you want to do:
+Klick an, was du tun möchtest:
+Haz clic en lo que quieras hacer:
+Clique sur ce que tu veux faire :
+Clique no que você quer fazer:
+Нажмите на то, что хотите сделать:
+点击你想做的事：
+
+Write the text after it: {}
+Schreib den Text dahinter: {}
+Escribe el texto detrás: {}
+Écris le texte derrière : {}
+Escreva o texto depois: {}
+Напишите текст после команды: {}
+在后面写上文字：{}
+
+Commands for everyone need Minecraft 1.13 or newer. Your server runs {}.
+Befehle für alle brauchen Minecraft 1.13 oder neuer. Auf deinem Server läuft {}.
+Los comandos para todos necesitan Minecraft 1.13 o posterior. Tu servidor usa {}.
+Les commandes pour tous demandent Minecraft 1.13 ou plus récent. Ton serveur tourne sous {}.
+Os comandos para todos precisam do Minecraft 1.13 ou mais novo. Seu servidor usa {}.
+Командам для всех нужен Minecraft 1.13 или новее. На вашем сервере {}.
+所有人的命令需要 Minecraft 1.13 或更高版本。你的服务器运行 {}。
 """

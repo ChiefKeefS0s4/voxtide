@@ -52,6 +52,30 @@ Installed shows every mod with a switch and a bin. Click one to open its page.
 Names, pictures and descriptions come from the file and from Modrinth, which
 only receives the file's fingerprint. Removed mods are kept in backups.
 
+COMMANDS FOR YOUR PLAYERS
+Players can type /home, /sethome, /spawn, /warp, /tpa, /back, /daily, /vote and
+more. /menu shows them all. They work from Minecraft 1.13 on, with and without
+mods, and nobody has to install anything. New servers have them from the first
+start. For an older server, open Players, Commands and flip the switch.
+Every part has a switch of its own. Your own command adds a word like /discord
+that shows a text, or runs a server command if it starts with /. All players
+can use your own commands, so think about what they do.
+Operators also have /restart, /backup, /broadcast, /setspawn and /setwarp.
+If a mod has a command with the same name, the mod's command stays.
+
+DATA PACKS AND TEXTURE PACKS
+Both have a tab of their own under Mods, with Modrinth and CurseForge. A data
+pack goes into the current world. Everyone who joins is offered the texture
+pack. Make it a must keeps out players who decline it, on Minecraft 1.17 and
+newer. Players download it from the store, not from your PC.
+
+A MODPACK FOR YOUR FRIENDS
+Mods, Modpack makes one file with the mods and settings of your server. Add
+shaders, texture packs and mods that only matter on your friends' screens. The
+Modrinth app and Prism open the .mrpack, the CurseForge app the .zip. Mods that
+only work on the server stay out, and so do settings files with a password or
+key inside. Voxtide tells you which. Before you publish a pack for everyone,
+check that the authors of the files inside allow it.
 DRAG AND DROP
 Hold files over the window and Voxtide says what it would do with them.
 Console    Mods or a folder of mods, a world, data packs, pictures.
@@ -74,6 +98,8 @@ Home         Start, stop and addresses. After a crash, the likely reason.
 Console      Everything the server says. Below it are quick commands for the
              world, the players and the server, and under Own your own ones.
 Players      Operators, invitations, bans. Also works while the server is off.
+             Commands has what players can type, such as /home.
+Mods         Mods, data packs, texture packs, and a modpack for your friends.
 Rules        Game mode, difficulty, every game rule, all server settings.
 Server list  Texts, colors and pictures that friends see before they join.
 Friends      Addresses for your Wi-Fi and, with Playit, for the internet.
@@ -107,7 +133,8 @@ sees all players at the address 127.0.0.1, so ban players by name, not by
 address. It does not work with servers that start through a .bat file.
 
 LANGUAGE AND COLORS
-Voxtide starts in the language of Windows. Under Launcher you can switch to
+Voxtide starts in the language of Windows. In the installer and under Launcher
+you can switch to
 English, German, Spanish, French, Portuguese, Russian or Chinese.
 There are eight looks in the same place. Customize this look changes colors,
 background, corners, light and tint, with a preview. Your choice counts for the

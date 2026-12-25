@@ -4,18 +4,24 @@ The setup file and the program are the same file. Its name decides: Voxtide-Setu
 Nothing here needs administrator rights.
 """
 import ctypes
+import json
+import math
 import os
 import re
 import subprocess
 import sys
 import threading
 import tkinter as tk
+import tkinter.filedialog as filedialog
 import uuid
 from ctypes import wintypes
 from datetime import date
 from pathlib import Path
 
+from PIL import Image, ImageChops
+
 import frame
+import lang
 import neon
 import system
 import trust
@@ -25,10 +31,11 @@ import version
 if system.WINDOWS:
     import winreg
 
-FOLDER = Path(os.environ.get("LOCALAPPDATA", ".")) / "Programs" / version.NAME
-PROGRAM = FOLDER / (version.NAME + ".exe")
+USUAL = Path(os.environ.get("LOCALAPPDATA", ".")) / "Programs" / version.NAME  # Unless someone chooses another folder.
+FILE = version.NAME + ".exe"
 ENTRY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall" + "\\" + version.NAME
 SERVERS = Path.home() / f"{version.NAME} Servers"
+CHOICES = version.HOME / "setup.json"
 FROZEN = bool(getattr(sys, "frozen", False))
 
 
@@ -39,7 +46,43 @@ def wanted():
 
 def installed():
     """True if this very copy is the installed one."""
-    return FROZEN and (system.ONE_APP or update.EXE == PROGRAM.resolve())
+    return FROZEN and (system.ONE_APP or update.EXE == (home() / FILE).resolve())
+
+
+def home():
+    """The folder the program is installed in, or would go to."""
+    return Path(entry("InstallLocation") or USUAL)
+
+
+def proper(chosen):
+    """The program gets a folder of its own inside the one someone picked, so that removing it later touches nothing else."""
+    chosen = Path(chosen)
+    return chosen if chosen.name.lower() == version.NAME.lower() else chosen / version.NAME
+
+
+def servers():
+    """Where new servers go. A drive that is not plugged in does not count."""
+    try:
+        chosen = Path(json.loads(CHOICES.read_text(encoding="utf-8"))["servers"])
+        if chosen.is_absolute() and Path(chosen.anchor).exists():
+            return chosen
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return SERVERS
+
+
+def keep_servers(folder):
+    CHOICES.parent.mkdir(parents=True, exist_ok=True)
+    CHOICES.write_text(json.dumps(dict(servers=str(folder))), encoding="utf-8")
+
+
+def ask_servers(root, now):
+    """Let someone pick the folder for new servers. Directly on a drive they get a folder of their own."""
+    path = filedialog.askdirectory(parent=root, title=lang.t("Where should your servers go?"), initialdir=str(now if Path(now).is_dir() else Path.home()))
+    if not path:
+        return None
+    path = Path(path)
+    return path / SERVERS.name if path == Path(path.anchor) else path
 
 
 def special(number):
@@ -81,45 +124,74 @@ def shortcut(path, target, note):
         ole.CoUninitialize()
 
 
-def register():
+def register(folder):
     """The entry under Installed apps."""
+    program = folder / FILE
     with winreg.CreateKey(winreg.HKEY_CURRENT_USER, ENTRY) as key:
-        for name, value in dict(DisplayName=version.NAME, DisplayVersion=version.VERSION, Publisher=version.REPO.split("/")[0], DisplayIcon=str(PROGRAM), InstallLocation=str(FOLDER),
-                                UninstallString=f'"{PROGRAM}" --uninstall', URLInfoAbout=version.PAGE, InstallDate=date.today().strftime("%Y%m%d")).items():
+        for name, value in dict(DisplayName=version.NAME, DisplayVersion=version.VERSION, Publisher=version.REPO.split("/")[0], DisplayIcon=str(program), InstallLocation=str(folder),
+                                UninstallString=f'"{program}" --uninstall', URLInfoAbout=version.PAGE, InstallDate=date.today().strftime("%Y%m%d")).items():
             winreg.SetValueEx(key, name, 0, winreg.REG_SZ, value)
-        for name, value in dict(NoModify=1, NoRepair=1, EstimatedSize=PROGRAM.stat().st_size // 1024).items():
+        for name, value in dict(NoModify=1, NoRepair=1, EstimatedSize=program.stat().st_size // 1024).items():
             winreg.SetValueEx(key, name, 0, winreg.REG_DWORD, value)
 
 
-def registered():
+def entry(name):
+    """What the entry says, or nothing if there is none."""
+    if not system.WINDOWS:
+        return ""
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, ENTRY) as key:
-            return winreg.QueryValueEx(key, "DisplayVersion")[0]
+            return winreg.QueryValueEx(key, name)[0]
     except OSError:
         return ""
+
+
+def registered():
+    return entry("DisplayVersion")
 
 
 def refresh():
     """After an update, Windows should show the new version."""
     if not system.ONE_APP and installed() and registered() != version.VERSION:
         try:
-            register()
+            register(home())
         except OSError:
             pass
 
 
-def install(desktop=True):
-    FOLDER.mkdir(parents=True, exist_ok=True)
-    update.swap(update.EXE, PROGRAM)
+def install(folder=None, desktop=True):
+    before, folder = home() if registered() else None, folder or home()
+    program = folder / FILE
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        update.swap(update.EXE, program)
+    except PermissionError as error:
+        raise ValueError(f"Windows does not let Voxtide write to {folder}. Choose another folder, for example one on another drive or in your user folder.") from error
     menu, table = links()
-    shortcut(menu, PROGRAM, "Host Minecraft servers with friends")
+    shortcut(menu, program, "Host Minecraft servers with friends")
     if desktop:
-        shortcut(table, PROGRAM, "Host Minecraft servers with friends")
-    register()
+        shortcut(table, program, "Host Minecraft servers with friends")
+    elif table.exists():
+        table.unlink()
+    register(folder)
+    if before and before.is_dir() and not os.path.samefile(before, folder):
+        clear(before)
+
+
+def clear(folder):
+    """The program moved to another folder, so its old files go. A copy that still runs stays until someone deletes it."""
+    try:
+        for file in (folder / FILE, *folder.glob(f"{version.NAME}.old*")):
+            if file.exists():
+                file.unlink()
+        folder.rmdir()  # Only works when nothing else is inside.
+    except OSError:
+        pass
 
 
 def remove():
     """Take the app away. Servers, worlds and settings stay."""
+    own, folder = installed(), home()
     for link in links():
         try:
             link.unlink()
@@ -129,42 +201,143 @@ def remove():
         winreg.DeleteKey(winreg.HKEY_CURRENT_USER, ENTRY)
     except OSError:
         pass
-    if installed():  # A running program cannot delete itself, so Windows does it a moment later. Only an empty folder goes.
-        subprocess.Popen(f'cmd.exe /d /c ping -n 4 127.0.0.1 >nul & del /f /q "{PROGRAM}" "{FOLDER}\\{version.NAME}.old*" & rmdir "{FOLDER}"',
-                         cwd=os.environ.get("TEMP") or None, creationflags=subprocess.CREATE_NO_WINDOW)
+    if own:  # A running program cannot delete itself, so Windows does it a moment later. Only an empty folder goes.
+        subprocess.Popen(f'cmd.exe /d /v:off /c ping -n 4 127.0.0.1 >nul & del /f /q "%VOXTIDE_FOLDER%\\{FILE}" "%VOXTIDE_FOLDER%\\{version.NAME}.old*" & rmdir "%VOXTIDE_FOLDER%"',
+                         cwd=os.environ.get("TEMP") or None, creationflags=subprocess.CREATE_NO_WINDOW, env=dict(os.environ, VOXTIDE_FOLDER=str(folder)))
+
+
+class Looks(neon.Glass, neon.Ticker):
+    """The colorways as a row of small glasses. Liquid rises in the one under the pointer and stays in the chosen one."""
+
+    def __init__(self, master, command):
+        self.s = s = neon.scale_of(master)
+        super().__init__(master, bg=neon.ground(master), width=10, height=round(50 * s), cursor="hand2", takefocus=1)
+        self.looks = list(neon.COLORWAYS.items()) + ([neon.LOOK[:2]] if neon.LOOK[0] not in neon.COLORWAYS else [])
+        self.chosen = next(index for index, (name, _) in enumerate(self.looks) if name == neon.LOOK[0])
+        self.levels, self.over, self.clock = [float(index == self.chosen) for index in range(len(self.looks))], None, 0.0
+        self.picture = self.create_image(0, 0, anchor="nw")
+        choose = lambda index: index is not None and index != self.chosen and command(self.looks[index][0])
+        self.bind("<Configure>", lambda event: self.later())
+        self.bind("<Motion>", lambda event: self.point(self.at(event.x)))
+        self.bind("<Leave>", lambda event: self.point(None))
+        self.bind("<Button-1>", lambda event: choose(self.at(event.x)))
+        self.bind("<Left>", lambda event: choose((self.chosen - 1) % len(self.looks)))
+        self.bind("<Right>", lambda event: choose((self.chosen + 1) % len(self.looks)))
+
+    def at(self, x):
+        return min(len(self.looks) - 1, max(0, int(x * len(self.looks) / max(1, self.winfo_width()))))
+
+    def point(self, index):
+        if index != self.over:
+            self.over = index
+            self.wake()
+
+    def frame(self, dt):
+        self.clock += dt
+        moving = False
+        for index, level in enumerate(self.levels):
+            goal = 1.0 if index == self.chosen else .72 if index == self.over else 0.0
+            level += (goal - level) * (1 - math.exp(-dt * (9 if neon.MOTION else 1000)))
+            self.levels[index] = level if abs(goal - level) > .01 else goal
+            moving = moving or self.levels[index] != goal
+        self.later()
+        return moving
+
+    def paint(self):
+        width, height, s = self.winfo_width() * neon.K, self.winfo_height() * neon.K, self.s * neon.K
+        if width < 60 * neon.K:
+            return
+        picture, step = Image.new("RGB", (width, height), self["bg"]), width / len(self.looks)
+        for index, (_, (first, second, third)) in enumerate(self.looks):
+            left, wide = round(index * step), round((index + 1) * step) - round(index * step)
+            size, inset = neon.corner(height - 8 * s, s), round(4 * s)
+            form, liquid = neon.outline(wide, height, inset, size), neon.gradient(wide, height, first, third, second)
+            picture.paste(liquid, (left, 0), form.point(neon.dimmed(.2)))
+            level = .3 + .7 * self.levels[index]
+            picture.paste(liquid, (left, 0), ImageChops.multiply(form, neon.surge(wide, height, level, self.clock + index)).point(neon.dimmed(.45 + .5 * self.levels[index])))
+            rim = ImageChops.subtract(form, neon.outline(wide, height, inset + max(1, round(1.6 * s)), size))
+            picture.paste("#FFFFFF" if index == self.chosen else first, (left, 0, left + wide, height), rim.point(neon.dimmed(.9 if index == self.chosen else .4)))
+        self.put(self.picture, picture)
 
 
 class Installer:
-    """One window, one press."""
+    """One window, one press. What can be chosen is already filled in."""
 
     def __init__(self, root):
         self.root, self.busy, self.before = root, False, registered()
+        self.folder, self.servers = home(), servers()
+        self.desktop = tk.BooleanVar(root, value=not self.before or links()[1].exists())
         root.title(version.NAME)
-        root.geometry(f"800x500+{(root.winfo_screenwidth() - 800) // 2}+{(root.winfo_screenheight() - 500) // 3}")
+        root.geometry(f"980x640+{(root.winfo_screenwidth() - 980) // 2}+{max(0, (root.winfo_screenheight() - 640) // 3)}")
         root.resizable(False, False)
         root.protocol("WM_DELETE_WINDOW", lambda: None if self.busy else root.destroy())
         neon.guard(root)
+        self.build()
+
+    def build(self):
+        root = self.root
+        for child in root.winfo_children():
+            child.destroy()
         neon.setup(root)
         root.configure(fg_color=neon.BG)
         frame.Bar(root).pack(fill="x")
         page = tk.Frame(root, bg=neon.BG)
-        page.pack(fill="both", expand=True, padx=30, pady=(0, 26))
+        page.pack(fill="both", expand=True, padx=30, pady=(0, 22))
         page.grid_columnconfigure(0, weight=1)
         page.grid_rowconfigure(0, weight=1)
-        left = tk.Frame(page, bg=neon.BG)
+        left, s = tk.Frame(page, bg=neon.BG), neon.scale_of(root)
         left.grid(row=0, column=0, sticky="ew", padx=(0, 26))
-        s = neon.scale_of(root)
-        self.sign = neon.photo(neon.logo(round(84 * s * neon.K)))
-        tk.Label(left, image=self.sign, bg=neon.BG, bd=0).pack(anchor="w", padx=6)
-        neon.words(left, version.NAME, 38, bold=True).pack(anchor="w", padx=6, pady=(10, 0))
+        head = tk.Frame(left, bg=neon.BG)
+        head.pack(fill="x")
+        self.sign = neon.photo(neon.logo(round(64 * s * neon.K)))
+        tk.Label(head, image=self.sign, bg=neon.BG, bd=0).pack(side="left", padx=(6, 12))
+        neon.words(head, version.NAME, 36, bold=True).pack(side="left")
+        neon.Picker(head, list(lang.NAMES.values()), self.speak, lang.NAMES[lang.NOW], 160).pack(side="right", padx=4)
         self.note = tk.StringVar(root, value="Your own Minecraft server, ready in one press. Installs only for you and needs no administrator.")
-        neon.words(left, var=self.note, size=15, color=neon.TEXT_SOFT, fit=True).pack(fill="x", padx=8, pady=(8, 18))
-        self.desktop = tk.BooleanVar(root, value=True)
-        neon.LitTile(left, "Icon on the desktop", "The Start menu always gets one.", self.desktop).pack(fill="x")
-        neon.words(left, f"Version {version.VERSION}", 13, neon.MUTED).pack(anchor="w", padx=8, pady=(14, 0))
+        neon.words(left, var=self.note, size=15, color=neon.TEXT_SOFT, fit=True).pack(fill="x", padx=8, pady=(12, 14))
+        line = tk.Frame(left, bg=neon.BG)
+        line.pack(fill="x", padx=8)
+        neon.words(line, "Colors", 16, bold=True).pack(side="left")
+        neon.words(line, neon.LOOK[0], 13.5, neon.CYAN).pack(side="right")
+        Looks(left, self.wear).pack(fill="x", padx=4, pady=(4, 12))
+        self.rows = neon.Rows(left, on_button=self.change, height=62)
+        self.rows.configure(height=round(126 * s))
+        self.rows.pack(fill="x")
+        self.show_folders()
+        neon.LitTile(left, "Icon on the desktop", "The Start menu always gets one.", self.desktop).pack(fill="x", pady=(8, 0))
+        neon.words(left, f"Version {version.VERSION}", 13, neon.MUTED).pack(anchor="w", padx=8, pady=(10, 0))
         self.orb = neon.LiquidOrb(page, 270, command=self.press)
         self.orb.grid(row=0, column=1)
         self.rest()
+
+    def show_folders(self):
+        self.rows.set([neon.Row("Voxtide goes to", str(self.folder), symbol="package", button="Change", kind="secondary", data="folder"),
+                       neon.Row("New servers are saved in", str(self.servers), symbol="folder-open", button="Change", kind="secondary", data="servers")])
+
+    def repaint(self):
+        neon.repaint(self.root, self.build)
+
+    def speak(self, name):
+        if not self.busy:
+            neon.speak(next(code for code, own in lang.NAMES.items() if own == name))
+            self.root.after(1, self.repaint)
+
+    def wear(self, name):
+        if not self.busy:
+            neon.use(name)
+            self.root.after(1, self.repaint)
+
+    def change(self, row):
+        if self.busy:
+            return
+        if row.data == "servers":
+            self.servers = ask_servers(self.root, self.servers) or self.servers
+        else:
+            near = next((folder for folder in (self.folder, *self.folder.parents) if folder.is_dir()), Path.home())
+            path = filedialog.askdirectory(parent=self.root, title=lang.t("Where should Voxtide go?"), initialdir=str(near))
+            if path:
+                self.folder = proper(path)
+        self.show_folders()
 
     def rest(self):
         self.orb.show("play", "Update" if self.before else "Install", (neon.CYAN, neon.MAGENTA), .42)
@@ -174,11 +347,13 @@ class Installer:
             return
         self.busy = True
         self.orb.show("", "Installing", (neon.CYAN, neon.VIOLET), .7, True, False)
-        desktop, result = self.desktop.get(), []
+        folder, place, desktop, result = self.folder, self.servers, self.desktop.get(), []
 
         def work():
             try:
-                install(desktop)
+                install(folder, desktop)
+                if place != servers():
+                    keep_servers(place)
                 result.append(None)
             except Exception as error:
                 result.append(error)
@@ -187,6 +362,7 @@ class Installer:
             if not result:
                 self.root.after(80, wait)
             elif result[0] is None:
+                neon.save_look()
                 self.orb.show("", "Done", (neon.LIME, neon.CYAN), .93, True, False)
                 self.note.set("Installed. Voxtide opens now.")
                 self.root.after(900, self.leave)
@@ -199,7 +375,7 @@ class Installer:
         self.root.after(80, wait)
 
     def leave(self):
-        update.start(PROGRAM)
+        update.start(self.folder / FILE)
         self.root.destroy()
 
 
@@ -208,4 +384,4 @@ def farewell():
     if neon.notice("Remove Voxtide?", "The app and its icons go away. Your servers, worlds and settings stay where they are.", "danger", ("Remove", "Keep it")) != 0:
         return
     remove()
-    neon.notice("Voxtide is removed", f"Your servers are still in their folders, usually in {SERVERS}. Each one can be opened with Open Console.bat.")
+    neon.notice("Voxtide is removed", f"Your servers are still in their folders, usually in {servers()}. Each one can be opened with Open Console.bat.")

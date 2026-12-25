@@ -1487,7 +1487,7 @@ GOO = [min(255, max(0, (i - 118) * 9)) for i in range(256)]
 class LiquidNav(Glass, Ticker):
     """Glass tab bar with a droplet that stretches and flows to the chosen tab."""
 
-    def __init__(self, master, values, command=None, variable=None, bg=None, height=46, size=14, start=None):
+    def __init__(self, master, values, command=None, variable=None, bg=None, height=46, size=14, start=None, gap=36):
         bg = bg or ground(master)
         self.s = s = scale_of(master)
         self.values, self.command, self.enabled = list(values), command, True
@@ -1501,7 +1501,7 @@ class LiquidNav(Glass, Ticker):
         for value in self.values:
             item = self.create_text(0, self.height // 2, text=t(value), font=font, fill=TEXT_SOFT)
             box = self.bbox(item)
-            wide = box[2] - box[0] + round(36 * s)
+            wide = box[2] - box[0] + round(gap * s)
             self.coords(item, x + wide // 2, self.height // 2)
             self.labels.append(item)
             self.spans.append((x, x + wide))

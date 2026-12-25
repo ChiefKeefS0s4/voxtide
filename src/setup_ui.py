@@ -69,7 +69,7 @@ class Setup(update_page.UpdatePage, drops.Drops):
                 self.avoid_ports.update(int(line.split("=", 1)[1]) for line in lines if line.startswith("server-port="))
             except (OSError, ValueError):
                 continue
-        self.root_folder = tk.StringVar(value=str(installer.SERVERS if installer.installed() else BASE))
+        self.root_folder = tk.StringVar(value=str(installer.servers() if installer.installed() else BASE))
         self.name = tk.StringVar(value=data.get("server_name") or t("My Server"))
         self.name.set(self.free_name(self.name.get()))
         self.loader = data.get("loader", "Vanilla")
@@ -133,7 +133,7 @@ class Setup(update_page.UpdatePage, drops.Drops):
 
     def stamp(self):
         """What the Launcher page is made from."""
-        return bool(hosting.load_key()), self.directory, self.fresh_release
+        return bool(hosting.load_key()), self.directory, self.fresh_release, self.root_folder.get()
 
     def build_early(self, name):
         """In a quiet moment, before anyone opens the page."""
@@ -691,10 +691,11 @@ class Setup(update_page.UpdatePage, drops.Drops):
         neon.LanguageCard(page, self.recolor).grid(row=4, column=0, sticky="ew", pady=(18, 0))
         connected = bool(hosting.load_key())
         table = neon.Rows(page, on_button=self.change_launcher, height=68)
-        table.configure(height=round((68 * 3 + 2) * neon.scale_of(self.root)))
+        table.configure(height=round((68 * 4 + 2) * neon.scale_of(self.root)))
         table.grid(row=3, column=0, sticky="ew", pady=(18, 0))
         table.set([neon.Row("CurseForge search", "Connected" if connected else "Optional. Lets the launcher search CurseForge by itself. Sign in once.", symbol="search",
                             button="Forget key" if connected else "Connect", kind="secondary", data="key"),
+                   neon.Row("New servers are saved in", self.root_folder.get(), symbol="folder-open", button="Change", kind="secondary", data="servers"),
                    neon.Row("CurseForge app folder", str(self.directory or cursepack.INSTANCES), symbol="folder-open", button="Change", kind="secondary", data="folder"),
                    neon.Row(f"Version {version.VERSION}", f"Version {self.fresh_release.version} is ready." if self.fresh_release else "Looks for new versions by itself.", symbol="refresh-cw",
                             button="What's new", kind="primary" if self.fresh_release else "secondary", data="version")])
@@ -709,6 +710,19 @@ class Setup(update_page.UpdatePage, drops.Drops):
                 self.say("The key is forgotten.")
             else:
                 market.sign_in(self.root, self.say, self.launcher_changed)
+        elif row.data == "servers":
+            folder = installer.ask_servers(self.root, self.root_folder.get())
+            if folder is None:
+                return
+            try:
+                folder.mkdir(parents=True, exist_ok=True)
+                if installer.installed():  # The portable copy always starts next to itself.
+                    installer.keep_servers(folder)
+            except OSError as exc:
+                self.say(trust.explain(exc, folder.name), neon.RED)
+                return
+            self.root_folder.set(str(folder))
+            self.name.set(self.free_name(self.name.get()))
         else:
             path = filedialog.askdirectory(parent=self.root, title=t("Choose the CurseForge Instances folder"))
             if not path:
@@ -785,8 +799,8 @@ class Setup(update_page.UpdatePage, drops.Drops):
                 if not path:
                     return
             else:
-                if installer.installed() and self.root_folder.get() == str(installer.SERVERS):
-                    installer.SERVERS.mkdir(parents=True, exist_ok=True)
+                if installer.installed() and self.root_folder.get() == str(installer.servers()):
+                    installer.servers().mkdir(parents=True, exist_ok=True)
                 if not Path(self.root_folder.get()).is_dir():
                     raise ValueError("Choose an existing folder under Options.")
                 if not hosting.free_port(preset["port"]):
