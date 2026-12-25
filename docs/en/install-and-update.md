@@ -38,7 +38,11 @@ The blue window comes from SmartScreen. It shows up for programs that only few p
 
 ### "Smart App Control blocked an app that may be unsafe"
 
-Smart App Control is a stricter guard in Windows 11. It only lets signed or widely known programs run and doesn't allow exceptions, so Voxtide can't run while it's on. You can turn it off, but think about it first: it then doesn't protect you from any other program either, and Windows may not let you turn it back on. If you don't want that, run the server on a different PC.
+Smart App Control is a stricter guard in Windows 11. It only lets programs run that it knows or that carry a trusted signature, and it doesn't allow exceptions. As long as it's on, this download can't run.
+
+What helps is a second download that Microsoft checks and signs. The package for it is ready, but it isn't in the Microsoft Store yet. Once it is, you'll find the link here. Until then, run the server on a different PC.
+
+We don't recommend turning Smart App Control off just for Voxtide. It then doesn't protect you from any other program either, and Windows may not let you turn it back on.
 
 ### Windows Security or your antivirus reports a threat
 
