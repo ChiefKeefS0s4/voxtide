@@ -22,6 +22,20 @@ build.bat
 
 You get `Voxtide.exe` and `Voxtide-Setup.exe`, which are byte for byte the same file. The name decides what it does when it's opened: anything that starts with `Voxtide-Setup` shows the installer. The same file is also copied into every server as `Console\Server Console.exe`, where it becomes the console of that server. One program to build, one program to update.
 
+## The package for the Microsoft Store
+
+Smart App Control in Windows 11 only lets programs run that it knows or that carry a trusted signature. In the Microsoft Store, Microsoft checks a program and signs it. That's why there is a second form of Voxtide, a package that `store/build.ps1` makes. You need the Windows SDK for it. GitHub also builds it on every push and keeps it under **Artifacts** on the page of the run *Windows package*.
+
+Inside a package a few things are different:
+
+- Nobody may copy the program out of it. So, as on a Mac, the one app is the console of every server, and `Open Console.bat` starts it with the folder of the server.
+- Windows installs, updates and removes it. The installer and the updater of Voxtide stay out of the way.
+- Windows keeps the settings and the downloaded Java inside the package, and deletes them with it. Servers and worlds are in `Voxtide Servers` in the user folder, as always, and stay.
+
+`system.py` finds out at the start whether it runs from a package. The two forms understand each other's servers.
+
+Before the first submission, reserve a name in the Partner Center and copy the values from its page **Product identity** to `store/identity.json`. The texts for the page in the store are in `store/listing.md`. `store/art.py` draws the icons again if the logo changes.
+
 ## Building on a Mac
 
 You need Apple's command line tools (`xcode-select --install`) and Python 3.11 or newer with Tk 8.6. The published versions use Python 3.13 from python.org.
