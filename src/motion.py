@@ -5,12 +5,14 @@ Here a thread waits for the screen itself and strikes once per picture. Whatever
 that one strike, so all parts of a window change together. On a Mac, mac.py brings the clock and the layer.
 """
 import ctypes
+import gc
 import math
 import sys
 import threading
 import time
 import tkinter as tk
 from collections import deque
+from concurrent import futures
 from ctypes import wintypes
 from functools import lru_cache
 
@@ -45,6 +47,32 @@ def refresh_time():
 
 # Work in the background gives way to the window ten times faster than Python's usual 5 ms.
 sys.setswitchinterval(.0005)
+
+
+HELPERS = futures.ThreadPoolExecutor(2, "Drawing")
+
+
+def aside(work, *words):
+    """Let a helper draw while the window's own thread goes on. Pillow lets both work at once. Returns the function that hands out the result.
+
+    The work must not touch Tk, wait for other helpers or change anything it did not make itself. Python may clear away old
+    pictures of Tk in any thread, and that has to wait for the window. Should a helper get caught in this while the window waits
+    for the helper, nobody would ever move again. So nothing is cleared away until the result is there, and the window waits
+    for a moment only and then does the work itself.
+    """
+    tidy = gc.isenabled()
+    gc.disable()
+    job = HELPERS.submit(work, *words)
+
+    def collect():
+        try:
+            return job.result(.2)
+        except futures.TimeoutError:
+            return work(*words)
+        finally:
+            if tidy:
+                gc.enable()
+    return collect
 
 
 class Beat:
@@ -88,6 +116,7 @@ class Beat:
         """A question is about to be asked. Should that happen in the middle of a strike, another thread goes on."""
         if self.striking:
             self.striking = False
+            gc.enable()
             self.start()
 
     # In the thread
@@ -140,8 +169,9 @@ class Beat:
             return 1.0
         now, begin, number = float(now), time.perf_counter(), self.round
         self.striking = True
+        gc.disable()  # Python clears its memory between two pictures, not in the middle of one. See aside().
         try:
-            for mover, due in list(self.movers.items()):
+            for mover, due in sorted(self.movers.items(), key=lambda pair: not pair[0].ahead):
                 if due <= now + self.screen * .6:
                     self.move(mover, now)
             self.draw()
@@ -150,6 +180,8 @@ class Beat:
             pass
         except Exception:
             self.report()
+        finally:
+            gc.enable()
         if number != self.round:
             return 1.0
         self.striking = False
@@ -212,6 +244,7 @@ def beat_of(widget):
 class Ticker:
     """Mixin: once awake, frame(dt) is called with every picture. It returns True to go on, seconds to pause, or False when it is done."""
     _last = None
+    ahead = False  # True for those who hand their drawing to aside(). They go first, so it is done by the time the others are.
 
     def wake(self):
         beat_of(self).join(self)
