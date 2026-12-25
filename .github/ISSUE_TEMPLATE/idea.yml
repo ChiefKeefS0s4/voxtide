@@ -1,0 +1,10 @@
+name: Idea / Idee
+description: What should Voxtide be able to do?
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea / Deine Idee
+    validations:
+      required: true
