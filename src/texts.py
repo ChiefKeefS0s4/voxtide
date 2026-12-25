@@ -4200,6 +4200,14 @@ O Playit não iniciou. {}
 Playit не запустился. {}
 Playit 无法启动。{}
 
+Open Playit once from your Applications folder, then restart the server.
+Öffne Playit einmal aus deinem Ordner Programme und starte dann den Server neu.
+Abre Playit una vez desde tu carpeta Aplicaciones y reinicia el servidor.
+Ouvre Playit une fois depuis ton dossier Applications, puis redémarre le serveur.
+Abra o Playit uma vez na pasta Aplicativos e reinicie o servidor.
+Откройте Playit один раз из папки «Программы», затем перезапустите сервер.
+从“应用程序”文件夹打开一次 Playit，然后重启服务器。
+
 Check that the Playit Windows service is installed and linked.
 Prüfe, ob der Windows-Dienst von Playit installiert und verbunden ist.
 Comprueba que el servicio de Playit esté instalado y vinculado.

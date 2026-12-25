@@ -1309,7 +1309,7 @@ class MinecraftLauncherApp(console_ui.Pages):
                     start=subprocess.run(cmd+["start"],cwd=playit_path.parent,stdin=subprocess.DEVNULL,
                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,timeout=40,**system.SILENT)  # Playit itself waits up to 30 seconds.
                     if start.returncode:
-                        raise OSError("Check that the Playit Windows service is installed and linked.")
+                        raise OSError("Open Playit once from your Applications folder, then restart the server." if system.MAC else "Check that the Playit Windows service is installed and linked.")
                     if hosting.playit_waits(playit_path):
                         self._post_ui(self.link_playit)
                         return
