@@ -40,6 +40,6 @@ These files often contain the answer. Have a look through them before you upload
 
 | File | Useful when |
 | --- | --- |
-| `%LOCALAPPDATA%\Voxtide\problems.txt` | Voxtide itself showed an error |
+| `%LOCALAPPDATA%\Voxtide\problems.txt`, on a Mac `~/Library/Application Support/Voxtide/problems.txt` | Voxtide itself showed an error |
 | `logs\latest.log` in the server folder | Minecraft started and then did something odd |
 | the newest file in `crash-reports` in the server folder | Minecraft crashed |

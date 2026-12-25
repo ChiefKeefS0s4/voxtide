@@ -1,5 +1,7 @@
 # Installing, updating and removing Voxtide
 
+This page is about Windows. If you have a Mac, read [Voxtide on a Mac](mac.md).
+
 ![The installer](../images/en-install.png)
 
 ## Install
