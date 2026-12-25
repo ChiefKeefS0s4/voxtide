@@ -18,6 +18,7 @@ This is about the update button and the long lists. If you had to download Voxti
 - The same modpack could be in the list twice.
 - If one result from the internet couldn't be shown, the launcher ignored all the others that came after it, and then nothing happened when you pressed a button.
 - On a Mac, the window froze for a moment while an update was being installed.
+- Some packs for older Minecraft versions stopped with the message that Forge no longer has the file. They install now. So do packs that use NeoForge on Minecraft 1.20.1.
 
 ### Deutsch
 
@@ -35,6 +36,7 @@ Diesmal geht es um den Update-Knopf und die langen Listen. Falls du Voxtide bish
 - Dasselbe Modpack konnte zweimal in der Liste stehen.
 - Ließ sich ein Ergebnis aus dem Internet nicht anzeigen, hat der Launcher alle weiteren danach ignoriert. Dann passierte nichts mehr, wenn du einen Knopf gedrückt hast.
 - Auf dem Mac fror das Fenster kurz ein, während ein Update installiert wurde.
+- Manche Packs für ältere Minecraft-Versionen brachen mit der Meldung ab, dass es die Datei bei Forge nicht mehr gibt. Sie lassen sich jetzt installieren, genau wie Packs mit NeoForge für Minecraft 1.20.1.
 
 ## 1.5.0 - 2026-12-25
 
