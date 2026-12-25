@@ -1371,7 +1371,7 @@ class Choices(Glass):
         self.high = step * shown + round(16 * self.s)
         super().__init__(root, bg=BG, width=wide, height=self.high, cursor="hand2", takefocus=1)
         self.pane = Pane(wide, self.high, BG, mix(BG, SOFT, .8), inset=1, s=self.s)
-        self.first, self.shown, self.over = max(0, min(values.index(value) - 2, len(values) - shown)) if value in values else 0, shown, None
+        self.first, self.fits, self.over = max(0, min(values.index(value) - 2, len(values) - shown)) if value in values else 0, shown, None
         self.picture = self.create_image(0, 0, anchor="nw")
         self.bind("<Motion>", self.move)
         self.bind("<Button-1>", self.press)
@@ -1395,17 +1395,17 @@ class Choices(Glass):
         self.done(self.values[self.at(event.y)])
 
     def scroll(self, way):
-        self.first = min(len(self.values) - self.shown, max(0, self.first + way))
+        self.first = min(len(self.values) - self.fits, max(0, self.first + way))
         self.draw()
 
     def step_to(self, way):
         self.over = min(len(self.values) - 1, max(0, self.over + way))
-        self.first = min(self.over, max(self.first, self.over - self.shown + 1))
+        self.first = min(self.over, max(self.first, self.over - self.fits + 1))
         self.draw()
 
     def draw(self):
         self.delete("word")
-        for row, value in enumerate(self.values[self.first:self.first + self.shown]):
+        for row, value in enumerate(self.values[self.first:self.first + self.fits]):
             index = self.first + row
             self.create_text(20 * self.s, 8 * self.s + (row + .5) * self.step, anchor="w", text=t(value), tags="word", font=(FONT, -round(14 * self.s), "bold" if value == self.value else "normal"),
                              fill=CYAN if index == self.over else TEXT if value == self.value else TEXT_SOFT)
@@ -1413,6 +1413,20 @@ class Choices(Glass):
 
     def paint(self):
         self.put(self.picture, self.pane.lit(self.lamps, self.power))
+
+
+def try_menus(root):
+    """Open and close every menu there is, for the self-test. Returns how many worked."""
+    waiting, good = [root], 0
+    while waiting:
+        widget = waiting.pop()
+        waiting += widget.winfo_children()
+        if isinstance(widget, Picker):
+            widget.toggle()
+            root.update()
+            good += bool(widget.menu and widget.menu.find_withtag("word"))
+            widget.close()
+    return good
 
 
 # Blurring shapes and then cutting at one brightness makes nearby shapes merge like liquid.

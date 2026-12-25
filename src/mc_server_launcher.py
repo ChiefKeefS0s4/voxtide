@@ -27,6 +27,7 @@ import subprocess
 import threading
 import time
 import tkinter as tk
+import traceback
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -1792,6 +1793,25 @@ def main():
         neon.notice("Voxtide could not open", trust.explain(exc), "danger")
 
 
+def self_test(root):
+    """The build starts the finished program once before it is published. This opens the pages and clicks every menu."""
+    from setup_ui import Setup
+    try:
+        setup = Setup(root)
+        for page in ("New server", "Modpacks", "Launcher"):
+            setup.go(page)
+            root.update()
+        until = time.time() + 20
+        while neon.try_menus(root) < 3:  # Minecraft version, loader and language.
+            if time.time() > until:
+                return "Not every menu opened."
+            root.update()
+        setup.shut()
+    except Exception:
+        return traceback.format_exc()
+    return "ok " + version.VERSION
+
+
 def run():
     global SERVER_GAME_VERSION, SERVER_MOD_LOADER
     ctk.set_appearance_mode("dark")
@@ -1804,14 +1824,8 @@ def run():
         window = installer.Installer(root)
         root.mainloop()
         return
-    if "--self-test" in sys.argv[1:-1]:  # The build starts the finished program once before it is published.
-        from setup_ui import Setup
-        setup = Setup(root)
-        for page in ("New server", "Modpacks", "Launcher"):
-            setup.go(page)
-            root.update()
-        Path(sys.argv[-1]).write_text("ok " + version.VERSION, encoding="utf-8")
-        setup.shut()
+    if "--self-test" in sys.argv[1:-1]:
+        Path(sys.argv[-1]).write_text(self_test(root), encoding="utf-8")
         return
     if APP_DIR.name.lower() != "console" or not (APP_DIR / "host.json").exists():
         from setup_ui import Setup
