@@ -10,7 +10,7 @@ struct PeopleView: View {
     @Environment(\.look) private var look
     @State private var chosen: Person?
     @State private var opened: Opened?
-    @State private var top: Sheet?
+    @State private var top: Sheet
     @State private var writing = false
     @State private var loaded = false
 
@@ -27,10 +27,18 @@ struct PeopleView: View {
 
     @State private var count = 0
 
+    init(computer: Computer, server: Server, people: Binding<[Person]>, notice: Binding<String?>) {
+        self.computer = computer
+        self.server = server
+        _people = people
+        _notice = notice
+        _top = State(initialValue: Sheet(computer, server.id, "players"))
+    }
+
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 10) {
-                if server.pages, let top { PageRows(sheet: top, writing: $writing, notice: $notice) { _ in } }
+                if server.pages { PageRows(sheet: top, writing: $writing) { _ in } }
                 if people.isEmpty, loaded {
                     VStack(spacing: 14) {
                         Image(systemName: "person.2.wave.2").font(.system(size: 38)).foregroundStyle(look.hues.a)
@@ -47,8 +55,8 @@ struct PeopleView: View {
             .padding(.vertical, 8)
         }
         .refreshable { await load() }
-        .onAppear { if top == nil { top = Sheet(computer, server.id, "players") } }
-        .onChange(of: top?.done) { again() }
+        .onChange(of: top.done) { again() }
+        .modifier(Work(sheet: top, on: server.pages, notice: $notice))
         .sheet(item: $opened, onDismiss: again) { PageSheet(computer: computer, id: server.id, first: .page("player \($0.id)")).environment(\.look, look) }
         .task(id: Reason(here: computer.here, players: server.players, count: count)) {
             if computer.here { await load() }

@@ -76,7 +76,7 @@ More than 25 buttons below the console cover what you'd otherwise look up: make 
 
 ### Look after it from the sofa
 
-With the app for iPhone and iPad you start and stop your servers, read along in the console and help your players, wherever you are. Scan the code that Voxtide shows on your computer, and the two know each other. The connection is encrypted and goes straight to your computer, with no account and no server of ours in between.
+With the app for iPhone and iPad you start and stop your servers, read along in the console and help your players, wherever you are. You can also install mods, change the settings and rules, go back to a backup and see what went wrong when a server doesn't start. Scan the code that Voxtide shows on your computer, and the two know each other. The connection is encrypted and goes straight to your computer, with no account and no server of ours in between.
 
 ![The app on an iPhone: a running server, its console and its players](docs/images/en-phone.png)
 

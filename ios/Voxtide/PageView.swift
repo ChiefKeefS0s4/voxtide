@@ -102,6 +102,19 @@ struct RowGroup: Identifiable, Equatable {
 /// A page the way the computer describes it, and what its rows do.
 @MainActor @Observable
 final class Sheet {
+    struct Question: Identifiable {
+        let row: Row
+        let form: Row.Form
+        var id: String { row.id }
+    }
+
+    struct Doubt: Identifiable {
+        let row: Row
+        let value: String
+        let warning: Option.Warning
+        var id: String { row.id }
+    }
+
     let computer: Computer
     let server: String
     private(set) var key: String
@@ -113,6 +126,8 @@ final class Sheet {
     private(set) var at = ""
     private(set) var tabs: [Option.Pick] = []
     private(set) var groups: [RowGroup] = []
+    /// What the computer searches for.
+    @ObservationIgnored var query = ""
     private(set) var loaded = false
     /// It could not be read, so there is nothing to wait for.
     private(set) var failed = false
@@ -122,6 +137,12 @@ final class Sheet {
     /// Grows with everything that was done, so that the device can tap back.
     private(set) var done = 0
     private(set) var again: Double = 0
+    /// What is being asked before a wish is sent.
+    var question: Question?
+    var doubt: Doubt?
+    var notice: String?
+    private(set) var chosen: [String: String] = [:]  // A switch must not jump back while the computer thinks about it.
+    private(set) var working: Set<String> = []
     private var longer = false
     @ObservationIgnored private var asked = 0
     @ObservationIgnored private var flying: String?
@@ -140,7 +161,7 @@ final class Sheet {
     }
 
     /// The same question is not asked twice at once. "after" a change it is, because the answer on its way can be older.
-    func load(_ query: String, afresh: Bool = false, after change: Bool = false) async throws {
+    private func load(_ query: String, afresh: Bool, after change: Bool) async throws {
         let question = key + "\n" + query
         if !afresh, !change, flying == question { return }
         asked += 1
@@ -183,21 +204,52 @@ final class Sheet {
     }
 
     /// The next part of a long list.
-    func readOn(_ query: String) async throws {
+    func readOn() async {
         guard !next.isEmpty, !busy else { return }
         busy = true
         defer { busy = false }
         let number = asked
-        let said = try await computer.ask("page", ["server": server, "key": next, "text": query, "lang": Option.language])
-        guard number == asked, !groups.isEmpty else { return }
+        guard let said = try? await computer.ask("page", ["server": server, "key": next, "text": query, "lang": Option.language]), number == asked, !groups.isEmpty else { return }
         let known = Set(groups.flatMap(\.rows).map(\.id))
         groups[groups.count - 1].rows += read(said).flatMap(\.rows).filter { !known.contains($0.id) }
         next = said["next"] as? String ?? ""
         longer = true
     }
 
+    func press(_ row: Row) {
+        if let form = row.form { question = Question(row: row, form: form) } else { send(row, "") }
+    }
+
+    func send(_ row: Row, _ value: String, who: String = "", sure: Bool = false) {
+        if !sure, let warning = row.option?.warning, warning.at == value {
+            doubt = Doubt(row: row, value: value, warning: warning)
+            return
+        }
+        if row.option != nil { chosen[row.id] = value }
+        working.insert(row.id)
+        Task {
+            do {
+                if let text = try await act(row.id, value, who: who) { notice = text }
+            } catch {
+                notice = (error as? Trouble)?.text
+            }
+            if !gone { await look(after: true) }
+            chosen[row.id] = nil
+            working.remove(row.id)
+        }
+    }
+
+    /// Loads the page the way it is searched right now, and says what went wrong.
+    func look(afresh: Bool = false, after change: Bool = false) async {
+        do {
+            try await load(query, afresh: afresh, after: change)
+        } catch {
+            if !(error is CancellationError) { notice = (error as? Trouble)?.text }
+        }
+    }
+
     /// Returns what the computer says about it.
-    func act(_ key: String, _ value: String, who: String = "") async throws -> String? {
+    private func act(_ key: String, _ value: String, who: String = "") async throws -> String? {
         let said = try await computer.ask("act", ["server": server, "key": key, "value": value, "name": who, "lang": Option.language])
         if said["refused"] as? Bool != true { done += 1 }
         if said["gone"] as? Bool == true { gone = true }
@@ -264,28 +316,30 @@ struct PageView: View {
                 LazyVStack(alignment: .leading, spacing: 8) {
                     if !sheet.loaded, !sheet.failed { ProgressView().tint(look.hues.a).frame(maxWidth: .infinity).padding(40) }
                     if !sheet.note.isEmpty { Text(verbatim: sheet.note).font(.vox(14, for: .subheadline)).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 4) }
-                    PageRows(sheet: sheet, find: sheet.here.isEmpty ? "" : find, query: sheet.here.isEmpty ? find : "", writing: $writing, notice: $notice, open: open)
+                    PageRows(sheet: sheet, find: sheet.here.isEmpty ? "" : find, writing: $writing, open: open)
                     if sheet.loaded, !sheet.next.isEmpty {
                         ProgressView().tint(look.hues.a).frame(maxWidth: .infinity).padding(20)
-                            .task(id: sheet.next) { await tell { try await sheet.readOn(find) } }
+                            .task(id: sheet.next) { await sheet.readOn() }
                     }
                 }
                 .padding(.vertical, 6)
             }
             .scrollDismissesKeyboard(.interactively)
-            .refreshable { await load(afresh: true) }
+            .refreshable { await sheet.look(afresh: true) }
             .mask { Fade(top: 6, bottom: 14) }
             Waits(computer: computer, server: server, notice: $notice).padding(.bottom, 4)
         }
+        .modifier(Work(sheet: sheet, notice: $notice))
         .task(id: Query(text: sheet.here.isEmpty ? find : "", key: sheet.key)) {
             // Whoever types goes on typing. The store is asked when the fingers rest.
             if sheet.loaded { try? await Task.sleep(for: .milliseconds(450)) }
-            if !Task.isCancelled, computer.here { await load(afresh: sheet.loaded) }
+            if Task.isCancelled { return }
+            sheet.query = sheet.here.isEmpty ? find : ""
+            if computer.here { await sheet.look(afresh: sheet.loaded) }
         }
         .onChange(of: sheet.title, initial: true) { title = sheet.title }
         .onChange(of: sheet.gone) { if sheet.gone { leave() } }
         .animation(.spring(duration: 0.4), value: server.waits)
-        .accessibilityIdentifier("page")
     }
 
     private struct Query: Equatable {
@@ -299,51 +353,16 @@ struct PageView: View {
             }
         }
     }
-
-    private func load(afresh: Bool = false) async {
-        await tell { try await sheet.load(sheet.here.isEmpty ? find : "", afresh: afresh) }
-    }
-
-    private func tell(_ work: () async throws -> Void) async {
-        do { try await work() } catch { if !(error is CancellationError) { notice = (error as? Trouble)?.text } }
-    }
 }
 
-/// The rows of a page. They can also stand above something else.
+/// The rows of a page. They can also stand above something else, in a list that belongs to somebody else.
 struct PageRows: View {
-    private struct Reason: Equatable {
-        let here: Bool
-        let phase: Server.Phase?
-        let players: [String]
-        let news: Int
-    }
-
-    private struct Question: Identifiable {
-        let row: Row
-        let form: Row.Form
-        var id: String { row.id }
-    }
-
-    private struct Doubt: Identifiable {
-        let row: Row
-        let value: String
-        let warning: Option.Warning
-        var id: String { row.id }
-    }
-
     let sheet: Sheet
-    var find = "", query = ""
+    var find = ""
     @Binding var writing: Bool
-    @Binding var notice: String?
     let open: (Stop) -> Void
 
     @Environment(\.look) private var look
-    @State private var question: Question?
-    @State private var doubt: Doubt?
-    @State private var chosen: [String: String] = [:]  // A switch must not jump back while the computer thinks about it.
-    @State private var working: Set<String> = []
-
-    private var server: Server? { sheet.computer.server(sheet.server) }
 
     private var shown: [RowGroup] {
         guard !find.isEmpty else { return sheet.groups }
@@ -369,60 +388,56 @@ struct PageRows: View {
         if sheet.loaded, shown.isEmpty, sheet.note.isEmpty, !sheet.find.isEmpty || !find.isEmpty {
             Text("Nothing found.").font(.vox(15)).foregroundStyle(Color.soft).frame(maxWidth: .infinity).padding(30)
         }
-        Color.clear.frame(height: 0)
+    }
+
+    private func view(_ row: Row, tall: Bool = false) -> some View {
+        RowView(row: row, chosen: sheet.chosen[row.id], working: sheet.working.contains(row.id), tall: tall, writing: $writing, ask: sheet.press, send: { sheet.send($0, $1) }, open: open)
+            .disabled(!sheet.computer.here)
+    }
+}
+
+/// Keeps a page up to date and asks its questions. This belongs around the list and not into it, because a list forgets
+/// whatever is not on the screen.
+struct Work: ViewModifier {
+    private struct Reason: Equatable {
+        let here: Bool
+        let phase: Server.Phase?
+        let players: [String]
+        let news: Int
+    }
+
+    @Bindable var sheet: Sheet
+    var on = true
+    @Binding var notice: String?
+    @Environment(\.look) private var look
+
+    private var server: Server? { sheet.computer.server(sheet.server) }
+
+    func body(content: Content) -> some View {
+        content
             .task(id: Reason(here: sheet.computer.here, phase: server?.phase, players: server?.players ?? [], news: server?.news?.number ?? 0)) {
-                if sheet.computer.here { await load() }
+                guard on else { return }
+                if sheet.computer.here { await sheet.look() }
                 while !Task.isCancelled, sheet.again > 0 {
                     try? await Task.sleep(for: .seconds(sheet.again))
-                    if !Task.isCancelled { await load() }
+                    if !Task.isCancelled { await sheet.look() }
                 }
             }
-            .sheet(item: $question) { asked in
-                FormView(form: asked.form) { value, who in send(asked.row, value, who: who) }.environment(\.look, look)
+            .onChange(of: sheet.notice) {
+                guard let text = sheet.notice else { return }
+                notice = text
+                sheet.notice = nil
+            }
+            .sheet(item: $sheet.question) { asked in
+                FormView(form: asked.form) { value, who in sheet.send(asked.row, value, who: who) }.environment(\.look, look)
             }
             .background {
-                Color.clear.sheet(item: $doubt) { asked in
-                    Choice(title: Text(verbatim: asked.warning.title), text: Text(verbatim: asked.warning.text), answers: [.init(verbatim: asked.warning.yes, .danger) { send(asked.row, asked.value, sure: true) }])
+                Color.clear.sheet(item: $sheet.doubt) { asked in
+                    Choice(title: Text(verbatim: asked.warning.title), text: Text(verbatim: asked.warning.text), answers: [.init(verbatim: asked.warning.yes, .danger) { sheet.send(asked.row, asked.value, sure: true) }])
                         .environment(\.look, look)
                 }
             }
             .sensoryFeedback(.success, trigger: sheet.done)
-    }
-
-    private func view(_ row: Row, tall: Bool = false) -> some View {
-        RowView(row: row, chosen: chosen[row.id], working: working.contains(row.id), tall: tall, writing: $writing, ask: press, send: { send($0, $1) }, open: open)
-            .disabled(!sheet.computer.here)
-    }
-
-    private func press(_ row: Row) {
-        if let form = row.form { question = Question(row: row, form: form) } else { send(row, "") }
-    }
-
-    private func send(_ row: Row, _ value: String, who: String = "", sure: Bool = false) {
-        if !sure, let warning = row.option?.warning, warning.at == value {
-            doubt = Doubt(row: row, value: value, warning: warning)
-            return
-        }
-        if row.option != nil { chosen[row.id] = value }
-        working.insert(row.id)
-        Task {
-            do {
-                if let text = try await sheet.act(row.id, value, who: who) { notice = text }
-            } catch {
-                notice = (error as? Trouble)?.text
-            }
-            if !sheet.gone { await load(after: true) }
-            chosen[row.id] = nil
-            working.remove(row.id)
-        }
-    }
-
-    private func load(after change: Bool = false) async {
-        do {
-            try await sheet.load(query, after: change)
-        } catch {
-            if !(error is CancellationError) { notice = (error as? Trouble)?.text }
-        }
     }
 }
 

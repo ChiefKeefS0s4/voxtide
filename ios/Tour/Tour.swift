@@ -265,7 +265,7 @@ final class Tour: XCTestCase {
         shot("versions")
         old.tap()
         press("answer")
-        until("the server starts again", 20) { self.app.descendants(matching: .any)["page"].exists }
+        gone(app.buttons["answer"], "the question before the restart")
         back()
         back()
         until("the new mod is in the list", 60) { self.app.switches["mod-lamps-1.jar"].exists }

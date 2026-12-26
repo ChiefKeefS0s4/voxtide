@@ -76,7 +76,7 @@ Ein Server mit Mods macht nur Spaß, wenn alle dieselben haben. Voxtide macht au
 
 ### Vom Sofa aus nach ihm sehen
 
-Mit der App für iPhone und iPad startest und stoppst du deine Server, liest in der Konsole mit und hilfst deinen Spielern, wo du auch bist. Scanne den Code, den Voxtide auf deinem Computer zeigt, und die beiden kennen sich. Die Verbindung ist verschlüsselt und geht direkt zu deinem Computer, ohne Konto und ohne einen Server von uns dazwischen.
+Mit der App für iPhone und iPad startest und stoppst du deine Server, liest in der Konsole mit und hilfst deinen Spielern, wo du auch bist. Du kannst auch Mods installieren, Einstellungen und Regeln ändern, zu einem Backup zurückkehren und nachlesen, woran es liegt, wenn ein Server nicht startet. Scanne den Code, den Voxtide auf deinem Computer zeigt, und die beiden kennen sich. Die Verbindung ist verschlüsselt und geht direkt zu deinem Computer, ohne Konto und ohne einen Server von uns dazwischen.
 
 ![Die App auf einem iPhone: ein laufender Server, seine Konsole und seine Spieler](docs/images/de-phone.png)
 

@@ -22,7 +22,7 @@ How the two sides talk to each other is described in [Building Voxtide](../docs/
 
 Start Voxtide on the same Mac, open **Phone**, turn on **Control from your phone** and choose **Copy as link**. Run the app in a simulator, press **Scan the code** and paste the link there, and you're connected.
 
-`Tour` does that on its own and walks through every page. Read the comment at the top of `Tour.swift` first, because it starts and stops the server it finds.
+`Tour` does that on its own and walks through the app. The pages the computer describes come with `TOUR_PART=pages`, and need a pretend store on the other side. Read the comment at the top of `Tour.swift` first, because it starts and stops the server it finds.
 
 ## Signing
 
