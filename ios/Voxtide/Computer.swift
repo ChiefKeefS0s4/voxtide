@@ -201,8 +201,12 @@ final class Computer: Identifiable {
 
     /// Say who we are, then make sure every now and then that the other side is still there.
     private func greet(over wire: Wire) async throws {
-        let said = try await ask("hello", ["device": card.device, "key": Safe.read(card.device) ?? ""])
-        learn(said)
+        do {
+            learn(try await ask("hello", ["device": card.device, "key": Safe.read(card.device) ?? ""]))
+        } catch {
+            wire.close()  // Without a greeting the line is of no use. Closed at once, the next try can begin.
+            throw error
+        }
         standing = .here
         while !Task.isCancelled {
             do {

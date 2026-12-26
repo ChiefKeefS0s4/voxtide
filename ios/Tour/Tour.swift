@@ -92,7 +92,9 @@ final class Tour: XCTestCase {
             gone(app.buttons["newest"], "the way back after moving the list")
         }
         until("the newest line can be seen") {
-            let line = self.words("Line 400")
+            // Since iOS 27 a line that can be selected claims some room around it. Its words themselves are measured.
+            let exact = self.app.staticTexts["Line 400"]
+            let line = exact.exists ? exact : self.words("Line 400")
             return line.exists && line.frame.maxY <= app.scrollViews["log"].frame.maxY + 1
         }
         shot("many-lines")

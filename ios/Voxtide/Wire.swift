@@ -45,6 +45,7 @@ final class Wire: @unchecked Sendable {
     private let queue: DispatchQueue
     private let inlet: AsyncStream<[Message]>.Continuation
     private var rest = Data()
+    private var carries = true
 
     fileprivate init(_ connection: NWConnection, on queue: DispatchQueue) {
         self.connection = connection
@@ -56,6 +57,13 @@ final class Wire: @unchecked Sendable {
             switch state {
             case .failed, .cancelled: self?.inlet.finish()
             default: break
+            }
+        }
+        // Whoever leaves the Wi-Fi should not look at old news until the next question goes unanswered.
+        connection.viabilityUpdateHandler = { [weak self] carries in
+            self?.carries = carries
+            if !carries {
+                queue.asyncAfter(deadline: .now() + 4) { if self?.carries == false { self?.close() } }
             }
         }
         listen()
