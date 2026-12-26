@@ -133,7 +133,7 @@ class FollowPage:
         mods = self.core.get_mods_dir(self.folder)
         own = sum(f"mods/{path.name}" not in note["files"] for path in mods.glob("*.jar")) if mods.is_dir() and note["files"] else 0
         text = f"Your friends need this version. Own mods: {own}" if own else "Your friends need this version."
-        return row(text, "Copy link" if note.get("link") else "")
+        return row(text, "Copy link" if follow.page(note) else "")
 
     def pack_line_pressed(self, opened=False):
         if self.offered_pack:
@@ -142,10 +142,13 @@ class FollowPage:
             self.open_pack_page()
         elif self.fresh_pack:
             self.update_pack()
-        elif self.followed.get("link"):
-            self.copy(follow.page(self.followed), "Copied the page of this version. Your friends install the modpack from there.")
+        elif follow.page(self.followed):
+            self.copy_pack_link()
         else:
             self.open_pack_page()
+
+    def copy_pack_link(self):
+        self.copy(follow.page(self.followed), "Copied the page of this version. Your friends install the modpack from there.")
 
     # Its page
 
@@ -204,8 +207,8 @@ class FollowPage:
         before = follow.way_back(self.folder, self.followed)
         if before and not self.renewing:
             neon.push(self.pack_buttons, f"Go back to {before[1].get('number') or t('the earlier version')}", self.leave_version, "secondary", 160, 42).pack(side="left", padx=4)
-        if self.followed.get("link"):
-            neon.push(self.pack_buttons, "Copy link for friends", lambda: self.copy(follow.page(self.followed), "Copied the page of this version. Your friends install the modpack from there."), "secondary", 170, 42).pack(side="left", padx=4)
+        if follow.page(self.followed):
+            neon.push(self.pack_buttons, "Copy link for friends", self.copy_pack_link, "secondary", 170, 42).pack(side="left", padx=4)
             neon.push(self.pack_buttons, f"On {self.followed['provider']}", lambda: webbrowser.open(follow.page(self.followed)), "quiet", 120, 42).pack(side="left", padx=4)
         self.tell_pack_change()
 
@@ -448,7 +451,7 @@ class FollowPage:
             self.keep_pack(trial="")
             threading.Thread(target=follow.slim, args=(self.folder,), daemon=True).start()
             text = f"{self.pack_name()} runs. Tell your friends that they need this version now."
-            self.root.after(1200, lambda: self.say(text, neon.LIME, "Copy link" if self.followed.get("link") else None, self.pack_line_pressed, 15))
+            self.root.after(1200, lambda: self.say(text, neon.LIME, "Copy link" if follow.page(self.followed) else None, self.copy_pack_link, 15))
 
     def pack_broke(self):
         """The server did not start with the new version. Returns whether the earlier one comes back."""

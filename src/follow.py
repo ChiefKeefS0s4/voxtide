@@ -204,8 +204,10 @@ def number(version):
 
 def page(note, version=None):
     """The address where friends get this version."""
-    link, version = note.get("link") or "", version or note.get("version")
-    if not link or not version:
+    link, version = str(note.get("link") or ""), version or note.get("version")
+    if not re.fullmatch(r"https://(modrinth\.com|www\.curseforge\.com)/[\w/.%-]+", link):
+        return ""  # The note can come from a friend's ZIP, and this address is opened in the browser.
+    if not re.fullmatch(r"[\w.-]+", str(version or "")):
         return link
     return link + ("/version/" if note.get("provider") == MR else "/files/") + str(version)
 
