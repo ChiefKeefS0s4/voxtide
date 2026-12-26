@@ -212,6 +212,8 @@ struct ServerView: View {
                     }
                 }
                 .padding(16).frame(maxWidth: .infinity, alignment: .leading).glass(lit: .alarm)
+                // The console may not know yet which language this phone speaks. After this it does, and says it again.
+                .task { if server.pages { _ = try? await computer.ask("pages", ["server": server.id]) } }
             }
             HStack(spacing: 12) {
                 fact("Players", server.running ? "\(server.players.count) / \(server.slots)" : "–", "person.2.fill")

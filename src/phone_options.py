@@ -221,7 +221,7 @@ class PhoneOptions:
 
     def tell_news(self, text, good):
         """The end of something that took a while. The phone shows it once."""
-        words = lang.into(self.phone_lang, text)
+        words = lang.into(self.phone_lang or lang.NOW, text)
         if self.phone_news and self.phone_news[1] == words and time.time() - self.told_news < 3:
             return
         self.told_news = time.time()

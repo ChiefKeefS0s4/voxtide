@@ -303,6 +303,7 @@ final class Computer: Identifiable {
         var message = more
         message["id"] = number
         message["do"] = wish
+        if message["lang"] == nil { message["lang"] = Option.language }  // What the computer says about it later is meant for this phone.
         return try await withCheckedThrowingContinuation { answer in
             waiting[number] = answer
             wire.send(message)

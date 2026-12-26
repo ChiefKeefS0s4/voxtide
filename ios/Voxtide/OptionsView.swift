@@ -116,7 +116,7 @@ struct OptionsView: View {
             .scrollDismissesKeyboard(.immediately)
             .refreshable { await load() }
             .mask { Fade(top: 6, bottom: 14) }
-            Waits(computer: computer, server: server, notice: $notice).padding(.bottom, 4)
+            if !writing { Waits(computer: computer, server: server, notice: $notice).padding(.bottom, 4) }  // The keyboard leaves no room for it.
         }
         .task(id: Reason(here: computer.here, phase: server.phase)) {
             if computer.here { await load() }

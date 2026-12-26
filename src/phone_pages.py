@@ -96,12 +96,12 @@ def painted(text, colors=(), styles=""):
 class PhonePages:
     """Mixed into the console. What stands on a page is found by page_…, what a row does is in act_…"""
 
-    heard, phone_follow, phone_lang, phone_found, phone_worlds = None, 0.0, "en", {}, None
+    heard, phone_follow, phone_lang, phone_found, phone_worlds = None, 0.0, None, {}, None
 
     # Asking and answering
 
     def phone_say(self, wish):
-        self.phone_lang = code = wish.get("lang") or self.phone_lang
+        code = wish.get("lang") or "en"
         return lambda text: lang.into(code, text)
 
     def describe_page(self, wish):
@@ -658,6 +658,7 @@ class PhonePages:
             if record["type"] != "prop" or record["key"] == "motd":
                 continue
             key, value = record["key"], record["value"].strip()
+            hidden = self.secret(key)
             title, note = say(titles[key]) if key in titles else key.replace("-", " ").replace(".", " ").capitalize(), say(notes[key]) if key in notes else key
             if value in ("true", "false"):
                 ask = dict(zip(("title", "text", "yes"), map(say, rules_page.UNCHECKED[:3])), at="false") if key == "online-mode" else None
@@ -667,10 +668,9 @@ class PhonePages:
                 rows.append(row("choice", "all/" + key, title, note, value=self.chosen(key, choices, choices[0]).lower(), choices=[[choice.lower(), say(choice)] for choice in choices]))
             elif key == "server-port":
                 rows.append(row("number", "all/" + key, title, say("25565 is the normal one. If you use Playit, change the tunnel to match."), value=value, least=1, most=65535))
-            elif re.fullmatch(r"-?\d{1,9}", value):
+            elif re.fullmatch(r"-?\d{1,9}", value) and not hidden and key not in ("level-seed", "level-name"):  # Those only look like numbers.
                 rows.append(row("number", "all/" + key, title, note, value=value))
             else:
-                hidden = self.secret(key)
                 rows.append(dict(row("text", "all/" + key, title, note, hint="••••••" if hidden and value else say("Empty"), secret=hidden), value="" if hidden else value))
         return dict(title=say("All settings"), here=say("Find a setting"), groups=[dict(title="", rows=rows)])
 
@@ -836,7 +836,7 @@ class PhonePages:
 
     def page_worlds(self, say, _, wish):
         servers = [server for server in hosting.recent_servers() if server.resolve() != self.folder.resolve()]
-        game, code, running = self.core.SERVER_GAME_VERSION, self.phone_lang, self.process is not None
+        game, code, running = self.core.SERVER_GAME_VERSION, wish.get("lang") or "en", self.process is not None
 
         def work():
             rows, found = [], worlds.on_this_pc(servers)
@@ -960,7 +960,7 @@ class PhonePages:
         rows.append(row("link", version.PAGE + "/releases", say("On GitHub"), symbol="safari"))
         groups = [dict(title="", rows=rows)]
         if fresh:
-            words = update.mine(fresh.notes, self.phone_lang)
+            words = update.mine(fresh.notes, wish.get("lang") or "en")
             groups.append(dict(title=say("What's new") + f"  ·  {fresh.version}", rows=[row("info", "notes", "", re.sub(r"[*_`#]+", "", words).strip()[:4000])]))
         return dict(title=say("Voxtide on the PC"), groups=groups, again=3 if self.updating else 0)
 

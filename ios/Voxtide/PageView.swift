@@ -327,7 +327,7 @@ struct PageView: View {
             .scrollDismissesKeyboard(.interactively)
             .refreshable { await sheet.look(afresh: true) }
             .mask { Fade(top: 6, bottom: 14) }
-            Waits(computer: computer, server: server, notice: $notice).padding(.bottom, 4)
+            if !writing { Waits(computer: computer, server: server, notice: $notice).padding(.bottom, 4) }  // The keyboard leaves no room for it.
         }
         .modifier(Work(sheet: sheet, notice: $notice))
         .task(id: Query(text: sheet.here.isEmpty ? find : "", key: sheet.key)) {
