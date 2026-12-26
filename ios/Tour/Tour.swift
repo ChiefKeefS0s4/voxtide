@@ -75,7 +75,9 @@ final class Tour: XCTestCase {
         app.buttons["backup"].tap()
         see(toast, "words about the backup")
         app.buttons["tab-more"].tap()
-        if app.buttons["back-more"].exists { app.buttons["back-more"].tap() }
+        if app.buttons["back-more"].waitForExistence(timeout: 2), !app.buttons["place-backups"].exists { app.buttons["back-more"].tap() }
+        see(app.buttons["place-backups"], "the overview")
+        until("the overview stands still") { !self.app.buttons["back-more"].exists && self.app.buttons["place-backups"].isHittable }
         app.buttons["place-backups"].tap()
         let copy = app.buttons["backup-row"].firstMatch
         see(copy, "the backup in the list", 30)
@@ -232,8 +234,15 @@ final class Tour: XCTestCase {
         let row = app.switches[name]
         see(row, name)
         let before = row.value as? String
-        row.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5)).withOffset(CGVector(dx: -28, dy: 0)).tap()
-        until("\(name) moves") { row.value as? String != before }
+        for turn in 1...3 {
+            row.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5)).withOffset(CGVector(dx: -28, dy: 0)).tap()
+            let end = Date.now.addingTimeInterval(4)
+            while Date.now < end, row.value as? String == before { RunLoop.current.run(until: .now.addingTimeInterval(0.1)) }
+            if row.value as? String != before { return }
+            print("LOST TAP \(turn) on \(name)")
+        }
+        shot("waiting")
+        XCTFail("\(name) does not move")
     }
 
     private func see(_ element: XCUIElement, _ what: String, _ seconds: TimeInterval = 15) {

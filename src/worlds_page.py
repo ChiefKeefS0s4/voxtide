@@ -97,9 +97,9 @@ class WorldsPage:
 
     def restore(self, row):
         if neon.ask(self.root, "Go back to this backup?", f"{row.title}\n\nYour current world is moved to the backups folder, not deleted.", ("Restore", "Cancel")) == 0:
-            self.bring_back(row.data)
+            self.bring_world(row.data)
 
-    def bring_back(self, path, sure=False):
+    def bring_world(self, path, sure=False):
         bring = worlds.bring if path.is_dir() else hosting.restore_world
         self.when_stopped("Restore now?", "The server has to stop for this and starts again afterwards.", "Restart and restore",
                           lambda: self.world_job("Restoring the backup…", lambda server, name, status: bring(server, name, path, status), lambda path: "World restored."), sure=sure)

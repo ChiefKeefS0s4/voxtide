@@ -1,4 +1,5 @@
-"""Quick check before a build: the code compiles, no name is used without being defined, the texts are complete and the version has patch notes.
+"""Quick check before a build: the code compiles, no name is used without being defined, no part of a window hides a method of another one,
+the texts are complete and the version has patch notes.
 
 python tools/check.py            check everything
 python tools/check.py notes      print the text for the release page: the downloads, and what is new
@@ -62,6 +63,25 @@ def unknown_names(tree):
     return {name: line for name, line in used.items() if name not in known}
 
 
+def hidden_methods(trees):
+    """The windows are put together from many classes. If two of them use the same name for a method, one silently replaces the other."""
+    classes = {node.name: node for tree in trees for node in tree.body if isinstance(node, ast.ClassDef)}
+
+    def family(name):
+        """This class and everything it is made of."""
+        bases = [getattr(base, "id", getattr(base, "attr", "")) for base in classes[name].bases] if name in classes else []
+        return {name}.union(*(family(base) for base in bases if base in classes and base != name))
+    found = set()
+    for name in classes:
+        owners = {}
+        for part in family(name) - {name}:
+            for node in classes[part].body:
+                if isinstance(node, ast.FunctionDef):
+                    owners.setdefault(node.name, []).append(part)
+        found |= {(method, *sorted((one, other))) for method, parts in owners.items() for one in parts for other in parts if one not in family(other) and other not in family(one)}
+    return sorted(found)
+
+
 def release_page(notes):
     """The text for the page of this version. Voxtide itself shows only what comes after update.MARK."""
     english, german = (part.strip() for part in re.split(r"(?m)^### Deutsch\s*$", notes, maxsplit=1))
@@ -78,12 +98,14 @@ def main():
     if "notes" in sys.argv[1:]:
         print(release_page(notes))
         return 0
-    faults = []
+    faults, trees = [], []
     for file in SOURCE.glob("*.py"):
         try:
-            faults += [f"{file.name}, line {line}: {name} is not defined." for name, line in unknown_names(ast.parse(file.read_text(encoding="utf-8"), str(file))).items()]
+            trees.append(ast.parse(file.read_text(encoding="utf-8"), str(file)))
+            faults += [f"{file.name}, line {line}: {name} is not defined." for name, line in unknown_names(trees[-1]).items()]
         except SyntaxError as error:
             faults.append(f"{file.name}: {error}")
+    faults += [f"{one} and {other} both have a method {method}(), and only one of them is ever called." for method, one, other in hidden_methods(trees)]
     if not notes:
         faults.append(f"CHANGELOG.md has no section for {version.VERSION}.")
     elif "### Deutsch" not in notes:

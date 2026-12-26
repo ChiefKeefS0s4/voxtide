@@ -107,7 +107,7 @@ class PhoneOptions:
         game, mods = self.core.SERVER_GAME_VERSION, self.core.SERVER_MOD_LOADER != "vanilla"
 
         def work():
-            texts = self.words_for(code, game, folder)
+            texts = self.rule_words(code, game, folder)
             order, groups = {name: index for index, name in enumerate(gamerules.KNOWN)}, []
             for group in gamerules.TABS:
                 rows = []
@@ -121,7 +121,7 @@ class PhoneOptions:
             return dict(ok=True, groups=groups)
         return work
 
-    def words_for(self, code, game, mods):
+    def rule_words(self, code, game, mods):
         """Names and explanations of the rules in the phone's language. Without internet, or when it takes too long, the names are readable English."""
         if code not in self.phone_words:
             found = {}
@@ -165,7 +165,7 @@ class PhoneOptions:
             return "missing"
         if self.process is None and self.is_server_reachable():
             return "port"
-        self.root.after(1, lambda: self.bring_back(path, sure=True))
+        self.root.after(1, lambda: self.bring_world(path, sure=True))
         return ""
 
     def drop_from_phone(self, wish):
