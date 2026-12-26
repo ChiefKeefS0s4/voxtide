@@ -12,7 +12,7 @@ import texts
 NAMES = {"en": "English", "de": "Deutsch", "es": "Español", "fr": "Français", "pt": "Português", "ru": "Русский", "zh": "中文"}
 ORDER = list(NAMES)
 NOW = "en"
-WORDS, SHAPES, SEEN = {}, [], {}
+WORDS, SHAPES, SEEN, OTHERS = {}, [], {}, {}
 # The texts are written for Windows. These words are different on a Mac, in every language.
 MAC_WORDS = [(re.compile(old), new) for old, new in ((r"\bPCs?\b|ПК", "Mac"), (r"\bWindows\b", "macOS"), (r"\bjava\.exe\b", "Java"), (r"\bplayit\.exe\b", "Playit"), (r"Open Console\.bat", system.OPENER))]
 
@@ -71,6 +71,18 @@ def t(text):
             SEEN.clear()
         SEEN[key] = shaped(key)
     return SEEN[key]
+
+
+def into(code, text):
+    """One of the launcher's texts in another language than its own, for a phone that speaks a different one."""
+    code = code if code in NAMES else "en"
+    if code == NOW:
+        return t(text)
+    if code not in OTHERS:
+        column = ORDER.index(code)
+        blocks = ([line.replace("\\n", "\n") for line in block.split("\n")] for block in texts.TEXTS.strip().split("\n\n"))
+        OTHERS[code] = {lines[0]: here(lines[column]) for lines in blocks}
+    return OTHERS[code].get(text, text)
 
 
 def shaped(text):

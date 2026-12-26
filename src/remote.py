@@ -37,7 +37,8 @@ PORT = 25580
 FRESH = 600  # Seconds a code can be scanned.
 LONGEST = 64 * 1024  # No honest message from a phone is longer.
 GUESTS = 40
-WISHES = ("stop", "restart", "kill", "command", "backup", "player")  # What only an open console can do.
+OPTIONS = ("options", "option", "rules", "rule", "backups", "restore", "drop", "mods", "mod")
+WISHES = ("stop", "restart", "kill", "command", "backup", "player") + OPTIONS  # What only an open console can do.
 
 
 class Refused(Exception):
@@ -336,22 +337,23 @@ class Service:
         if do == "people":
             online = {name: True for name in self.states.get(number, {}).get("players", [])}
             return dict(people=[{key: person[key] for key in ("name", "online", "op", "allowed", "banned")} for person in await self.aside(players.everyone, folder, online)])
-        if do == "start":
+        if do in ("start", "open"):  # Opening means only the console. The server stays off.
             if number in self.consoles:
-                return await self.pass_on(number, "start")
-            reason = await self.aside(obstacle, folder)
+                return await self.pass_on(number, "start") if do == "start" else {}
+            reason = await self.aside(obstacle, folder) if do == "start" else ""
             if reason:
                 raise Refused(reason)
             if time.time() - self.opening.get(number, 0) > 45:
                 self.opening[number] = time.time()
-                await self.aside(hosting.open_console, folder, True)
+                await self.aside(hosting.open_console, folder, do == "start")
                 self.show(number, folder)
                 asyncio.get_running_loop().call_later(46, self.show, number, folder)  # If no window came, the phone sees that.
             return {}
         if do in WISHES:
             if number not in self.consoles:
                 raise Refused("closed", "The console of this server is closed.")
-            return await self.pass_on(number, do, text=one_line(message.get("text"), 1500), name=one_line(message.get("name"), 40), what=one_line(message.get("what"), 20))
+            return await self.pass_on(number, do, text=one_line(message.get("text"), 1500), name=one_line(message.get("name"), 40), what=one_line(message.get("what"), 20),
+                                      key=one_line(message.get("key"), 260), value=one_line(message.get("value"), 60000), lang=one_line(message.get("lang"), 2).lower())
         raise Refused("unknown", "This version of Voxtide does not know that yet.")
 
     # Servers
@@ -410,7 +412,7 @@ class Service:
             self.asked.pop(ask, None)
         if not reply.get("ok"):
             raise Refused(str(reply.get("code") or "failed"), str(reply.get("text") or ""))
-        return {key: value for key, value in reply.items() if key in ("lines", "text")}
+        return {key: value for key, value in reply.items() if key not in ("reply", "ok", "code")}
 
     @staticmethod
     async def aside(work, *values):

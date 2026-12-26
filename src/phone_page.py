@@ -1,6 +1,7 @@
 """Your phone as a remote control: the page with the code, and what a console does for a phone. The service itself is remote.py."""
 import re
 import sys
+import threading
 import time
 import tkinter as tk
 import webbrowser
@@ -9,6 +10,7 @@ from datetime import datetime
 import installer
 import lang
 import neon
+import phone_options
 import qr
 import remote
 import system
@@ -194,7 +196,7 @@ class PhonePage:
         self.say("Saved. A paired phone learns the address the next time it connects at home." if address else "Address removed.", neon.LIME, seconds=7)
 
 
-class PhoneConsole(PhonePage):
+class PhoneConsole(PhonePage, phone_options.PhoneOptions):
     """What only the console of a server can do for a phone."""
 
     phone_reads, phone_state, phone_told, notes_open = False, None, 0.0, False
@@ -228,8 +230,22 @@ class PhoneConsole(PhonePage):
             except Exception as error:  # A phone never brings a console down.
                 neon.log(error)
                 answer = "failed"
-            self.phone_line.send(reply=message["ask"], **(answer if isinstance(answer, dict) else dict(ok=not answer, code=answer)))
+            if callable(answer):  # It reads many files or asks the internet, so the window goes on moving meanwhile.
+                threading.Thread(target=self.answer_later, args=(message["ask"], answer), daemon=True).start()
+                return
+            self.answer_phone(message["ask"], answer)
             self.tell_phone(True)
+
+    def answer_phone(self, number, answer):
+        self.phone_line.send(reply=number, **(answer if isinstance(answer, dict) else dict(ok=not answer, code=answer)))
+
+    def answer_later(self, number, work):
+        try:
+            answer = work()
+        except Exception as error:
+            neon.log(error)
+            answer = "failed"
+        self.answer_phone(number, answer)
 
     def grant(self, wish):
         """Do what the phone asks. Returns why not, as a word the phone has a sentence for, or nothing."""
@@ -253,6 +269,8 @@ class PhoneConsole(PhonePage):
             return ""
         if do == "player":
             return self.grant_player(wish)
+        if do in remote.OPTIONS:
+            return self.grant_option(wish)
         if self.process is None:
             return "off"
         if do == "stop":
@@ -302,7 +320,8 @@ class PhoneConsole(PhonePage):
         running = self.process is not None and self.server_started_at is not None
         state = dict(state=self.status_var.get().replace("UPDATING", "CHECKING"), players=sorted(self.online), port=self.active_port or self.get_server_port(), backup=self.backing_up,
                      slots=self.number_of("max-players", 20), most=int(self.max_ram_var.get() or 0) if self.max_ram_var.get().isdigit() else 0,
-                     address=self.playit_address_var.get().strip(), near=self.lan[:1], trouble=[t(cause) for cause in self.causes[:3]] if self.status_var.get() == "FAILED" else [])
+                     address=self.playit_address_var.get().strip(), near=self.lan[:1], trouble=[t(cause) for cause in self.causes[:3]] if self.status_var.get() == "FAILED" else [],
+                     waits=self.waits, news=self.phone_news, does=["options"])
         if state != self.phone_state or now or running and time.time() - self.phone_told > 4:
             self.phone_state, self.phone_told = state, time.time()
             self.phone_line.send(state=dict(state, up=int(time.time() - self.server_started_at) if running else 0, used=system.used_by(self.process) if running else 0))

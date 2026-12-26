@@ -878,18 +878,23 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             self.show_export() if name == "Modpack" else shop.refresh()
 
     def toggle_mod(self, mod):
+        self.switch_mods([mod])
+
+    def switch_mods(self, mods, sure=False):
         def job():
-            source = Path(mod["path"])
-            target = source.with_name(source.name[:-9] if not mod["enabled"] else source.name + ".disabled")
-            try:
-                source.rename(target)
-            except OSError as exc:
-                self.say(trust.explain(exc, source.name), neon.RED)
-                return
-            self.care.switched(target.name if not mod["enabled"] else source.name, not mod["enabled"])
+            for mod in mods:
+                source = Path(mod["path"])
+                target = source.with_name(source.name[:-9] if not mod["enabled"] else source.name + ".disabled")
+                try:
+                    source.rename(target)
+                except OSError as exc:
+                    self.say(trust.explain(exc, source.name), neon.RED)
+                    self.tell_news(trust.explain(exc, source.name), False)
+                    return
+                self.care.switched(target.name if not mod["enabled"] else source.name, not mod["enabled"])
             self.refresh_mods()
             self.maybe_resume()
-        self.when_stopped("Change this mod?", "The server restarts so the change can take effect.", "Restart now", job)
+        self.when_stopped("Change this mod?", "The server restarts so the change can take effect.", "Restart now", job, sure=sure)
 
     def remove_mod(self, mod):
         def job():
@@ -1181,8 +1186,11 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
     def save_memory(self):
         if int(self.min_ram_var.get()) > int(self.max_ram_var.get()):
             self.min_ram_var.set(self.max_ram_var.get())
-        if self.persist_config():
-            self.say("Saved" if self.process is None else "Saved. The server uses it after a restart.", None, None if self.process is None else "Restart now", self.restart_server)
+        if not self.persist_config():
+            return ""
+        self.waits = self.waits or self.process is not None
+        self.say("Saved" if self.process is None else "Saved. The server uses it after a restart.", None, None if self.process is None else "Restart now", self.restart_server)
+        return "saved" if self.process is None else "restart"
 
     def curseforge_key(self):
         if not hosting.load_key():

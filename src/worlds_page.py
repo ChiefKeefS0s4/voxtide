@@ -65,19 +65,25 @@ class WorldsPage:
     def refresh_worlds(self):
         if "Worlds" not in self.built:
             return
-        rows, folder = [], self.folder / "backups/worlds"
-        try:
-            paths = [path for path in folder.iterdir() if path.suffix == ".zip" or path.name.startswith("before") and path.is_dir()]
-        except OSError:
-            paths = []
-        for path in sorted(paths, key=lambda path: path.stem.rpartition("before")[2].partition("_")[2] if path.is_dir() else path.stem, reverse=True):
-            try:
-                when = lang.day(datetime.strptime(path.stem.partition("_")[2] if path.is_dir() else path.stem, "%Y-%m-%d_%H-%M-%S"))
-            except ValueError:
-                when = path.stem
+        rows = []
+        for path, when in self.backups():
             note = t("Your world before it was replaced") if path.is_dir() else f"{path.stat().st_size / 2 ** 20:,.0f} MB"
-            rows.append(neon.Row(when, note, symbol="globe" if path.is_dir() else "archive-restore", button="Restore", kind="secondary", extra="trash-2", data=path))
+            rows.append(neon.Row(lang.day(when) if when else path.stem, note, symbol="globe" if path.is_dir() else "archive-restore", button="Restore", kind="secondary", extra="trash-2", data=path))
         self.backup_rows.set(rows, keep=True)
+
+    def backups(self):
+        """Every kept world with its time, the newest first."""
+        try:
+            paths = [path for path in (self.folder / "backups/worlds").iterdir() if path.suffix == ".zip" or path.name.startswith("before") and path.is_dir()]
+        except OSError:
+            return []
+
+        def when(path):
+            try:
+                return datetime.strptime(path.stem.partition("_")[2] if path.is_dir() else path.stem, "%Y-%m-%d_%H-%M-%S")
+            except ValueError:
+                return None
+        return [(path, when(path)) for path in sorted(paths, key=lambda path: path.stem.rpartition("before")[2].partition("_")[2] if path.is_dir() else path.stem, reverse=True)]
 
     def open_backups(self):
         path = self.folder / "backups/worlds"
@@ -91,17 +97,24 @@ class WorldsPage:
 
     def restore(self, row):
         if neon.ask(self.root, "Go back to this backup?", f"{row.title}\n\nYour current world is moved to the backups folder, not deleted.", ("Restore", "Cancel")) == 0:
-            bring = worlds.bring if row.data.is_dir() else hosting.restore_world
-            self.when_stopped("Restore now?", "The server has to stop for this and starts again afterwards.", "Restart and restore",
-                              lambda: self.world_job("Restoring the backup…", lambda server, name, status: bring(server, name, row.data, status), lambda path: "World restored."))
+            self.bring_back(row.data)
+
+    def bring_back(self, path, sure=False):
+        bring = worlds.bring if path.is_dir() else hosting.restore_world
+        self.when_stopped("Restore now?", "The server has to stop for this and starts again afterwards.", "Restart and restore",
+                          lambda: self.world_job("Restoring the backup…", lambda server, name, status: bring(server, name, path, status), lambda path: "World restored."), sure=sure)
 
     def delete_backup(self, row):
         if neon.ask(self.root, "Delete this backup?", f"{row.title}\n\nThis cannot be undone.", ("Delete", "Cancel"), kind="danger") == 0:
-            try:
-                shutil.rmtree(row.data) if row.data.is_dir() else row.data.unlink()
-            except OSError as exc:
-                self.say(trust.explain(exc, row.title), neon.RED)
-            self.refresh_worlds()
+            self.drop_backup(row.data)
+
+    def drop_backup(self, path):
+        try:
+            shutil.rmtree(path) if path.is_dir() else path.unlink()
+        except OSError as exc:
+            self.say(trust.explain(exc, path.stem), neon.RED)
+        self.refresh_worlds()
+        return not path.exists()
 
     def world_job(self, text, work, done):
         if self.backing_up:
@@ -125,6 +138,7 @@ class WorldsPage:
                 self.set_status(self.status_var.get())
                 self.refresh_worlds()
                 self.say(message, neon.LIME if good else neon.RED)
+                self.tell_news(message, good)
                 if good:
                     self.maybe_resume()
                 else:

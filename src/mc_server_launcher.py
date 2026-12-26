@@ -866,7 +866,7 @@ class MinecraftLauncherApp(console_ui.Pages):
         self.read_rules, self.rules_now = None, {}
         for key, value in self.kept_rules.items():
             self.update_property_value(key, value)
-        self.kept_rules = {}
+        self.kept_rules, self.waits = {}, False
         self.render_console()
         self.causes = diagnose(self.session_output() + self.crash_report(since), self.name_of_mod) if failed else []
         if failed and early and self.commander.on and re.search(r"voxtide[.-]", self.session_output()):  # Never seen, but a server matters more than commands.

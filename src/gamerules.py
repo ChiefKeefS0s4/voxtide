@@ -75,9 +75,9 @@ def readable(name):
     return words[:1].upper() + words[1:].lower()
 
 
-def official(game):
-    """Minecraft's texts for the rules of one version, in the launcher's language. They are fetched once and kept."""
-    code = CODES[lang.NOW]
+def official(game, language=None):
+    """Minecraft's texts for the rules of one version, in the launcher's language or another one. They are fetched once and kept."""
+    code = CODES.get(language or lang.NOW, CODES["en"])
     kept = hosting.HOME / "rules" / f"{game}-{code}.json"
     try:
         return json.loads(kept.read_text(encoding="utf-8"))
@@ -96,10 +96,11 @@ def official(game):
     return texts
 
 
-def of_mods(folder):
+def of_mods(folder, language=None):
     """Texts that mods bring for their own rules."""
     texts = {}
-    codes = ["en_us"] + [CODES[lang.NOW]] * (lang.NOW != "en")
+    language = language or lang.NOW
+    codes = ["en_us"] + [CODES[language]] * (language in CODES and language != "en")
     for jar in folder.glob("*.jar"):
         try:
             with zipfile.ZipFile(jar) as z:

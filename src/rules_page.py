@@ -38,6 +38,8 @@ NUMBERS = {
 LIVE = {"white-list": lambda v: "whitelist " + ("on" if v == "true" else "off"), "difficulty": lambda v: "difficulty " + v,
         "gamemode": lambda v: "defaultgamemode " + v}
 CHOICES = {"gamemode": GAME_MODES, "difficulty": DIFFICULTIES}
+CHOOSERS = (("gamemode", "Game mode", GAME_MODES, "survival"), ("difficulty", "Difficulty", DIFFICULTIES, "easy"))
+UNCHECKED = ("Let unchecked accounts in?", "Anyone could join under any name, including yours. Operators are not safe either. Only do this for a server on your own network.", "Turn off checks", "Keep checking")
 # Settings that newer versions keep as game rules.
 MOVED = {"pvp": "minecraft:pvp", "spawn-monsters": "minecraft:spawn_monsters", "allow-nether": "minecraft:allow_entering_nether_using_portals",
          "enable-command-block": "minecraft:command_blocks_work"}
@@ -46,6 +48,12 @@ SET = re.compile(r"\]: (?:\[[^\]]*: )?Game ?rule (\S+) is now set to: (\S+?)\]?\
 
 class RulesPage:
     rule_texts = None, {}  # Language, then names and explanations of the game rules
+    rule_shown = {}  # The variables behind the switches on the page
+
+    def chosen(self, key, choices, default):
+        now = self.rule(key, default).capitalize()
+        now = choices[int(now)] if now.isdigit() and int(now) < len(choices) else now  # Old versions use numbers.
+        return now if now in choices else default.capitalize()
 
     def rule(self, key, default):
         moved = MOVED.get(key)
@@ -103,18 +111,18 @@ class RulesPage:
         page.grid_columnconfigure((0, 1), weight=1, uniform="r")
         row = 0
         if name == "Play":
-            for key, title, choices, default in (("gamemode", "Game mode", GAME_MODES, "survival"), ("difficulty", "Difficulty", DIFFICULTIES, "easy")):
+            for key, title, choices, default in CHOOSERS:
                 line = tk.Frame(page, bg=neon.BG)
                 line.grid(row=row, column=0, columnspan=2, sticky="ew", padx=8, pady=(4, 10))
                 neon.words(line, title, 16, bold=True).pack(side="left")
-                now = self.rule(key, default).capitalize()
-                now = choices[int(now)] if now.isdigit() and int(now) < len(choices) else now  # Old versions use numbers.
-                nav = neon.LiquidNav(line, choices, lambda value, key=key: self.set_rule(key, value.lower()), start=now if now in choices else default.capitalize())
+                nav = neon.LiquidNav(line, choices, lambda value, key=key: self.set_rule(key, value.lower()), start=self.chosen(key, choices, default))
                 nav.pack(side="right")
+                self.rule_shown = {**self.rule_shown, key: nav.variable}
                 row += 1
         switches = [rule for rule in SWITCHES[name] if self.exists(rule[0])]
         for index, (key, title, note, default) in enumerate(switches):
             variable = tk.BooleanVar(value=self.rule(key, default))
+            self.rule_shown = {**self.rule_shown, key: variable}
             neon.LitTile(page, title, note, variable, lambda key=key, variable=variable: self.set_switch(key, variable)).grid(
                 row=row + index // 2, column=index % 2, sticky="ew", padx=2, pady=1)
         row += (len(switches) + 1) // 2
@@ -122,6 +130,7 @@ class RulesPage:
             if not self.exists(key):
                 continue
             variable = tk.StringVar(value=self.rule(key, default))
+            self.rule_shown = {**self.rule_shown, key: variable}
             neon.LiquidSlider(page, title, note, variable, low, high, lambda key=key, variable=variable: self.set_rule(key, variable.get()), limits).grid(
                 row=row, column=0, columnspan=2, sticky="ew", padx=2, pady=(12, 0))
             row += 1
@@ -133,35 +142,40 @@ class RulesPage:
 
     def set_switch(self, key, variable):
         on = variable.get()
-        if key == "online-mode" and not on and neon.ask(self.root, "Let unchecked accounts in?", "Anyone could join under any name, including yours. "
-                "Operators are not safe either. Only do this for a server on your own network.", ("Turn off checks", "Keep checking"), kind="danger") != 0:
+        if key == "online-mode" and not on and neon.ask(self.root, *UNCHECKED[:2], UNCHECKED[2:], kind="danger") != 0:
             variable.set(True)
             return
+        self.turn(key, on)
+
+    def turn(self, key, on):
         if key == "white-list":
             self.update_property_value("enforce-whitelist", str(on).lower())
             self.keep_rule("enforce-whitelist", str(on).lower())
-        self.set_rule(key, str(on).lower())
+        return self.set_rule(key, str(on).lower())
 
     def keep_rule(self, key, value):
         if self.process is not None:
             self.kept_rules[key] = value  # Minecraft can rewrite the file while it runs, so this is written again after it stops.
 
     def set_rule(self, key, value):
+        """Returns when it counts: now, from the next start (saved), after a restart, or nothing if it could not be saved."""
         if MOVED.get(key) in self.game_rules():
-            self.set_game_rule(MOVED[key], value)
-            return
+            return self.set_game_rule(MOVED[key], value)
         try:
             self.update_property_value(key, value)
         except OSError as exc:
             self.say(trust.explain(exc, "server.properties"), neon.RED)
-            return
+            return ""
         self.keep_rule(key, value)
         if self.process is None:
             self.say("Saved")
-        elif self.ready and key in LIVE:
+            return "saved"
+        if self.ready and key in LIVE:
             self.dispatch_server_command(LIVE[key](value), "Changed. It already counts.")
-        else:
-            self.say("Saved. The server uses it after a restart.", None, "Restart now", self.restart_server)
+            return "now"
+        self.waits = True
+        self.say("Saved. The server uses it after a restart.", None, "Restart now", self.restart_server)
+        return "restart"
 
     @staticmethod
     def rule_name(key):
@@ -352,16 +366,18 @@ class RulesPage:
 
     def set_game_rule(self, name, value):
         """Online it counts at once. Otherwise it waits for the next start."""
-        if self.process is not None and self.ready:
-            if self.dispatch_server_command(f"gamerule {name} {value}", "Changed. It already counts."):
-                self.rules_now[name] = value
-        else:
+        live = self.process is not None and self.ready
+        done = not live or self.dispatch_server_command(f"gamerule {name} {value}", "Changed. It already counts.")
+        if live and done:
+            self.rules_now[name] = value
+        elif not live:
             self.rules_later[name] = value
             if (self.read_rules or {}).get(name) == value and self.process is None:
                 del self.rules_later[name]
             self.save_note("rules.json", self.rules_later)
             self.say("Saved. It counts from the next start.")
         self.list_game_rules()
+        return "now" if live and done else "" if live else "saved"
 
     def send_rules(self):
         """The rules that waited for the server."""
