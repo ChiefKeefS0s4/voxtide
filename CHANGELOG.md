@@ -2,6 +2,40 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.7.1 - 2026-12-26
+
+The app ran on a real iPad for the first time, connected to a big modpack server. That showed a few things which had gone unnoticed on the computer.
+
+**Fixed**
+
+- Umlauts, accents and Cyrillic letters in the console are readable again. Up to Java 17, Minecraft on Windows writes them in an older character set, and Voxtide showed a question mark instead. This affected all servers up to Minecraft 1.20.4, and what your friends write in the chat as well.
+- Photos from a phone no longer end up lying on their side when you choose them as the picture of your server, and they no longer bring a second, grey picture along. If yours is crooked, just choose it once more.
+- When the clock of your computer is wrong, Playit writes the same warning every second until you can't read the console any more. Voxtide now shows it once, tells you how far the clock is off, and opens the right settings with one press.
+
+**In the app for iPhone and iPad**
+
+- Long file names in the console are no longer broken with hyphens that don't belong there, and the newest line always stays in sight, also after a quick swipe.
+- While a server starts, the command line no longer claims that it is off. The button to send only lights up when there is something to send.
+- The app notices sooner when you leave the Wi-Fi, and pages fade out softly at their edges.
+- The guide for your phone on GitHub now has every step in the right order, from the cable to the first start.
+
+### Deutsch
+
+Die App lief zum ersten Mal auf einem echten iPad, verbunden mit einem großen Modpack-Server. Dabei fielen ein paar Dinge auf, die am Computer niemand bemerkt hatte.
+
+**Behoben**
+
+- Umlaute, Akzente und kyrillische Buchstaben sind in der Konsole wieder lesbar. Bis Java 17 schreibt Minecraft sie unter Windows in einem älteren Zeichensatz, und Voxtide zeigte stattdessen ein Fragezeichen. Das betraf alle Server bis Minecraft 1.20.4 und auch das, was deine Freunde im Chat schreiben.
+- Fotos vom Handy liegen nicht mehr auf der Seite, wenn du sie als Bild für deinen Server auswählst, und sie bringen kein zweites, graues Bild mehr mit. Ist deins schief, wähle es einfach noch einmal aus.
+- Wenn die Uhr deines Computers falsch geht, schreibt Playit jede Sekunde dieselbe Warnung, bis man die Konsole nicht mehr lesen kann. Voxtide zeigt sie jetzt einmal, sagt dir, wie viel die Uhr falsch geht, und öffnet mit einem Klick die passenden Einstellungen.
+
+**In der App für iPhone und iPad**
+
+- Lange Dateinamen werden in der Konsole nicht mehr mit Trennstrichen umbrochen, die gar nicht dazugehören, und die neueste Zeile bleibt immer im Bild, auch nach einem schnellen Wischen.
+- Während ein Server startet, behauptet die Befehlszeile nicht mehr, er sei aus. Der Knopf zum Senden leuchtet nur noch, wenn es etwas zu senden gibt.
+- Die App merkt schneller, wenn du das WLAN verlässt, und Seiten laufen an ihren Rändern weich aus.
+- Die Anleitung für dein Handy auf GitHub hat jetzt jeden Schritt in der richtigen Reihenfolge, vom Kabel bis zum ersten Start.
+
 ## 1.7.0 - 2026-12-26
 
 Modpacks don't stand still. Their authors swap mods, fix crashes and add new things, and until now a server stayed forever on the version it was made from. Now it can move along.
