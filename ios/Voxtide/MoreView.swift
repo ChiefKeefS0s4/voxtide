@@ -1,45 +1,38 @@
 import SwiftUI
 
-/// Everything about a server that is not needed every day: settings, game rules, backups and mods.
+/// A page the computer offers, with the words it has for it.
+private struct Offer: Identifiable, Equatable {
+    let id, title, note, symbol, mark, tone: String
+
+    init?(_ said: Message) {
+        guard let key = said["key"] as? String, let title = said["title"] as? String else { return nil }
+        id = key
+        self.title = title
+        note = said["note"] as? String ?? ""
+        symbol = said["symbol"] as? String ?? "square.grid.2x2"
+        mark = said["mark"] as? String ?? ""
+        tone = said["tone"] as? String ?? ""
+    }
+}
+
+/// Everything about a server that is not needed every day. The first four pages belong to this app, the computer describes the others.
 struct MoreView: View {
-    enum Place: CaseIterable {
-        case settings, rules, backups, mods
-
-        var word: LocalizedStringKey {
-            switch self {
-            case .settings: "Settings"
-            case .rules: "Game rules"
-            case .backups: "Backups"
-            case .mods: "Mods"
-            }
-        }
-
-        var note: LocalizedStringKey {
-            switch self {
-            case .settings: "Game mode, difficulty, view distance and memory."
-            case .rules: "Keep your things after death, stop the fire from spreading and much more."
-            case .backups: "Save the world, or go back to an earlier one."
-            case .mods: "Turn single mods off and on again."
-            }
-        }
-
-        var symbol: String {
-            switch self {
-            case .settings: "slider.horizontal.3"
-            case .rules: "list.bullet.rectangle"
-            case .backups: "clock.arrow.circlepath"
-            case .mods: "shippingbox"
-            }
-        }
+    private struct Reason: Equatable {
+        let here, open: Bool
+        let phase: Server.Phase
+        let news: Int
     }
 
     let computer: Computer
     let server: Server
-    @Binding var place: Place?
+    @Binding var path: [Stop]
     @Binding var writing: Bool
     @Binding var notice: String?
 
     @Environment(\.look) private var look
+    @State private var offers: [Offer] = []
+    @State private var titles: [Stop: String] = [:]
+    @State private var back = false
 
     var body: some View {
         Group {
@@ -47,59 +40,102 @@ struct MoreView: View {
                 closed
             } else if !server.able {
                 hint("arrow.down.circle", Text(Trouble("unknown").text))
-            } else if let place {
+            } else if let stop = path.last {
                 VStack(spacing: 10) {
-                    head(place)
-                    switch place {
-                    case .settings: OptionsView(computer: computer, server: server, rules: false, writing: $writing, notice: $notice)
-                    case .rules: OptionsView(computer: computer, server: server, rules: true, writing: $writing, notice: $notice)
-                    case .backups: BackupsView(computer: computer, server: server, notice: $notice)
-                    case .mods: ModsView(computer: computer, server: server, writing: $writing, notice: $notice)
-                    }
+                    head(stop)
+                    page(stop)
                 }
-                .transition(.move(edge: .trailing).combined(with: .opacity))
+                .id(path)
+                .transition(.asymmetric(insertion: .move(edge: back ? .leading : .trailing), removal: .move(edge: back ? .trailing : .leading)).combined(with: .opacity))
             } else {
                 list.transition(.move(edge: .leading).combined(with: .opacity))
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .animation(.spring(duration: 0.4, bounce: 0.12), value: place)
-        .onChange(of: place) { writing = false }
+        .animation(.spring(duration: 0.4, bounce: 0.12), value: path)
+        .onChange(of: path) { writing = false }
+        .task(id: Reason(here: computer.here, open: server.open, phase: server.phase, news: server.news?.number ?? 0)) {
+            guard computer.here, server.open, server.pages, let said = try? await computer.ask("pages", ["server": server.id, "lang": Option.language]) else { return }
+            offers = (said["pages"] as? [Message] ?? []).compactMap(Offer.init)
+        }
+    }
+
+    @ViewBuilder
+    private func page(_ stop: Stop) -> some View {
+        switch stop {
+        case .settings: OptionsView(computer: computer, server: server, rules: false, writing: $writing, notice: $notice)
+        case .rules: OptionsView(computer: computer, server: server, rules: true, writing: $writing, notice: $notice)
+        case .backups: BackupsView(computer: computer, server: server, notice: $notice)
+        case .mods: ModsView(computer: computer, server: server, writing: $writing, notice: $notice) { go($0) }
+        case .page(let key, let text):
+            PageView(computer: computer, server: server, key: key, find: text, writing: $writing, notice: $notice, title: Binding { titles[stop] ?? "" } set: { titles[stop] = $0 }) { go($0) }
+        }
+    }
+
+    private func go(_ stop: Stop) {
+        back = false
+        path.append(stop)
     }
 
     private var list: some View {
         ScrollView {
             VStack(spacing: 12) {
-                ForEach(Place.allCases.filter { $0 != .mods || server.modded }, id: \.self) { item in
-                    Button { place = item } label: {
-                        HStack(spacing: 16) {
-                            Image(systemName: item.symbol).font(.system(size: 22, weight: .semibold)).foregroundStyle(look.hues.a).glow(look.hues.a, 6).frame(width: 34)
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(item.word).font(.vox(18, .bold, for: .headline)).foregroundStyle(.white)
-                                Text(item.note).font(.vox(14, for: .subheadline)).foregroundStyle(Color.soft).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                            }
-                            Spacer(minLength: 0)
-                            Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.muted)
-                        }
-                        .padding(18)
-                        .glass()
-                    }
-                    .buttonStyle(Sink())
-                    .accessibilityIdentifier("place-\(item)")
-                }
+                ForEach(offers.filter { $0.id == "trouble" }) { offer($0) }
+                entry(.settings, Text("Settings"), Text("Game mode, difficulty, view distance and memory."), "slider.horizontal.3", "settings")
+                entry(.rules, Text("Game rules"), Text("Keep your things after death, stop the fire from spreading and much more."), "list.bullet.rectangle", "rules")
+                entry(.backups, Text("Backups"), Text("Save the world, or go back to an earlier one."), "clock.arrow.circlepath", "backups")
+                if server.modded { entry(.mods, Text("Mods"), server.pages ? Text("Find new mods, remove some or turn them off.") : Text("Turn single mods off and on again."), "shippingbox", "mods") }
+                ForEach(offers.filter { $0.id != "trouble" }) { offer($0) }
                 Waits(computer: computer, server: server, notice: $notice)
             }
             .padding(.vertical, 8)
+            .animation(.spring(duration: 0.4), value: offers)
         }
         .scrollBounceBehavior(.basedOnSize)
     }
 
-    private func head(_ place: Place) -> some View {
+    private func offer(_ offer: Offer) -> some View {
+        entry(.page(offer.id), Text(verbatim: offer.title), Text(verbatim: offer.note), offer.symbol, offer.id, mark: offer.mark, lit: offer.tone == "alarm" ? .alarm : offer.tone == "ready" ? .ready : nil)
+    }
+
+    private func entry(_ stop: Stop, _ word: Text, _ note: Text, _ symbol: String, _ name: String, mark: String = "", lit: Color? = nil) -> some View {
+        Button { go(stop) } label: {
+            HStack(spacing: 16) {
+                Image(systemName: symbol).font(.system(size: 22, weight: .semibold)).foregroundStyle(lit ?? look.hues.a).glow(lit ?? look.hues.a, 6).frame(width: 34)
+                VStack(alignment: .leading, spacing: 3) {
+                    word.font(.vox(18, .bold, for: .headline)).foregroundStyle(.white).multilineTextAlignment(.leading)
+                    note.font(.vox(14, for: .subheadline)).foregroundStyle(Color.soft).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                if !mark.isEmpty { Text(verbatim: mark).font(.vox(13, .bold, for: .footnote)).foregroundStyle(Color.night).padding(.horizontal, 9).padding(.vertical, 4).background(Cut(corner: 6).fill(Color.ready)) }
+                Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Color.muted)
+            }
+            .padding(18)
+            .glass(lit: lit)
+        }
+        .buttonStyle(Sink())
+        .accessibilityIdentifier("place-\(name)")
+    }
+
+    private func word(_ stop: Stop) -> Text {
+        switch stop {
+        case .settings: Text("Settings")
+        case .rules: Text("Game rules")
+        case .backups: Text("Backups")
+        case .mods: Text("Mods")
+        case .page(let key, _): Text(verbatim: titles[stop] ?? offers.first { $0.id == key }?.title ?? "")
+        }
+    }
+
+    private func head(_ stop: Stop) -> some View {
         HStack(spacing: 10) {
-            Button { self.place = nil } label: {
+            Button {
+                back = true
+                path.removeLast()
+            } label: {
                 HStack(spacing: 10) {
                     Image(systemName: "chevron.left").font(.system(size: 15, weight: .bold)).foregroundStyle(look.hues.a)
-                    Text(place.word).font(.vox(20, .bold, for: .title3)).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
+                    word(stop).font(.vox(20, .bold, for: .title3)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)
                 }
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
@@ -193,14 +229,27 @@ private struct Bar: View {
 struct Finder: View {
     @Environment(\.look) private var look
     @FocusState private var focus: Bool
-    let prompt: LocalizedStringKey
+    let prompt: Text
     @Binding var text: String
     @Binding var writing: Bool
+
+    init(prompt: LocalizedStringKey, text: Binding<String>, writing: Binding<Bool>) {
+        self.prompt = Text(prompt)
+        _text = text
+        _writing = writing
+    }
+
+    /// The computer has its own words for what can be found there.
+    init(words: String, text: Binding<String>, writing: Binding<Bool>) {
+        prompt = Text(verbatim: words)
+        _text = text
+        _writing = writing
+    }
 
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").foregroundStyle(look.hues.a)
-            TextField(prompt, text: $text)
+            TextField(text: $text) { prompt }
                 .font(.vox(16)).foregroundStyle(.white)
                 .textInputAutocapitalization(.never).autocorrectionDisabled().submitLabel(.done)
                 .focused($focus)
@@ -393,8 +442,10 @@ private struct ModsView: View {
     let server: Server
     @Binding var writing: Bool
     @Binding var notice: String?
+    let open: (Stop) -> Void
 
     @Environment(\.look) private var look
+    @State private var leaving: Mod?
     @State private var mods: [Mod] = []
     @State private var wanted: [String: Bool] = [:]  // Collected while the server runs, so that it restarts only once.
     @State private var loaded = false
@@ -405,6 +456,9 @@ private struct ModsView: View {
             Finder(prompt: "Find a mod", text: $find, writing: $writing)
             ScrollView {
                 LazyVStack(spacing: 8) {
+                    if server.pages, find.isEmpty {
+                        Button { open(.page("store mods")) } label: { Label("Get mods", systemImage: "plus").frame(maxWidth: .infinity) }.buttonStyle(.vox(.main)).padding(.bottom, 4).accessibilityIdentifier("get-mods")
+                    }
                     if !loaded {
                         ProgressView().tint(look.hues.a).padding(40)
                     } else if shown.isEmpty {
@@ -422,6 +476,23 @@ private struct ModsView: View {
             if computer.here { await load() }
         }
         .animation(.spring(duration: 0.4), value: wanted.isEmpty)
+        .sheet(item: $leaving) { mod in
+            Choice(title: Text(verbatim: mod.title), text: server.running ? Text("Remove this mod? It moves to the backups on the computer. The server restarts without it.") : Text("Remove this mod? It moves to the backups on the computer."),
+                   answers: [.init("Remove", .danger) { drop(mod) }]).environment(\.look, look)
+        }
+    }
+
+    private func drop(_ mod: Mod) {
+        Task {
+            do {
+                let said = try await computer.ask("act", ["server": server.id, "key": "mods/drop/\(mod.id)", "lang": Option.language])
+                if let text = said["text"] as? String, !text.isEmpty { notice = text }
+                try? await Task.sleep(for: .seconds(said["again"] as? Double ?? 0.5))
+                await load()
+            } catch {
+                notice = (error as? Trouble)?.text
+            }
+        }
     }
 
     private var shown: [Mod] {
@@ -436,7 +507,19 @@ private struct ModsView: View {
 
     private func row(_ mod: Mod) -> some View {
         let on = wanted[mod.id] ?? mod.on
-        return Toggle(isOn: Binding { on } set: { turn(mod, $0) }) {
+        return HStack(spacing: 8) {
+            toggle(mod, on)
+            if server.pages {
+                Button { leaving = mod } label: { Image(systemName: "trash").font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.muted).frame(width: 36, height: 44).contentShape(Rectangle()) }
+                    .buttonStyle(.plain).accessibilityLabel("Remove").accessibilityIdentifier("drop-\(mod.id)")
+            }
+        }
+        .padding(12)
+        .glass(12, lit: wanted[mod.id] == nil ? nil : .waiting)
+    }
+
+    private func toggle(_ mod: Mod, _ on: Bool) -> some View {
+        Toggle(isOn: Binding { on } set: { turn(mod, $0) }) {
             HStack(spacing: 13) {
                 Group {
                     if let art = mod.art {
@@ -459,8 +542,6 @@ private struct ModsView: View {
             }
         }
         .tint(look.hues.a)
-        .padding(12)
-        .glass(12, lit: wanted[mod.id] == nil ? nil : .waiting)
         .accessibilityIdentifier("mod-\(mod.id)")
     }
 

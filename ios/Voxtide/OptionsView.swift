@@ -177,6 +177,20 @@ struct OptionsView: View {
 }
 
 private struct OptionRow: View {
+    let row: Option
+    @Binding var writing: Bool
+    let set: (String) -> Void
+
+    var body: some View {
+        OptionBody(row: row, writing: $writing, set: set)
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glass(12)
+    }
+}
+
+/// What a setting looks like without the glass around it.
+struct OptionBody: View {
     @Environment(\.look) private var look
     let row: Option
     @Binding var writing: Bool
@@ -199,9 +213,7 @@ private struct OptionRow: View {
                 NumberRow(row: row, words: words, writing: $writing, set: set)
             }
         }
-        .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glass(12)
     }
 
     private var words: some View {
@@ -217,25 +229,7 @@ private struct OptionRow: View {
     }
 
     private func chip(_ pick: Option.Pick) -> some View {
-        let on = pick.id == row.value
-        return Button { if !on { set(pick.id) } } label: {
-            Text(verbatim: pick.word).font(.vox(15, .semibold)).lineLimit(1).minimumScaleFactor(0.7)
-                .foregroundStyle(on ? Color.night : Color.soft)
-                .padding(.horizontal, 10)
-                .frame(maxWidth: .infinity, minHeight: 42)
-                .background {
-                    if on {
-                        Cut(corner: 9).fill(LinearGradient(colors: [look.hues.a, look.hues.c], startPoint: .leading, endPoint: .trailing)).glow(look.hues.a, 5)
-                    } else {
-                        Cut(corner: 9).fill(Color.white.opacity(0.05))
-                    }
-                }
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(on ? .isSelected : [])
-        .accessibilityIdentifier("pick-\(row.id)-\(pick.id)")
-        .animation(.spring(duration: 0.3), value: on)
+        Chip(word: pick.word, on: pick.id == row.value) { set(pick.id) }.accessibilityIdentifier("pick-\(row.id)-\(pick.id)")
     }
 }
 

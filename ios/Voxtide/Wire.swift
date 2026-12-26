@@ -30,7 +30,8 @@ struct Trouble: Error, Equatable {
         case "silent": String(localized: "The computer took too long to answer.")
         case "name": String(localized: "That is not the name of a Minecraft player.")
         case "value": String(localized: "This value is not possible here.")
-        case "missing": String(localized: "This backup is no longer on the computer.")
+        case "missing": String(localized: "This is no longer on the computer.")
+        case "changed": String(localized: "Something changed in the meantime. Look at it again, then decide.")
         case "unknown": String(localized: "Voxtide on the computer is too old for this. Update it there.")
         default: String(localized: "That did not work. Look at the console on the computer.")
         }

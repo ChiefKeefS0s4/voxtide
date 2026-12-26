@@ -9,7 +9,14 @@ struct PeopleView: View {
 
     @Environment(\.look) private var look
     @State private var chosen: Person?
+    @State private var opened: Opened?
+    @State private var top: Sheet?
+    @State private var writing = false
     @State private var loaded = false
+
+    private struct Opened: Identifiable {
+        let id: String
+    }
 
     /// Asks again when the players change, when someone changed a right, and when the line is back.
     private struct Reason: Equatable {
@@ -23,6 +30,7 @@ struct PeopleView: View {
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 10) {
+                if server.pages, let top { PageRows(sheet: top, writing: $writing, notice: $notice) { _ in } }
                 if people.isEmpty, loaded {
                     VStack(spacing: 14) {
                         Image(systemName: "person.2.wave.2").font(.system(size: 38)).foregroundStyle(look.hues.a)
@@ -31,7 +39,7 @@ struct PeopleView: View {
                     .padding(30).frame(maxWidth: .infinity).glass()
                 }
                 ForEach(people) { person in
-                    Button { chosen = person } label: { row(person) }
+                    Button { if server.pages { opened = Opened(id: person.name) } else { chosen = person } } label: { row(person) }
                         .buttonStyle(Sink())
                         .accessibilityIdentifier("player-\(person.name)")
                 }
@@ -39,6 +47,9 @@ struct PeopleView: View {
             .padding(.vertical, 8)
         }
         .refreshable { await load() }
+        .onAppear { if top == nil { top = Sheet(computer, server.id, "players") } }
+        .onChange(of: top?.done) { again() }
+        .sheet(item: $opened, onDismiss: again) { PageSheet(computer: computer, id: server.id, first: .page("player \($0.id)")).environment(\.look, look) }
         .task(id: Reason(here: computer.here, players: server.players, count: count)) {
             if computer.here { await load() }
         }
@@ -78,6 +89,14 @@ struct PeopleView: View {
             loaded = true
         } catch {
             notice = (error as? Trouble)?.text
+        }
+    }
+
+    /// Minecraft writes its lists a moment later.
+    private func again() {
+        Task {
+            try? await Task.sleep(for: .milliseconds(900))
+            count += 1
         }
     }
 

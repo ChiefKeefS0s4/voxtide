@@ -91,6 +91,7 @@ struct ConsoleView: View {
     @State private var search = ""
     @State private var searching = false
     @State private var follower = Follower()
+    @State private var all = false
     @AppStorage("commands") private var before = ""
 
     private struct Quick: Identifiable {
@@ -263,6 +264,7 @@ struct ConsoleView: View {
     private var words: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
+                if server.pages { chip("square.grid.2x2", Text("All commands")) { focused = false; all = true }.accessibilityIdentifier("all-commands") }
                 ForEach(before.split(separator: "\n").prefix(4).map(String.init), id: \.self) { old in
                     chip("clock.arrow.circlepath", Text(verbatim: "/" + old)) { command = old; focused = true }
                 }
@@ -281,6 +283,7 @@ struct ConsoleView: View {
         }
         .disabled(server.phase != .online)
         .opacity(server.phase == .online ? 1 : 0.4)
+        .sheet(isPresented: $all) { PageSheet(computer: computer, id: server.id, first: .page("quick")).environment(\.look, look) }
     }
 
     private func chip(_ symbol: String, _ word: Text, _ work: @escaping () -> Void) -> some View {

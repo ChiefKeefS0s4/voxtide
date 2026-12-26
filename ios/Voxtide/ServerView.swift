@@ -40,7 +40,7 @@ struct ServerView: View {
     @State private var notice: String?
     @State private var people: [Person] = []
     @State private var waiting = false
-    @State private var place: MoreView.Place?
+    @State private var path: [Stop] = []
     @State private var writing = false
     @Namespace private var space
 
@@ -132,7 +132,7 @@ struct ServerView: View {
     }
 
     private func more(_ server: Server) -> some View {
-        MoreView(computer: computer, server: server, place: $place, writing: $writing, notice: $notice)
+        MoreView(computer: computer, server: server, path: $path, writing: $writing, notice: $notice)
     }
 
     private func head(_ server: Server) -> some View {
@@ -163,7 +163,7 @@ struct ServerView: View {
         return HStack(spacing: 4) {
             ForEach(pages, id: \.self) { item in
                 Button {
-                    if item == .more, page == .more { place = nil }  // A second tap leads back to the overview, as everywhere on iOS.
+                    if item == .more, page == .more { path = [] }  // A second tap leads back to the overview, as everywhere on iOS.
                     page = item
                 } label: {
                     // Four words do not fit beside their symbols on a phone.
@@ -204,6 +204,12 @@ struct ServerView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("What went wrong").font(.vox(17, .bold, for: .headline)).foregroundStyle(.white)
                     ForEach(server.trouble, id: \.self) { Text($0).font(.vox(15)).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true) }
+                    if server.pages {
+                        Button {
+                            path = [.page("trouble")]
+                            page = .more
+                        } label: { Text("What helps").frame(maxWidth: .infinity) }.buttonStyle(.vox(.main)).padding(.top, 6).accessibilityIdentifier("what-helps")
+                    }
                 }
                 .padding(16).frame(maxWidth: .infinity, alignment: .leading).glass(lit: .alarm)
             }

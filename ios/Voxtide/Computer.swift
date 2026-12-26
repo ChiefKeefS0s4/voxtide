@@ -18,6 +18,8 @@ struct Server: Identifiable, Equatable {
     var waits = false
     /// The console on the computer is new enough for settings, rules, backups and mods.
     var able = false
+    /// It is even newer and describes all its other pages by itself.
+    var pages = false
     var news: News?
     var since: Date?
     var icon: Data?
@@ -47,6 +49,7 @@ struct Server: Identifiable, Equatable {
         most = said["most"] as? Int ?? 0
         waits = said["waits"] as? Bool ?? false
         able = (said["does"] as? [String])?.contains("options") ?? false
+        pages = (said["does"] as? [String])?.contains("pages") ?? false
         if let last = said["news"] as? [Any], last.count == 3, let number = last[0] as? Int, let text = last[1] as? String { news = News(number: number, text: text) }
         if let up = said["up"] as? Int, up > 0 {
             let start = Date.now.addingTimeInterval(-Double(up))
