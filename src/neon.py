@@ -2603,7 +2603,7 @@ class Rows(tk.Canvas, Ticker):
                     row.level = goal
                 swinging = swinging or row.level != goal
         if self.gap[1]:
-            left = self.gap[1] * (1 - rate * .75)
+            left = self.gap[1] * (1 - rate * .75) if MOTION else 0
             self.gap = self.gap[0], left if abs(left) > .5 else 0.0
         self.draw()
         moving = swinging or bool(self.gap[1]) or (self.point is not None and math.hypot(self.beam[0] - self.point[0], self.beam[1] - self.point[1]) > 1) or self.offset != self.to or (over is not None and (abs(over * self.step - self.light[0]) > .5 or self.light[2] < .98)) or (over is None and self.light[2] > .02)

@@ -43,4 +43,6 @@ Klick in Minecraft auf **Mehrspieler**, dann auf **Direkt verbinden**, und füge
 
 Öffne Voxtide und drück unter **Meine Server** neben deinem Server auf **Starten**. Wenn ihr fertig seid, schließ die Konsole. Dabei wird die Welt gespeichert und der Server gestoppt. Bis dahin muss dein PC an und wach bleiben, sonst fliegen alle raus.
 
+![Die Liste der Server: einer ist online, zwei sind aus](../images/de-servers.png)
+
 Willst du dich zwischendurch um einen anderen Server kümmern? **Meine Server** oben links in der Konsole bringt dich zurück zur Liste. Läuft ein Server gerade, läuft er weiter, und in der Liste steht, dass er online ist. Mit dem Papierkorb nimmst du einen Server aus der Liste, wenn du ihn nicht mehr brauchst. Dabei verschwindet nur der Eintrag: Der Ordner mit der Welt bleibt, wo er ist, und mit **Serverordner hinzufügen** holst du den Server zurück.
