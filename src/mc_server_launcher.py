@@ -618,13 +618,13 @@ class MinecraftLauncherApp(console_ui.Pages):
 
     def watch_calls(self):
         """The list of servers can ask an open console to come forward."""
+        self.root.after(150, self.watch_calls)
         wish = door.called(APP_DIR)
         if wish:
             door.come_forward(self.root)
             door.remove(APP_DIR / door.CALL)
             if wish == "start" and self.process is None and not self.occupied():
                 self.start_server()
-        self.root.after(150, self.watch_calls)
 
     def load_note(self, name):
         try:

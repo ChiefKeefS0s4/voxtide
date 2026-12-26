@@ -6,7 +6,7 @@ What changed in Voxtide, newest first. You can read the same notes inside the ap
 
 You now get from one server to the next without closing Voxtide, and the list of your servers can be tidied up.
 
-- **Back to your servers.** Every console has **My servers** at the top left. It brings you back to the list in the same place on your screen. If your server is running, it keeps running, and its window waits in the taskbar.
+- **Back to your servers.** Every console has **My servers** at the top left. It brings you back to the list in the same place on your screen. If your server is running, it keeps running, and its window waits in the taskbar, or in the Dock on a Mac.
 - **The list knows what's going on.** It shows which servers are online or just starting. Press **Open** and the window of that server comes back to the front, instead of a message that it's already open.
 - **Phone in every console.** You can connect your iPhone or iPad from inside a server as well. The page used to be well hidden under **Launcher**.
 - **Take servers off the list.** One click on the bin and the entry is gone, also if the folder was moved or deleted long ago. The world and all files stay on your computer, and **Undo** brings the entry straight back.
@@ -16,7 +16,7 @@ You now get from one server to the next without closing Voxtide, and the list of
 
 Du kommst jetzt von einem Server zum nächsten, ohne Voxtide zu schließen, und kannst in der Liste deiner Server aufräumen.
 
-- **Zurück zu deinen Servern.** In jeder Konsole steht oben links **Meine Server**. Das bringt dich zurück zur Liste, an derselben Stelle auf deinem Bildschirm. Läuft dein Server gerade, läuft er weiter, und sein Fenster wartet in der Taskleiste.
+- **Zurück zu deinen Servern.** In jeder Konsole steht oben links **Meine Server**. Das bringt dich zurück zur Liste, an derselben Stelle auf deinem Bildschirm. Läuft dein Server gerade, läuft er weiter, und sein Fenster wartet in der Taskleiste, auf dem Mac im Dock.
 - **Die Liste weiß, was los ist.** Sie zeigt, welche Server online sind oder gerade starten. Drück auf **Öffnen**, dann kommt das Fenster dieses Servers wieder nach vorn. Früher kam nur die Meldung, dass es schon offen ist.
 - **Handy in jeder Konsole.** Du kannst dein iPhone oder iPad jetzt auch verbinden, wenn du einen Server geöffnet hast. Die Seite war bisher gut versteckt unter **Launcher**.
 - **Server aus der Liste nehmen.** Ein Klick auf den Papierkorb, und der Eintrag ist weg, auch wenn der Ordner längst verschoben oder gelöscht ist. Die Welt und alle Dateien bleiben auf deinem Computer, und **Rückgängig** holt den Eintrag sofort zurück.

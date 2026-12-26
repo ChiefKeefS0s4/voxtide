@@ -77,8 +77,9 @@ If a mod has a command with the same name, the mod's command stays.
 
 CONTROL FROM YOUR PHONE
 There is an app for iPhone and iPad. It starts and stops your servers, shows
-the console and helps with players. Open Phone in the launcher, turn on Control
-from your phone and scan the code with the app. Each code works once. Only
+the console and helps with players. Open Phone on the left, in the list of
+servers or in any console, turn on Control from your phone and scan the code
+with the app. Each code works once. Only
 devices that scanned one can connect, and the connection is encrypted. Remove
 locks a device out at once.
 Voxtide then waits in the background, also when its windows are closed. Ready
@@ -88,6 +89,12 @@ that in the energy settings of Windows if you like. For the way from outside
 your Wi-Fi, make a TCP tunnel in Playit and paste its address on the same page.
 The app is not in the App Store. How you get it onto your phone with a Mac is at
 https://github.com/ChiefKeefS0s4/voxtide/blob/main/docs/en/phone.md
+
+MORE THAN ONE SERVER
+My servers at the top left of every console brings you back to the list. A
+server that is running keeps running, and the list shows that it is online.
+Open brings its window back. The bin takes a server off the list. Its folder
+with the world stays on your PC, and Add a server folder brings it back.
 
 DATA PACKS AND TEXTURE PACKS
 Both have a tab of their own under Mods, with Modrinth and CurseForge. A data
