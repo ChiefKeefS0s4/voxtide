@@ -56,6 +56,66 @@ final class Tour: XCTestCase {
         RunLoop.current.run(until: .now.addingTimeInterval(3))  // Both players are there then.
         shot("online")
 
+        // TOUR_PART "talk" or "options" walks only one half, so that two devices can share the way.
+        let part = given["TOUR_PART"] ?? ""
+        if part != "options" { talk() }
+        if part != "talk" { change() }
+
+        // Stop. Somebody is playing, so the app asks first.
+        if app.buttons["tab-home"].exists { app.buttons["tab-home"].tap() }
+        see(orb, "the orb")
+        orb.tap()
+        see(app.buttons["answer"], "the question before stopping")
+        shot("question")
+        app.buttons["answer"].tap()
+        until("the server is off", 40) { !self.app.buttons["restart"].isEnabled && self.orb.isEnabled }
+        shot("off")
+
+        // The backup.
+        app.buttons["backup"].tap()
+        see(toast, "words about the backup")
+        app.buttons["tab-more"].tap()
+        if app.buttons["back-more"].exists { app.buttons["back-more"].tap() }
+        app.buttons["place-backups"].tap()
+        let copy = app.buttons["backup-row"].firstMatch
+        see(copy, "the backup in the list", 30)
+        shot("backups")
+        copy.tap()
+        shot("backup")
+        app.buttons["answer"].tap()
+        until("the world from before is in the list", 30) { self.app.buttons.matching(identifier: "backup-row").count == 2 }
+        copy.tap()
+        see(app.buttons["delete"], "the button to delete")
+        app.buttons["delete"].tap()
+        until("the second question") { !self.app.buttons["delete"].exists && self.app.buttons["answer"].exists }
+        app.buttons["answer"].tap()
+        until("one backup is gone", 20) { self.app.buttons.matching(identifier: "backup-row").count == 1 }
+
+        // A new start of the app needs no code.
+        app.terminate()
+        app.launch()
+        see(card, "the server after a new start", 40)
+        until("connected again", 40) { card.isEnabled }
+        app.buttons["look"].tap()
+        shot("look")
+        app.swipeDown(velocity: .fast)
+
+        // The computer removes this device. The script does that when it reads these words.
+        until("the card can be tapped") { card.isHittable }
+        card.tap()
+        until("connected") { self.orb.isEnabled }
+        orb.tap()
+        until("online again", 60) { self.app.buttons["restart"].isEnabled }
+        app.buttons["tab-console"].tap()
+        let field = app.textFields["command"]
+        field.tap()
+        field.typeText("say forget me\n")
+        see(app.buttons["scan"], "the first page again", 30)
+        shot("removed")
+    }
+
+    /// The console and the players.
+    private func talk() {
         // The console.
         let tabs = app.buttons["tab-console"].exists
         XCTAssert(tabs, "There is no console")
@@ -111,41 +171,45 @@ final class Tour: XCTestCase {
         until("operator", 20) { !self.app.buttons["do-op"].exists }
         until("the list shows the new right", 20) { steve.label != "" && steve.staticTexts.count + steve.label.split(separator: ",").count > 2 }
         shot("operator")
+    }
 
-        // Stop. Somebody is playing, so the app asks first.
+    /// Settings, game rules and mods.
+    private func change() {
+        // What else can be changed. A setting waits for a restart, a rule counts at once.
+        app.buttons["tab-more"].tap()
+        see(app.buttons["place-settings"], "the settings")
+        shot("more")
+        app.buttons["place-settings"].tap()
+        flip("option-pvp")
+        app.buttons["pick-difficulty-hard"].tap()
+        see(app.buttons["restart-now"], "the question about a restart")
+        shot("settings")
+        app.swipeUp()
+        app.swipeUp()
+        shot("settings-below")
+        app.buttons["back-more"].tap()
+        app.buttons["place-rules"].tap()
+        see(app.switches["option-keepInventory"], "the game rules", 25)
+        shot("rules")
+        app.textFields["find"].tap()
+        app.textFields["find"].typeText("keepInv")
+        flip("option-keepInventory")
+        shot("rule")
+        app.textFields["find"].typeText("\n")
+        app.buttons["back-more"].tap()
+        app.buttons["place-mods"].tap()
+        flip("mod-jei-15.jar")
+        flip("mod-waystones-forge.jar")
+        shot("mods")
+        app.buttons["restart-now"].tap()
         if app.buttons["tab-home"].exists { app.buttons["tab-home"].tap() }
-        see(orb, "the orb")
-        orb.tap()
-        see(app.buttons["answer"], "the question before stopping")
-        shot("question")
-        app.buttons["answer"].tap()
-        until("the server is off", 40) { !self.app.buttons["restart"].isEnabled && self.orb.isEnabled }
-        shot("off")
-
-        // The backup.
-        app.buttons["backup"].tap()
-        see(toast, "words about the backup")
-
-        // A new start of the app needs no code.
-        app.terminate()
-        app.launch()
-        see(card, "the server after a new start", 40)
-        until("connected again", 40) { card.isEnabled }
-        app.buttons["look"].tap()
-        shot("look")
-        app.swipeDown(velocity: .fast)
-
-        // The computer removes this device. The script does that when it reads these words.
-        until("the card can be tapped") { card.isHittable }
-        card.tap()
-        until("connected") { self.orb.isEnabled }
-        orb.tap()
-        until("online again", 60) { self.app.buttons["restart"].isEnabled }
-        app.buttons["tab-console"].tap()
-        field.tap()
-        field.typeText("say forget me\n")
-        see(app.buttons["scan"], "the first page again", 30)
-        shot("removed")
+        until("the restart begins", 20) { !self.app.buttons["restart"].isEnabled }
+        until("online with the other mods", 60) { self.app.buttons["restart"].isEnabled }
+        RunLoop.current.run(until: .now.addingTimeInterval(3))
+        if !app.switches["mod-jei-15.jar"].exists { app.buttons["tab-more"].tap() }  // On an iPad the page is still there.
+        see(app.switches["mod-jei-15.jar"], "the mods after the restart")
+        until("both mods are off") { self.app.switches["mod-jei-15.jar"].value as? String == "0" && self.app.switches["mod-waystones-forge.jar"].value as? String == "0" }
+        XCTAssertFalse(app.buttons["restart-now"].exists, "Nothing waits any more")
     }
 
     private var orb: XCUIElement { app.buttons["orb"] }
@@ -161,6 +225,15 @@ final class Tour: XCTestCase {
         let exact = app.staticTexts[text]
         let line = exact.exists ? exact : words(text)
         return line.exists && line.frame.maxY <= app.scrollViews["log"].frame.maxY + 1
+    }
+
+    /// Moves a switch. Only the switch itself answers, not the words beside it.
+    private func flip(_ name: String) {
+        let row = app.switches[name]
+        see(row, name)
+        let before = row.value as? String
+        row.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5)).withOffset(CGVector(dx: -28, dy: 0)).tap()
+        until("\(name) moves") { row.value as? String != before }
     }
 
     private func see(_ element: XCUIElement, _ what: String, _ seconds: TimeInterval = 15) {

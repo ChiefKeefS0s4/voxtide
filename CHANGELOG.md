@@ -2,6 +2,36 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.8.0 - 2026-12-26
+
+The app for iPhone and iPad can now do much more of what the console on your computer can. You find it all on the new page **More** of every server.
+
+**In the app for iPhone and iPad**
+
+- **Settings.** Change the game mode, the difficulty, the player limit, the view distance, who may join and how much memory Minecraft gets. What can count at once does, and for the rest the app offers a restart.
+- **Game rules.** Every rule of your world with its explanation, in the language of your phone, and with a search. Rules from mods are there as well.
+- **Backups.** See all copies of your world, go back to one of them or delete it, and turn on the backup after every session. When you go back, the world you had until then is kept.
+- **Mods.** Turn single mods off and on again, for example when one of them causes trouble. If you change several, the server restarts only once.
+- When the console of a server is closed on the computer, the app can open it without starting the server.
+- The liquid in the start button stays level when you hold your device sideways or upside down.
+
+These pages need this version on your computer as well. The app itself has to be put on your phone once more, [the guide](https://github.com/ChiefKeefS0s4/voxtide/blob/main/docs/en/phone.md) shows how.
+
+### Deutsch
+
+Die App für iPhone und iPad kann jetzt viel mehr von dem, was die Konsole auf deinem Computer kann. Du findest alles auf der neuen Seite **Mehr** bei jedem Server.
+
+**In der App für iPhone und iPad**
+
+- **Einstellungen.** Ändere den Spielmodus, die Schwierigkeit, das Spielerlimit, die Sichtweite, wer mitspielen darf und wie viel Speicher Minecraft bekommt. Was sofort gelten kann, gilt sofort, und für den Rest bietet dir die App einen Neustart an.
+- **Spielregeln.** Jede Regel deiner Welt mit ihrer Erklärung, in der Sprache deines Handys und mit einer Suche. Auch Regeln aus Mods sind dabei.
+- **Backups.** Sieh alle Kopien deiner Welt, kehre zu einer zurück oder lösche sie, und schalte das Backup nach jeder Sitzung ein. Gehst du zurück, bleibt die bisherige Welt erhalten.
+- **Mods.** Schalte einzelne Mods aus und wieder ein, zum Beispiel wenn eine davon Ärger macht. Änderst du mehrere, startet der Server nur einmal neu.
+- Ist die Konsole eines Servers auf dem Computer geschlossen, kann die App sie öffnen, ohne den Server zu starten.
+- Die Flüssigkeit im Start-Knopf bleibt waagerecht, wenn du dein Gerät quer oder kopfüber hältst.
+
+Diese Seiten brauchen diese Version auch auf deinem Computer. Die App selbst muss noch einmal auf dein Handy, [die Anleitung](https://github.com/ChiefKeefS0s4/voxtide/blob/main/docs/de/phone.md) zeigt, wie das geht.
+
 ## 1.7.1 - 2026-12-26
 
 The app ran on a real iPad for the first time, connected to a big modpack server. That showed a few things which had gone unnoticed on the computer.

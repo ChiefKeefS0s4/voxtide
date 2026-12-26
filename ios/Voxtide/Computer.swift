@@ -14,8 +14,19 @@ struct Server: Identifiable, Equatable {
     var open = false, backup = false
     var players: [String] = [], trouble: [String] = []
     var port = 25565, slots = 20, used = 0, most = 0
+    /// Something was changed that only counts after a restart.
+    var waits = false
+    /// The console on the computer is new enough for settings, rules, backups and mods.
+    var able = false
+    var news: News?
     var since: Date?
     var icon: Data?
+
+    /// The end of something that took a while, such as a backup.
+    struct News: Equatable {
+        let number: Int
+        let text: String
+    }
 
     init?(_ said: Message, before: Server? = nil) {
         guard let id = said["id"] as? String else { return nil }
@@ -34,6 +45,9 @@ struct Server: Identifiable, Equatable {
         slots = said["slots"] as? Int ?? 20
         used = said["used"] as? Int ?? 0
         most = said["most"] as? Int ?? 0
+        waits = said["waits"] as? Bool ?? false
+        able = (said["does"] as? [String])?.contains("options") ?? false
+        if let last = said["news"] as? [Any], last.count == 3, let number = last[0] as? Int, let text = last[1] as? String { news = News(number: number, text: text) }
         if let up = said["up"] as? Int, up > 0 {
             let start = Date.now.addingTimeInterval(-Double(up))
             // The computer counts whole seconds. Without this the clock on the screen would jump back and forth.
@@ -54,6 +68,8 @@ struct Server: Identifiable, Equatable {
         default: .off
         }
     }
+
+    var modded: Bool { !loader.isEmpty && loader.lowercased() != "vanilla" }
 
     var running: Bool { phase == .online || phase == .starting || phase == .saving }
 

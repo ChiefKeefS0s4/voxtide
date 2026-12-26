@@ -9,9 +9,11 @@ Voxtide on your PC or Mac still runs the servers. The app is a remote control fo
 - See all your servers with their state, players and memory, and start, stop or restart them. The server's window doesn't have to be open for that.
 - Read the console live, search it and send commands. The ones you need most are there as buttons.
 - See who is online, and kick, ban, allow or make someone an operator.
-- Make a backup of the world before you try something daring.
+- Make a backup of the world before you try something daring, and go back to it if it went wrong.
+- Under **More**, change the server's settings and Minecraft's game rules, from the difficulty to keeping your things after death. The app tells you what counts at once and what needs a restart.
+- Turn single mods off and on again. If you change several, the server restarts only once for all of them.
 
-The app has the same eight looks and seven languages as Voxtide. It needs iOS or iPadOS 17 or newer, and Voxtide 1.5.0 or newer on the computer.
+The app has the same eight looks and seven languages as Voxtide. It needs iOS or iPadOS 17 or newer, and Voxtide 1.5.0 or newer on the computer. Settings, rules, mods and the list of backups need 1.8.0.
 
 ## Getting the app
 

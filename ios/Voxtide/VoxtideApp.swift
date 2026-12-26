@@ -276,36 +276,55 @@ private struct Welcome: View {
 struct Choice: View {
     struct Answer: Identifiable {
         let id = UUID()
-        let word: LocalizedStringKey
+        let word: Text
         let kind: VoxButton.Kind
+        let name: String
         let work: () -> Void
 
-        init(_ word: LocalizedStringKey, _ kind: VoxButton.Kind = .plain, _ work: @escaping () -> Void) {
-            self.word = word
+        init(_ word: LocalizedStringKey, _ kind: VoxButton.Kind = .plain, name: String = "answer", _ work: @escaping () -> Void) {
+            self.word = Text(word)
             self.kind = kind
+            self.name = name
+            self.work = work
+        }
+
+        init(verbatim word: String, _ kind: VoxButton.Kind, _ work: @escaping () -> Void) {
+            self.word = Text(verbatim: word)
+            self.kind = kind
+            name = "answer"
             self.work = work
         }
     }
 
     @Environment(\.dismiss) private var dismiss
     @State private var high: CGFloat = 260
-    let title: LocalizedStringKey
-    let text: LocalizedStringKey
+    let title: Text
+    let text: Text
     let answers: [Answer]
+
+    init(title: Text, text: Text, answers: [Answer]) {
+        self.title = title
+        self.text = text
+        self.answers = answers
+    }
+
+    init(title: LocalizedStringKey, text: LocalizedStringKey, answers: [Answer]) {
+        self.init(title: Text(title), text: Text(text), answers: answers)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(title).font(.vox(22, .bold, for: .title2)).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
-            Text(text).font(.vox(16)).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true)
+            title.font(.vox(22, .bold, for: .title2)).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
+            text.font(.vox(16)).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true)
             ForEach(answers) { answer in
                 Button {
                     dismiss()
                     answer.work()
                 } label: {
-                    Text(answer.word).frame(maxWidth: .infinity)
+                    answer.word.frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.vox(answer.kind))
-                .accessibilityIdentifier("answer")
+                .accessibilityIdentifier(answer.name)
             }
             Button { dismiss() } label: { Text("Cancel").frame(maxWidth: .infinity) }.buttonStyle(.vox)
         }

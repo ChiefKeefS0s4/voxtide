@@ -283,6 +283,7 @@ struct Title: View {
 struct Toast: ViewModifier {
     @Environment(\.look) private var look
     @Binding var text: String?
+    var above: CGFloat = 0  // What it must not cover at the lower edge
 
     func body(content: Content) -> some View {
         content.overlay(alignment: .bottom) {
@@ -296,7 +297,7 @@ struct Toast: ViewModifier {
                     .background(Cut(corner: 12).fill(Color.night.opacity(0.9)))
                     .glass(12, lit: look.hues.c)
                     .padding(.horizontal, 20)
-                    .padding(.bottom, 14)
+                    .padding(.bottom, 14 + above)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .onTapGesture { self.text = nil }
                     .task(id: text) {
@@ -312,7 +313,7 @@ struct Toast: ViewModifier {
 }
 
 extension View {
-    func toast(_ text: Binding<String?>) -> some View {
-        modifier(Toast(text: text))
+    func toast(_ text: Binding<String?>, above: CGFloat = 0) -> some View {
+        modifier(Toast(text: text, above: above))
     }
 }

@@ -1,15 +1,16 @@
 import SwiftUI
 
-/// One server: the orb, its console and its players.
+/// One server: the orb, its console, its players and everything that can be set.
 struct ServerView: View {
     enum Page: CaseIterable {
-        case home, console, players
+        case home, console, players, more
 
         var word: LocalizedStringKey {
             switch self {
             case .home: "Home"
             case .console: "Console"
             case .players: "Players"
+            case .more: "More"
             }
         }
 
@@ -18,6 +19,7 @@ struct ServerView: View {
             case .home: "power"
             case .console: "terminal"
             case .players: "person.2"
+            case .more: "slider.horizontal.3"
             }
         }
     }
@@ -38,6 +40,8 @@ struct ServerView: View {
     @State private var notice: String?
     @State private var people: [Person] = []
     @State private var waiting = false
+    @State private var place: MoreView.Place?
+    @State private var writing = false
     @Namespace private var space
 
     var body: some View {
@@ -49,8 +53,11 @@ struct ServerView: View {
                 if computer.here { await computer.watch(id) }
             }
             .onDisappear { computer.leave(id) }
-            .toast($notice)
+            .toast($notice, above: width == .regular || page == .console && typing || page == .more && writing ? 0 : 66)
             .sheet(item: $question) { choice($0) }
+            .onChange(of: computer.server(id)?.news) { _, now in
+                if let now { notice = now.text }
+            }
             .sensoryFeedback(trigger: computer.server(id)?.phase) { _, now in feel(now) }
     }
 
@@ -92,8 +99,12 @@ struct ServerView: View {
                 HStack(alignment: .top, spacing: 18) {
                     ScrollView { home(server) }.scrollBounceBehavior(.basedOnSize).frame(width: 360).mask { Fade(top: 12, bottom: 18) }
                     VStack(spacing: 14) {
-                        tabs([.console, .players])
-                        if page == .players { crowd(server) } else { console(server) }
+                        tabs([.console, .players, .more])
+                        switch page {
+                        case .players: crowd(server)
+                        case .more: more(server)
+                        default: console(server)
+                        }
                     }
                 }
                 .padding(.horizontal, 20)
@@ -102,8 +113,9 @@ struct ServerView: View {
                 case .home: ScrollView { home(server).padding(.horizontal, 20) }.mask { Fade(bottom: 18).padding(.top, -60) }
                 case .console: console(server).padding(.horizontal, 12)
                 case .players: crowd(server).padding(.horizontal, 20)
+                case .more: more(server).padding(.horizontal, 16)
                 }
-                if page != .console || !typing { tabs(Page.allCases).padding(.horizontal, 20).padding(.bottom, 6) }
+                if page == .console ? !typing : page == .more ? !writing : true { tabs(Page.allCases).padding(.horizontal, 20).padding(.bottom, 6) }
             }
         }
         .animation(.spring(duration: 0.4, bounce: 0.15), value: page)
@@ -117,6 +129,10 @@ struct ServerView: View {
 
     private func crowd(_ server: Server) -> some View {
         PeopleView(computer: computer, server: server, people: $people, notice: $notice)
+    }
+
+    private func more(_ server: Server) -> some View {
+        MoreView(computer: computer, server: server, place: $place, writing: $writing, notice: $notice)
     }
 
     private func head(_ server: Server) -> some View {
@@ -146,10 +162,15 @@ struct ServerView: View {
         let shown = pages.contains(page) ? page : pages[0]
         return HStack(spacing: 4) {
             ForEach(pages, id: \.self) { item in
-                Button { page = item } label: {
-                    HStack(spacing: 7) {
-                        Image(systemName: item.symbol).font(.system(size: 14, weight: .bold))
-                        Text(item.word).font(.vox(15, .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                Button {
+                    if item == .more, page == .more { place = nil }  // A second tap leads back to the overview, as everywhere on iOS.
+                    page = item
+                } label: {
+                    // Four words do not fit beside their symbols on a phone.
+                    let row = pages.count > 3 ? AnyLayout(VStackLayout(spacing: 3)) : AnyLayout(HStackLayout(spacing: 7))
+                    row {
+                        Image(systemName: item.symbol).font(.system(size: 14, weight: .bold)).frame(height: 18)
+                        Text(item.word).font(.vox(pages.count > 3 ? 13 : 15, .semibold)).lineLimit(1).minimumScaleFactor(0.7)
                     }
                     .foregroundStyle(item == shown ? Color.night : Color.soft)
                     .frame(maxWidth: .infinity, minHeight: 46)

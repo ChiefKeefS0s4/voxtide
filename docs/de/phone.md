@@ -9,9 +9,11 @@ Die Server laufen weiterhin in Voxtide auf deinem PC oder Mac. Die App ist die F
 - Alle deine Server sehen, mit Zustand, Spielern und Speicher, und sie starten, stoppen oder neu starten. Das Fenster des Servers muss dafür nicht offen sein.
 - Die Konsole live mitlesen, durchsuchen und Befehle senden. Die wichtigsten gibt es als Knöpfe.
 - Sehen, wer online ist, und jemanden kicken, bannen, erlauben oder zum Operator machen.
-- Ein Backup der Welt anlegen, bevor du etwas Gewagtes ausprobierst.
+- Ein Backup der Welt anlegen, bevor du etwas Gewagtes ausprobierst, und dorthin zurückkehren, wenn es schiefging.
+- Unter **Mehr** die Einstellungen des Servers und die Spielregeln von Minecraft ändern, von der Schwierigkeit bis zu der Frage, ob du nach dem Tod deine Sachen behältst. Die App sagt dir, was sofort gilt und was einen Neustart braucht.
+- Einzelne Mods aus- und wieder einschalten. Änderst du mehrere, startet der Server für alle nur einmal neu.
 
-Die App hat dieselben acht Looks und sieben Sprachen wie Voxtide. Sie braucht iOS oder iPadOS 17 oder neuer, und auf dem Computer Voxtide 1.5.0 oder neuer.
+Die App hat dieselben acht Looks und sieben Sprachen wie Voxtide. Sie braucht iOS oder iPadOS 17 oder neuer, und auf dem Computer Voxtide 1.5.0 oder neuer. Einstellungen, Regeln, Mods und die Liste der Backups brauchen 1.8.0.
 
 ## So bekommst du die App
 
