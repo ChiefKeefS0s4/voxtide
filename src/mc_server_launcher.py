@@ -50,6 +50,7 @@ if VENDORED_UI.exists():
 import customtkinter as ctk
 import console_ui
 import doctor
+import follow
 import frame
 import installer
 import neon
@@ -175,6 +176,7 @@ def lights(state):
         "STARTING": (neon.AMBER, neon.MAGENTA, 2.6),
         "CHECKING": (neon.CYAN, neon.VIOLET, 2.2),
         "REPAIRING": (neon.AMBER, neon.CYAN, 2.2),
+        "UPDATING": (neon.LIME, neon.CYAN, 2.2),
         "STOPPING": (neon.AMBER, neon.VIOLET, 2.2),
         "PORT BUSY": (neon.AMBER, neon.RED, 1.0),
         "FAILED": (neon.RED, neon.MAGENTA, 1.5),
@@ -528,6 +530,11 @@ class MinecraftLauncherApp(console_ui.Pages):
         self.root = root
         frame.open_at(root, 1180, 780, 980)
         root.minsize(980, 600)
+        try:
+            mended = follow.mend(APP_DIR.parent)  # Before anything is read, because it changes what is there.
+        except (OSError, ValueError, KeyError) as exc:
+            neon.log(exc)
+            mended = False
 
         self.config = load_config()
         if not self.config.get("start_command"):
@@ -599,6 +606,7 @@ class MinecraftLauncherApp(console_ui.Pages):
         self._schedule_queue_poll()
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
         self.watch_updates()
+        self.watch_pack(mended)
         self.watch_phone(dict(folder=str(self.folder)))
         self.root.after(2500, self.tell_commands)
         if self.is_server_reachable():
@@ -889,6 +897,8 @@ class MinecraftLauncherApp(console_ui.Pages):
             self.maybe_resume()
 
     def show_failure(self, summary="Minecraft crashed"):
+        if self.pack_broke():
+            return
         self.set_status("FAILED", summary)
         self.show_trouble()
         self.go("Home")  # The repair is offered there.
@@ -1121,6 +1131,7 @@ class MinecraftLauncherApp(console_ui.Pages):
         self.show_trouble()
         self.say("Your server is online. Copy an address and join.", neon.LIME)
         self.start_playit(self.active_playit)
+        self.pack_started()
 
     def update_property_value(self, key, value):
         records = load_server_properties(self.server_properties_path())
@@ -1845,6 +1856,7 @@ class MinecraftLauncherApp(console_ui.Pages):
         self.persist_config()
         self.phone_line.close()
         self._closing = True
+        self.leave_pack()
         self.stop_playit()
         self.stop_relay()
         self.stop_ai_service()

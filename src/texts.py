@@ -9599,4 +9599,532 @@ Attend ton téléphone
 Aguarda seu celular
 Ждёт твой телефон
 等待手机连接
+
+Updating
+Aktualisiert
+Actualizando
+Met à jour
+Atualizando
+Обновление
+更新中
+
+Details
+Details
+Detalles
+Détails
+Detalhes
+Подробнее
+详情
+
+Copy link
+Link kopieren
+Copiar enlace
+Copier le lien
+Copiar link
+Копировать ссылку
+复制链接
+
+Copy link for friends
+Link für Freunde
+Enlace para amigos
+Lien pour les amis
+Link para amigos
+Ссылка для друзей
+给朋友的链接
+
+On Modrinth
+Auf Modrinth
+En Modrinth
+Sur Modrinth
+No Modrinth
+На Modrinth
+在 Modrinth 上
+
+On CurseForge
+Auf CurseForge
+En CurseForge
+Sur CurseForge
+No CurseForge
+На CurseForge
+在 CurseForge 上
+
+Try it again
+Nochmal versuchen
+Probar otra vez
+Réessayer
+Tentar de novo
+Попробовать снова
+再试一次
+
+Go back
+Zurückgehen
+Volver atrás
+Revenir
+Voltar atrás
+Вернуться
+退回
+
+Go back to {}
+Zurück zu {}
+Volver a {}
+Revenir à {}
+Voltar para {}
+Вернуться к {}
+退回 {}
+
+Go back to {}?
+Zurück zu {}?
+¿Volver a {}?
+Revenir à {} ?
+Voltar para {}?
+Вернуться к {}?
+退回 {}？
+
+the earlier version
+der früheren Version
+la versión anterior
+la version précédente
+a versão anterior
+прежней версии
+之前的版本
+
+Was this server made from this modpack?
+Ist dieser Server aus diesem Modpack?
+¿Este servidor viene de este modpack?
+Ce serveur vient-il de ce modpack ?
+Este servidor veio deste modpack?
+Этот сервер сделан из этой сборки?
+这个服务器来自这个整合包吗？
+
+Your friends need this version.
+Diese Version brauchen deine Freunde.
+Tus amigos necesitan esta versión.
+Tes amis ont besoin de cette version.
+Seus amigos precisam desta versão.
+Друзьям нужна эта версия.
+你的朋友需要这个版本。
+
+Your friends need this version. Own mods: {}
+Diese Version brauchen deine Freunde. Eigene Mods: {}
+Tus amigos necesitan esta versión. Mods propios: {}
+Tes amis ont besoin de cette version. Tes mods : {}
+Seus amigos precisam desta versão. Mods seus: {}
+Друзьям нужна эта версия. Ваших модов: {}
+你的朋友需要这个版本。你自己的模组：{}
+
+Version {} is out, also for your friends.
+Version {} ist da, auch für deine Freunde.
+Ya está la versión {}, también para tus amigos.
+La version {} est là, pour tes amis aussi.
+A versão {} saiu, também para seus amigos.
+Вышла версия {}, она нужна и друзьям.
+版本 {} 已发布，朋友们也需要它。
+
+Version {} did not start here, so this one stays.
+Version {} startete hier nicht, diese bleibt.
+La versión {} no arrancó aquí, se queda esta.
+La version {} n'a pas démarré ici, celle-ci reste.
+A versão {} não iniciou aqui, esta fica.
+Версия {} здесь не запустилась, остаётся эта.
+版本 {} 在这里无法启动，因此保留当前版本。
+
+Version {} did not start here, so Voxtide went back.
+Version {} ist hier nicht gestartet, deshalb ist Voxtide zurückgegangen.
+La versión {} no arrancó aquí, así que Voxtide volvió a la anterior.
+La version {} n'a pas démarré ici, alors Voxtide est revenu en arrière.
+A versão {} não iniciou aqui, então o Voxtide voltou atrás.
+Версия {} здесь не запустилась, поэтому Voxtide вернул прежнюю.
+版本 {} 在这里无法启动，所以 Voxtide 已退回。
+
+Version {} is out. This server has {}.
+Version {} ist da. Dieser Server hat {}.
+Ya está la versión {}. Este servidor tiene la {}.
+La version {} est là. Ce serveur a la {}.
+A versão {} saiu. Este servidor tem a {}.
+Вышла версия {}. На этом сервере {}.
+版本 {} 已发布。此服务器使用 {}。
+
+That is the newest version for this Minecraft.
+Das ist die neueste Version für dieses Minecraft.
+Es la versión más nueva para este Minecraft.
+C'est la version la plus récente pour ce Minecraft.
+Esta é a versão mais nova para este Minecraft.
+Это самая новая версия для этого Minecraft.
+这是适用于此 Minecraft 的最新版本。
+
+Connect CurseForge under Launcher, then Voxtide finds new versions by itself. You can also drop the new ZIP onto this window.
+Verbinde CurseForge unter Launcher, dann findet Voxtide neue Versionen von selbst. Du kannst auch die neue ZIP auf dieses Fenster ziehen.
+Conecta CurseForge en Launcher y Voxtide encontrará solo las versiones nuevas. También puedes soltar el ZIP nuevo en esta ventana.
+Connecte CurseForge sous Launcher, et Voxtide trouvera seul les nouvelles versions. Tu peux aussi déposer le nouveau ZIP sur cette fenêtre.
+Conecte o CurseForge em Launcher e o Voxtide encontra as versões novas sozinho. Você também pode soltar o ZIP novo nesta janela.
+Подключите CurseForge в разделе «Лаунчер», и Voxtide будет сам находить новые версии. Можно и просто перетащить новый ZIP в это окно.
+在“启动器”中连接 CurseForge，Voxtide 就会自动发现新版本。你也可以把新的 ZIP 拖到此窗口。
+
+This modpack came from a file. When there is a newer one, drop it onto this window.
+Dieses Modpack kam aus einer Datei. Wenn es eine neuere gibt, zieh sie auf dieses Fenster.
+Este modpack vino de un archivo. Cuando haya uno más nuevo, suéltalo en esta ventana.
+Ce modpack vient d'un fichier. Quand il y en a un plus récent, dépose-le sur cette fenêtre.
+Este modpack veio de um arquivo. Quando houver um mais novo, solte-o nesta janela.
+Эта сборка взята из файла. Когда появится файл новее, перетащите его в это окно.
+这个整合包来自文件。有新文件时，把它拖到此窗口。
+
+Copied the page of this version. Your friends install the modpack from there.
+Die Seite dieser Version ist kopiert. Von dort installieren deine Freunde das Modpack.
+Copiada la página de esta versión. Tus amigos instalan el modpack desde ahí.
+La page de cette version est copiée. Tes amis installent le modpack de là.
+Copiada a página desta versão. Seus amigos instalam o modpack de lá.
+Страница этой версии скопирована. Друзья установят сборку оттуда.
+已复制此版本的页面。朋友们可以从那里安装整合包。
+
+Update this modpack by itself
+Dieses Modpack automatisch aktualisieren
+Actualizar este modpack solo
+Mettre à jour ce modpack tout seul
+Atualizar este modpack sozinho
+Обновлять эту сборку автоматически
+自动更新这个整合包
+
+Only while nobody is playing. If mods would disappear from your world, you are asked first.
+Nur, wenn niemand spielt. Würden Mods aus deiner Welt verschwinden, wirst du vorher gefragt.
+Solo cuando nadie juega. Si desaparecieran mods de tu mundo, se te pregunta antes.
+Seulement quand personne ne joue. Si des mods devaient disparaître de ton monde, on te demande d'abord.
+Só quando ninguém está jogando. Se mods fossem sumir do seu mundo, você é perguntado antes.
+Только когда никто не играет. Если из мира пропали бы моды, сначала будет вопрос.
+仅在没有人玩的时候。如果会有模组从你的世界消失，会先询问你。
+
+Looking up what is new…
+Schaue nach, was neu ist…
+Mirando qué hay de nuevo…
+Recherche des nouveautés…
+Vendo o que há de novo…
+Смотрю, что нового…
+正在查看更新内容…
+
+Nothing new. When a new version comes out, you see here what it changes.
+Nichts Neues. Wenn eine neue Version erscheint, siehst du hier, was sie ändert.
+Nada nuevo. Cuando salga una versión nueva, aquí verás qué cambia.
+Rien de neuf. Quand une nouvelle version sort, tu vois ici ce qu'elle change.
+Nada de novo. Quando sair uma versão nova, você vê aqui o que ela muda.
+Ничего нового. Когда выйдет новая версия, здесь будет видно, что она меняет.
+没有更新。有新版本时，你会在这里看到它的变化。
+
+For Minecraft {} there is already version {}. Worlds do not always survive such a step, so make a new server from the pack for it.
+Für Minecraft {} gibt es schon Version {}. Welten überstehen so einen Schritt nicht immer, erstelle dafür also einen neuen Server aus dem Modpack.
+Para Minecraft {} ya existe la versión {}. Los mundos no siempre sobreviven a ese paso, así que crea para ella un servidor nuevo con el pack.
+Pour Minecraft {}, il y a déjà la version {}. Un monde ne survit pas toujours à ce passage, alors crée un nouveau serveur avec le pack.
+Para o Minecraft {} já existe a versão {}. Nem todo mundo sobrevive a esse passo, então crie um servidor novo com o pacote.
+Для Minecraft {} уже есть версия {}. Миры не всегда переживают такой переход, поэтому создайте для неё новый сервер из сборки.
+Minecraft {} 已有版本 {}。世界不一定能承受这样的跨越，请用整合包为它新建一个服务器。
+
+These mods disappear
+Diese Mods verschwinden
+Estos mods desaparecen
+Ces mods disparaissent
+Estes mods somem
+Эти моды исчезнут
+这些模组会消失
+
+New mods
+Neue Mods
+Mods nuevos
+Nouveaux mods
+Mods novos
+Новые моды
+新增模组
+
+Newer versions
+Neuere Versionen
+Versiones más nuevas
+Versions plus récentes
+Versões mais novas
+Обновлённые моды
+更新的版本
+
+and {} more
+und {} weitere
+y {} más
+et {} de plus
+e mais {}
+и ещё {}
+以及另外 {} 个
+
+ and {} more
+ und {} weitere
+ y {} más
+ et {} de plus
+ e mais {}
+ и ещё {}
+ 以及另外 {} 个
+
+Blocks and items from them disappear from your world. A backup of it is made first.
+Blöcke und Gegenstände daraus verschwinden aus deiner Welt. Vorher wird sie gesichert.
+Sus bloques y objetos desaparecen de tu mundo. Antes se hace una copia.
+Leurs blocs et objets disparaissent de ton monde. Il est sauvegardé avant.
+Os blocos e itens deles somem do seu mundo. Antes é feito um backup.
+Их блоки и предметы исчезнут из вашего мира. Сначала будет создана его копия.
+它们的方块和物品会从你的世界消失。会先备份世界。
+
+What its author writes
+Das schreibt der Autor
+Lo que escribe su autor
+Ce qu'écrit son auteur
+O que o autor escreve
+Что пишет автор
+作者的说明
+
+Getting the new version
+Die neue Version wird geholt
+Descargando la versión nueva
+Récupération de la nouvelle version
+Baixando a versão nova
+Загрузка новой версии
+正在获取新版本
+
+Comparing it with your server
+Wird mit deinem Server verglichen
+Comparando con tu servidor
+Comparaison avec ton serveur
+Comparando com seu servidor
+Сравнение с вашим сервером
+正在与你的服务器比较
+
+This is a different modpack. Drop it onto Voxtide's start window, then it becomes a server of its own.
+Das ist ein anderes Modpack. Zieh es auf Voxtides Startfenster, dann wird daraus ein eigener Server.
+Este es otro modpack. Suéltalo en la ventana de inicio de Voxtide y será un servidor propio.
+C'est un autre modpack. Dépose-le sur la fenêtre de départ de Voxtide, il devient alors un serveur à part.
+Este é outro modpack. Solte-o na janela inicial do Voxtide e ele vira um servidor próprio.
+Это другая сборка. Перетащите её в стартовое окно Voxtide, и из неё получится отдельный сервер.
+这是另一个整合包。把它拖到 Voxtide 的主窗口，它就会成为一个独立的服务器。
+
+This version of the modpack is for Minecraft {}, but your server runs {}. A world does not always survive that. Make a new server from the pack instead.
+Diese Version des Modpacks ist für Minecraft {}, dein Server läuft aber mit {}. Eine Welt übersteht das nicht immer. Erstelle lieber einen neuen Server aus dem Modpack.
+Esta versión del modpack es para Minecraft {}, pero tu servidor usa {}. Un mundo no siempre sobrevive a eso. Mejor crea un servidor nuevo con el pack.
+Cette version du modpack est pour Minecraft {}, mais ton serveur tourne en {}. Un monde n'y survit pas toujours. Crée plutôt un nouveau serveur avec le pack.
+Esta versão do modpack é para o Minecraft {}, mas seu servidor usa {}. Um mundo nem sempre sobrevive a isso. É melhor criar um servidor novo com o pacote.
+Эта версия сборки для Minecraft {}, а ваш сервер работает на {}. Мир не всегда это переживает. Лучше создайте из сборки новый сервер.
+此版本的整合包适用于 Minecraft {}，而你的服务器使用 {}。世界不一定能承受这种变化，建议用整合包新建一个服务器。
+
+This version of the modpack needs {}, but your server uses {}. Make a new server from the pack instead.
+Diese Version des Modpacks braucht {}, dein Server nutzt aber {}. Erstelle lieber einen neuen Server aus dem Modpack.
+Esta versión del modpack necesita {}, pero tu servidor usa {}. Mejor crea un servidor nuevo con el pack.
+Cette version du modpack a besoin de {}, mais ton serveur utilise {}. Crée plutôt un nouveau serveur avec le pack.
+Esta versão do modpack precisa de {}, mas seu servidor usa {}. É melhor criar um servidor novo com o pacote.
+Этой версии сборки нужен {}, а на вашем сервере {}. Лучше создайте из сборки новый сервер.
+此版本的整合包需要 {}，而你的服务器使用 {}。建议用整合包新建一个服务器。
+
+There is not enough free space on this drive for the new version and a backup of your world. Delete old backups or other files, then try again.
+Auf diesem Laufwerk ist nicht genug Platz für die neue Version und eine Sicherung deiner Welt. Lösche alte Sicherungen oder andere Dateien und versuche es noch einmal.
+No hay espacio suficiente en esta unidad para la versión nueva y una copia de tu mundo. Borra copias antiguas u otros archivos e inténtalo de nuevo.
+Il n'y a pas assez de place sur ce disque pour la nouvelle version et une sauvegarde de ton monde. Supprime d'anciennes sauvegardes ou d'autres fichiers, puis réessaie.
+Não há espaço suficiente nesta unidade para a versão nova e um backup do seu mundo. Apague backups antigos ou outros arquivos e tente de novo.
+На диске не хватает места для новой версии и копии вашего мира. Удалите старые копии или другие файлы и попробуйте снова.
+此磁盘空间不足，放不下新版本和世界备份。请删除旧备份或其他文件后重试。
+
+The new version of the modpack could not be prepared: {}
+Die neue Version des Modpacks konnte nicht vorbereitet werden: {}
+No se pudo preparar la versión nueva del modpack: {}
+La nouvelle version du modpack n'a pas pu être préparée : {}
+Não foi possível preparar a versão nova do modpack: {}
+Не удалось подготовить новую версию сборки: {}
+无法准备整合包的新版本：{}
+
+With {} some mods would disappear, so it waits for you.
+Mit {} würden Mods verschwinden, deshalb wartet es auf dich.
+Con {} desaparecerían algunos mods, así que espera tu decisión.
+Avec {}, des mods disparaîtraient, alors ça attend ta décision.
+Com {} alguns mods sumiriam, então isso espera por você.
+С {} пропали бы некоторые моды, поэтому нужно ваше решение.
+{} 会让一些模组消失，因此等待你的决定。
+
+{} mods disappear
+{} Mods verschwinden
+Desaparecen {} mods
+{} mods disparaissent
+{} mods somem
+Исчезнут моды: {}
+{} 个模组会消失
+
+One mod disappears
+Ein Mod verschwindet
+Desaparece un mod
+Un mod disparaît
+Um mod some
+Исчезнет один мод
+一个模组会消失
+
+The new version no longer has them. Their blocks and items disappear from your world. A backup is made first, so you can go back.
+Die neue Version hat sie nicht mehr. Ihre Blöcke und Gegenstände verschwinden aus deiner Welt. Vorher wird alles gesichert, du kannst also zurück.
+La versión nueva ya no los tiene. Sus bloques y objetos desaparecen de tu mundo. Antes se hace una copia, así que puedes volver atrás.
+La nouvelle version ne les a plus. Leurs blocs et objets disparaissent de ton monde. Une sauvegarde est faite avant, tu peux donc revenir.
+A versão nova não os tem mais. Os blocos e itens deles somem do seu mundo. Antes é feito um backup, então dá para voltar.
+В новой версии их больше нет. Их блоки и предметы исчезнут из вашего мира. Сначала будет создана копия, так что можно вернуться.
+新版本不再包含它们。它们的方块和物品会从你的世界消失。会先做备份，所以你可以退回。
+
+Update anyway
+Trotzdem updaten
+Actualizar igualmente
+Mettre à jour quand même
+Atualizar mesmo assim
+Всё равно обновить
+仍然更新
+
+Change to {}?
+Zu {} wechseln?
+¿Cambiar a {}?
+Passer à {} ?
+Mudar para {}?
+Перейти на {}?
+切换到 {}？
+
+Newer mods: {}. Added mods: {}. A backup of your world is made first.
+Neuere Mods: {}. Zusätzliche Mods: {}. Vorher wird deine Welt gesichert.
+Mods más nuevos: {}. Mods añadidos: {}. Antes se hace una copia de tu mundo.
+Mods plus récents : {}. Mods ajoutés : {}. Ton monde est sauvegardé avant.
+Mods mais novos: {}. Mods adicionados: {}. Antes é feito um backup do seu mundo.
+Обновлённых модов: {}. Новых модов: {}. Сначала будет создана копия вашего мира.
+更新的模组：{}。新增的模组：{}。会先备份你的世界。
+
+Update the modpack now?
+Modpack jetzt aktualisieren?
+¿Actualizar el modpack ahora?
+Mettre à jour le modpack maintenant ?
+Atualizar o modpack agora?
+Обновить сборку сейчас?
+现在更新整合包吗？
+
+The server saves the world, makes a backup and starts again with the new version. Your friends need it too before they can join.
+Der Server speichert die Welt, macht eine Sicherung und startet mit der neuen Version neu. Auch deine Freunde brauchen sie, bevor sie wieder beitreten können.
+El servidor guarda el mundo, hace una copia y vuelve a arrancar con la versión nueva. Tus amigos también la necesitan antes de poder entrar.
+Le serveur enregistre le monde, fait une sauvegarde et redémarre avec la nouvelle version. Tes amis en ont besoin aussi avant de pouvoir rejoindre.
+O servidor salva o mundo, faz um backup e inicia de novo com a versão nova. Seus amigos também precisam dela antes de poder entrar.
+Сервер сохранит мир, создаст копию и запустится с новой версией. Друзьям она тоже понадобится, прежде чем они смогут зайти.
+服务器会保存世界、创建备份，并以新版本重新启动。朋友们也需要新版本才能加入。
+
+Updating the modpack
+Modpack wird aktualisiert
+Actualizando el modpack
+Mise à jour du modpack
+Atualizando o modpack
+Обновление сборки
+正在更新整合包
+
+Changing the files…
+Dateien werden getauscht…
+Cambiando los archivos…
+Échange des fichiers…
+Trocando os arquivos…
+Замена файлов…
+正在替换文件…
+
+The update stopped with an unknown error. Nothing was changed. Try again.
+Das Update hat mit einem unbekannten Fehler aufgehört. Es wurde nichts verändert. Versuche es noch einmal.
+La actualización se detuvo por un error desconocido. No se cambió nada. Inténtalo de nuevo.
+La mise à jour s'est arrêtée sur une erreur inconnue. Rien n'a changé. Réessaie.
+A atualização parou com um erro desconhecido. Nada foi alterado. Tente de novo.
+Обновление остановилось из-за неизвестной ошибки. Ничего не изменено. Попробуйте снова.
+更新因未知错误而停止。没有做任何更改，请重试。
+
+{} is in place.
+{} ist eingesetzt.
+{} ya está instalado.
+{} est en place.
+{} está no lugar.
+Установлено: {}.
+{} 已就位。
+
+The new version also brings its own settings, where you had changed some ({}). Yours are in the folder backups.
+Die neue Version bringt auch eigene Einstellungen mit, wo du welche geändert hattest ({}). Deine liegen im Ordner backups.
+La versión nueva también trae sus propios ajustes donde habías cambiado algunos ({}). Los tuyos están en la carpeta backups.
+La nouvelle version apporte aussi ses propres réglages là où tu en avais changé ({}). Les tiens sont dans le dossier backups.
+A versão nova também traz ajustes próprios onde você tinha mudado alguns ({}). Os seus estão na pasta backups.
+Новая версия принесла и свои настройки там, где вы их меняли ({}). Ваши лежат в папке backups.
+新版本也带来了自己的设置，覆盖了你改过的部分（{}）。你的设置在 backups 文件夹中。
+
+{} runs. Tell your friends that they need this version now.
+{} läuft. Sag deinen Freunden, dass sie jetzt diese Version brauchen.
+{} funciona. Di a tus amigos que ahora necesitan esta versión.
+{} tourne. Dis à tes amis qu'il leur faut maintenant cette version.
+{} está rodando. Diga aos seus amigos que agora precisam desta versão.
+{} работает. Скажите друзьям, что теперь им нужна эта версия.
+{} 已运行。告诉你的朋友，现在需要这个版本。
+
+Going back to the earlier version
+Zurück zur früheren Version
+Volviendo a la versión anterior
+Retour à la version précédente
+Voltando à versão anterior
+Возврат к прежней версии
+正在退回之前的版本
+
+Bringing the earlier version back…
+Die frühere Version wird zurückgeholt…
+Recuperando la versión anterior…
+Récupération de la version précédente…
+Trazendo a versão anterior de volta…
+Возвращаю прежнюю версию…
+正在恢复之前的版本…
+
+{} did not start here. Voxtide went back to {}, and your world is as it was before.
+{} ist hier nicht gestartet. Voxtide ist zu {} zurückgegangen, und deine Welt ist wie vorher.
+{} no arrancó aquí. Voxtide volvió a {}, y tu mundo está como antes.
+{} n'a pas démarré ici. Voxtide est revenu à {}, et ton monde est comme avant.
+{} não iniciou aqui. O Voxtide voltou para {}, e seu mundo está como antes.
+{} здесь не запустилась. Voxtide вернулся к {}, и ваш мир такой же, как раньше.
+{} 在这里无法启动。Voxtide 已退回 {}，你的世界和之前一样。
+
+The mods and settings from before the update return. Your world also goes back, to {}. The world you have now moves to the backups.
+Die Mods und Einstellungen von vor dem Update kommen zurück. Auch deine Welt geht zurück, auf den {}. Die jetzige Welt kommt zu den Sicherungen.
+Vuelven los mods y ajustes de antes de la actualización. Tu mundo también vuelve, al {}. El mundo que tienes ahora pasa a las copias.
+Les mods et réglages d'avant la mise à jour reviennent. Ton monde revient aussi, au {}. Le monde actuel va dans les sauvegardes.
+Os mods e ajustes de antes da atualização voltam. Seu mundo também volta, para {}. O mundo que você tem agora vai para os backups.
+Вернутся моды и настройки, которые были до обновления. Мир тоже вернётся, на {}. Нынешний мир переместится в копии.
+更新前的模组和设置会恢复。你的世界也会回到 {}。现在的世界会移到备份中。
+
+The mods and settings from before the update return. There is no backup of the world from that day, so it stays as it is. Blocks from new mods disappear.
+Die Mods und Einstellungen von vor dem Update kommen zurück. Von der Welt gibt es keine Sicherung von damals, sie bleibt also, wie sie ist. Blöcke aus neuen Mods verschwinden.
+Vuelven los mods y ajustes de antes de la actualización. No hay copia del mundo de ese día, así que se queda como está. Los bloques de mods nuevos desaparecen.
+Les mods et réglages d'avant la mise à jour reviennent. Il n'y a pas de sauvegarde du monde de ce jour-là, il reste donc comme il est. Les blocs des nouveaux mods disparaissent.
+Os mods e ajustes de antes da atualização voltam. Não há backup do mundo daquele dia, então ele fica como está. Blocos de mods novos somem.
+Вернутся моды и настройки, которые были до обновления. Копии мира с того дня нет, поэтому он останется как есть. Блоки из новых модов исчезнут.
+更新前的模组和设置会恢复。没有当天的世界备份，所以世界保持不变。新模组的方块会消失。
+
+{} is back.
+{} ist zurück.
+{} ha vuelto.
+{} est de retour.
+{} voltou.
+Возвращено: {}.
+{} 已恢复。
+
+The last update of the modpack was interrupted. The earlier version is back, and nothing is lost.
+Das letzte Update des Modpacks wurde unterbrochen. Die frühere Version ist zurück, und nichts ist verloren.
+La última actualización del modpack se interrumpió. Ha vuelto la versión anterior y no se ha perdido nada.
+La dernière mise à jour du modpack a été interrompue. La version précédente est de retour, et rien n'est perdu.
+A última atualização do modpack foi interrompida. A versão anterior voltou e nada se perdeu.
+Последнее обновление сборки было прервано. Прежняя версия возвращена, ничего не потеряно.
+上次整合包更新被中断。之前的版本已恢复，没有丢失任何内容。
+
+The modpack updates itself to version {}, because nobody is playing.
+Das Modpack aktualisiert sich auf Version {}, weil gerade niemand spielt.
+El modpack se actualiza solo a la versión {}, porque no juega nadie.
+Le modpack se met à jour en version {}, car personne ne joue.
+O modpack se atualiza para a versão {}, porque ninguém está jogando.
+Сборка обновляется до версии {}, потому что никто не играет.
+整合包正在自动更新到版本 {}，因为现在没有人在玩。
+
+Drop to update the modpack
+Loslassen, um das Modpack zu aktualisieren
+Suelta para actualizar el modpack
+Dépose pour mettre à jour le modpack
+Solte para atualizar o modpack
+Отпустите, чтобы обновить сборку
+松开以更新整合包
+
+It is compared with this server first. Your own mods stay.
+Es wird erst mit diesem Server verglichen. Deine eigenen Mods bleiben.
+Primero se compara con este servidor. Tus propios mods se quedan.
+Il est d'abord comparé à ce serveur. Tes propres mods restent.
+Primeiro é comparado com este servidor. Seus próprios mods ficam.
+Сначала она сравнивается с этим сервером. Ваши собственные моды останутся.
+会先与此服务器比较。你自己的模组会保留。
 """

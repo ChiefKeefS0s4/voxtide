@@ -219,11 +219,11 @@ def create(root, preset, source, java, address, agent, exe, status, pack=None, p
         with tempfile.TemporaryDirectory(dir=root,prefix=".pack-") as work:
             staging = Path(work)
             pack_handler(pack).prepare(pack,staging,profile,token,status)
-            return finish_setup(folder,preset,source,java,address,agent,exe,status,staging)
+            return finish_setup(folder,preset,source,java,address,agent,exe,status,staging,pack)
     return finish_setup(folder,preset,source,java,address,agent,exe,status)
 
 
-def finish_setup(folder,preset,source,java,address,agent,exe,status,staging=None):
+def finish_setup(folder,preset,source,java,address,agent,exe,status,staging=None,pack=None):
     folder.mkdir()
     try:
         args = install(folder, preset, source, java, status)
@@ -242,6 +242,13 @@ def finish_setup(folder,preset,source,java,address,agent,exe,status,staging=None
         (console / "host.json").write_text(json.dumps(config, indent=2))
         if staging:  # The import has sorted these mods already.
             (console / "care.json").write_text(json.dumps(dict(kept=sorted(path.name for path in (folder / "mods").glob("*.jar")))), encoding="utf-8")
+            import follow  # Late, because it builds on this module.
+            if pack.origin is None and isinstance(pack, modrinth_pack.Pack):
+                try:
+                    pack.origin = follow.identify(pack.path)
+                except (OSError, ValueError, KeyError, TypeError):
+                    pass  # Offline, or a pack that is not on Modrinth. A newer file can still be dropped onto the server.
+            follow.begin(folder, staging, pack, preset)
         if not system.ONE_APP:
             shutil.copyfile(exe, console / "Server Console.exe")
             import hosting
@@ -275,6 +282,8 @@ def export(dest, preset, source, exe, docs, pack=None):
             filename = "modrinth.mrpack" if provider=="modrinth" else "curseforge.zip"
             pack_handler(pack).write_export(pack, Path(temp)/filename)
             shared[provider] = True
+            if pack.origin:
+                shared["origin"] = pack.origin
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=2) as z:
             if not system.ONE_APP:  # Without the program inside, friends drop the ZIP onto their own Voxtide.
                 z.write(exe, "Voxtide.exe")

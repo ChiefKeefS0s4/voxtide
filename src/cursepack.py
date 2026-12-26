@@ -41,6 +41,7 @@ class Pack:
     required: list
     entries: list
     stamp: tuple
+    origin: dict = None  # Its page and version in a store, if known.
 
     def check(self, preset):
         if self.stamp != stamp(self.path):

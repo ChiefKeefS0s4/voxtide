@@ -41,6 +41,23 @@ class Version:
     entry: object
     game: str = ""
     loader: str = ""
+    facts: dict = None  # Which version it is, for a server that follows its pack.
+
+
+def mrpack(record):
+    """The pack file of a version on Modrinth, or None."""
+    choices=[f for f in record["files"] if f["filename"].lower().endswith(".mrpack")]
+    return max(choices,key=lambda f:bool(f.get("primary")),default=None)
+
+
+def about(provider, record, title=""):
+    """What identifies a version: its number for the store, its name for people, its day, and whether it is finished."""
+    if provider==MR:
+        return dict(version=record["id"],number=record["version_number"],date=record["date_published"],stage=record.get("version_type") or "release")
+    name=re.sub(r"(?i)\.zip$","",record.get("displayName") or record["fileName"])
+    short=re.sub(r"^[\s:_-]+","",name[len(title):]) if title and name.lower().startswith(title.lower()) else name  # "Homestead 1.2" is version 1.2.
+    return dict(version=str(record["id"]),number=short if re.search(r"\d",short) else name,date=record.get("fileDate") or "",
+                stage={2:"beta",3:"alpha"}.get(record.get("releaseType"),"release"))
 
 
 def api(provider, path, params, key=""):
@@ -134,13 +151,12 @@ def versions(project,game="",loader="",key=""):
             params["loaders"]=json.dumps([loader.lower()])
         records=api(MR,f"/project/{project.id}/version",params)
         for record in records:
-            choices=[f for f in record["files"] if f["filename"].lower().endswith(".mrpack")]
+            file=mrpack(record)
             kinds=[name for name in LOADERS if name.lower() in record["loaders"]]
-            if not choices or not kinds:
+            if not file or not kinds:
                 continue
-            file=max(choices,key=lambda f:bool(f.get("primary")))
             label=f"{record['version_number'][:48]}  ·  {', '.join(record['game_versions'][-2:])}  ·  {', '.join(kinds)}"
-            items.append(Version(label,file))
+            items.append(Version(label,file,facts=about(MR,record)))
     else:
         if game:
             params["gameVersion"]=game
@@ -157,7 +173,7 @@ def versions(project,game="",loader="",key=""):
                 mc=game or next((v for v in games if re.fullmatch(r"\d+(\.\d+){1,3}",v)),"")
                 kind=loader or next((v for v in games if v in LOADERS),"")
                 label=f"{record['displayName'][:48]}  ·  {mc}  {kind}"
-                items.append(Version(label,record,mc,kind))
+                items.append(Version(label,record,mc,kind,about(CF,record,project.title)))
             if not data["data"] or offset+50>=data["pagination"]["totalCount"]:
                 break
     if not items:
@@ -219,9 +235,17 @@ def curse_download(entry,path,status):
 
 
 def obtain(project,version,folder,key,status):
+    """Download a version. The pack remembers where it comes from."""
+    pack=collect(project,version,folder,key,status)
+    if version.facts:
+        pack.origin=dict(version.facts,provider=project.provider,project=str(project.id),title=project.title,link=project.link)
+    return pack
+
+
+def collect(project,version,folder,key,status):
     record=version.entry
     if project.provider==MR:
-        path=folder/"selected.mrpack"
+        path=folder/(re.sub(r'[<>:"/\\|?*\x00-\x1f]+'," ",f"{project.title} {version.label}").strip(" .")[:80]+".mrpack")  # The name appears when a download fails.
         mr.download([record["url"]],path,record["hashes"],record["size"],status)
         return mr.inspect(path)
     path=folder/"profile.zip"

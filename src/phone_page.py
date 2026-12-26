@@ -300,7 +300,7 @@ class PhoneConsole(PhonePage):
         if not self.phone_line or not self.phone_line.stands:
             return
         running = self.process is not None and self.server_started_at is not None
-        state = dict(state=self.status_var.get(), players=sorted(self.online), port=self.active_port or self.get_server_port(), backup=self.backing_up,
+        state = dict(state=self.status_var.get().replace("UPDATING", "CHECKING"), players=sorted(self.online), port=self.active_port or self.get_server_port(), backup=self.backing_up,
                      slots=self.number_of("max-players", 20), most=int(self.max_ram_var.get() or 0) if self.max_ram_var.get().isdigit() else 0,
                      address=self.playit_address_var.get().strip(), near=self.lan[:1], trouble=[t(cause) for cause in self.causes[:3]] if self.status_var.get() == "FAILED" else [])
         if state != self.phone_state or now or running and time.time() - self.phone_told > 4:

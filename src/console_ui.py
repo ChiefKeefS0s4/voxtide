@@ -21,6 +21,8 @@ import commands_page
 import doctor
 import drops
 import export_page
+import follow
+import follow_page
 import hosting
 import list_page
 import gamerules
@@ -54,6 +56,7 @@ STATES = {
     "STARTING": ("Starting", "stop", "STARTING", .55, True),
     "CHECKING": ("Checking", "", "CHECKING", .42, True),
     "REPAIRING": ("Repairing", "", "REPAIRING", .42, True),
+    "UPDATING": ("Updating", "", "UPDATING", .42, True),
     "READY": ("Online", "stop", "STOP", .8, False),
     "STOPPING": ("Saving", "", "SAVING", .45, True),
     "KILLING": ("Force stopping", "", "STOPPING", .2, True),
@@ -64,7 +67,7 @@ STATES = {
 GAMES = ["1.21.1", "1.20.1", "1.19.2", "1.18.2", "1.16.5", "1.12.2", "1.7.10"]  # Until the full list has arrived.
 
 
-class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, packs_page.PacksPage, export_page.ExportPage, commands_page.CommandsPage, phone_page.PhoneConsole, update_page.UpdatePage, drops.Drops):
+class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, packs_page.PacksPage, export_page.ExportPage, commands_page.CommandsPage, follow_page.FollowPage, phone_page.PhoneConsole, update_page.UpdatePage, drops.Drops):
     """Mixed into MinecraftLauncherApp."""
 
     @property
@@ -96,6 +99,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             self.stage.add(name)
         self.stage.add("Updates")
         self.stage.add("Phone")
+        self.stage.add("Pack")
         self.build_page("Home")
         self.build_page("Console")  # Always exists, so output has somewhere to go.
         self.rail.choice = page
@@ -119,7 +123,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
 
     def build_early(self, name):
         """In a quiet moment, before anyone opens the page. Not when that would search the internet."""
-        if name not in self.built and name not in ("Updates", "Phone") and not (name == "Mods" and self.mod_tab == "Get mods"):
+        if name not in self.built and name not in ("Updates", "Phone", "Pack") and not (name == "Mods" and self.mod_tab == "Get mods"):
             self.build_page(name)
             self.early[name] = self.stamp()
 
@@ -169,7 +173,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
         self.trouble = tk.Frame(right, bg=neon.BG)
         self.trouble.grid(row=2, column=0, sticky="ew", pady=(14, 0))
         neon.words(right, "Join with this address", 16, bold=True).grid(row=3, column=0, sticky="w", padx=8, pady=(16, 6))
-        self.join_rows = neon.Rows(right, on_button=self.join_pressed, on_open=self.join_pressed, height=68)
+        self.join_rows = neon.Rows(right, on_button=self.join_pressed, on_open=lambda row: self.pack_line_pressed(True) if row.data == "pack" else self.join_pressed(row), height=68)
         self.join_rows.grid(row=4, column=0, sticky="ew")
         line = tk.Frame(right, bg=neon.BG)
         line.grid(row=5, column=0, sticky="w", padx=2, pady=(14, 0))
@@ -196,7 +200,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
         return rows
 
     def refresh_join(self):
-        rows = self.join_addresses()
+        rows = self.join_addresses() + [row for row in [self.pack_row()] if row]
         self.join_rows.configure(height=round((68 * len(rows) + 2) * neon.scale_of(self.root)))
         self.join_rows.set(rows)
         if "Friends" in self.built:
@@ -207,6 +211,8 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
     def join_pressed(self, row):
         if row.data == "setup":
             self.go("Friends")
+        elif row.data == "pack":
+            self.pack_line_pressed()
         else:
             self.copy(row.title, f"Copied {row.title}. Friends paste it under Multiplayer, Direct Connection.")
 
@@ -466,7 +472,11 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
     # Dropped files
 
     def takes(self):
-        return ("pictures", "world", "server", "data") + (() if self.core.SERVER_MOD_LOADER == "vanilla" else ("mods",))
+        return ("pictures", "world", "server", "data") + (() if self.core.SERVER_MOD_LOADER == "vanilla" else ("mods",)) + (("pack",) if self.from_pack() else ())
+
+    def from_pack(self):
+        """Whether this server was made from a modpack, also by an older Voxtide."""
+        return bool(self.followed or self.offered_pack) or any((self.folder / name).is_file() for name in ("curseforge-import.json", "modrinth-import.json"))
 
     def drop_words(self, kind):
         world = ("Drop to use this world", "You are asked first. Your current world moves to the backups.")
@@ -475,7 +485,8 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             mods = ("This server runs without mods", "Make a Fabric, Forge, NeoForge or Quilt server in Voxtide to add mods.")
         return dict(mods=mods, world=world, server=world, pictures=("Drop to use this picture", "Friends see it in their server list."),
                     data=("Drop to add a data pack", "It goes into the current world."),
-                    pack=("A modpack makes a new server", "Drop it onto the launcher, the window with My servers."),
+                    pack=("Drop to update the modpack", "It is compared with this server first. Your own mods stay.") if self.from_pack() else
+                    ("A modpack makes a new server", "Drop it onto the launcher, the window with My servers."),
                     none=("This does not fit here", "Drop mod files, a world, data packs or pictures.")).get(kind)
 
     def take_drop(self, kind, paths):
@@ -488,6 +499,8 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             self.go("Mods")
             self.mod_nav.pick("Installed")
             self.add_data_packs(paths)
+        elif kind == "pack":
+            self.update_from_file(paths[0])
         elif kind == "pictures":
             self.go("Server list")
             self.add_pictures(paths)
@@ -1066,7 +1079,8 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             self.say("Save your public address first.", neon.AMBER)
             return
         kind = self.core.SERVER_MOD_LOADER
-        self.copy(t(f"Join my Minecraft server: {address}") + f"\nMinecraft {self.core.SERVER_GAME_VERSION}" + (f", {self.core.LOADER_NAMES.get(kind, kind)}" if kind != "vanilla" else ""),
+        self.copy(t(f"Join my Minecraft server: {address}") + f"\nMinecraft {self.core.SERVER_GAME_VERSION}" + (f", {self.core.LOADER_NAMES.get(kind, kind)}" if kind != "vanilla" else "") +
+                  (f"\n{self.pack_name()}\n{follow.page(self.followed)}".rstrip() if self.followed else ""),
                   "Copied a message with the address and version.")
 
     def get_playit(self):

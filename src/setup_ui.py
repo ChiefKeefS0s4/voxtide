@@ -229,7 +229,9 @@ class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops):
                 raise ValueError("This setup ZIP cannot be used. Something in it is missing or damaged. Ask your friend to make a new one.") from exc
             preset = provision.validate(*wishes)
             if data.get("modrinth") or data.get("curseforge"):
-                pack = self.read_pack(parts[-1])
+                pack, origin = self.read_pack(parts[-1]), data.get("origin")
+                if isinstance(origin, dict) and all(isinstance(value, str) for value in origin.values()) and {"provider", "project", "version", "number", "date", "title", "link", "stage"} <= set(origin):
+                    pack.origin = origin  # Then the friend's server finds new versions as well.
         except Exception as exc:
             temp.cleanup()
             self.say(trust.explain(exc, path.name), neon.RED)
