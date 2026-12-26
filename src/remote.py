@@ -619,6 +619,8 @@ class Line:
                 pass
 
     def live(self):
+        if "--self-test" in sys.argv:
+            return  # Whoever builds Voxtide may have a phone connected. The test must not take its service away.
         tries = 0
         while not self.closed:
             if not settings()["on"]:
