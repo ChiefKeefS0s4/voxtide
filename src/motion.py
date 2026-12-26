@@ -92,8 +92,7 @@ def sweep(root, pause=250):
         elif fresh > young:
             gc.collect(0)
         root.after(pause, look)
-    gc.disable()
-    root.bind("<Destroy>", lambda event: event.widget is root and gc.enable(), add="+")
+    gc.disable()  # It stays like this when the window closes. A helper that clears away pictures then would wait for the window forever, and keep the program from ending.
     root.after(pause, look)
 
 
@@ -179,6 +178,8 @@ class Beat:
             self.time += max(1, round((now - last) / self.screen)) * self.screen
             last = now
             self.again.clear()
+            if not self.alive:
+                return
             self.asked = time.perf_counter()
             self.called.set()
             try:

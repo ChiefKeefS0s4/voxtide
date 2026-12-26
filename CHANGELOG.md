@@ -13,6 +13,7 @@ A small one. The Mac version now lies right beside the one for Windows, and on W
 **Fixed**
 
 - On Windows, a Voxtide window could stop moving after another program had taken a picture of it, as some programs do while you share your screen. It only went on once you moved the mouse. Now it wakes up by itself.
+- If you closed Voxtide while it was still loading pictures of mods or packs, the window disappeared, but in rare cases the program kept running unseen. Now it always ends.
 
 ### Deutsch
 
@@ -25,6 +26,7 @@ Eine kleine Version. Die für den Mac liegt jetzt direkt neben der für Windows,
 **Behoben**
 
 - Unter Windows konnte ein Fenster von Voxtide stehen bleiben, nachdem ein anderes Programm ein Bild davon gemacht hatte. Manche Programme tun das, während du deinen Bildschirm teilst. Erst wenn du die Maus bewegt hast, ging es weiter. Jetzt wacht es von selbst wieder auf.
+- Wenn du Voxtide geschlossen hast, während es noch Bilder von Mods oder Packs geladen hat, war das Fenster zwar weg, aber das Programm konnte in seltenen Fällen unsichtbar weiterlaufen. Jetzt endet es immer.
 
 ## 1.6.2 - 2026-12-25
 
