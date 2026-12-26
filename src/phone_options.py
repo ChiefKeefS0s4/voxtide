@@ -8,6 +8,7 @@ import io
 import json
 import re
 import threading
+import time
 
 import gamerules
 import lang
@@ -22,6 +23,7 @@ class PhoneOptions:
     """Mixed into the console. Every wish answers with a word that says why not, with a dict, or with work for another thread."""
 
     phone_words, phone_art, phone_news, waits = {}, {}, None, False
+    patience = 7  # Seconds. After twelve the phone would hear that the console does not answer.
 
     def grant_option(self, wish):
         do, busy = wish["do"], self.checking or self.backing_up or self.installing_mods or bool(self.after_stop)
@@ -124,21 +126,22 @@ class PhoneOptions:
     def rule_words(self, code, game, mods):
         """Names and explanations of the rules in the phone's language. Without internet, or when it takes too long, the names are readable English."""
         if code not in self.phone_words:
-            found = {}
+            found, until = {}, time.time() + self.patience
 
-            def fetch():
+            def learn(name, *source):
                 try:
-                    found["texts"] = gamerules.official(game, code)
+                    found[name] = source[0](*source[1:])
                 except Exception as error:
                     neon.log(error)
-            worker = threading.Thread(target=fetch, daemon=True)
-            worker.start()
-            texts = gamerules.of_mods(mods, code)
-            worker.join(7)
-            texts = gamerules.index({**texts, **found.get("texts", {})})
-            if "texts" not in found:
-                return texts
-            self.phone_words = {**self.phone_words, code: texts}
+                if len(found) == 2:  # Only what is complete is kept. Until then every visit tries again.
+                    self.phone_words = {**self.phone_words, code: gamerules.index({**found["mods"], **found["official"]})}
+            workers = [threading.Thread(target=learn, args=args, daemon=True) for args in (("official", gamerules.official, game, code), ("mods", gamerules.of_mods, mods, code))]
+            for worker in workers:
+                worker.start()
+            for worker in workers:
+                worker.join(max(0, until - time.time()))
+            if code not in self.phone_words:
+                return gamerules.index({**found.get("mods", {}), **found.get("official", {})})
         return self.phone_words[code]
 
     def rule_from_phone(self, wish):
@@ -176,15 +179,15 @@ class PhoneOptions:
 
     def phone_mods(self, wish):
         mods = self.core.list_mod_files(self.folder) if self.core.SERVER_MOD_LOADER != "vanilla" else []
-        care, code = dict(self.care.off), wish.get("lang")
+        care, code, until = dict(self.care.off), wish.get("lang"), time.time() + self.patience
+        self.learn_mods(mods)
 
         def work():
             rows = []
-            for mod in mods:
-                name, key = modinfo.name_of(mod)[0], modinfo.name_of(mod)
-                if not self.mod_info.get(key):
-                    self.mod_info[key] = modinfo.read(mod["path"], self.core.inspect_mod_jar)
-                info = self.mod_info[key]
+            while time.time() < until and not all(self.mod_info.get(modinfo.name_of(mod)) for mod in mods):
+                time.sleep(.05)
+            for mod in mods:  # Whatever is not read by then shows the name of its file.
+                name, info = modinfo.name_of(mod)[0], self.mod_info.get(modinfo.name_of(mod)) or {}
                 rows.append(dict(key=name, title=info.get("name") or name, version=info.get("version") or "", note=lang.into(code, care[name]) if not mod["enabled"] and name in care else info.get("about") or "",
                                  on=mod["enabled"], art=self.small(name, info.get("art"))))
             return dict(ok=True, mods=sorted(rows, key=lambda row: row["title"].lower()))

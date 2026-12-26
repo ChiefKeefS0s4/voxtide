@@ -837,18 +837,23 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
     def refresh_mods(self):
         self.mods_cache = self.core.list_mod_files(self.folder) if self.core.SERVER_MOD_LOADER != "vanilla" else []
         self.refresh_packs()
-        fresh = [mod for mod in self.mods_cache if modinfo.name_of(mod) not in self.mod_info]
+        self.learn_mods(self.mods_cache, 600)  # When the page has flowed in.
+        self.render_mods()
+
+    def learn_mods(self, mods, wait=1):
+        """Read name, picture and description of every mod that is not known yet, in the background."""
+        fresh = [mod for mod in mods if modinfo.name_of(mod) not in self.mod_info]
         for mod in fresh:
             self.mod_info[modinfo.name_of(mod)] = {}
-        if fresh:
-            def work():
-                for mod in fresh:
-                    self.mod_info[modinfo.name_of(mod)] = modinfo.read(mod["path"], self.core.inspect_mod_jar)
+
+        def work():
+            for mod in fresh:
+                self.mod_info[modinfo.name_of(mod)] = modinfo.read(mod["path"], self.core.inspect_mod_jar)
+            self._post_ui(self.render_mods)
+            if modinfo.complete([self.mod_info[modinfo.name_of(mod)] for mod in fresh]):
                 self._post_ui(self.render_mods)
-                if modinfo.complete([self.mod_info[modinfo.name_of(mod)] for mod in fresh]):
-                    self._post_ui(self.render_mods)
-            self.root.after(600, threading.Thread(target=work, daemon=True).start)  # When the page has flowed in.
-        self.render_mods()
+        if fresh:
+            self.root.after(wait, threading.Thread(target=work, daemon=True).start)
 
     def render_mods(self, keep=True):
         if "Mods" not in self.built:
