@@ -12,6 +12,9 @@ private final class Follower {
 
     var moves: Bool { list.map { $0.isTracking || $0.isDragging || $0.isDecelerating } ?? false }
 
+    /// All lines fit into the window of the list. It already stands right then, and a jump to the end would push the newest line out of it.
+    var fits: Bool { list.map { $0.contentSize.height + $0.adjustedContentInset.top + $0.adjustedContentInset.bottom <= $0.bounds.height } ?? false }
+
     func watch(_ found: UIScrollView) {
         guard found !== list else { return }
         found.scrollsToTop = false
@@ -182,12 +185,21 @@ struct ConsoleView: View {
 
     /// To the newest line, unless somebody reads further up or moves the list right now. VoiceOver reads line by line, so there the list never jumps.
     private func stay(_ reader: ScrollViewProxy) {
-        if follower.follows, !follower.moves, !spoken { reader.scrollTo("end", anchor: .bottom) }
+        guard follower.follows, !follower.moves, !spoken else { return }
+        if follower.fits {
+            Task {  // The lines that have just arrived may be the ones that no longer fit. The list knows that a moment later.
+                try? await Task.sleep(for: .milliseconds(50))
+                if follower.follows, !follower.moves, !follower.fits { reader.scrollTo("end", anchor: .bottom) }
+            }
+        } else {
+            reader.scrollTo("end", anchor: .bottom)
+        }
     }
 
     /// The same with a movement one can see. The list only guesses how high the lines are that it has not shown yet, so the end is
     /// a little further than it thinks. The second step goes the rest of the way.
     private func glide(_ reader: ScrollViewProxy) {
+        guard !follower.fits else { return }
         withAnimation { reader.scrollTo("end", anchor: .bottom) }
         Task {
             try? await Task.sleep(for: .milliseconds(400))

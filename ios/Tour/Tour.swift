@@ -62,6 +62,7 @@ final class Tour: XCTestCase {
         app.buttons["tab-console"].tap()
         see(words("Steve joined the game"), "a line of the console")
         shot("console")
+        until("the newest of few lines can be seen", 5) { self.whole("<Alex> on my way with the wool") }
         let field = app.textFields["command"]
         field.tap()
         field.typeText("say Hello from the phone\n")
@@ -92,10 +93,7 @@ final class Tour: XCTestCase {
             gone(app.buttons["newest"], "the way back after moving the list")
         }
         until("the newest line can be seen") {
-            // Since iOS 27 a line that can be selected claims some room around it. Its words themselves are measured.
-            let exact = self.app.staticTexts["Line 400"]
-            let line = exact.exists ? exact : self.words("Line 400")
-            return line.exists && line.frame.maxY <= app.scrollViews["log"].frame.maxY + 1
+            self.whole("Line 400")
         }
         shot("many-lines")
 
@@ -155,6 +153,14 @@ final class Tour: XCTestCase {
 
     private func words(_ text: String) -> XCUIElement {
         app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    }
+
+    /// Whether this line of the console can be seen down to its lower edge. Since iOS 27 a line that can be selected claims some room
+    /// around it, so its words themselves are measured.
+    private func whole(_ text: String) -> Bool {
+        let exact = app.staticTexts[text]
+        let line = exact.exists ? exact : words(text)
+        return line.exists && line.frame.maxY <= app.scrollViews["log"].frame.maxY + 1
     }
 
     private func see(_ element: XCUIElement, _ what: String, _ seconds: TimeInterval = 15) {
