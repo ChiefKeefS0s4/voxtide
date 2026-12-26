@@ -90,7 +90,7 @@ struct ServerView: View {
             if width == .regular {
                 // Room for everything at once on an iPad.
                 HStack(alignment: .top, spacing: 18) {
-                    ScrollView { home(server) }.frame(width: 360)
+                    ScrollView { home(server) }.scrollBounceBehavior(.basedOnSize).frame(width: 360).mask { Fade(top: 12, bottom: 18) }
                     VStack(spacing: 14) {
                         tabs([.console, .players])
                         if page == .players { crowd(server) } else { console(server) }
@@ -99,7 +99,7 @@ struct ServerView: View {
                 .padding(.horizontal, 20)
             } else {
                 switch page {
-                case .home: ScrollView { home(server).padding(.horizontal, 20) }.mask { soft }
+                case .home: ScrollView { home(server).padding(.horizontal, 20) }.mask { Fade(bottom: 18).padding(.top, -60) }
                 case .console: console(server).padding(.horizontal, 12)
                 case .players: crowd(server).padding(.horizontal, 20)
                 }
@@ -110,15 +110,6 @@ struct ServerView: View {
     }
 
     @State private var typing = false
-
-    /// What rolls under the tabs fades out instead of being cut off.
-    private var soft: some View {
-        VStack(spacing: 0) {
-            Color.black
-            LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: 18)
-        }
-        .padding(.top, -60)
-    }
 
     private func console(_ server: Server) -> some View {
         ConsoleView(computer: computer, server: server, typing: $typing, notice: $notice)

@@ -216,9 +216,10 @@ struct Liquid: View {
         let t: Double = now * drop.speed
         let x: Double = (drop.x + 0.03 * sin(t * 1.7 + drop.seed)) * wide
         let y: Double = (drop.y + 0.025 * cos(t * 1.3 + drop.seed)) * high
+        let count = 36  // With only a few points, a big screen shows straight edges between them.
         var points: [CGPoint] = []
-        for step in 0..<9 {
-            let turn: Double = Double(step) * 2 * Double.pi / 9
+        for step in 0..<count {
+            let turn: Double = Double(step) * 2 * Double.pi / Double(count)
             let slow: Double = 0.13 * sin(turn * 2 + t * 2.1 + drop.seed)
             let quick: Double = 0.09 * sin(turn * 3 - t * 1.6 + drop.seed * 2)
             let reach: Double = far * (0.86 + slow + quick)
@@ -227,11 +228,24 @@ struct Liquid: View {
         }
         return Path { path in
             func between(_ a: CGPoint, _ b: CGPoint) -> CGPoint { CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2) }
-            path.move(to: between(points[8], points[0]))
-            for step in 0..<9 {
-                path.addQuadCurve(to: between(points[step], points[(step + 1) % 9]), control: points[step])
+            path.move(to: between(points[count - 1], points[0]))
+            for step in 0..<count {
+                path.addQuadCurve(to: between(points[step], points[(step + 1) % count]), control: points[step])
             }
             path.closeSubpath()
+        }
+    }
+}
+
+/// A mask for pages that roll. What leaves them fades out instead of being cut off.
+struct Fade: View {
+    var top: CGFloat = 0, bottom: CGFloat = 0
+
+    var body: some View {
+        VStack(spacing: 0) {
+            LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: top)
+            Color.black
+            LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: bottom)
         }
     }
 }

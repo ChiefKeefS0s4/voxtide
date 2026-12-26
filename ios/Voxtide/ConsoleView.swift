@@ -212,7 +212,8 @@ struct ConsoleView: View {
             if !line.time.isEmpty {
                 Text(verbatim: line.time).font(.system(.caption2, design: .monospaced)).foregroundStyle(Color.muted.opacity(0.7))
             }
-            Text(verbatim: line.text).font(.system(.footnote, design: .monospaced)).foregroundStyle(color(line.kind)).fixedSize(horizontal: false, vertical: true)
+            // Paths and names of classes are no language. Otherwise iOS breaks them like words and invents a hyphen that is not in the file's name.
+            Text(verbatim: line.text).font(.system(.footnote, design: .monospaced)).typesettingLanguage(Locale.Language(identifier: "zxx")).foregroundStyle(color(line.kind)).fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .textSelection(.enabled)
@@ -285,7 +286,7 @@ struct ConsoleView: View {
     private var entry: some View {
         HStack(spacing: 10) {
             Text(verbatim: "/").font(.system(.body, design: .monospaced).bold()).foregroundStyle(look.hues.b)
-            TextField(server.phase == .online ? "Type a command" : "The server is off.", text: $command)
+            TextField(prompt, text: $command)
                 .font(.system(.body, design: .monospaced))
                 .foregroundStyle(.white)
                 .textInputAutocapitalization(.never)
@@ -297,7 +298,9 @@ struct ConsoleView: View {
             Button { send(command) } label: {
                 Image(systemName: "paperplane.fill").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.night).frame(width: 44, height: 40).background(Cut(corner: 9).fill(look.hues.a))
             }
-            .disabled(command.trimmingCharacters(in: .whitespaces).isEmpty)
+            .disabled(blank)
+            .opacity(blank || server.phase != .online ? 0.35 : 1)
+            .animation(.easeOut(duration: 0.2), value: blank)
             .accessibilityLabel("Send")
             .accessibilityIdentifier("send")
         }
@@ -306,6 +309,17 @@ struct ConsoleView: View {
         .frame(minHeight: 52)
         .glass(12)
         .disabled(server.phase != .online)
+    }
+
+    private var blank: Bool { command.trimmingCharacters(in: .whitespaces).isEmpty }
+
+    /// What the empty field says. While the server starts or saves, it is not off.
+    private var prompt: LocalizedStringKey {
+        switch server.phase {
+        case .online: "Type a command"
+        case .off, .crashed: "The server is off."
+        default: server.phase.word
+        }
     }
 
     private func send(_ text: String) {

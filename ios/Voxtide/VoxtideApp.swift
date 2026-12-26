@@ -64,6 +64,7 @@ struct HomeView: View {
                 .frame(maxWidth: 1100)
                 .frame(maxWidth: .infinity)
             }
+            .mask { Fade(top: 12).ignoresSafeArea(edges: [.horizontal, .bottom]) }  // Nothing rolls under the clock.
             .refreshable {
                 for computer in shelf.computers { await computer.refresh() }
             }
