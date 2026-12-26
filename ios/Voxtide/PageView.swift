@@ -94,6 +94,9 @@ struct RowGroup: Identifiable, Equatable {
     let id: Int
     let title, note: String
     var rows: [Row]
+
+    /// Many buttons with nothing but a word stand side by side.
+    var short: Bool { rows.count > 3 && rows.allSatisfy { $0.kind == .button && $0.note.isEmpty && $0.buttons.isEmpty && $0.style.isEmpty } }
 }
 
 /// A page the way the computer describes it, and what its rows do.
@@ -330,9 +333,10 @@ struct PageRows: View {
                 Text(verbatim: group.title).font(.vox(18, .bold, for: .headline)).foregroundStyle(look.hues.a).accessibilityAddTraits(.isHeader).padding(.top, group.id == shown.first?.id ? 0 : 12).padding(.horizontal, 4)
             }
             if !group.note.isEmpty { Text(verbatim: group.note).font(.vox(13, for: .footnote)).foregroundStyle(Color.muted).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 4) }
-            ForEach(group.rows) { row in
-                RowView(row: row, chosen: chosen[row.id], working: working.contains(row.id), writing: $writing, ask: press, send: { send($0, $1) }, open: open)
-                    .disabled(!sheet.computer.here)
+            if group.short {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 8)], spacing: 8) { ForEach(group.rows) { view($0, tall: true) } }
+            } else {
+                ForEach(group.rows) { view($0) }
             }
         }
         if sheet.loaded, shown.isEmpty, sheet.note.isEmpty, !sheet.find.isEmpty || !find.isEmpty {
@@ -351,19 +355,24 @@ struct PageRows: View {
             }
             .background {
                 Color.clear.sheet(item: $doubt) { asked in
-                    Choice(title: Text(verbatim: asked.warning.title), text: Text(verbatim: asked.warning.text), answers: [.init(verbatim: asked.warning.yes, .danger) { send(asked.row, asked.value) }])
+                    Choice(title: Text(verbatim: asked.warning.title), text: Text(verbatim: asked.warning.text), answers: [.init(verbatim: asked.warning.yes, .danger) { send(asked.row, asked.value, sure: true) }])
                         .environment(\.look, look)
                 }
             }
             .sensoryFeedback(.success, trigger: sheet.done)
     }
 
+    private func view(_ row: Row, tall: Bool = false) -> some View {
+        RowView(row: row, chosen: chosen[row.id], working: working.contains(row.id), tall: tall, writing: $writing, ask: press, send: { send($0, $1) }, open: open)
+            .disabled(!sheet.computer.here)
+    }
+
     private func press(_ row: Row) {
         if let form = row.form { question = Question(row: row, form: form) } else { send(row, "") }
     }
 
-    private func send(_ row: Row, _ value: String, who: String = "") {
-        if let warning = row.option?.warning, warning.at == value, doubt == nil {
+    private func send(_ row: Row, _ value: String, who: String = "", sure: Bool = false) {
+        if !sure, let warning = row.option?.warning, warning.at == value {
             doubt = Doubt(row: row, value: value, warning: warning)
             return
         }
@@ -426,6 +435,7 @@ private struct RowView: View {
     let row: Row
     let chosen: String?
     let working: Bool
+    let tall: Bool  // Beside others, all are as high as the highest one.
     @Binding var writing: Bool
     let ask: (Row) -> Void
     let send: (Row, String) -> Void
@@ -521,7 +531,7 @@ private struct RowView: View {
             if working { ProgressView().tint(main ? Color.night : look.hues.a) } else if arrow { Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.muted) }
         }
         .padding(14)
-        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: 52, maxHeight: tall ? .infinity : nil, alignment: .leading)
         .background { if main { Cut(corner: 12).fill(LinearGradient(colors: [look.hues.a, look.hues.c, look.hues.b], startPoint: .leading, endPoint: .trailing)).glow(look.hues.a, 8) } }
         .modifier(Glass(on: !main, lit: row.color))
     }
@@ -664,7 +674,7 @@ private struct FormView: View {
                 }
                 Button(action: finish) { Text(verbatim: form.yes).frame(maxWidth: .infinity) }
                     .buttonStyle(.vox(form.danger ? .danger : .main)).disabled(!ready).accessibilityIdentifier("answer")
-                Button { dismiss() } label: { Text("Cancel").frame(maxWidth: .infinity) }.buttonStyle(.vox)
+                Button { dismiss() } label: { Text("Cancel").frame(maxWidth: .infinity) }.buttonStyle(.vox).accessibilityIdentifier("cancel")
             }
             .padding(24)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { high = $0 }

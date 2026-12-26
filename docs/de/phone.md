@@ -7,13 +7,18 @@ Die Server laufen weiterhin in Voxtide auf deinem PC oder Mac. Die App ist die F
 ## Was du damit machen kannst
 
 - Alle deine Server sehen, mit Zustand, Spielern und Speicher, und sie starten, stoppen oder neu starten. Das Fenster des Servers muss dafür nicht offen sein.
-- Die Konsole live mitlesen, durchsuchen und Befehle senden. Die wichtigsten gibt es als Knöpfe.
-- Sehen, wer online ist, und jemanden kicken, bannen, erlauben oder zum Operator machen.
+- Die Konsole live mitlesen, durchsuchen und Befehle senden. Alle Befehle, die Voxtide als Knöpfe hat, gibt es auch hier, und wenn einer für einen Spieler gedacht ist, fragt dich die App, für wen.
+- Sehen, wer online ist, und jemanden kicken, bannen, erlauben oder zum Operator machen. Du kannst sie auch nur für ein paar Stunden bannen, ihren Spielmodus ändern oder jemanden hereinlassen, der noch nie bei dir war.
 - Ein Backup der Welt anlegen, bevor du etwas Gewagtes ausprobierst, und dorthin zurückkehren, wenn es schiefging.
 - Unter **Mehr** die Einstellungen des Servers und die Spielregeln von Minecraft ändern, von der Schwierigkeit bis zu der Frage, ob du nach dem Tod deine Sachen behältst. Die App sagt dir, was sofort gilt und was einen Neustart braucht.
-- Einzelne Mods aus- und wieder einschalten. Änderst du mehrere, startet der Server für alle nur einmal neu.
+- Neue Mods, Datenpakete und Texturpakete auf Modrinth und CurseForge suchen und mit einem Tipp installieren. Mods kannst du entfernen oder aus- und wieder einschalten. Schaltest du mehrere aus, startet der Server für alle nur einmal neu.
+- Farben, Texte und Bild aussuchen, die deine Freunde in der Serverliste von Minecraft sehen, und ihnen Befehle wie `/home` und `/spawn` geben.
+- Einem Freund die Adresse deines Servers schicken, eine andere Welt vom Computer holen, dein Modpack und Voxtide selbst aktualisieren.
+- Wenn der Server nicht gestartet ist, nachlesen, woran es lag, und Voxtide die schuldige Mod ausschalten lassen.
 
-Die App hat dieselben acht Looks und sieben Sprachen wie Voxtide. Sie braucht iOS oder iPadOS 17 oder neuer, und auf dem Computer Voxtide 1.5.0 oder neuer. Einstellungen, Regeln, Mods und die Liste der Backups brauchen 1.8.0.
+Die App hat dieselben acht Looks und sieben Sprachen wie Voxtide. Sie braucht iOS oder iPadOS 17 oder neuer, und auf dem Computer Voxtide 1.5.0 oder neuer. Einstellungen, Regeln, Mods und die Liste der Backups brauchen 1.8.0, alles andere unter **Mehr** braucht 1.9.0.
+
+Ein paar Dinge bleiben mit Absicht am Computer: einen neuen Server anlegen, weil du dort die Lizenz von Minecraft akzeptieren musst, der Befehl, der Java startet, Anmeldungen bei anderen Diensten, und das Auswählen von Dateien und Ordnern.
 
 ## So bekommst du die App
 
@@ -68,7 +73,7 @@ Wer deinen Server steuert, kann sich auch selbst zum Operator machen. Deshalb ha
 - **Entfernen** neben einem Gerät sperrt es sofort aus. Mach das, falls du dein Handy verlierst.
 - Es gibt keinen Voxtide-Server dazwischen, und niemand sammelt etwas darüber.
 
-Die App kann nur das, was auf ihren Knöpfen steht, und dazu die Befehle, die du für Minecraft eintippst. Dateien oder Programme auf deinem Computer kann sie nicht öffnen. Die Lizenz von Minecraft akzeptierst du selbst am Computer, einmal für jeden Server.
+Die App kann nur das, was auf ihren Knöpfen steht, und dazu die Befehle, die du für Minecraft eintippst. Dateien oder Programme auf deinem Computer kann sie nicht öffnen. Mods kann sie holen, aber nur von Modrinth und CurseForge. Eine Mod ist ein Programm, das auf deinem Computer läuft, also such sie genauso sorgfältig aus wie dort. Die Lizenz von Minecraft akzeptierst du selbst am Computer, einmal für jeden Server.
 
 ## Wenn die App den Computer nicht findet
 

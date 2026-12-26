@@ -12,6 +12,8 @@ Open `Voxtide.xcodeproj` with Xcode 16.4 or newer. The app needs iOS 17 and uses
 | `PairView.swift` | The camera, and the question before pairing |
 | `ServerView.swift`, `Orb.swift` | A server, and the round button that starts it |
 | `ConsoleView.swift`, `PeopleView.swift` | The console and the players |
+| `MoreView.swift`, `OptionsView.swift` | The page **More**, settings, game rules, backups and mods |
+| `PageView.swift` | Draws every other page the way the computer describes it |
 | `Look.swift` | Colors, glass, buttons and the liquid in the background |
 
 How the two sides talk to each other is described in [Building Voxtide](../docs/building.md#how-the-phone-reaches-the-computer).

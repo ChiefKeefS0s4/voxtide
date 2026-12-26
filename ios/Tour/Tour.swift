@@ -56,10 +56,11 @@ final class Tour: XCTestCase {
         RunLoop.current.run(until: .now.addingTimeInterval(3))  // Both players are there then.
         shot("online")
 
-        // TOUR_PART "talk" or "options" walks only one half, so that two devices can share the way.
+        // TOUR_PART "talk", "options" or "pages" walks only one part, so that several devices can share the way.
         let part = given["TOUR_PART"] ?? ""
-        if part != "options" { talk() }
-        if part != "talk" { change() }
+        if part.isEmpty || part == "talk" { talk() }
+        if part.isEmpty || part == "options" { change() }
+        if part == "pages" { browse() }
 
         // Stop. Somebody is playing, so the app asks first.
         if app.buttons["tab-home"].exists { app.buttons["tab-home"].tap() }
@@ -167,12 +168,170 @@ final class Tour: XCTestCase {
         see(steve, "a player")
         shot("players")
         steve.tap()
-        see(app.buttons["do-op"], "what can be done with a player")
+        flip("option-player/op/Steve")
         shot("player")
-        app.buttons["do-op"].tap()
-        until("operator", 20) { !self.app.buttons["do-op"].exists }
+        app.buttons["close"].tap()
+        gone(app.buttons["close"], "the page of the player")
         until("the list shows the new right", 20) { steve.label != "" && steve.staticTexts.count + steve.label.split(separator: ",").count > 2 }
         shot("operator")
+    }
+
+    /// The pages the computer describes by itself. The pretend server and its store come from the test script.
+    private func browse() {
+        // Every command as a button, and the question who is meant.
+        app.buttons["tab-console"].tap()
+        press("all-commands")
+        see(app.buttons["do-quick/do/Rain"], "the commands")
+        find("do-quick/do/Heal").tap()
+        press("who-Steve")
+        shot("who")
+        app.buttons["answer"].tap()
+        gone(app.buttons["answer"], "the question who is meant")
+        shot("commands")
+        find("do-quick/do/Who is online").tap()
+        see(toast, "the answer of the server")
+        shot("answer")
+        app.buttons["close"].tap()
+        gone(app.buttons["close"], "the commands")
+
+        // The players, with a button for somebody who is not there yet.
+        app.buttons["tab-players"].tap()
+        press("do-player/add")
+        see(app.textFields["field-0"], "the field for a name")
+        shot("add-player")
+        press("cancel")
+        gone(app.textFields["field-0"], "the question for a name")
+        shot("players")
+        app.buttons["player-Steve"].tap()
+        see(app.switches["option-player/op/Steve"], "the page of a player")
+        shot("player")
+        app.buttons["close"].tap()
+        gone(app.buttons["close"], "the page of the player")
+
+        // The overview, and one page after the other.
+        app.buttons["tab-more"].tap()
+        see(find("place-voxtide"), "the last page of the overview")
+        shot("overview")
+        for name in ["friends", "worlds", "packs", "voxtide"] {
+            find("place-\(name)").tap()
+            see(app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'row-' OR identifier BEGINSWITH 'do-' OR identifier BEGINSWITH 'open-'")).firstMatch, "something on the page \(name)")
+            shot(name)
+            back()
+        }
+
+        // Commands for friends.
+        find("place-commands").tap()
+        flip("option-commands/on")
+        write("text-commands/welcome", "Hello there", save: "save-commands/welcome")
+        shot("friends-commands")
+        scroll()
+        shot("friends-commands-below")
+        back()
+
+        // The text in the server list gets a color, and a second one beside it.
+        find("place-list").tap()
+        press("do-list/add")
+        app.textFields["field-0"].tap()
+        app.textFields["field-0"].typeText("Open tonight")
+        app.buttons["answer"].tap()
+        see(find("open-text 1"), "the second text")
+        find("open-text 0").tap()
+        press("color-#55FFFF")
+        shot("text")
+        back()
+        until("the list is back") { self.app.buttons["open-text 0"].exists }
+        shot("list")
+        back()
+
+        // Every setting, with a search.
+        find("place-all").tap()
+        app.textFields["find"].tap()
+        app.textFields["find"].typeText("seed")
+        write("text-all/level-seed", "42", save: "save-all/level-seed")
+        shot("all")
+        back()
+
+        // A mod out of the store, and an older version of it.
+        find("place-mods").tap()
+        press("get-mods")
+        see(find("row-project Modrinth:0"), "the first mod of the store")
+        shot("store")
+        app.textFields["find"].tap()
+        app.textFields["find"].typeText("lamp")
+        until("only one is left") { !self.app.descendants(matching: .any)["row-project Modrinth:1"].exists }
+        app.textFields["find"].typeText("\n")
+        app.buttons["open-builds mods Modrinth:0"].tap()
+        let old = app.buttons["do-store/mods/Modrinth:0 lamps-1.jar"]
+        see(old, "an older version")
+        shot("versions")
+        old.tap()
+        press("answer")
+        until("the server starts again", 20) { self.app.descendants(matching: .any)["page"].exists }
+        back()
+        back()
+        until("the new mod is in the list", 60) { self.app.switches["mod-lamps-1.jar"].exists }
+        shot("mods")
+        back()
+
+        // Something goes wrong, and the app shows what helps.
+        app.buttons["tab-console"].tap()
+        let field = app.textFields["command"]
+        until("online again", 40) { field.isEnabled }
+        field.tap()
+        field.typeText("say break it\n")
+        if app.buttons["hide"].exists { app.buttons["hide"].tap() }
+        if app.buttons["tab-home"].exists { app.buttons["tab-home"].tap() }
+        see(app.buttons["what-helps"], "the way to what helps", 30)
+        shot("trouble")
+        app.buttons["what-helps"].tap()
+        let solve = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'do-trouble/solve'")).firstMatch
+        see(solve, "the button that repairs it")
+        shot("what-helps")
+        solve.tap()
+        if app.buttons["tab-home"].exists { app.buttons["tab-home"].tap() }
+        until("online without the broken mod", 60) { self.app.buttons["restart"].isEnabled }
+        RunLoop.current.run(until: .now.addingTimeInterval(3))
+        if app.buttons["place-settings"].exists { return }
+        if !app.buttons["tab-home"].exists { back() }
+    }
+
+    /// Waits for a button and taps it when it stands still.
+    private func press(_ name: String) {
+        let button = app.buttons[name].firstMatch
+        see(button, name)
+        until("\(name) can be tapped") { button.isHittable }
+        button.tap()
+    }
+
+    /// On an iPad the pages are on the right side, so the finger stays there.
+    private func scroll() {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.72)), end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.4))
+        start.press(forDuration: 0.02, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.1)
+    }
+
+    private func back() {
+        press("back-more")
+        RunLoop.current.run(until: .now.addingTimeInterval(0.7))
+    }
+
+    /// Scrolls until something can be tapped.
+    private func find(_ name: String) -> XCUIElement {
+        let wanted = app.descendants(matching: .any)[name].firstMatch
+        for turn in 0..<14 {
+            if wanted.waitForExistence(timeout: turn == 0 ? 4 : 0.5), wanted.isHittable, wanted.frame.maxY < app.frame.maxY - 90 { return wanted }
+            scroll()
+        }
+        shot("missing")
+        XCTFail("Not there: \(name)\n\(app.debugDescription)")
+        return wanted
+    }
+
+    private func write(_ name: String, _ text: String, save: String) {
+        let field = find(name)
+        field.tap()
+        field.typeText(text)
+        press(save)
+        gone(app.buttons[save], "the button to save")
     }
 
     /// Settings, game rules and mods.
