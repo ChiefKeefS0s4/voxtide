@@ -6,9 +6,12 @@ import SwiftUI
 @MainActor @Observable
 private final class Follower {
     private(set) var follows = true
+    /// Grows whenever the list has come to rest after a finger moved it.
+    private(set) var rests = 0
     @ObservationIgnored private weak var list: UIScrollView?
     @ObservationIgnored private var offset: NSKeyValueObservation?
     @ObservationIgnored private var waits = false
+    @ObservationIgnored private var rolls = false
 
     var moves: Bool { list.map { $0.isTracking || $0.isDragging || $0.isDecelerating } ?? false }
 
@@ -27,7 +30,16 @@ private final class Follower {
     func again() { follows = true }
 
     private func moved() {
-        guard moves, !waits else { return }
+        guard moves else { return }
+        if !rolls {
+            rolls = true
+            Task {
+                while moves { try? await Task.sleep(for: .milliseconds(60)) }
+                rolls = false
+                rests += 1
+            }
+        }
+        guard !waits else { return }
         waits = true
         Task {  // A moment later, because the list may be in the middle of its layout.
             waits = false
@@ -169,6 +181,7 @@ struct ConsoleView: View {
             }
             .onChange(of: computer.lines.last?.id) { stay(reader) }
             .onChange(of: follower.follows) { if follower.follows, !follower.moves, !spoken { glide(reader) } }
+            .onChange(of: follower.rests) { if follower.follows, !spoken { glide(reader) } }  // A swipe may end just before the newest line.
             .onChange(of: focused) {
                 Task {  // The keyboard takes a moment to open or close.
                     try? await Task.sleep(for: .milliseconds(450))
