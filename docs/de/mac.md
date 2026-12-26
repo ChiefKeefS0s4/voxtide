@@ -1,6 +1,6 @@
 # Voxtide auf dem Mac
 
-Das hier ist eine Testversion. Sie kann dasselbe wie die Version für Windows, ist bisher aber nur auf den Testrechnern von GitHub gelaufen: einem mit Apple-Chip und einem mit Intel-Prozessor, beide mit macOS 15. Einen ganzen Abend hat noch niemand darauf gespielt. Fang also mit einer neuen Welt an. Und wenn du eine ausprobieren willst, die dir wichtig ist, mach vorher eine Kopie davon.
+Das hier ist eine Testversion. Sie kann dasselbe wie die Version für Windows und läuft auf einem MacBook mit M1 und auf den Testrechnern von GitHub, einem mit Apple-Chip und einem mit Intel-Prozessor, alle mit macOS 15. Einen ganzen Abend hat aber noch niemand darauf gespielt. Fang also mit einer neuen Welt an. Und wenn du eine ausprobieren willst, die dir wichtig ist, mach vorher eine Kopie davon.
 
 Du brauchst macOS 11 oder neuer, mindestens 8 GB Arbeitsspeicher und ein paar GB freien Platz.
 
@@ -10,8 +10,8 @@ Du brauchst macOS 11 oder neuer, mindestens 8 GB Arbeitsspeicher und ein paar GB
 
 | Dort steht | Das lädst du herunter |
 | --- | --- |
-| **Chip** Apple M1, M2, M3 oder ein anderer M-Chip | [Voxtide-Mac-Apple-chip.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.2/Voxtide-Mac-Apple-chip.dmg) |
-| **Prozessor** Intel | [Voxtide-Mac-Intel.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.2/Voxtide-Mac-Intel.dmg) |
+| **Chip** Apple M1, M2, M3 oder ein anderer M-Chip | [Voxtide-Mac-Apple-chip.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Mac-Apple-chip.dmg) |
+| **Prozessor** Intel | [Voxtide-Mac-Intel.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Mac-Intel.dmg) |
 
 Öffne die Datei und zieh **Voxtide** auf den Ordner **Programme** daneben. Danach kannst du das Image auswerfen und den Download löschen.
 
@@ -34,7 +34,7 @@ Das machst du nur ein einziges Mal, auch für spätere Updates. Die Ausnahme gil
 > [!IMPORTANT]
 > Meldet macOS, dass die App beschädigt ist oder Schadsoftware enthält, öffne sie nicht. Lösch sie, lade sie von dieser Seite neu herunter und [sag uns Bescheid](https://github.com/ChiefKeefS0s4/voxtide/issues), wenn die Meldung wiederkommt.
 
-Wenn du sichergehen willst, dass dein Download die Datei ist, die GitHub gebaut hat, vergleich ihren Fingerabdruck. Tipp `shasum -a 256` und ein Leerzeichen ins Terminal, zieh die Datei in das Fenster und drück die Eingabetaste. Dieselbe lange Nummer muss auf der [Seite der Version](https://github.com/ChiefKeefS0s4/voxtide/releases/tag/mac-v1.6.2) stehen.
+Wenn du sichergehen willst, dass dein Download die Datei ist, die GitHub gebaut hat, vergleich ihren Fingerabdruck. Tipp `shasum -a 256` und ein Leerzeichen ins Terminal, zieh die Datei in das Fenster und drück die Eingabetaste. Dieselbe lange Nummer muss auf der [Seite der Version](https://github.com/ChiefKeefS0s4/voxtide/releases/latest) unter **Assets** neben der Datei stehen.
 
 ## Was anders ist als unter Windows
 

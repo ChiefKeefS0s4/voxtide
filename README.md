@@ -9,9 +9,13 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe"><b>Download for Windows</b></a>
-&nbsp;·&nbsp; <a href="docs/en/mac.md"><b>Try it on a Mac</b></a>
-&nbsp;·&nbsp; <a href="docs/en/phone.md"><b>The iPhone app</b></a>
+<b>Download</b> &nbsp; <a href="https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe"><b>for Windows</b></a>
+&nbsp;·&nbsp; <a href="https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Mac-Apple-chip.dmg"><b>for a Mac with an Apple chip</b></a>
+&nbsp;·&nbsp; <a href="https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Mac-Intel.dmg"><b>for a Mac with an Intel processor</b></a>
+</p>
+
+<p align="center">
+<a href="docs/en/phone.md">The iPhone app</a>
 &nbsp;·&nbsp; <a href="docs/en/first-server.md">Set up your first server</a>
 &nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a>
 &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a>
@@ -109,7 +113,15 @@ One thing it won't do is turn off a mod that worked before. Your world may conta
 
 ## Install
 
-You need Windows 10 or 11 (64 bit), at least 8 GB of memory and a few GB of free space. Big modpacks want 16 GB if you play on the same PC.
+| Your computer | Download |
+| --- | --- |
+| Windows 10 or 11 (64 bit) | **[Voxtide-Setup.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe)** |
+| Mac with an Apple chip (M1, M2, M3 and so on) | **[Voxtide-Mac-Apple-chip.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Mac-Apple-chip.dmg)** |
+| Mac with an Intel processor | **[Voxtide-Mac-Intel.dmg](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Mac-Intel.dmg)** |
+
+These are always the newest files. You need at least 8 GB of memory and a few GB of free space. Big modpacks want 16 GB if you play on the same computer.
+
+### On Windows
 
 Download **[Voxtide-Setup.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Setup.exe)**, open it and press **Install**. Language, colors and folders can be changed on the same page. It needs no administrator rights and no account. If you'd rather not install anything, [Voxtide-Portable.exe](https://github.com/ChiefKeefS0s4/voxtide/releases/latest/download/Voxtide-Portable.exe) is the same program and runs from any folder.
 
@@ -120,9 +132,11 @@ From then on Voxtide keeps itself up to date. When there is a new version, a glo
 
 ### On a Mac
 
-There's a test version for macOS 11 and newer, for [Macs with an Apple chip](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.2/Voxtide-Mac-Apple-chip.dmg) and for [Macs with an Intel processor](https://github.com/ChiefKeefS0s4/voxtide/releases/download/mac-v1.6.2/Voxtide-Mac-Intel.dmg). It does everything described here. What it hasn't had yet is a long evening with real players, so start with a new world.
+Open the disk image and drag Voxtide onto the Applications folder next to it. If you don't know which chip your Mac has, open the Apple menu and choose **About This Mac**. You need macOS 11 or newer.
 
-Your Mac stops the first start, for the same reason Windows does. The [Mac guide](docs/en/mac.md) shows how to allow it, and what else is different.
+Your Mac stops the first start, for the same reason Windows does. The [Mac guide](docs/en/mac.md#the-first-start) shows how to allow it, and what else is different.
+
+The Mac version does everything described here and updates itself as well. We still call it a test version, because it hasn't had a long evening with real players yet. So start with a new world.
 
 ## Guides
 
