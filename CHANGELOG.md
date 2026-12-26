@@ -2,6 +2,26 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.9.1 - 2026-12-26
+
+Three things from 1.9.0 did not work with the app when Voxtide runs on Windows. This version repairs them.
+
+- **The stores open at the first try.** When you looked for mods, data packs or texture packs from your iPhone or iPad, the first visit and many searches ended with an error. Now the results appear right away.
+- **Bold and the other styles in the server list.** You can change them from the app again.
+- **Playit from the app.** Turning on "Start Playit with the server" ended with an error if Voxtide did not know yet where Playit is on your computer. Now Voxtide looks for it, and tells you if Playit has to be installed first.
+
+The app on your phone stays as it is, only Voxtide on your computer needs this update. The version for the Mac was not affected and works as before.
+
+### Deutsch
+
+Drei Dinge aus 1.9.0 gingen mit der App nicht, wenn Voxtide unter Windows läuft. Diese Version behebt sie.
+
+- **Die Stores öffnen sich beim ersten Versuch.** Wenn du vom iPhone oder iPad aus nach Mods, Datenpaketen oder Texturpaketen gesucht hast, endeten der erste Besuch und viele Suchen mit einem Fehler. Jetzt erscheinen die Ergebnisse sofort.
+- **Fett und die anderen Schriftstile in der Serverliste.** Du kannst sie wieder von der App aus ändern.
+- **Playit von der App aus.** „Playit mit dem Server starten“ endete mit einem Fehler, wenn Voxtide noch nicht wusste, wo Playit auf deinem Computer liegt. Jetzt sucht Voxtide danach und sagt dir, wenn du Playit erst installieren musst.
+
+Die App auf deinem Handy bleibt, wie sie ist, nur Voxtide auf deinem Computer braucht dieses Update. Die Version für den Mac war nicht betroffen und läuft wie bisher.
+
 ## 1.9.0 - 2026-12-26
 
 Almost everything the console on your computer can do now works from your iPhone or iPad as well. Most of it is on the page **More** of a server.

@@ -16,7 +16,7 @@ Voxtide on your PC or Mac still runs the servers. The app is a remote control fo
 - Send the address of your server to a friend, bring in another world from the computer, update your modpack and Voxtide itself.
 - If the server didn't start, read what went wrong and let Voxtide turn off the mod that is to blame.
 
-The app has the same eight looks and seven languages as Voxtide. It needs iOS or iPadOS 17 or newer, and Voxtide 1.5.0 or newer on the computer. Settings, rules, mods and the list of backups need 1.8.0, everything else under **More** needs 1.9.0.
+The app has the same eight looks and seven languages as Voxtide. It needs iOS or iPadOS 17 or newer, and Voxtide 1.5.0 or newer on the computer. Settings, rules, mods and the list of backups need 1.8.0, everything else under **More** needs 1.9.1.
 
 A few things stay at the computer on purpose: creating a new server, because you have to accept Minecraft's license there, the command that starts Java, signing in to other services, and choosing files or folders.
 

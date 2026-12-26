@@ -1,5 +1,5 @@
 """Quick check before a build: the code compiles, no name is used without being defined, no part of a window hides a method of another one,
-the texts are complete and the version has patch notes.
+nothing needs a newer Python than the one in the Windows file, the texts are complete and the version has patch notes.
 
 python tools/check.py            check everything
 python tools/check.py notes      print the text for the release page: the downloads, and what is new
@@ -16,6 +16,15 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "src"
 BLANK = re.compile(r"\{\d*\}")
+OLDEST = (3, 8)  # Voxtide for Windows is built with it, the one for the Mac with a newer one. What only the Mac knows would fail on Windows, and only once somebody presses the button.
+NEWER = {  # What came after it. The list holds what somebody is likely to use, not everything.
+    "names": {"removeprefix", "removesuffix", "is_relative_to", "with_stem", "with_segments", "hardlink_to", "is_junction", "full_match", "randbytes", "to_thread", "bit_count", "pairwise", "batched",
+              "file_digest", "nextafter", "lcm", "TaskGroup", "ExceptionGroup", "add_note", "get_annotations", "getencoding", "process_cpu_count"},
+    "dotted": {"functools.cache", "datetime.UTC", "ast.unparse", "asyncio.timeout", "asyncio.Runner", "typing.Self", "typing.Annotated", "itertools.batched"},
+    "options": {"shutdown(cancel_futures=)", "zip(strict=)", "dataclass(slots=)", "dataclass(kw_only=)", "field(kw_only=)", "TemporaryDirectory(ignore_cleanup_errors=)", "TemporaryDirectory(delete=)",
+                "NamedTemporaryFile(delete_on_close=)", "rmtree(onexc=)", "glob(root_dir=)", "glob(include_hidden=)", "glob(case_sensitive=)", "rglob(case_sensitive=)", "exists(follow_symlinks=)",
+                "write_text(newline=)", "read_text(newline=)", "run(process_group=)", "Popen(process_group=)", "basicConfig(encoding=)", "md5(usedforsecurity=)", "sha1(usedforsecurity=)"},
+    "modules": {"zoneinfo", "graphlib", "tomllib"}}
 sys.path[:0] = [str(SOURCE), str(SOURCE / "design/vendor")]
 
 import lang
@@ -82,6 +91,25 @@ def hidden_methods(trees):
     return sorted(found)
 
 
+def too_new(tree):
+    """What the Python in the Windows file does not know yet."""
+    found = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Attribute):
+            whole = f"{getattr(node.value, 'id', '')}.{node.attr}"
+            if node.attr in NEWER["names"] or whole in NEWER["dotted"]:
+                found.append((node.lineno, node.attr))
+        elif isinstance(node, ast.Call):
+            called = getattr(node.func, "attr", getattr(node.func, "id", ""))
+            found += [(node.lineno, name) for name in (f"{called}({option.arg}=)" for option in node.keywords) if name in NEWER["options"]]
+        elif isinstance(node, ast.ImportFrom):
+            found += [(node.lineno, item.name) for item in node.names if item.name in NEWER["names"] or f"{node.module}.{item.name}" in NEWER["dotted"]]
+            found += [(node.lineno, node.module)] if node.module in NEWER["modules"] else []
+        elif isinstance(node, ast.Import):
+            found += [(node.lineno, item.name) for item in node.names if item.name in NEWER["modules"]]
+    return sorted(set(found))
+
+
 def release_page(notes):
     """The text for the page of this version. Voxtide itself shows only what comes after update.MARK."""
     english, german = (part.strip() for part in re.split(r"(?m)^### Deutsch\s*$", notes, maxsplit=1))
@@ -101,8 +129,9 @@ def main():
     faults, trees = [], []
     for file in SOURCE.glob("*.py"):
         try:
-            trees.append(ast.parse(file.read_text(encoding="utf-8"), str(file)))
+            trees.append(ast.parse(file.read_text(encoding="utf-8"), str(file), feature_version=OLDEST))
             faults += [f"{file.name}, line {line}: {name} is not defined." for name, line in unknown_names(trees[-1]).items()]
+            faults += [f"{file.name}, line {line}: {name} needs a newer Python than {OLDEST[0]}.{OLDEST[1]}, which Voxtide for Windows is built with." for line, name in too_new(trees[-1])]
         except SyntaxError as error:
             faults.append(f"{file.name}: {error}")
     faults += [f"{one} and {other} both have a method {method}(), and only one of them is ever called." for method, one, other in hidden_methods(trees)]

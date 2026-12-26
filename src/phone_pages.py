@@ -176,8 +176,9 @@ class PhonePages:
                 market.PICTURES[address] = None
         if missing:
             pool = ThreadPoolExecutor(12)
-            wait([pool.submit(fetch, address) for address in missing], max(0, until - time.time()))
-            pool.shutdown(wait=False, cancel_futures=True)
+            for late in wait([pool.submit(fetch, address) for address in missing], max(0, until - time.time())).not_done:
+                late.cancel()
+            pool.shutdown(wait=False)
 
     # Which pages there are
 
@@ -765,8 +766,9 @@ class PhonePages:
                 frames[at] = painted(frames[at], blend if value else (), styles)
             else:
                 kept = "".join(code for _, code in list_page.STYLES if (value == "true" if code == what else code in styles))
-                frames[at] = "".join(f"{'§' + (next((code for code, known in listing.MC_COLORS.items() if known == color), color)) if color else '§r'}{''.join('§' + style for style in kept)}{text}"
-                                     for text, color, _ in parts).removeprefix("§r")
+                text = "".join(f"{'§' + (next((code for code, known in listing.MC_COLORS.items() if known == color), color)) if color else '§r'}{''.join('§' + style for style in kept)}{text}"
+                               for text, color, _ in parts)
+                frames[at] = text[2:] if text.startswith("§r") else text
         elif what == "add":
             if not clean(value).strip() or len(frames) > 49:
                 return "value"
@@ -889,7 +891,7 @@ class PhonePages:
             return None if self.playit_address_var.get() == re.sub(r"^\w+://", "", value.strip()).rstrip("/") else dict(refused=True)
         if what != "playit":
             return "unknown"
-        if value == "true" and not Path(self.playit_path_var.get().strip() or "?").is_file() and not hosting.playit_path():
+        if value == "true" and not Path(self.playit_path_var.get().strip()).is_file() and not hosting.playit_path():
             self.say("Install Playit first.", neon.AMBER)
             return dict(refused=True)
         self.auto_start_playit_var.set(value == "true")

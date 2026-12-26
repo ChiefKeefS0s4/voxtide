@@ -16,7 +16,7 @@ Die Server laufen weiterhin in Voxtide auf deinem PC oder Mac. Die App ist die F
 - Einem Freund die Adresse deines Servers schicken, eine andere Welt vom Computer holen, dein Modpack und Voxtide selbst aktualisieren.
 - Wenn der Server nicht gestartet ist, nachlesen, woran es lag, und Voxtide die schuldige Mod ausschalten lassen.
 
-Die App hat dieselben acht Looks und sieben Sprachen wie Voxtide. Sie braucht iOS oder iPadOS 17 oder neuer, und auf dem Computer Voxtide 1.5.0 oder neuer. Einstellungen, Regeln, Mods und die Liste der Backups brauchen 1.8.0, alles andere unter **Mehr** braucht 1.9.0.
+Die App hat dieselben acht Looks und sieben Sprachen wie Voxtide. Sie braucht iOS oder iPadOS 17 oder neuer, und auf dem Computer Voxtide 1.5.0 oder neuer. Einstellungen, Regeln, Mods und die Liste der Backups brauchen 1.8.0, alles andere unter **Mehr** braucht 1.9.1.
 
 Ein paar Dinge bleiben mit Absicht am Computer: einen neuen Server anlegen, weil du dort die Lizenz von Minecraft akzeptieren musst, der Befehl, der Java startet, Anmeldungen bei anderen Diensten, und das Auswählen von Dateien und Ordnern.
 
