@@ -16,7 +16,7 @@ final class Tilt {
                 guard let self else { return }
                 // Flat on a table there is no clear "down", so the liquid calms there.
                 let upright = min(1, hypot(gravity.x, gravity.y) * 1.6)
-                let wanted = max(-0.6, min(0.6, atan2(gravity.x, -gravity.y))) * upright
+                let wanted = max(-0.6, min(0.6, Tilt.lean(gravity.x, gravity.y, Tilt.held))) * upright
                 let next = self.angle + (wanted - self.angle) * 0.12
                 if abs(next - self.angle) > 0.0008 { self.angle = next }
             }
@@ -25,6 +25,23 @@ final class Tilt {
 
     func stop() {
         sensor.stopDeviceMotionUpdates()
+    }
+
+    /// How the page stands on the screen right now.
+    private static var held: UIInterfaceOrientation {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        return (scenes.first { $0.activationState == .foregroundActive } ?? scenes.first)?.effectiveGeometry.interfaceOrientation ?? .portrait
+    }
+
+    /// The turn that keeps the liquid level. The sensor always measures as if the device stood upright, however the page is turned.
+    nonisolated static func lean(_ x: Double, _ y: Double, _ held: UIInterfaceOrientation) -> Double {
+        let (right, up) = switch held {
+        case .landscapeRight: (-y, x)
+        case .landscapeLeft: (y, -x)
+        case .portraitUpsideDown: (-x, -y)
+        default: (x, y)
+        }
+        return atan2(-right, -up)
     }
 }
 
