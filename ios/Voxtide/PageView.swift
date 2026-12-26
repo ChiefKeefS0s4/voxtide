@@ -114,12 +114,17 @@ final class Sheet {
     private(set) var tabs: [Option.Pick] = []
     private(set) var groups: [RowGroup] = []
     private(set) var loaded = false
+    /// It could not be read, so there is nothing to wait for.
+    private(set) var failed = false
+    /// What it was about does not exist any more, such as a text that was just removed.
+    private(set) var gone = false
     private(set) var busy = false
     /// Grows with everything that was done, so that the device can tap back.
     private(set) var done = 0
     private(set) var again: Double = 0
     private var longer = false
     @ObservationIgnored private var asked = 0
+    @ObservationIgnored private var flying: String?
 
     init(_ computer: Computer, _ server: String, _ key: String) {
         self.computer = computer
@@ -134,11 +139,29 @@ final class Sheet {
         longer = false
     }
 
-    func load(_ query: String, afresh: Bool = false) async throws {
+    /// The same question is not asked twice at once. "after" a change it is, because the answer on its way can be older.
+    func load(_ query: String, afresh: Bool = false, after change: Bool = false) async throws {
+        let question = key + "\n" + query
+        if !afresh, !change, flying == question { return }
         asked += 1
+        flying = question
         let number = asked
-        let said = try await computer.ask("page", ["server": server, "key": key, "text": query, "lang": Option.language])
+        defer { if number == asked { flying = nil } }
+        let said: Message
+        do {
+            said = try await computer.ask("page", ["server": server, "key": key, "text": query, "lang": Option.language])
+        } catch {
+            if number == asked, let trouble = error as? Trouble {
+                failed = true
+                if trouble.code == "missing", loaded {
+                    gone = true
+                    return
+                }
+            }
+            throw error
+        }
         guard number == asked else { return }  // Something else was typed meanwhile.
+        failed = false
         title = said["title"] as? String ?? ""
         note = said["note"] as? String ?? ""
         find = said["find"] as? String ?? ""
@@ -177,6 +200,7 @@ final class Sheet {
     func act(_ key: String, _ value: String, who: String = "") async throws -> String? {
         let said = try await computer.ask("act", ["server": server, "key": key, "value": value, "name": who, "lang": Option.language])
         if said["refused"] as? Bool != true { done += 1 }
+        if said["gone"] as? Bool == true { gone = true }
         try? await Task.sleep(for: .seconds(said["again"] as? Double ?? 0.2))
         let text = said["text"] as? String ?? ""
         return text.isEmpty || said["effect"] != nil ? nil : text
@@ -214,18 +238,20 @@ struct PageView: View {
     @Binding var notice: String?
     @Binding var title: String
     let open: (Stop) -> Void
+    let leave: () -> Void
 
     @Environment(\.look) private var look
     @State private var sheet: Sheet
     @State private var find: String
 
-    init(computer: Computer, server: Server, key: String, find: String = "", writing: Binding<Bool>, notice: Binding<String?>, title: Binding<String>, open: @escaping (Stop) -> Void) {
+    init(computer: Computer, server: Server, key: String, find: String = "", writing: Binding<Bool>, notice: Binding<String?>, title: Binding<String>, leave: @escaping () -> Void, open: @escaping (Stop) -> Void) {
         self.computer = computer
         self.server = server
         _writing = writing
         _notice = notice
         _title = title
         self.open = open
+        self.leave = leave
         _sheet = State(initialValue: Sheet(computer, server.id, key))
         _find = State(initialValue: find)
     }
@@ -236,7 +262,7 @@ struct PageView: View {
             if sheet.tabs.count > 1 { tabs }
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 8) {
-                    if !sheet.loaded { ProgressView().tint(look.hues.a).frame(maxWidth: .infinity).padding(40) }
+                    if !sheet.loaded, !sheet.failed { ProgressView().tint(look.hues.a).frame(maxWidth: .infinity).padding(40) }
                     if !sheet.note.isEmpty { Text(verbatim: sheet.note).font(.vox(14, for: .subheadline)).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 4) }
                     PageRows(sheet: sheet, find: sheet.here.isEmpty ? "" : find, query: sheet.here.isEmpty ? find : "", writing: $writing, notice: $notice, open: open)
                     if sheet.loaded, !sheet.next.isEmpty {
@@ -254,9 +280,10 @@ struct PageView: View {
         .task(id: Query(text: sheet.here.isEmpty ? find : "", key: sheet.key)) {
             // Whoever types goes on typing. The store is asked when the fingers rest.
             if sheet.loaded { try? await Task.sleep(for: .milliseconds(450)) }
-            if !Task.isCancelled, computer.here { await load(afresh: true) }
+            if !Task.isCancelled, computer.here { await load(afresh: sheet.loaded) }
         }
         .onChange(of: sheet.title, initial: true) { title = sheet.title }
+        .onChange(of: sheet.gone) { if sheet.gone { leave() } }
         .animation(.spring(duration: 0.4), value: server.waits)
         .accessibilityIdentifier("page")
     }
@@ -384,17 +411,16 @@ struct PageRows: View {
             } catch {
                 notice = (error as? Trouble)?.text
             }
-            await load()
+            if !sheet.gone { await load(after: true) }
             chosen[row.id] = nil
             working.remove(row.id)
         }
     }
 
-    private func load() async {
+    private func load(after change: Bool = false) async {
         do {
-            try await sheet.load(query)
+            try await sheet.load(query, after: change)
         } catch {
-            // What was opened can be gone meanwhile, such as a text that was just removed.
             if !(error is CancellationError) { notice = (error as? Trouble)?.text }
         }
     }
@@ -867,7 +893,7 @@ struct PageSheet: View {
                     .accessibilityLabel("Close").accessibilityIdentifier("close")
             }
             if let server = computer.server(id), case .page(let key, let text) = stop {
-                PageView(computer: computer, server: server, key: key, find: text, writing: $writing, notice: $notice, title: Binding { titles[stop] ?? "" } set: { titles[stop] = $0 }) { path.append($0) }
+                PageView(computer: computer, server: server, key: key, find: text, writing: $writing, notice: $notice, title: Binding { titles[stop] ?? "" } set: { titles[stop] = $0 }, leave: leave) { path.append($0) }
                     .id(stop)
             }
         }
@@ -878,5 +904,9 @@ struct PageSheet: View {
         .presentationDragIndicator(.visible)
         .presentationBackground(Color.card)
         .preferredColorScheme(.dark)
+    }
+
+    private func leave() {
+        if path.isEmpty { dismiss() } else { path.removeLast() }
     }
 }

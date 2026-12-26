@@ -135,6 +135,8 @@ class PhonePages:
             return answer
         if callable(answer):
             return answer
+        if self.waits:  # The phone shows these words above its own button for the restart.
+            heard = [text for text in heard if text not in ("Saved. It counts from the next start.", "Saved. The server uses it after a restart.")]
         return dict(answer or {}, ok=True, text="\n".join(dict.fromkeys(say(text) for text in heard)))
 
     def echo(self, text, good, matters):
@@ -782,7 +784,8 @@ class PhonePages:
             return self.change_icon(entry, what, at, value)
         else:
             return "unknown"
-        return self.save_entry(entry)
+        answer = self.save_entry(entry)
+        return dict(answer or {}, gone=True) if what == "drop" and not isinstance(answer, str) else answer  # Its page has nothing left to show.
 
     def save_entry(self, entry):
         if not self.store_list(entry):
@@ -848,7 +851,7 @@ class PhonePages:
                         f"It comes from Minecraft {world['version']}. Minecraft {game} updates it at the first start." if other else "")
                 text = "\n\n".join(filter(None, (say(text) if text else "", say("Your current world moves to the backups. The original stays where it is."),
                                                  say("The server saves the old world, swaps in the new one and starts again.") if running else "")))
-                source = "  ·  ".join(filter(None, (world["version"], say(world["source"]), lang.day(world["when"]) if world["when"] else "")))
+                source = "  ·  ".join(filter(None, (world["version"], say(world["source"]), lang.day(world["when"], code) if world["when"] else "")))
                 rows.append(row("item", key, world["name"], source, art=art, symbol="globe.europe.africa", mark=say("Too new for this server") if late else "", tone="waiting" if late else "",
                                 buttons=[row("button", "worlds/use/" + key, say("Use"), style="" if late else "main",
                                              form=form(world["name"], text, say("Try it anyway" if late else "Use this world"), bool(late)))]))

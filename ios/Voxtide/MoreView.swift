@@ -68,8 +68,13 @@ struct MoreView: View {
         case .backups: BackupsView(computer: computer, server: server, notice: $notice)
         case .mods: ModsView(computer: computer, server: server, writing: $writing, notice: $notice) { go($0) }
         case .page(let key, let text):
-            PageView(computer: computer, server: server, key: key, find: text, writing: $writing, notice: $notice, title: Binding { titles[stop] ?? "" } set: { titles[stop] = $0 }) { go($0) }
+            PageView(computer: computer, server: server, key: key, find: text, writing: $writing, notice: $notice, title: Binding { titles[stop] ?? "" } set: { titles[stop] = $0 }, leave: { if path.last == stop { leave() } }) { go($0) }
         }
+    }
+
+    private func leave() {
+        back = true
+        path.removeLast()
     }
 
     private func go(_ stop: Stop) {
@@ -129,10 +134,7 @@ struct MoreView: View {
 
     private func head(_ stop: Stop) -> some View {
         HStack(spacing: 10) {
-            Button {
-                back = true
-                path.removeLast()
-            } label: {
+            Button(action: leave) {
                 HStack(spacing: 10) {
                     Image(systemName: "chevron.left").font(.system(size: 15, weight: .bold)).foregroundStyle(look.hues.a)
                     word(stop).font(.vox(20, .bold, for: .title3)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.7).accessibilityAddTraits(.isHeader)

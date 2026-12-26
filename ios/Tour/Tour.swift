@@ -231,8 +231,9 @@ final class Tour: XCTestCase {
         // The text in the server list gets a color, and a second one beside it.
         find("place-list").tap()
         press("do-list/add")
-        app.textFields["field-0"].tap()
-        app.textFields["field-0"].typeText("Open tonight")
+        type("Open tonight", "field-0")
+        RunLoop.current.run(until: .now.addingTimeInterval(1))  // The question makes room for the keyboard first.
+        shot("new-text")
         app.buttons["answer"].tap()
         see(find("open-text 1"), "the second text")
         find("open-text 0").tap()
@@ -245,8 +246,7 @@ final class Tour: XCTestCase {
 
         // Every setting, with a search.
         find("place-all").tap()
-        app.textFields["find"].tap()
-        app.textFields["find"].typeText("seed")
+        type("seed", "find")
         write("text-all/level-seed", "42", save: "save-all/level-seed")
         shot("all")
         back()
@@ -256,8 +256,7 @@ final class Tour: XCTestCase {
         press("get-mods")
         see(find("row-project Modrinth:0"), "the first mod of the store")
         shot("store")
-        app.textFields["find"].tap()
-        app.textFields["find"].typeText("lamp")
+        type("lamp", "find")
         until("only one is left") { !self.app.descendants(matching: .any)["row-project Modrinth:1"].exists }
         app.textFields["find"].typeText("\n")
         app.buttons["open-builds mods Modrinth:0"].tap()
@@ -304,8 +303,8 @@ final class Tour: XCTestCase {
     }
 
     /// On an iPad the pages are on the right side, so the finger stays there.
-    private func scroll() {
-        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.72)), end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.4))
+    private func scroll(up: Bool = false) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: up ? 0.32 : 0.62)), end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: up ? 0.62 : 0.32))
         start.press(forDuration: 0.02, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.1)
     }
 
@@ -317,19 +316,35 @@ final class Tour: XCTestCase {
     /// Scrolls until something can be tapped.
     private func find(_ name: String) -> XCUIElement {
         let wanted = app.descendants(matching: .any)[name].firstMatch
-        for turn in 0..<14 {
-            if wanted.waitForExistence(timeout: turn == 0 ? 4 : 0.5), wanted.isHittable, wanted.frame.maxY < app.frame.maxY - 90 { return wanted }
-            scroll()
+        for turn in 0..<18 {
+            let there = wanted.waitForExistence(timeout: turn == 0 ? 4 : 0.4)
+            if there, wanted.isHittable, wanted.frame.minY > 110, wanted.frame.maxY < app.frame.maxY - 8 { return wanted }
+            scroll(up: there ? wanted.frame.minY < 200 : turn > 8)
         }
         shot("missing")
         XCTFail("Not there: \(name)\n\(app.debugDescription)")
         return wanted
     }
 
-    private func write(_ name: String, _ text: String, save: String) {
-        let field = find(name)
-        field.tap()
+    /// A field only takes words once the keyboard belongs to it, and a tap while the page still moves gets lost.
+    private func type(_ text: String, _ name: String) {
+        let field = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@ AND elementType IN {49, 50, 52}", name)).firstMatch
+        see(field, name)
+        for _ in 1...4 {
+            field.tap()
+            let end = Date.now.addingTimeInterval(2.5)
+            while Date.now < end {
+                if field.value(forKey: "hasKeyboardFocus") as? Bool == true { break }
+                RunLoop.current.run(until: .now.addingTimeInterval(0.2))
+            }
+            if field.value(forKey: "hasKeyboardFocus") as? Bool == true { break }
+        }
         field.typeText(text)
+    }
+
+    private func write(_ name: String, _ text: String, save: String) {
+        _ = find(name)
+        type(text, name)
         press(save)
         gone(app.buttons[save], "the button to save")
     }

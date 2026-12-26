@@ -105,16 +105,17 @@ def shaped(text, words, shapes):
     return text
 
 
-def day(when):
+def day(when, code=None):
     """Date and time the way this language writes them."""
+    code = code or NOW
     if system.MAC:
         import mac
-        return f"{mac.day(when.timestamp(), NOW)}, {when:%H:%M}"
+        return f"{mac.day(when.timestamp(), code)}, {when:%H:%M}"
     class Time(ctypes.Structure):
         _fields_ = [(name, ctypes.c_uint16) for name in ("year", "month", "weekday", "day", "hour", "minute", "second", "rest")]
     try:
         text, moment = ctypes.create_unicode_buffer(200), Time(when.year, when.month, 0, when.day, when.hour, when.minute, 0, 0)
-        locale = dict(en="en-GB", pt="pt-BR", zh="zh-CN").get(NOW, f"{NOW}-{NOW.upper()}")
+        locale = dict(en="en-GB", pt="pt-BR", zh="zh-CN").get(code, f"{code}-{code.upper()}")
         if ctypes.windll.kernel32.GetDateFormatEx(locale, 2, ctypes.byref(moment), None, text, 200, None):
             return f"{text.value}, {when:%H:%M}"
     except (AttributeError, OSError):

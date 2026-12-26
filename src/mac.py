@@ -234,9 +234,9 @@ def language():
 
 
 def day(seconds, code):
-    """Date and time the way people write them who speak this language."""
+    """The day the way people write it who speak this language."""
     if LIB is None:
-        return time.strftime("%Y-%m-%d %H:%M", time.localtime(seconds))
+        return time.strftime("%Y-%m-%d", time.localtime(seconds))
     return json.loads(LIB.vt_day(seconds, code.encode()).decode("utf-8"))[0]
 
 
