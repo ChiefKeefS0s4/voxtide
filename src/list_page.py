@@ -423,7 +423,9 @@ class ListPage:
         for path in paths:
             try:
                 with Image.open(path) as image:
-                    frames = [frame.convert("RGBA") for frame in ImageSequence.Iterator(image)] if getattr(image, "is_animated", False) else [ImageOps.exif_transpose(image)]
+                    # Phones put a second picture for bright screens into their photos. That is no animation.
+                    moves = getattr(image, "is_animated", False) and image.format != "MPO"
+                    frames = [frame.convert("RGBA") for frame in ImageSequence.Iterator(image)] if moves else [ImageOps.exif_transpose(image)]
                     for frame in frames[::max(1, -(-len(frames) // 12))]:
                         self.add_icon(frame)
                         count += 1

@@ -155,6 +155,7 @@ LOADER_NAMES = {"vanilla": "Minecraft", "fabric": "Fabric", "forge": "Forge", "n
 messagebox = None  # Set to the in-window version when the console opens.
 # Only addresses that friends can use. Playit's log also names its own computers, and those lead nowhere.
 PLAYIT_ADDR_PATTERN = re.compile(r"(?<![\w.-])((?!(?:api|www)\.)(?:[a-z0-9][a-z0-9-]*\.)+(?:playit\.gg|playit\.cloud|ply\.gg|joinmc\.link)(?::\d+)?)(?![\w.-]*\w)", re.IGNORECASE)
+PLAYIT_CLOCK = re.compile(r"local timestamp if over \d+ seconds off, offset=(-?\d+)")
 DEFAULT_PLAYIT_ADDRESS = ""
 PROFILE = APP_DIR.parent / "server-preset.json"
 SERVER_GAME_VERSION = ""
@@ -1350,6 +1351,16 @@ class MinecraftLauncherApp(console_ui.Pages):
         words = ("Open Playit", lambda: subprocess.Popen(window)) if window else ("Get Playit", self.get_playit)
         self.say("Playit is not linked to your account yet, so friends elsewhere can't join.", neon.AMBER, *words, seconds=15)
 
+    def explain_clock(self, seconds):
+        """Setting the clock is up to the person, but the right page is one press away."""
+        def show():
+            if system.MAC:
+                subprocess.Popen(["open", "x-apple.systempreferences:com.apple.Date-Time-Settings.extension"])
+            else:
+                os.startfile("ms-settings:dateandtime")
+        text = "The clock of this Mac is off by {} min, and Playit needs the right time. Let macOS set it by itself." if system.MAC else "The clock of this PC is off by {} min, and Playit needs the right time. Press Sync now in the settings of Windows."
+        self.say(lang.t(text).format(f"{seconds // 60}:{seconds % 60:02}"), neon.AMBER, "Set the clock", show, seconds=20)
+
     def inner_port(self, command):
         """Port for Minecraft behind the living entry. None if the entry is off or a script starts Minecraft."""
         if not listing.load(APP_DIR)["on"]:
@@ -1433,8 +1444,15 @@ class MinecraftLauncherApp(console_ui.Pages):
     def _read_playit_output(self):
         if not self.playit_process or not self.playit_process.stdout:
             return
+        told = False
         for line in self.playit_process.stdout:
             clean = line.strip()
+            late = PLAYIT_CLOCK.search(clean)
+            if late and told:
+                continue  # Playit repeats this every second, and nobody could read the console any more.
+            if late:
+                told = True
+                self._post_ui(lambda off=abs(int(late.group(1))) // 1000: self.explain_clock(off))
             if clean:
                 self.output_queue.put(f"[playit] {clean}\n")
                 address = self._extract_playit_address(clean) if not self.config.get("playit_address") else None
@@ -1518,7 +1536,7 @@ class MinecraftLauncherApp(console_ui.Pages):
                 text=True,
                 bufsize=1,
                 encoding="utf-8",
-                errors="replace",
+                errors="surrogateescape",  # See readable().
                 env=dict(os.environ, JAVA_TOOL_OPTIONS=option) if option else None,
                 **system.SILENT,
             )
@@ -1559,10 +1577,20 @@ class MinecraftLauncherApp(console_ui.Pages):
         ).start()
         threading.Thread(target=self._sample_performance, args=(process, server_dir), daemon=True).start()
 
+    @staticmethod
+    def readable(line):
+        """Up to Java 17, Minecraft on Windows writes umlauts and Cyrillic letters in the character set of the system instead of UTF-8."""
+        try:
+            line.encode("utf-8")
+            return line
+        except UnicodeEncodeError:  # Bytes that are no UTF-8. They came through the pipe unchanged.
+            return line.encode("utf-8", "surrogateescape").decode("mbcs" if system.WINDOWS else "cp1252", "replace")
+
     def _read_output(self, process):
         if not process or not process.stdout:
             return
         for line in process.stdout:
+            line = self.readable(line)
             self.output_queue.put(line)
             if not self.ready and re.search(r"\bDone \([\d.,]+s\)!?",line) and "help" in line.lower():
                 self._post_ui(lambda:self.mark_ready(process))

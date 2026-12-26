@@ -10135,4 +10135,28 @@ Ajout des bibliothèques dont d'autres mods ont besoin…
 Adicionando bibliotecas de que outros mods precisam…
 Добавляю библиотеки, нужные другим модам…
 正在添加其他模组需要的库…
+
+The clock of this PC is off by {} min, and Playit needs the right time. Press Sync now in the settings of Windows.
+Die Uhr dieses PCs geht um {} min falsch, und Playit braucht die richtige Zeit. Drück in den Einstellungen von Windows auf Jetzt synchronisieren.
+El reloj de este PC está desajustado {} min, y Playit necesita la hora correcta. Pulsa Sincronizar ahora en la configuración de Windows.
+L'horloge de ce PC est décalée de {} min, et Playit a besoin de l'heure exacte. Appuie sur Synchroniser maintenant dans les paramètres de Windows.
+O relógio deste PC está errado em {} min, e o Playit precisa da hora certa. Clique em Sincronizar agora nas configurações do Windows.
+Часы этого ПК расходятся на {} мин, а Playit нужно точное время. Нажмите «Синхронизировать» в параметрах Windows.
+这台电脑的时钟偏差 {} 分钟，而 Playit 需要正确的时间。请在 Windows 设置中点击“立即同步”。
+
+The clock of this Mac is off by {} min, and Playit needs the right time. Let macOS set it by itself.
+Die Uhr dieses Macs geht um {} min falsch, und Playit braucht die richtige Zeit. Lass sie macOS automatisch einstellen.
+El reloj de este Mac está desajustado {} min, y Playit necesita la hora correcta. Deja que macOS lo ajuste automáticamente.
+L'horloge de ce Mac est décalée de {} min, et Playit a besoin de l'heure exacte. Laisse macOS la régler automatiquement.
+O relógio deste Mac está errado em {} min, e o Playit precisa da hora certa. Deixe o macOS ajustá-lo automaticamente.
+Часы этого Mac расходятся на {} мин, а Playit нужно точное время. Пусть macOS настраивает их автоматически.
+这台 Mac 的时钟偏差 {} 分钟，而 Playit 需要正确的时间。请让 macOS 自动设置时间。
+
+Set the clock
+Uhr stellen
+Ajustar el reloj
+Régler l'horloge
+Acertar o relógio
+Настроить часы
+设置时钟
 """
