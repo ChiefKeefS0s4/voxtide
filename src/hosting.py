@@ -345,12 +345,20 @@ def recent_servers():
     return [Path(p) for p in paths if isinstance(p, str)] if isinstance(paths, list) else []
 
 
-def remember(folder):
-    paths = [folder] + [path for path in recent_servers() if path != folder]
+def keep_servers(paths):
     RECENT.parent.mkdir(parents=True, exist_ok=True)
     temp = RECENT.with_suffix(".tmp")
     temp.write_text(json.dumps(list(map(str, paths[:20]))), encoding="utf-8")
     temp.replace(RECENT)
+
+
+def remember(folder):
+    keep_servers([folder] + [path for path in recent_servers() if path != folder])
+
+
+def console_copy(program):
+    """Whether this program file is the console of a server."""
+    return program.parent.name.lower() == "console" and (program.parent / "host.json").is_file()
 
 
 def console_path(folder):
@@ -386,13 +394,13 @@ def mark_console(folder):
         pass
 
 
-def open_console(folder, start=False):
+def open_console(folder, start=False, words=()):
     exe = console_path(folder)
     if system.ONE_APP:
-        system.start_console(folder, start)
+        system.start_console(folder, start, words)
     else:
         update_console(exe)
-        args = [str(exe)] + (["--start"] if start else [])
+        args = [str(exe)] + (["--start"] if start else []) + list(words)
         env = dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT="1")
         subprocess.Popen(args, cwd=folder, env=env, **system.SILENT)
     try:

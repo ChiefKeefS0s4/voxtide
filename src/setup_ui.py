@@ -15,7 +15,9 @@ from tkinter import filedialog
 from PIL import Image
 
 import catalog
+import console_ui
 import cursepack
+import door
 import drops
 import hosting
 import market
@@ -35,7 +37,7 @@ import worlds
 from lang import t
 
 EXE = Path(sys.executable).resolve()
-BASE = EXE.parent if getattr(sys, "frozen", False) else Path(__file__).parent
+BASE = EXE.parents[2] if hosting.console_copy(EXE) else EXE.parent if getattr(sys, "frozen", False) else Path(__file__).parent  # Without a launcher, a console shows the list, and new servers go beside its own.
 DOCS = Path(getattr(sys, "_MEIPASS", BASE))
 PAGES = [("My servers", "server"), ("New server", "play"), ("Modpacks", "package"), ("Phone", "smartphone"), ("Launcher", "wrench")]
 KINDS = {"No mods": "Vanilla", "Fabric": "Fabric", "Forge": "Forge", "NeoForge": "NeoForge", "Quilt": "Quilt"}
@@ -49,7 +51,7 @@ MODDED = "1.20.1"  # The version most mods exist for.
 SHORT = ["1.21.1", "1.20.1", "1.19.2", "1.16.5"]
 
 
-class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops):
+class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops, door.Door):
     def __init__(self, root):
         self.root = root
         root.title("Voxtide")
@@ -60,7 +62,7 @@ class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops):
         self.events = queue.Queue()
         self.busy = self.closed = False
         file = BASE / "preset.json"
-        data = json.loads(file.read_text(encoding="utf-8-sig")) if file.exists() else {}
+        data = json.loads(file.read_text(encoding="utf-8-sig")) if file.exists() and not door.back() else {}  # Who comes back from a server has used the setup already.
         self.memory = hosting.memory_gb()
         self.saved = hosting.recent_servers()
         self.seed_port, self.avoid_ports = int(data.get("port", 25565)), set()
@@ -88,18 +90,22 @@ class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops):
         self.world = None  # A world to put into the new server: (path, name, version)
         self.directory = None
         self.pack_memory = {}
-        self.page = "My servers" if self.saved else "New server"
+        self.states = {}  # What the servers with an open console are doing.
+        self.page = "My servers" if self.saved or door.back() else "New server"
         self.pick_port()
         if data.get("modrinth") or data.get("curseforge"):
             self.page = "New server"
             root.after(200, lambda: self.load_pack(BASE / ("modrinth.mrpack" if data.get("modrinth") else "curseforge.zip"), shared=True))
         self.build()
         installer.refresh()
+        door.note_launcher()
+        door.arrive(root)
         self.watch_updates()
         self.watch_phone()
         threading.Thread(target=self.find_releases, daemon=True).start()
         frame.accept_files(root)
         root.after(100, self.poll)
+        self.watch_servers()
 
     # Window
 
@@ -280,9 +286,9 @@ class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops):
         top.grid(row=0, column=0, sticky="ew", pady=(0, 12))
         neon.words(top, "My servers", 28, bold=True).pack(side="left", padx=8)
         neon.push(top, "Add a server folder", self.choose_folder, "quiet", 150).pack(side="right")
-        rows = []
+        rows, self.saved = [], hosting.recent_servers()
         for folder in self.saved:
-            row = neon.Row(folder.name, "", symbol="server", button="Start", extra="folder-open", data=folder)
+            row = neon.Row(folder.name, "", symbol="server", button="Start", extra="folder-open", data=folder, bin=True)
             try:
                 info = json.loads((folder / "server-preset.json").read_text(encoding="utf-8-sig"))
                 row.note = f"{'Minecraft' if info['loader'] == 'Vanilla' else info['loader']} {info['minecraft_version']}   ·   {folder.parent}"
@@ -293,12 +299,73 @@ class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops):
                     row.art = image.convert("RGBA")
             except (OSError, ValueError):
                 pass
+            self.show_state(row)
             rows.append(row)
-        self.server_rows = neon.Rows(page, on_button=lambda row: self.open_server(row.data, True), on_open=lambda row: self.open_server(row.data),
-                                     on_extra=lambda row: system.show(row.data), height=84, raw=True,
+        self.server_rows = neon.Rows(page, on_button=lambda row: self.open_server(row.data, not self.states.get(row.data)), on_open=lambda row: self.open_server(row.data),
+                                     on_extra=lambda row: system.show(row.data), on_bin=self.take_off, height=84, raw=True,
                                      empty="No servers yet. Open New server and press Create.")
         self.server_rows.grid(row=1, column=0, sticky="nsew")
         self.server_rows.set(rows)
+
+    def show_state(self, row):
+        """Whether the server runs, and what its button does then."""
+        state = self.states.get(row.data)
+        if row.button:
+            row.button, row.kind = ("Open", "secondary") if state else ("Start", "primary")
+        row.badge = "" if state in (None, "", "IDLE", "OFFLINE") else console_ui.STATES.get(state, console_ui.STATES["IDLE"])[0]
+        row.color = "" if not row.badge else neon.LIME if state == "READY" else neon.RED if state == "FAILED" else neon.AMBER
+
+    def watch_servers(self):
+        """While the list can be seen, it knows which servers run. The drive may be slow, so someone else looks."""
+        def work(folders):
+            found = {folder: door.state(folder) for folder in folders}
+            self.post(lambda: show(found))
+
+        def show(found):
+            changed = [row for row in self.server_rows.rows if row.data in found and found[row.data] != self.states.get(row.data, "")] if self.server_rows.winfo_exists() else []
+            self.states.update(found)
+            for row in changed:
+                self.show_state(row)
+            if changed:
+                self.server_rows.redraw()
+            self.root.after(900, self.watch_servers)
+        if self.closed:
+            return
+        if self.page == "My servers" and self.stage.current == "My servers" and self.saved and not self.leaving:
+            threading.Thread(target=work, args=(list(self.saved),), daemon=True).start()
+        else:
+            self.root.after(300, self.watch_servers)
+
+    def take_off(self, row):
+        """One press takes a server off the list. Nothing is deleted, and the message brings it back."""
+        folder, name = row.data, row.title
+        if door.is_open(folder):
+            self.say(f"{name} is still open. Close its window first.", neon.AMBER)
+            return
+        before = hosting.recent_servers()
+        try:
+            hosting.keep_servers([path for path in before if path != folder])
+        except OSError as exc:
+            self.say(trust.explain(exc), neon.RED)
+            return
+        at = self.server_rows.rows.index(row)
+        self.saved = hosting.recent_servers()
+        self.server_rows.part_with(row)
+
+        def undo():
+            now = hosting.recent_servers()
+            if folder in now:
+                return
+            now.insert(before.index(folder) if folder in before else 0, folder)
+            try:
+                hosting.keep_servers(now)
+            except OSError as exc:
+                self.say(trust.explain(exc), neon.RED)
+                return
+            self.saved = hosting.recent_servers()
+            if self.server_rows.winfo_exists() and row not in self.server_rows.rows:
+                self.server_rows.make_room(min(at, len(self.server_rows.rows)), row)
+        self.say(f"{name} is off the list. Its folder and the world in it are still there." if folder.is_dir() else f"{name} is off the list.", neon.LIME, "Undo", undo, 8)
 
     def choose_folder(self):
         path = filedialog.askdirectory(parent=self.root, title=t("Choose the folder with Open Console.bat in it"))
@@ -306,13 +373,13 @@ class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops):
             self.open_server(Path(path))
 
     def open_server(self, folder, start=False):
-        try:
-            hosting.open_console(folder, start)
-        except (ValueError, OSError) as exc:
-            self.say(trust.explain(exc), neon.RED)
-            return False
-        self.shut()
-        return True
+        """The console opens in the place of this window. If it is open already, it comes forward."""
+        if self.leaving:
+            return
+        if door.call(folder, start):
+            self.shut()
+        else:
+            self.leave(f"Opening {folder.name}…", lambda words: hosting.open_console(folder, start, words), self.shut)
 
     # New server
 
@@ -849,8 +916,9 @@ class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops):
         self.say("The ZIP is ready. Your friend extracts it and opens Voxtide." if not system.ONE_APP else "The ZIP is ready. Your friend drops it onto the window of Voxtide.", neon.LIME, "Show it", lambda: system.show(Path(path).parent))
 
     def created(self, folder, start):
-        self.set_free("New server")
         self.open_server(folder, start)
+        if not (self.leaving or self.closed):  # It could not be opened, and the message says why.
+            self.set_free("New server")
 
     def without_world(self, folder, message):
         """The server is there, but the world could not be copied. Nothing starts, so no new world is made in its place."""
@@ -880,7 +948,7 @@ class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops):
             self.root.after(500, self.finish_update, file)
             return
         try:
-            update.replace(file, "--updated")
+            update.replace(file, "--updated", *(["--servers"] if door.back() else []))
         except (OSError, ValueError) as error:
             self.update_failed(error)
             return

@@ -42,3 +42,5 @@ In Minecraft, click **Multiplayer**, then **Direct Connection**, and paste one o
 ## The next time
 
 Open Voxtide and press **Start** next to your server under **My servers**. When you're done playing, close the console. That saves the world and stops the server. Until then your PC has to stay on and awake, otherwise everybody gets kicked out.
+
+Want to look after another server in between? **My servers** at the top left of the console brings you back to the list. If a server is running, it keeps running, and the list shows that it's online. The bin takes a server off the list when you no longer need it. Only the entry goes away: the folder with the world stays where it is, and **Add a server folder** brings the server back.

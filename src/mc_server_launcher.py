@@ -55,6 +55,7 @@ import frame
 import installer
 import neon
 import commander
+import door
 import players
 from doctor import Cause, diagnose
 
@@ -609,9 +610,21 @@ class MinecraftLauncherApp(console_ui.Pages):
         self.watch_updates()
         self.watch_pack(mended)
         self.watch_phone(dict(folder=str(self.folder)))
+        door.arrive(root)
+        self.watch_calls()
         self.root.after(2500, self.tell_commands)
         if self.is_server_reachable():
             self.root.after(0, lambda: self.start_ai_service(Path(self.server_dir_var.get().strip())))
+
+    def watch_calls(self):
+        """The list of servers can ask an open console to come forward."""
+        wish = door.called(APP_DIR)
+        if wish:
+            door.come_forward(self.root)
+            door.remove(APP_DIR / door.CALL)
+            if wish == "start" and self.process is None and not self.occupied():
+                self.start_server()
+        self.root.after(150, self.watch_calls)
 
     def load_note(self, name):
         try:
@@ -638,6 +651,7 @@ class MinecraftLauncherApp(console_ui.Pages):
 
     def set_status(self, text, summary=None, color=None):
         self.status_var.set(text)
+        door.tell(APP_DIR, text)
         if summary is not None:
             self.summary_var.set(summary)
         word, symbol, caption, level, busy = console_ui.STATES.get(text, console_ui.STATES["IDLE"])
@@ -1968,18 +1982,20 @@ def run():
     if "--self-test" in sys.argv[1:-1]:
         Path(sys.argv[-1]).write_text(self_test(root), encoding="utf-8")
         return
-    if APP_DIR.name.lower() != "console" or not (APP_DIR / "host.json").exists():
+    if door.back() or APP_DIR.name.lower() != "console" or not (APP_DIR / "host.json").exists():
         from setup_ui import Setup
         setup = Setup(root)
         root.mainloop()
         return
     lock = hosting.console_lock(APP_DIR)
-    for _ in range(40 if "--updated" in sys.argv[1:] else 0):  # The old version may still be closing.
+    for _ in range(40 if "--updated" in sys.argv[1:] else 2):  # The old version may still be closing, or the list of servers takes a look at this very moment.
         if lock is not None:
             break
         time.sleep(.25)
         lock = hosting.console_lock(APP_DIR)
     if lock is None:
+        if door.call(APP_DIR.parent, "--start" in sys.argv[1:]):
+            return
         neon.notice("Already open", "This server already has a console open. Switch to its window to manage it.")
         return
     hosting.mark_console(APP_DIR)

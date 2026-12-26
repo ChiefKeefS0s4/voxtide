@@ -42,7 +42,7 @@ This part takes some patience, and there's a reason for it. Apple only offers ap
 
 ## Pairing it with your computer
 
-1. Open Voxtide on your PC or Mac and choose **Phone**. In a server's console you'll find it under **Launcher**, **Your phone**.
+1. Open Voxtide on your PC or Mac and choose **Phone**. It's on the left in the list of servers and in the console of every server.
 2. Turn on **Control from your phone**. If Windows asks whether Voxtide may use the network, allow it for private networks. A code appears.
 3. In the app, choose **Scan the code** and hold the device in front of it. When iOS asks whether Voxtide may find devices in your network, choose **Allow**.
 

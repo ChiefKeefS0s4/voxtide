@@ -42,7 +42,7 @@ Dieser Teil verlangt etwas Geduld, und das hat einen Grund. Im App Store gibt es
 
 ## Mit deinem Computer koppeln
 
-1. Öffne Voxtide auf deinem PC oder Mac und wähle **Handy**. In der Konsole eines Servers findest du es unter **Launcher**, **Dein Handy**.
+1. Öffne Voxtide auf deinem PC oder Mac und wähle **Handy**. Du findest es links, in der Liste der Server und in der Konsole jedes Servers.
 2. Schalte **Steuerung vom Handy** ein. Falls Windows fragt, ob Voxtide das Netzwerk nutzen darf, erlaube es für private Netzwerke. Ein Code erscheint.
 3. Wähle in der App **Code scannen** und halte das Gerät davor. Wenn iOS fragt, ob Voxtide Geräte in deinem Netzwerk finden darf, wähle **Erlauben**.
 

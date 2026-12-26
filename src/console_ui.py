@@ -19,6 +19,7 @@ import customtkinter as ctk
 import catalog
 import commands_page
 import doctor
+import door
 import drops
 import export_page
 import follow
@@ -48,7 +49,7 @@ import worlds_page
 from lang import t
 
 PAGES = [("Home", "power"), ("Console", "terminal"), ("Players", "users"), ("Mods", "package"), ("Rules", "settings"),
-         ("Server list", "image"), ("Friends", "globe"), ("Worlds", "database-backup"), ("Launcher", "wrench")]
+         ("Server list", "image"), ("Friends", "globe"), ("Worlds", "database-backup"), ("Phone", "smartphone"), ("Launcher", "wrench")]
 # Word on the rail, orb symbol, orb word, liquid level, busy
 STATES = {
     "IDLE": ("Off", "play", "START", .32, False),
@@ -67,7 +68,7 @@ STATES = {
 GAMES = ["1.21.1", "1.20.1", "1.19.2", "1.18.2", "1.16.5", "1.12.2", "1.7.10"]  # Until the full list has arrived.
 
 
-class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, packs_page.PacksPage, export_page.ExportPage, commands_page.CommandsPage, follow_page.FollowPage, phone_page.PhoneConsole, update_page.UpdatePage, drops.Drops):
+class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, packs_page.PacksPage, export_page.ExportPage, commands_page.CommandsPage, follow_page.FollowPage, phone_page.PhoneConsole, update_page.UpdatePage, drops.Drops, door.Door):
     """Mixed into MinecraftLauncherApp."""
 
     @property
@@ -86,7 +87,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
         page = getattr(self, "page", "Home")
         kind = self.core.SERVER_MOD_LOADER
         self.rail = neon.LiquidRail(self.root, self.folder.name, f"{self.core.LOADER_NAMES.get(kind, kind.capitalize())} {self.core.SERVER_GAME_VERSION}",
-                                    PAGES, self.show_page)
+                                    [("My servers", "arrow-left")] + PAGES, self.show_page, doors={"My servers": self.back_to_servers})
         self.rail.pack(side="left", fill="y")
         self.mark_version()
         frame.Bar(self.root).pack(fill="x")
@@ -98,7 +99,6 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
         for name, _ in PAGES:
             self.stage.add(name)
         self.stage.add("Updates")
-        self.stage.add("Phone")
         self.stage.add("Pack")
         self.build_page("Home")
         self.build_page("Console")  # Always exists, so output has somewhere to go.
@@ -129,7 +129,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
 
     def show_page(self, name):
         self.page = name
-        if name in self.early and self.early.pop(name) != self.stamp():  # Something changed since. Make it again.
+        if name in self.early and self.early.pop(name) != self.stamp() or name == "Phone":  # Something changed since. Make it again.
             self.built.discard(name)
             for child in self.stage.pages[name].winfo_children():
                 child.destroy()
@@ -138,9 +138,25 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
         if refresh:
             refresh()
         self.stage.show(name)
+        if name == "Phone":
+            self.show_code()
 
     def go(self, name):
         self.rail.pick(name)
+
+    def occupied(self):
+        """Whether something is going on that needs this window."""
+        return bool(self.checking or self.backing_up or self.installing_mods or self.install_queue or self.install_states or self.after_stop or self.renewing or self.updating or
+                    self._shutdown_process is not None)
+
+    def back_to_servers(self):
+        """The list of servers opens in the place of this window. A server that runs goes on, and its window waits in the taskbar."""
+        def away():
+            if self.process is not None or self.occupied():
+                frame.ask(self.root, frame.MINIMIZE)
+            else:
+                self.on_close()
+        self.leave("Opening your servers…", door.open_launcher, away)
 
     def say(self, text, color=None, action=None, command=None, seconds=5):
         self.last_message = text
@@ -1190,7 +1206,6 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
         neon.push(line, "Save", lambda: self.persist_config() and self.say("Saved", neon.LIME), "secondary", 80, 40).pack(side="left")
         line = tk.Frame(page, bg=neon.BG)
         line.grid(row=7, column=0, sticky="w", padx=8, pady=(20, 10))
-        neon.push(line, "Your phone", self.open_phone, "secondary", 116).pack(side="left", padx=(0, 8))
         neon.push(line, "CurseForge key", self.curseforge_key, "secondary", 130).pack(side="left", padx=(0, 8))
         neon.push(line, "Open server folder", self.choose_server_dir, "secondary", 150).pack(side="left", padx=(0, 8))
         neon.push(line, "Force stop server", self.kill_server, "danger", 150).pack(side="left", padx=(0, 8))

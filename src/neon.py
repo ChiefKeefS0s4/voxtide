@@ -1793,11 +1793,12 @@ def icon(name, color, size):
 class LiquidRail(tk.Canvas, Steady, Ticker):
     """Side navigation. Liquid drifts behind it, and a droplet flows to the chosen page."""
 
-    def __init__(self, master, title, subtitle, items, command, width=212, top=150):
+    def __init__(self, master, title, subtitle, items, command, width=212, top=150, doors=None):
         self.s = s = scale_of(master)
         self.wide = round(width * s)
         super().__init__(master, bg=BG, highlightthickness=0, bd=0, width=self.wide, cursor="hand2", takefocus=1)
-        self.items, self.command, self.choice = list(items), command, items[0][0]
+        self.doors = doors or {}  # Names that lead somewhere else and never stay chosen, with what they do.
+        self.items, self.command, self.choice = list(items), command, next(name for name, _ in items if name not in self.doors)
         self.head = round(24 * s) if MAC else 0  # The window's three buttons sit above the sign.
         self.step, self.top = round(46 * s), round(top * s) + self.head
         self.clock, self.speed, self.fade, self.due = 0.0, 1.0, 1.0, 0.0
@@ -1819,8 +1820,7 @@ class LiquidRail(tk.Canvas, Steady, Ticker):
         self.dot = self.create_oval(0, 0, 0, 0, outline="", state="hidden")
         self.halo = self.create_oval(0, 0, 0, 0, state="hidden", width=max(1, round(1.5 * s)))
         self.state_text = self.create_text(0, 0, anchor="w", fill=TEXT, font=(HEAD, -round(14 * s), "bold"))
-        y = float(self.top)
-        self.a, self.b, self.drop = [y, 0.0], [y + self.step, 0.0], [y + self.step / 2, 0.0]
+        self.rest()
         self.lamp = [self.top + self.step / 2, 0.0, 0.0]  # Position, brightness, goal.
         self.lamp_to, self.awake = self.lamp[0], False
         self.bind("<Configure>", self.resized)
@@ -1831,11 +1831,20 @@ class LiquidRail(tk.Canvas, Steady, Ticker):
         self.tag, self.tag_hot, self.tag_command, self.tag_photo = [74 * s, 74 * s], False, None, None  # Where it begins and ends.
         self.bind("<Button-1>", self.clicked)
         self.bind("<Double-Button-1>", lambda event: event.y < self.top - 10 * s and frame.ask(self.winfo_toplevel(), frame.ZOOM))
-        self.bind("<Up>", lambda event: self.pick(self.items[max(0, self.index() - 1)][0]))
-        self.bind("<Down>", lambda event: self.pick(self.items[min(len(self.items) - 1, self.index() + 1)][0]))
+        self.bind("<Up>", lambda event: self.pick_near(-1))
+        self.bind("<Down>", lambda event: self.pick_near(1))
 
     def index(self):
         return next(i for i, item in enumerate(self.items) if item[0] == self.choice)
+
+    def pick_near(self, way):
+        names = [name for name, _ in self.items if name not in self.doors]
+        self.pick(names[max(0, min(len(names) - 1, names.index(self.choice) + way))])
+
+    def rest(self):
+        """The droplet lies still behind the chosen page."""
+        y = float(self.top + self.index() * self.step)
+        self.a, self.b, self.drop = [y, 0.0], [y + self.step, 0.0], [y + self.step / 2, 0.0]
 
     def mark(self, text, command, hot=False):
         """A few words beside the sign: the version, or a glowing button when there is a new one."""
@@ -1862,6 +1871,10 @@ class LiquidRail(tk.Canvas, Steady, Ticker):
     def press(self, y):
         row = int((y - self.top) // self.step)
         if 0 <= row < len(self.items):
+            if self.items[row][0] in self.doors:
+                if self.enabled:
+                    self.doors[self.items[row][0]]()
+                return
             if self.enabled and self.items[row][0] == self.choice:
                 self.command(self.choice)  # Back from a page that is not listed here.
             self.pick(self.items[row][0])
@@ -1901,6 +1914,10 @@ class LiquidRail(tk.Canvas, Steady, Ticker):
         if event.height < 50:
             return
         self.high = event.height
+        step = round(min(46 * self.s, (self.high - self.top - 50 * self.s) / len(self.items)))  # In a low window the names move closer together.
+        if step != self.step:
+            self.step = step
+            self.rest()
         self.shown = Shown(self, self.picture)
         veil = Image.new("L", (5, 1))
         veil.putdata([255, 235, 190, 120, 0])
@@ -2457,9 +2474,9 @@ class LiquidSlider(tk.Canvas, Ticker):
 class Row:
     """One line in Rows. Change its fields, then call rows.redraw()."""
 
-    def __init__(self, title, note="", art=None, symbol="", button="", kind="primary", toggle=None, extra="", color="", badge="", data=None, number=None):
+    def __init__(self, title, note="", art=None, symbol="", button="", kind="primary", toggle=None, extra="", color="", badge="", data=None, number=None, bin=False):
         self.title, self.note, self.art, self.symbol, self.button, self.kind = title, note, art, symbol, button, kind
-        self.toggle, self.extra, self.color, self.badge, self.data, self.number = toggle, extra, color, badge, data, number
+        self.toggle, self.extra, self.color, self.badge, self.data, self.number, self.bin = toggle, extra, color, badge, data, number, bin
         self.photo = self.level = None
 
 
@@ -2470,11 +2487,11 @@ class Rows(tk.Canvas, Ticker):
     on_end() is called while the end of the list is in sight.
     """
 
-    def __init__(self, master, on_button=None, on_toggle=None, on_extra=None, on_open=None, height=70, bg=None, empty="", raw=False, on_step=None, on_value=None, lines=1, on_end=None):
+    def __init__(self, master, on_button=None, on_toggle=None, on_extra=None, on_open=None, height=70, bg=None, empty="", raw=False, on_step=None, on_value=None, lines=1, on_end=None, on_bin=None):
         self.s = s = scale_of(master)
         self.ground, self.raw = bg or ground(master), raw
         super().__init__(master, bg=self.ground, highlightthickness=0, bd=0, width=10, height=10, takefocus=1)
-        self.calls = dict(button=on_button, toggle=on_toggle, extra=on_extra, open=on_open, value=on_value, less=on_step and (lambda row: on_step(row, -1)), more=on_step and (lambda row: on_step(row, 1)))
+        self.calls = dict(button=on_button, toggle=on_toggle, extra=on_extra, open=on_open, value=on_value, bin=on_bin, less=on_step and (lambda row: on_step(row, -1)), more=on_step and (lambda row: on_step(row, 1)))
         self.lines, self.on_end = lines, on_end
         self.step, self.rows, self.empty = round(height * s), [], empty
         self.offset, self.to, self.point = 0.0, 0.0, None
@@ -2498,6 +2515,25 @@ class Rows(tk.Canvas, Ticker):
             self.offset = self.to = 0.0
         self.to = min(self.to, self.limit())
         self.redraw()
+
+    gap = (0, 0.0)  # From this row on, the rows are still this far from their place.
+
+    def part_with(self, row):
+        """Take one row out. The ones below it glide up."""
+        self.gap = self.rows.index(row), float(self.step)
+        self.rows.remove(row)
+        self.to = min(self.to, self.limit())
+        self.redraw()
+
+    def make_room(self, at, row):
+        """Put a row back in. The ones below it glide down."""
+        self.rows.insert(at, row)
+        self.gap = at + 1, -float(self.step)
+        self.redraw()
+
+    def top_of(self, index):
+        """Where a row begins, seen from the top of the list."""
+        return index * self.step - self.offset + (self.gap[1] if index >= self.gap[0] else 0)
 
     def limit(self):
         return max(0, len(self.rows) * self.step - self.high)
@@ -2566,8 +2602,11 @@ class Rows(tk.Canvas, Ticker):
                 if abs(goal - row.level) < .03:
                     row.level = goal
                 swinging = swinging or row.level != goal
+        if self.gap[1]:
+            left = self.gap[1] * (1 - rate * .75)
+            self.gap = self.gap[0], left if abs(left) > .5 else 0.0
         self.draw()
-        moving = swinging or (self.point is not None and math.hypot(self.beam[0] - self.point[0], self.beam[1] - self.point[1]) > 1) or self.offset != self.to or (over is not None and (abs(over * self.step - self.light[0]) > .5 or self.light[2] < .98)) or (over is None and self.light[2] > .02)
+        moving = swinging or bool(self.gap[1]) or (self.point is not None and math.hypot(self.beam[0] - self.point[0], self.beam[1] - self.point[1]) > 1) or self.offset != self.to or (over is not None and (abs(over * self.step - self.light[0]) > .5 or self.light[2] < .98)) or (over is None and self.light[2] > .02)
         return moving
 
     def picture(self, *key):
@@ -2627,6 +2666,9 @@ class Rows(tk.Canvas, Ticker):
     def spots(self, row):
         """Clickable parts from right to left: name, left, right."""
         s, x, result = self.s, self.wide - 30 * self.s, []
+        if row.bin:
+            result.append(("bin", x - 34 * s, x))
+            x -= 38 * s
         if row.extra:
             result.append(("extra", x - 34 * s, x))
             x -= 42 * s
@@ -2679,12 +2721,11 @@ class Rows(tk.Canvas, Ticker):
         first = int(self.offset // self.step)
         last = min(len(self.rows), first + self.high // self.step + 2)
         for index in range(first, last):
-            row, y = self.rows[index], index * self.step - self.offset
-            self.part("image", 0, y, image=self.picture("rest"), anchor="nw")
+            self.part("image", 0, self.top_of(index), image=self.picture("rest"), anchor="nw")
         if self.light[2] > .02:
             self.part("image", 0, self.light[0] - self.offset, image=self.slab(), anchor="nw")
         for index in range(first, last):
-            row, y = self.rows[index], index * self.step - self.offset
+            row, y = self.rows[index], self.top_of(index)
             middle, x = y + self.step / 2, 22 * s
             # The text follows the glass that slides under it and leans toward the pointer.
             near = min(1, self.light[2]) * max(0, 1 - abs(index * self.step - self.light[0]) / self.step) if MOTION else 0
@@ -2735,7 +2776,8 @@ class Rows(tk.Canvas, Ticker):
                 elif name == "toggle":
                     self.part("image", (left + right) / 2, middle, image=self.picture("switch", round((float(row.toggle) if row.level is None else row.level) * 8)))
                 else:
-                    self.part("image", (left + right) / 2, middle, image=icon(row.extra, MUTED if not hot else RED if row.extra == "trash-2" else CYAN, 18 * s))
+                    sign = "trash-2" if name == "bin" else row.extra
+                    self.part("image", (left + right) / 2, middle, image=icon(sign, MUTED if not hot else RED if sign == "trash-2" else CYAN, 18 * s))
         if self.limit():
             share = self.high / (len(self.rows) * self.step)
             tall = max(36 * s, self.high * share)

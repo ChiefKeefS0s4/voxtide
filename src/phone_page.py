@@ -54,15 +54,13 @@ class PhonePage:
 
     # The page
 
-    def draw_phone(self, page, back=False):
+    def draw_phone(self, page):
         self.phone_view = page = neon.scroller(page)
         page.grid_columnconfigure(0, weight=1)
         now = remote.settings()
         top = tk.Frame(page, bg=neon.BG)
         top.grid(row=0, column=0, sticky="ew")
         neon.words(top, "Your phone", 28, bold=True).pack(side="left", padx=8)
-        if back:
-            neon.push(top, "Back", self.close_phone, "quiet", 80, 42).pack(side="right")
         neon.push(top, "Get the app", lambda: webbrowser.open(f"{version.PAGE}/blob/main/docs/{'de' if lang.NOW == 'de' else 'en'}/phone.md"), "secondary", 120, 42).pack(side="right", padx=(8, 0))
         neon.words(page, "Start and stop your servers, read the console and help your players, from the sofa or from anywhere. The app runs on iPhone and iPad.", 14, neon.TEXT_SOFT, fit=True).grid(
             row=1, column=0, sticky="ew", padx=10, pady=(4, 10))
@@ -109,7 +107,6 @@ class PhonePage:
         self.show_code()
 
     def redraw_phone(self):
-        """Overridden where the page lies somewhere else."""
         self.built.discard("Phone")
         self.show_page("Phone")
 
@@ -202,22 +199,8 @@ class PhoneConsole(PhonePage, phone_options.PhoneOptions, phone_pages.PhonePages
 
     phone_reads, phone_state, phone_told, notes_open = False, None, 0.0, False
 
-    def open_phone(self):
-        self.toast.hide()
-        self.redraw_phone()
-
-    def redraw_phone(self):
-        page = self.stage.pages["Phone"]
-        for child in page.winfo_children():
-            child.destroy()
-        inner = tk.Frame(page, bg=neon.BG)
-        inner.pack(fill="both", expand=True, padx=(22, 20), pady=(6, 14))
-        self.draw_phone(inner, back=True)
-        self.stage.show("Phone")
-        self.show_code()
-
-    def close_phone(self):
-        self.show_page(self.rail.choice)
+    def _page_phone(self, page):
+        self.draw_phone(page)
 
     def phone_hears(self, message):
         super().phone_hears(message)

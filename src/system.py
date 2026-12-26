@@ -94,8 +94,12 @@ def start_app(app, *words):
         raise ValueError("macOS did not open Voxtide. Open it yourself from your Applications folder.")
 
 
-def start_console(folder, start=False):
-    words = ["--console", str(folder)] + ["--start"] * start
+def start_console(folder, start=False, words=()):
+    start_window(["--console", str(folder)] + ["--start"] * start + list(words), folder)
+
+
+def start_window(words, folder=HOME):
+    """This program once more. Its first words decide what it shows."""
     if bundle():
         start_app(bundle(), *words)
     elif STORE:

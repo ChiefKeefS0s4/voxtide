@@ -148,8 +148,7 @@ class PhonePages:
 
     def follow_wish(self):
         """While something from the phone is still going on, its end is worth telling."""
-        if time.time() < self.phone_follow and (self.checking or self.backing_up or self.installing_mods or self.install_queue or self.install_states or self.after_stop or
-                                                self.renewing or self.updating or self._shutdown_process is not None):
+        if time.time() < self.phone_follow and self.occupied():
             self.phone_follow = time.time() + STAYS
 
     def fresh_page(self, name):

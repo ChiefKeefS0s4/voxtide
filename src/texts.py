@@ -2952,6 +2952,54 @@ Nenhum servidor ainda. Abra Novo servidor e clique em Criar.
 Серверов пока нет. Откройте «Новый сервер» и нажмите «Создать».
 还没有服务器。打开“新建服务器”并点击创建。
 
+Open
+Öffnen
+Abrir
+Ouvrir
+Abrir
+Открыть
+打开
+
+Opening your servers…
+Deine Server werden geöffnet…
+Abriendo tus servidores…
+Ouverture de tes serveurs…
+Abrindo seus servidores…
+Открываю твои серверы…
+正在打开你的服务器…
+
+Opening {}…
+{} wird geöffnet…
+Abriendo {}…
+Ouverture de {}…
+Abrindo {}…
+Открываю {}…
+正在打开 {}…
+
+{} is off the list. Its folder and the world in it are still there.
+{} ist nicht mehr in der Liste. Der Ordner und die Welt darin sind noch da.
+{} ya no está en la lista. Su carpeta y el mundo que contiene siguen ahí.
+{} n'est plus dans la liste. Son dossier et le monde qu'il contient sont toujours là.
+{} saiu da lista. A pasta e o mundo dentro dela continuam lá.
+{} больше нет в списке. Папка и мир в ней остались на месте.
+{} 已从列表中移除。它的文件夹和其中的世界仍然保留。
+
+{} is off the list.
+{} ist nicht mehr in der Liste.
+{} ya no está en la lista.
+{} n'est plus dans la liste.
+{} saiu da lista.
+{} больше нет в списке.
+{} 已从列表中移除。
+
+{} is still open. Close its window first.
+{} ist noch geöffnet. Schließ zuerst das Fenster davon.
+{} sigue abierto. Cierra primero su ventana.
+{} est encore ouvert. Ferme d'abord sa fenêtre.
+{} ainda está aberto. Feche primeiro a janela dele.
+{} ещё открыт. Сначала закрой его окно.
+{} 仍处于打开状态。请先关闭它的窗口。
+
 Add a server folder
 Serverordner hinzufügen
 Añadir carpeta de servidor

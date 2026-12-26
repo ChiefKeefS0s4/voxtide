@@ -4,6 +4,8 @@ Windows is only asked for things from inside its own message handler. Calling it
 other callbacks in the middle of that one, which Python's Tk cannot do. On a Mac, mac.py does all of this.
 """
 import ctypes
+import re
+import sys
 import tkinter as tk
 from ctypes import wintypes
 
@@ -29,15 +31,39 @@ class Sizes(ctypes.Structure):
     _fields_ = [("area", wintypes.RECT * 3), ("place", ctypes.c_void_p)]
 
 
+def place_of(root):
+    """Where this window is, as words for the next one, which then opens in the same place."""
+    if root.state() == "zoomed":
+        return ["--at", "zoomed"]
+    return ["--at", f"{root.winfo_x() + root.winfo_width() // 2},{root.winfo_y() + root.winfo_height() // 2}"]
+
+
+def place_before():
+    """The middle of the window that was here before, "zoomed", or None."""
+    words = sys.argv[1:]
+    text = words[words.index("--at") + 1] if "--at" in words[:-1] else ""
+    found = re.fullmatch(r"(-?\d{1,5}),(-?\d{1,5})", text)
+    return (int(found[1]), int(found[2])) if found else text if text == "zoomed" else None
+
+
 def open_at(root, width, height, least):
-    """The first size of a window: what it would like to have, or what the screen has room for."""
-    room = mac.room() if MAC else None
+    """The first size of a window: what it would like to have, or what the screen has room for. And its place, if it follows another one."""
+    room, before = mac.room() if MAC else None, place_before()
+    if before == "zoomed":
+        root.after(200, ask, root, ZOOM)
     if not room:
-        root.geometry(f"{min(width, max(least, root.winfo_screenwidth() - 60))}x{min(height, max(600, root.winfo_screenheight() - 95))}")
+        width, height = min(width, max(least, root.winfo_screenwidth() - 60)), min(height, max(600, root.winfo_screenheight() - 95))
+        root.geometry(f"{width}x{height}")
+        if WINDOWS and isinstance(before, tuple):
+            s, screens = neon.scale_of(root), [ctypes.windll.user32.GetSystemMetrics(number) for number in (76, 77, 78, 79)]  # All screens together: left, top, width, height.
+            spots = [min(max(middle - round(size * s) // 2, start), start + room - round(size * s)) for middle, size, start, room in zip(before, (width, height), screens, screens[2:])]
+            root.tk.call("wm", "geometry", root, "+{}+{}".format(*spots))
         return
     left, top, wide, high = room
     width, height = min(width, max(least, wide - 24)), min(height, max(600, high - 12))
     root.wish = f"+{left + max(0, wide - width) // 2}+{top + max(0, high - height) // 3}"
+    if isinstance(before, tuple):
+        root.wish = f"+{before[0] - width // 2}+{max(top, before[1] - height // 2)}"
     root.geometry(f"{width}x{height}{root.wish}")
 
 
