@@ -21,6 +21,7 @@ class UpdatePage:
     """Mixed into both windows. They bring root, rail, stage, say(), post() and finish_update()."""
 
     published, fresh_release, told, updating, notes_open, looked = (), None, "", False, False, 0.0
+    update_sure = False  # Someone with a phone has already said yes to stopping the server.
 
     def mark_version(self):
         """Show the version beside the sign. A new one glows there, and one press installs it."""
@@ -175,7 +176,7 @@ class UpdatePage:
 
     def update_failed(self, error):
         neon.log(error)
-        self.updating = False
+        self.updating = self.update_sure = False
         self.mark_version()
         self.draw_update_buttons()
         text = trust.explain(error)
@@ -184,7 +185,7 @@ class UpdatePage:
 
     def update_waits(self):
         """The host does not want to stop the server now."""
-        self.updating = False
+        self.updating = self.update_sure = False
         self.mark_version()
         self.draw_update_buttons()
         self.update_note("The new version is installed when you press Update now again.")

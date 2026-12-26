@@ -189,7 +189,7 @@ class WorldsPage:
         if path:
             self.use_world(Path(path))
 
-    def use_world(self, source, title=""):
+    def use_world(self, source, title="", sure=False):
         """Look at the world first, then ask, then swap it in."""
         if self.backing_up:
             return
@@ -206,11 +206,11 @@ class WorldsPage:
             text, choices, kind = f"It comes from Minecraft {info['version']}. Minecraft {game} updates it at the first start.", ("Use this world", "Cancel"), "primary"
         else:
             text, choices, kind = "", ("Use this world", "Cancel"), "primary"
-        if neon.ask(self.root, title, "\n\n".join(filter(None, (t(text) if text else "", t(kept)))), choices, kind=kind) != 0:
+        if not sure and neon.ask(self.root, title, "\n\n".join(filter(None, (t(text) if text else "", t(kept)))), choices, kind=kind) != 0:
             return
 
         def job():
             self.rules_later = {}  # They were meant for the old world.
             self.save_note("rules.json", {})
             self.world_job("Copying the world…", lambda server, name, status: worlds.bring(server, name, source, status), lambda path: "Your world is ready. Press Start.")
-        self.when_stopped("Change the world now?", "The server saves the old world, swaps in the new one and starts again.", "Restart and change", job)
+        self.when_stopped("Change the world now?", "The server saves the old world, swaps in the new one and starts again.", "Restart and change", job, sure=sure)

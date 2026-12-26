@@ -145,6 +145,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
     def say(self, text, color=None, action=None, command=None, seconds=5):
         self.last_message = text
         self.toast.say(text, color, action, command, seconds)
+        self.echo(text, color != neon.RED, bool(color or action))
 
     def copy(self, text, message=None):
         self.root.clipboard_clear()
@@ -420,10 +421,18 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             text = answer[1].strip() if answer and answer[0] == 0 else ""
             if not text:
                 return
-            command = command.replace("{json}", json.dumps({"text": text})).replace("{text}", text.lstrip("/"))
+            command = self.with_text(command, text)
         if each.sure and neon.ask(self.root, each.text, each.sure, ("Yes, do it", "Cancel"), kind="danger") != 0:
             return
-        self.dispatch_server_command(command.replace("{player}", "@a" if everyone else self.quick_player))  # The console shows the answer.
+        self.dispatch_server_command(self.for_player(command, self.quick_player))  # The console shows the answer.
+
+    @staticmethod
+    def for_player(command, player):
+        return command.replace("{player}", "@a" if player == quick.EVERYONE else player)
+
+    @staticmethod
+    def with_text(command, text):
+        return command.replace("{json}", json.dumps({"text": text})).replace("{text}", text.lstrip("/"))
 
     def own_commands(self):
         kept = self.load_note("quick.json").get("own")
@@ -432,7 +441,11 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
     def add_command(self):
         answer = neon.ask(self.root, "Your own command", "Type it the way you would in the game. {player} stands for the player chosen on the right.".replace("{player}", "<player>"),
                           ("Save", "Cancel"), entry=self.command_entry.get().strip())
-        command = answer[1].strip().lstrip("/").replace("<player>", "{player}") if answer and answer[0] == 0 else ""
+        if answer and answer[0] == 0:
+            self.keep_command(answer[1])
+
+    def keep_command(self, text):
+        command = text.strip().lstrip("/").replace("<player>", "{player}")
         if command:
             self.save_note("quick.json", {"own": [old for old in self.own_commands() if old != command] + [command]})
             self.show_quick("Own")
@@ -695,8 +708,11 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             self.dispatch_server_command(f"{command} {name} {answer[1].strip()}".strip(), f"{title} sent for {name}.")
             self.root.after(900, self.refresh_players)
 
+    def shares_network(self, name):
+        return self.hosts.get(name, "").startswith(("127.", "0:0:0:0:0:0:0:1", "::1"))
+
     def ban_network(self):
-        if self.hosts.get(self.picked, "").startswith(("127.", "0:0:0:0:0:0:0:1", "::1")):
+        if self.shares_network(self.picked):
             self.say("Friends who come through Playit or the living entry all share one network. Ban the player instead.", neon.AMBER, seconds=8)
         else:
             self.player_reason("Ban network", "ban-ip")
@@ -714,11 +730,13 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             if not re.fullmatch(r"\d{1,5}", answer[1].strip()) or not int(answer[1]):
                 self.say("Enter whole hours, such as 24.", neon.RED)
                 return
-            hours = int(answer[1])
-            if self.dispatch_server_command(f"ban {name} Banned for {hours} hours", f"{name} is banned for {hours} hours."):
-                self.bans[name.lower()] = [name, time.time() + hours * 3600]
-                self.save_bans()
-                self.root.after(900, self.refresh_players)
+            self.ban_for(name, int(answer[1]))
+
+    def ban_for(self, name, hours):
+        if self.dispatch_server_command(f"ban {name} Banned for {hours} hours", f"{name} is banned for {hours} hours."):
+            self.bans[name.lower()] = [name, time.time() + hours * 3600]
+            self.save_bans()
+            self.root.after(900, self.refresh_players)
 
     # Mods
 
@@ -901,7 +919,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             self.maybe_resume()
         self.when_stopped("Change this mod?", "The server restarts so the change can take effect.", "Restart now", job, sure=sure)
 
-    def remove_mod(self, mod):
+    def remove_mod(self, mod, sure=False):
         def job():
             source = Path(mod["path"])
             try:
@@ -918,7 +936,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
                     self.refresh_mods()
             self.say(f"Removed {source.name}", action="Undo", command=undo)
             self.maybe_resume()
-        self.when_stopped("Remove this mod?", "The server restarts without it.", "Restart now", job)
+        self.when_stopped("Remove this mod?", "The server restarts without it.", "Restart now", job, sure=sure)
 
     def import_local_mod(self):
         paths = filedialog.askopenfilenames(parent=self.root, title=t("Choose mods or data packs"), filetypes=[("Mods, ZIP", ("*.jar", "*.zip"))])
@@ -959,9 +977,9 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             return
         self.install_project(dataclasses.replace(project, extra=build))
 
-    def install_project(self, project):
+    def install_project(self, project, sure=False):
         if self.install_states.get((project.provider, project.id)) not in ("wait", "busy"):
-            self.queue_install((project.provider, project.id), project)
+            self.queue_install((project.provider, project.id), project, sure)
 
     def open_pages(self, links):
         links = [link for link in links if link.startswith("https://www.curseforge.com/")][:20]
@@ -970,13 +988,13 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             webbrowser.open(links[0])
             self.say("Press Download on the page in your browser. The launcher does the rest.")
 
-    def queue_install(self, key, project):
+    def queue_install(self, key, project, sure=False):
         def job():
             self.install_queue.append((key, project))
             self.install_states[key] = "wait"
             self.render_mods()
             self.next_install()
-        self.when_stopped("Add mods now?", "The server saves the world, installs the mod and starts again.", "Restart and install", job)
+        self.when_stopped("Add mods now?", "The server saves the world, installs the mod and starts again.", "Restart and install", job, sure=sure)
 
     def next_install(self):
         if self.installing_mods or not self.install_queue:
@@ -1016,15 +1034,19 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
         self.installing_mods = False
         self.install_states.pop(key, None)
         self.refresh_mods()
-        if blocked:
+        if blocked and key in self.phone_installs:  # Nobody sits in front of this screen.
+            self.say(f"The authors only allow downloads from the website: {', '.join(blocked.names)}.", neon.RED, "Open the page", lambda: self.open_pages(blocked.links), 60)
+        elif blocked:
             self.resume = False
             if neon.ask(self.root, "One more click on CurseForge", f"The authors only allow downloads from the website: {', '.join(blocked.names)}.\n\n"
                         "Press Download on the page that opens. The launcher adds the file by itself.", ("Open the page", "Cancel")) == 0:
                 self.open_pages(blocked.links)
         else:
             self.say(text, neon.LIME if good else neon.RED)
+        from_phone = key in self.phone_installs
+        self.phone_installs.discard(key)
         self.next_install()
-        if good and not blocked:
+        if good and not blocked or from_phone:
             self.maybe_resume()
 
     # Friends
@@ -1074,7 +1096,10 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
         self.copy(f"127.0.0.1:{self.active_port or self.get_server_port()}")
 
     def save_address(self):
-        address = re.sub(r"^\w+://", "", self.address_entry.get().strip()).rstrip("/")
+        self.set_address(self.address_entry.get())
+
+    def set_address(self, text):
+        address = re.sub(r"^\w+://", "", text.strip()).rstrip("/")
         if address and not re.fullmatch(r"[\w.-]+(:\d{1,5})?", address):
             self.say("That does not look like an address. It is something like name.playit.gg.", neon.RED)
             return
@@ -1088,10 +1113,12 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
         if not address:
             self.say("Save your public address first.", neon.AMBER)
             return
+        self.copy(self.invitation(address), "Copied a message with the address and version.")
+
+    def invitation(self, address, say=t):
         kind = self.core.SERVER_MOD_LOADER
-        self.copy(t(f"Join my Minecraft server: {address}") + f"\nMinecraft {self.core.SERVER_GAME_VERSION}" + (f", {self.core.LOADER_NAMES.get(kind, kind)}" if kind != "vanilla" else "") +
-                  (f"\n{self.pack_name()}\n{follow.page(self.followed)}".rstrip() if self.followed else ""),
-                  "Copied a message with the address and version.")
+        return (say(f"Join my Minecraft server: {address}") + f"\nMinecraft {self.core.SERVER_GAME_VERSION}" + (f", {self.core.LOADER_NAMES.get(kind, kind)}" if kind != "vanilla" else "") +
+                (f"\n{self.pack_name()}\n{follow.page(self.followed)}".rstrip() if self.followed else ""))
 
     def get_playit(self):
         if not system.MAC:
@@ -1186,7 +1213,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
                 return
             self.on_close()
         self.update_note("The new version is downloaded.")
-        self.when_stopped("Install the new version?", "The server saves the world, stops and starts again with the new version. That takes a moment.", "Update now", job, self.update_waits)
+        self.when_stopped("Install the new version?", "The server saves the world, stops and starts again with the new version. That takes a moment.", "Update now", job, self.update_waits, sure=self.update_sure)
 
     def save_memory(self):
         if int(self.min_ram_var.get()) > int(self.max_ram_var.get()):

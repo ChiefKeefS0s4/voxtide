@@ -2914,11 +2914,16 @@ class DropSheet(Cover):
         self.show(card)
 
 
+FAR = False  # While a wish from a phone is granted. Nobody may be there to answer a question on this screen.
+
+
 def ask(widget, title, text, choices=("OK",), entry=None, kind="primary", secret=False, body=None):
     """In-window question. Returns the choice's number, or (number, text) with an entry. None if dismissed.
 
     body(card) can add its own widgets.
     """
+    if FAR:
+        return None
     root = widget.winfo_toplevel()
     if not root.winfo_viewable():
         root.deiconify()

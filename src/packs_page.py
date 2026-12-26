@@ -121,7 +121,7 @@ class PacksPage:
             good = any(item["name"] in known for item in self.data_packs)
         return dict(badge="Installed", color=neon.LIME) if good else dict(button="Install", kind="primary")
 
-    def install_pack(self, kind, project, build=None):
+    def install_pack(self, kind, project, build=None, sure=False):
         key, game, server = (project.provider, project.id), self.core.SERVER_GAME_VERSION, self.folder
         if key in self.install_states:
             return
@@ -146,9 +146,9 @@ class PacksPage:
                     staging = Path(tempfile.mkdtemp(dir=server, prefix=".packs-"))
                     modrinth_pack.download([file.url], staging / name, file.hashes, file.size)
                     packs.check(staging / name, kind, project.title)
-                    done = lambda: self.add_data_packs([staging / name], origin, staging, needs)
+                    done = lambda: self.add_data_packs([staging / name], origin, staging, needs, sure)
             except mod_catalog.Restricted as error:
-                done = lambda links=error.links: self.fetch_by_hand(kind, project, links)
+                done = lambda links=error.links: self.fetch_by_hand(kind, project, links, sure)
             except Exception as error:
                 if staging:
                     shutil.rmtree(staging, ignore_errors=True)
@@ -161,10 +161,12 @@ class PacksPage:
             self._post_ui(arrived)
         threading.Thread(target=work, daemon=True).start()
 
-    def fetch_by_hand(self, kind, project, links):
+    def fetch_by_hand(self, kind, project, links, far=False):
         """The author only allows downloads from CurseForge's website."""
         if kind == "textures":
             self.say(f"The author of {project.title} only allows downloads from CurseForge's website. So the server cannot send it to players. Choose another texture pack.", neon.AMBER)
+        elif far:  # Nobody sits in front of this screen.
+            self.say(f"The authors only allow downloads from the website: {project.title}.", neon.RED, "Open the page", lambda: (self.watch_data_packs(), webbrowser.open(links[0])), 60)
         elif neon.ask(self.root, "One more click on CurseForge", f"The authors only allow downloads from the website: {project.title}.\n\n"
                       "Press Download on the page that opens. The launcher adds the file by itself.", ("Open the page", "Cancel")) == 0:
             self.watch_data_packs()
@@ -188,7 +190,7 @@ class PacksPage:
 
     # Data packs
 
-    def add_data_packs(self, paths, origin=None, staging=None, needs=()):
+    def add_data_packs(self, paths, origin=None, staging=None, needs=(), sure=False):
         """Put packs into the current world. A running server only has to restart if one of them replaces a pack it has open."""
         clean = lambda: staging and shutil.rmtree(staging, ignore_errors=True)
         if (1,) < worlds.number(self.core.SERVER_GAME_VERSION) < (1, 13):
@@ -238,11 +240,11 @@ class PacksPage:
                 self.say(text, neon.LIME, seconds=9 if terrain or needs else 5)
             self.maybe_resume()
         if old and self.process is not None:
-            self.when_stopped("Replace this data pack?", "The server saves the world, swaps the file and starts again.", "Restart now", job, clean)
+            self.when_stopped("Replace this data pack?", "The server saves the world, swaps the file and starts again.", "Restart now", job, clean, sure)
         else:
             job()
 
-    def toggle_pack(self, item):
+    def toggle_pack(self, item, sure=False):
         if item["kind"] == "textures":
             self.use_texture(None if item["active"] else item)
             return
@@ -260,11 +262,11 @@ class PacksPage:
                 self.dispatch_server_command("reload")
             self.maybe_resume()
         if item["enabled"]:
-            self.when_stopped("Turn this data pack off?", "The server restarts without it.", "Restart now", job)
+            self.when_stopped("Turn this data pack off?", "The server restarts without it.", "Restart now", job, sure=sure)
         else:
             job()
 
-    def remove_pack(self, item):
+    def remove_pack(self, item, sure=False):
         if item["kind"] == "textures":
             self.pack_record["textures"] = [other for other in self.pack_record.get("textures", []) if other["url"] != item["url"]]
             self.save_packs()
@@ -289,7 +291,7 @@ class PacksPage:
             self.say(f"Removed {item['name']}", action="Undo", command=undo)
             self.maybe_resume()
         if item["enabled"]:
-            self.when_stopped("Remove this data pack?", "The server restarts without it.", "Restart now", job)
+            self.when_stopped("Remove this data pack?", "The server restarts without it.", "Restart now", job, sure=sure)
         else:
             job()
 

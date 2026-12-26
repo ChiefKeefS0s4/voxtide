@@ -47,16 +47,23 @@ def use(code=None):
     SEEN.clear()
     if NOW == "en" and not system.MAC:
         return
-    column = ORDER.index(NOW)
+    words, shapes = table(NOW)
+    WORDS.update(words)
+    SHAPES.extend(shapes)
+
+
+def table(code):
+    """The texts of one language: whole sentences, and the ones with blanks."""
+    column, words, shapes = ORDER.index(code), {}, []
     for block in texts.TEXTS.strip().split("\n\n"):
         lines = [line.replace("\\n", "\n") for line in block.split("\n")]
-        words = here(lines[column])
-        if words == lines[0]:  # English that is right as it is.
+        there = here(lines[column])
+        if there == lines[0]:  # English that is right as it is.
             continue
-        WORDS[lines[0]] = words
+        words[lines[0]] = there
         if "{}" in lines[0]:
-            SHAPES.append((re.compile("(.+?)".join(re.escape(part) for part in lines[0].split("{}")), re.S), words, len(lines[0])))
-    SHAPES.sort(key=lambda shape: -shape[2])  # The most specific sentence wins.
+            shapes.append((re.compile("(.+?)".join(re.escape(part) for part in lines[0].split("{}")), re.S), there, len(lines[0])))
+    return words, sorted(shapes, key=lambda shape: -shape[2])  # The most specific sentence wins.
 
 
 def t(text):
@@ -69,31 +76,32 @@ def t(text):
     if key not in SEEN:
         if len(SEEN) > 3000:
             SEEN.clear()
-        SEEN[key] = shaped(key)
+        SEEN[key] = shaped(key, WORDS, SHAPES)
     return SEEN[key]
 
 
 def into(code, text):
     """One of the launcher's texts in another language than its own, for a phone that speaks a different one."""
     code = code if code in NAMES else "en"
-    if code == NOW:
+    if code == NOW or not text:
         return t(text)
     if code not in OTHERS:
-        column = ORDER.index(code)
-        blocks = ([line.replace("\\n", "\n") for line in block.split("\n")] for block in texts.TEXTS.strip().split("\n\n"))
-        OTHERS[code] = {lines[0]: here(lines[column]) for lines in blocks}
-    return OTHERS[code].get(text, text)
+        OTHERS[code] = table(code)
+    words, shapes = OTHERS[code]
+    return words.get(str(text)) or shaped(str(text), words, shapes)
 
 
-def shaped(text):
+def shaped(text, words, shapes):
+    """A finished sentence with names and numbers in it, or several facts in one line."""
     if len(text) > 900 or not re.search(r"[A-Za-z]", text):
         return text
+    known = lambda part: words.get(part) or shaped(part, words, shapes)
     if "·" in text:  # Several facts in one line.
-        return "".join(part if index % 2 else t(part) for index, part in enumerate(re.split(r"(\s*·\s*)", text)))
-    for shape, words, size in SHAPES:
+        return "".join(part if index % 2 else known(part) for index, part in enumerate(re.split(r"(\s*·\s*)", text)))
+    for shape, there, size in shapes:
         found = shape.fullmatch(text)
         if found and (size > 9 or all(part[:1].isdigit() for part in found.groups())):  # "12 of 40", but not a name like "Lord of Mods".
-            return words.format(*(WORDS.get(part) or (t(part) if part[-1] in ".)" else part) for part in found.groups()))
+            return there.format(*(words.get(part) or (known(part) if part[-1] in ".)" else part) for part in found.groups()))
     return text
 
 

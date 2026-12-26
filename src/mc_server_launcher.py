@@ -599,7 +599,7 @@ class MinecraftLauncherApp(console_ui.Pages):
         self.wish = self.wishes()  # What goes into the modpack for friends.
         self.commander, self.known, self.backup_too = self.make_commander(), set(), False
         self.mod_loader = None
-        self.install_queue, self.install_states = [], {}
+        self.install_queue, self.install_states, self.phone_installs = [], {}, set()
         self.installing_mods = False
         self.watch = None
         self._build_ui()

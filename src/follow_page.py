@@ -38,6 +38,7 @@ class FollowPage:
 
     followed, fresh_pack, other_pack, renewal, renewing, offered_pack = {}, None, None, None, "", {}
     pack_change, pack_words, pack_html, empty_since = None, "", False, None
+    phone_agreed = None  # The mods that may disappear, when the wish for an update came from a phone.
 
     # Finding out
 
@@ -342,7 +343,7 @@ class FollowPage:
         threading.Thread(target=work, daemon=True).start()
 
     def renewal_failed(self, message, mark, alone):
-        self.renewing = ""
+        self.renewing, self.phone_agreed = "", None
         self.refresh_join()
         if self.stage.current == "Pack":
             self.fill_pack()
@@ -377,6 +378,13 @@ class FollowPage:
             return
         if alone:
             self.pack_by_itself(False)
+            return
+        if self.phone_agreed is not None:  # The phone has seen a list of what disappears. More than that must not go.
+            agreed, self.phone_agreed = self.phone_agreed, None
+            if set(change.gone) <= agreed:
+                self.when_stopped("", "", "", self.swap_pack, sure=True)
+            else:
+                self.say(f"With {self.pack_name(number=number)} some mods would disappear, so it waits for you.", neon.AMBER, "Details", self.open_pack_page, 20)
             return
         if change.gone:
             names = ", ".join(change.gone[:9]) + (t(f" and {len(change.gone) - 9} more") if len(change.gone) > 9 else "")
@@ -491,17 +499,14 @@ class FollowPage:
         self.take_over(note, [(new, old) for old, new in steps["args"]])
         self.keep_pack()
 
-    def leave_version(self):
+    def leave_version(self, sure=False):
         """The host wants the earlier version back."""
         found = follow.way_back(self.folder, self.followed)
         if not found or self.renewing:
             return
         name, before = found
-        steps, bad, folder, world = follow.read_steps(self.folder, name), dict(self.followed), self.folder, self.world_name()
-        saved = steps.get("world") and (self.folder / "backups/worlds" / Path(steps["world"]).name).is_file()
-        text = (f"The mods and settings from before the update return. Your world also goes back, to {lang.day(datetime.fromtimestamp(steps['time']))}. The world you have now moves to the backups." if saved else
-                "The mods and settings from before the update return. There is no backup of the world from that day, so it stays as it is. Blocks from new mods disappear.")
-        if neon.ask(self.root, f"Go back to {self.pack_name(before)}?", text, ("Go back", "Cancel"), kind="danger") != 0:
+        bad, folder, world, text = dict(self.followed), self.folder, self.world_name(), self.what_returns(name)
+        if not sure and neon.ask(self.root, f"Go back to {self.pack_name(before)}?", text, ("Go back", "Cancel"), kind="danger") != 0:
             return
 
         def done(result):
@@ -513,6 +518,12 @@ class FollowPage:
                 self.say(trust.explain(result) if isinstance(result, Exception) else "That did not work", neon.RED, seconds=12)
             self.maybe_resume()
         self.when_stopped("", "", "", lambda: self.in_background("UPDATING", "Going back to the earlier version", lambda tell: self.bring_back(folder, name, world, tell, False), done), sure=True)
+
+    def what_returns(self, name):
+        steps = follow.read_steps(self.folder, name)
+        saved = steps.get("world") and (self.folder / "backups/worlds" / Path(steps["world"]).name).is_file()
+        return (f"The mods and settings from before the update return. Your world also goes back, to {lang.day(datetime.fromtimestamp(steps['time']))}. The world you have now moves to the backups." if saved else
+                "The mods and settings from before the update return. There is no backup of the world from that day, so it stays as it is. Blocks from new mods disappear.")
 
     def leave_pack(self):
         """The window closes. A version that still waits is thrown away."""

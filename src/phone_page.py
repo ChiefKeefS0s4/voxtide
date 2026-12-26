@@ -11,6 +11,7 @@ import installer
 import lang
 import neon
 import phone_options
+import phone_pages
 import qr
 import remote
 import system
@@ -196,7 +197,7 @@ class PhonePage:
         self.say("Saved. A paired phone learns the address the next time it connects at home." if address else "Address removed.", neon.LIME, seconds=7)
 
 
-class PhoneConsole(PhonePage, phone_options.PhoneOptions):
+class PhoneConsole(PhonePage, phone_options.PhoneOptions, phone_pages.PhonePages):
     """What only the console of a server can do for a phone."""
 
     phone_reads, phone_state, phone_told, notes_open = False, None, 0.0, False
@@ -317,11 +318,12 @@ class PhoneConsole(PhonePage, phone_options.PhoneOptions):
         """How the server is doing. Sent when something changes, and every few seconds while it runs."""
         if not self.phone_line or not self.phone_line.stands:
             return
+        self.follow_wish()
         running = self.process is not None and self.server_started_at is not None
         state = dict(state=self.status_var.get().replace("UPDATING", "CHECKING"), players=sorted(self.online), port=self.active_port or self.get_server_port(), backup=self.backing_up,
                      slots=self.number_of("max-players", 20), most=int(self.max_ram_var.get() or 0) if self.max_ram_var.get().isdigit() else 0,
                      address=self.playit_address_var.get().strip(), near=self.lan[:1], trouble=[t(cause) for cause in self.causes[:3]] if self.status_var.get() == "FAILED" else [],
-                     waits=self.waits, news=self.phone_news, does=["options"])
+                     waits=self.waits, news=self.phone_news, does=["options", "pages"])
         if state != self.phone_state or now or running and time.time() - self.phone_told > 4:
             self.phone_state, self.phone_told = state, time.time()
             self.phone_line.send(state=dict(state, up=int(time.time() - self.server_started_at) if running else 0, used=system.used_by(self.process) if running else 0))

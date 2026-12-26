@@ -10159,4 +10159,308 @@ Régler l'horloge
 Acertar o relógio
 Настроить часы
 设置时钟
+
+The address and an invitation for everyone who should join.
+Die Adresse und eine Einladung für alle, die mitspielen sollen.
+La dirección y una invitación para todos los que deban unirse.
+L'adresse et une invitation pour tous ceux qui doivent rejoindre.
+O endereço e um convite para todos que devem entrar.
+Адрес и приглашение для всех, кто должен присоединиться.
+给所有要加入的人的地址和邀请。
+
+Data packs and texture packs
+Datenpakete und Texturpakete
+Paquetes de datos y de texturas
+Packs de données et de textures
+Pacotes de dados e de texturas
+Наборы данных и текстур
+数据包和材质包
+
+New looks for everyone, and more for the world without a mod.
+Neues Aussehen für alle, und mehr für die Welt ganz ohne Mod.
+Un aspecto nuevo para todos y más cosas para el mundo sin ningún mod.
+Un nouveau style pour tous, et plus de contenu pour le monde sans aucun mod.
+Um visual novo para todos e mais conteúdo para o mundo, sem nenhum mod.
+Новый вид для всех и больше всего для мира без единого мода.
+为所有人换上新外观，无需模组也能丰富世界。
+
+What friends see before they join: texts, colors and pictures.
+Was Freunde sehen, bevor sie beitreten: Texte, Farben und Bilder.
+Lo que ven tus amigos antes de entrar: textos, colores e imágenes.
+Ce que tes amis voient avant de rejoindre : textes, couleurs et images.
+O que os amigos veem antes de entrar: textos, cores e imagens.
+Что друзья видят до входа: тексты, цвета и картинки.
+朋友加入前看到的内容：文字、颜色和图片。
+
+Use another world from this PC for this server.
+Nimm eine andere Welt von diesem PC für diesen Server.
+Usa otro mundo de este PC en este servidor.
+Utilise un autre monde de ce PC pour ce serveur.
+Use outro mundo deste PC neste servidor.
+Возьмите для этого сервера другой мир с этого ПК.
+让这个服务器使用这台 PC 上的另一个世界。
+
+All settings
+Alle Einstellungen
+Todos los ajustes
+Tous les réglages
+Todas as configurações
+Все настройки
+所有设置
+
+Every line of server.properties, for those who know what they are looking for.
+Jede Zeile der server.properties, für alle, die wissen, was sie suchen.
+Cada línea de server.properties, para quien sabe lo que busca.
+Chaque ligne de server.properties, pour ceux qui savent ce qu'ils cherchent.
+Cada linha do server.properties, para quem sabe o que procura.
+Каждая строка server.properties для тех, кто знает, что ищет.
+server.properties 的每一行，适合知道自己要找什么的人。
+
+What went wrong
+Was schiefging
+Qué ha fallado
+Ce qui n'a pas marché
+O que deu errado
+Что пошло не так
+出了什么问题
+
+Voxtide on the PC
+Voxtide auf dem PC
+Voxtide en el PC
+Voxtide sur le PC
+Voxtide no PC
+Voxtide на ПК
+PC 上的 Voxtide
+
+Type it the way you would in the game. <player> stands for the player you choose afterwards.
+Schreib ihn so, wie du ihn im Spiel schreiben würdest. <player> steht für den Spieler, den du danach auswählst.
+Escríbelo como lo harías en el juego. <player> representa al jugador que eliges después.
+Écris-la comme dans le jeu. <player> désigne le joueur que tu choisis ensuite.
+Escreva como você faria no jogo. <player> representa o jogador que você escolhe depois.
+Напишите её так, как в игре. <player> означает игрока, которого вы выберете потом.
+像在游戏里一样输入。<player> 代表你之后选择的玩家。
+
+Quick commands
+Schnelle Befehle
+Comandos rápidos
+Commandes rapides
+Comandos rápidos
+Быстрые команды
+快捷命令
+
+Find a setting
+Einstellung suchen
+Buscar un ajuste
+Chercher un réglage
+Procurar uma configuração
+Найти настройку
+查找设置
+
+Add a picture
+Bild hinzufügen
+Añadir una imagen
+Ajouter une image
+Adicionar uma imagem
+Добавить картинку
+添加图片
+
+Choose one from your photos. Several take turns in the living entry.
+Wähle eins aus deinen Fotos. Mehrere wechseln sich im lebendigen Eintrag ab.
+Elige una de tus fotos. Si hay varias, se turnan en la entrada viva.
+Choisis-en une parmi tes photos. Plusieurs images alternent dans l'entrée vivante.
+Escolha uma das suas fotos. Várias se alternam na entrada viva.
+Выберите одну из своих фотографий. Несколько картинок сменяют друг друга в живой записи.
+从你的照片中选择一张。多张图片会在动态条目中轮流显示。
+
+Picture
+Bild
+Imagen
+Image
+Imagem
+Картинка
+图片
+
+Text
+Text
+Texto
+Texte
+Texto
+Текст
+文字
+
+Two lines have room.
+Zwei Zeilen haben Platz.
+Caben dos líneas.
+Il y a de la place pour deux lignes.
+Cabem duas linhas.
+Помещаются две строки.
+可以写两行。
+
+Two lines have room. The color comes afterwards.
+Zwei Zeilen haben Platz. Die Farbe kommt danach.
+Caben dos líneas. El color viene después.
+Il y a de la place pour deux lignes. La couleur vient ensuite.
+Cabem duas linhas. A cor vem depois.
+Помещаются две строки. Цвет выбирается потом.
+可以写两行。颜色之后再选。
+
+Exact colors and blends need the living entry. Without it, Minecraft shows the closest of its 16 colors.
+Genaue Farben und Verläufe brauchen den lebendigen Eintrag. Ohne ihn zeigt Minecraft die ähnlichste seiner 16 Farben.
+Los colores exactos y los degradados necesitan la entrada viva. Sin ella, Minecraft muestra el más parecido de sus 16 colores.
+Les couleurs exactes et les dégradés ont besoin de l'entrée vivante. Sans elle, Minecraft affiche la plus proche de ses 16 couleurs.
+Cores exatas e degradês precisam da entrada viva. Sem ela, o Minecraft mostra a mais parecida das suas 16 cores.
+Точные цвета и переходы требуют живой записи. Без неё Minecraft показывает самый близкий из своих 16 цветов.
+精确颜色和渐变需要动态条目。没有它，Minecraft 会显示 16 种颜色中最接近的一种。
+
+Order
+Reihenfolge
+Orden
+Ordre
+Ordem
+Порядок
+顺序
+
+Public address
+Öffentliche Adresse
+Dirección pública
+Adresse publique
+Endereço público
+Публичный адрес
+公网地址
+
+The address your friends type into Minecraft, wherever they are.
+Die Adresse, die deine Freunde in Minecraft eingeben, egal wo sie sind.
+La dirección que tus amigos escriben en Minecraft, estén donde estén.
+L'adresse que tes amis saisissent dans Minecraft, où qu'ils soient.
+O endereço que seus amigos digitam no Minecraft, onde quer que estejam.
+Адрес, который друзья вводят в Minecraft, где бы они ни были.
+朋友无论在哪里，都在 Minecraft 中输入这个地址。
+
+The tunnel leads to 127.0.0.1:{} on the PC.
+Der Tunnel führt zu 127.0.0.1:{} auf dem PC.
+El túnel lleva a 127.0.0.1:{} en el PC.
+Le tunnel mène à 127.0.0.1:{} sur le PC.
+O túnel leva a 127.0.0.1:{} no PC.
+Туннель ведёт к 127.0.0.1:{} на ПК.
+隧道指向 PC 上的 127.0.0.1:{}。
+
+Invitation
+Einladung
+Invitación
+Invitation
+Convite
+Приглашение
+邀请
+
+The server is off.
+Der Server ist aus.
+El servidor está apagado.
+Le serveur est éteint.
+O servidor está desligado.
+Сервер выключен.
+服务器已关闭。
+
+4 can do everything. Other levels can only be set while the server is off.
+4 darf alles. Andere Stufen lassen sich nur einstellen, solange der Server aus ist.
+El 4 puede hacerlo todo. Los otros niveles solo se pueden poner con el servidor apagado.
+Le niveau 4 peut tout faire. Les autres ne se règlent que lorsque le serveur est éteint.
+O 4 pode tudo. Os outros níveis só podem ser definidos com o servidor desligado.
+Уровень 4 может всё. Другие уровни можно задать, только когда сервер выключен.
+4 级可以做任何事。其他等级只能在服务器关闭时设置。
+
+Get texture packs
+Texturpakete holen
+Conseguir paquetes de texturas
+Obtenir des packs de textures
+Obter pacotes de texturas
+Найти наборы текстур
+获取材质包
+
+Every player is offered the pack when joining. Nobody has to install it.
+Jeder Spieler bekommt das Paket beim Beitreten angeboten. Niemand muss es installieren.
+A cada jugador se le ofrece el paquete al entrar. Nadie tiene que instalarlo.
+Le pack est proposé à chaque joueur quand il rejoint. Personne n'a besoin de l'installer.
+Cada jogador recebe a oferta do pacote ao entrar. Ninguém precisa instalá-lo.
+Каждому игроку набор предлагается при входе. Никому не нужно его устанавливать.
+每位玩家加入时都会收到材质包。谁都不用自己安装。
+
+Get data packs
+Datenpakete holen
+Conseguir paquetes de datos
+Obtenir des packs de données
+Obter pacotes de dados
+Найти наборы данных
+获取数据包
+
+They change the world and the rules, and players need nothing for them.
+Sie verändern die Welt und die Regeln, und Spieler brauchen nichts dafür.
+Cambian el mundo y las reglas, y los jugadores no necesitan nada para ellos.
+Ils changent le monde et les règles, et les joueurs n'ont besoin de rien.
+Eles mudam o mundo e as regras, e os jogadores não precisam de nada para isso.
+Они меняют мир и правила, а игрокам для них ничего не нужно.
+它们改变世界和规则，玩家不需要安装任何东西。
+
+Everything is fine again.
+Alles ist wieder in Ordnung.
+Todo vuelve a estar bien.
+Tout est rentré dans l'ordre.
+Está tudo bem de novo.
+Всё снова в порядке.
+一切恢复正常。
+
+There is no version for this server.
+Für diesen Server gibt es keine Version.
+No hay ninguna versión para este servidor.
+Il n'y a pas de version pour ce serveur.
+Não há nenhuma versão para este servidor.
+Для этого сервера нет версии.
+没有适合这个服务器的版本。
+
+No worlds were found on the PC. A ZIP or a folder can be chosen there, under Worlds.
+Auf dem PC wurden keine Welten gefunden. Dort lässt sich unter Welten ein ZIP oder ein Ordner auswählen.
+No se han encontrado mundos en el PC. Allí puedes elegir un ZIP o una carpeta, en Mundos.
+Aucun monde n'a été trouvé sur le PC. Là-bas, tu peux choisir un ZIP ou un dossier sous Mondes.
+Nenhum mundo foi encontrado no PC. Lá você pode escolher um ZIP ou uma pasta, em Mundos.
+На ПК не найдено миров. Там можно выбрать ZIP или папку в разделе «Миры».
+在 PC 上没有找到世界。可以在那里的“世界”页面选择 ZIP 或文件夹。
+
+This cannot be undone.
+Das lässt sich nicht rückgängig machen.
+Esto no se puede deshacer.
+C'est irréversible.
+Isso não pode ser desfeito.
+Это нельзя отменить.
+此操作无法撤销。
+
+The console closes for a moment and opens again with the new version.
+Die Konsole schließt sich kurz und öffnet sich mit der neuen Version wieder.
+La consola se cierra un momento y se abre de nuevo con la nueva versión.
+La console se ferme un instant et se rouvre avec la nouvelle version.
+O console fecha por um momento e abre de novo com a nova versão.
+Консоль ненадолго закроется и откроется уже с новой версией.
+控制台会关闭片刻，然后以新版本重新打开。
+
+Add a player
+Spieler hinzufügen
+Añadir un jugador
+Ajouter un joueur
+Adicionar um jogador
+Добавить игрока
+添加玩家
+
+The friend can join from then on, also while the server is invite only.
+Ab dann kann dein Freund beitreten, auch wenn der Server nur auf Einladung offen ist.
+Desde ese momento tu amigo puede entrar, también si el servidor es solo por invitación.
+Dès lors, ton ami peut rejoindre, même si le serveur est sur invitation.
+A partir daí seu amigo pode entrar, mesmo com o servidor só para convidados.
+С этого момента друг может войти, даже если сервер только по приглашению.
+从那时起朋友就可以加入，即使服务器仅限受邀者。
+
+The Minecraft name of your friend.
+Der Minecraft-Name deines Freundes.
+El nombre de tu amigo en Minecraft.
+Le nom Minecraft de ton ami.
+O nome do seu amigo no Minecraft.
+Имя вашего друга в Minecraft.
+你朋友的 Minecraft 名称。
 """

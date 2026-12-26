@@ -37,7 +37,7 @@ PORT = 25580
 FRESH = 600  # Seconds a code can be scanned.
 LONGEST = 64 * 1024  # No honest message from a phone is longer.
 GUESTS = 40
-OPTIONS = ("options", "option", "rules", "rule", "backups", "restore", "drop", "mods", "mod")
+OPTIONS = ("options", "option", "rules", "rule", "backups", "restore", "drop", "mods", "mod", "pages", "page", "act")
 WISHES = ("stop", "restart", "kill", "command", "backup", "player") + OPTIONS  # What only an open console can do.
 
 
@@ -352,8 +352,11 @@ class Service:
         if do in WISHES:
             if number not in self.consoles:
                 raise Refused("closed", "The console of this server is closed.")
+            value = message.get("value")
+            if do == "act" and isinstance(value, str):  # Some texts there may have several lines. The console knows which.
+                value = "\n".join(one_line(line, 60000) for line in value[:60000].split("\n"))
             return await self.pass_on(number, do, text=one_line(message.get("text"), 1500), name=one_line(message.get("name"), 40), what=one_line(message.get("what"), 20),
-                                      key=one_line(message.get("key"), 260), value=one_line(message.get("value"), 60000), lang=one_line(message.get("lang"), 2).lower())
+                                      key=one_line(message.get("key"), 260), value=value if do == "act" and value else one_line(value, 60000), lang=one_line(message.get("lang"), 2).lower())
         raise Refused("unknown", "This version of Voxtide does not know that yet.")
 
     # Servers

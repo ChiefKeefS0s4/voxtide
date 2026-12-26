@@ -102,10 +102,10 @@ def newest(found):
     return max(fresh, key=lambda item: version.number(item.version), default=None)
 
 
-def mine(notes):
+def mine(notes, code=None):
     """Patch notes are written in English, with the same text in German below "Deutsch"."""
     parts = re.split(r"(?m)^#+\s*Deutsch\s*$", notes, 1)
-    return (parts[1] if lang.NOW == "de" and len(parts) > 1 else parts[0]).rpartition(MARK)[2].strip()
+    return (parts[1] if (code or lang.NOW) == "de" and len(parts) > 1 else parts[0]).rpartition(MARK)[2].strip()
 
 
 def story(found):

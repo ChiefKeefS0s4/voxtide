@@ -22,14 +22,14 @@ NUMBER = re.compile(r"-?\d{1,10}(\.\d{1,6})?")
 class PhoneOptions:
     """Mixed into the console. Every wish answers with a word that says why not, with a dict, or with work for another thread."""
 
-    phone_words, phone_art, phone_news, waits = {}, {}, None, False
+    phone_words, phone_art, phone_news, told_news, waits = {}, {}, None, 0.0, False
     patience = 7  # Seconds. After twelve the phone would hear that the console does not answer.
 
     def grant_option(self, wish):
         do, busy = wish["do"], self.checking or self.backing_up or self.installing_mods or bool(self.after_stop)
         if do in ("restore", "drop", "mod") and busy:
             return "busy"
-        return dict(options=self.phone_settings, option=self.set_from_phone, rules=self.phone_rules, rule=self.rule_from_phone, backups=self.phone_backups,
+        return dict(pages=self.phone_places, page=self.describe_page, act=self.act_from_phone, options=self.phone_settings, option=self.set_from_phone, rules=self.phone_rules, rule=self.rule_from_phone, backups=self.phone_backups,
                     restore=self.restore_from_phone, drop=self.drop_from_phone, mods=self.phone_mods, mod=self.mods_from_phone)[do](wish)
 
     # Settings
@@ -221,5 +221,9 @@ class PhoneOptions:
 
     def tell_news(self, text, good):
         """The end of something that took a while. The phone shows it once."""
-        self.phone_news = [(self.phone_news or [0])[0] + 1, lang.t(text), good]
+        words = lang.into(self.phone_lang, text)
+        if self.phone_news and self.phone_news[1] == words and time.time() - self.told_news < 3:
+            return
+        self.told_news = time.time()
+        self.phone_news = [(self.phone_news or [0])[0] + 1, words, good]
         self.tell_phone(True)
