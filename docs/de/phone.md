@@ -23,11 +23,12 @@ Dieser Teil verlangt etwas Geduld, und das hat einen Grund. Im App Store gibt es
 2. [Lade den Quelltext von Voxtide herunter](https://github.com/ChiefKeefS0s4/voxtide/archive/refs/heads/main.zip), entpacke ihn und öffne `ios/Voxtide.xcodeproj`.
 3. Wähle in Xcode im Menü **Settings**, dann **Accounts**, und melde dich mit deinem Apple Account an. Ein normaler reicht.
 4. Klick links ganz oben in der Liste auf den blauen Eintrag **Voxtide**, wähle das Ziel **Voxtide**, dann **Signing & Capabilities**, und wähle bei **Team** dich selbst aus.
-5. Verbinde dein iPhone oder iPad mit einem Kabel und wähle darauf **Vertrauen**. Such es oben im Fenster von Xcode aus, dort, wo die Liste der Simulatoren ist.
-6. Drück den Abspielknopf. Beim ersten Mal möchte dein Gerät zwei Dinge von dir:
-   - **Entwicklermodus.** Schalte ihn unter **Einstellungen**, **Datenschutz & Sicherheit** ganz unten ein. Das Gerät startet neu.
-   - **Vertrauen.** Tippe unter **Einstellungen**, **Allgemein**, **VPN und Geräteverwaltung** auf dein eigenes Konto und vertraue ihm.
-7. Drück noch einmal den Abspielknopf, und Voxtide öffnet sich auf deinem Gerät.
+5. Entsperre dein iPhone oder iPad und verbinde es mit einem Kabel mit dem Mac. Fragt der Mac, ob er das Zubehör verbinden darf, erlaube es. Wähle auf dem Gerät **Vertrauen** und gib seinen Code ein.
+
+   Mit Xcode 27 und iOS 27 oder neuer [bietet Apple auch einen Weg ohne Kabel an](https://developer.apple.com/documentation/xcode/managing-your-simulated-and-physical-devices-in-device-hub). Beide müssen dafür im selben WLAN sein. Wähle im Menü von Xcode **Open Developer Tool**, **Device Hub**, dann **+** und **Pair Nearby Device**.
+6. Schalte jetzt auf dem Gerät den **Entwicklermodus** ein, unter **Einstellungen**, **Datenschutz & Sicherheit**, ganz unten. Den Schalter gibt es erst, wenn das Gerät deinen Mac kennt. Das Gerät startet neu und fragt nach dem Entsperren noch einmal, ob du sicher bist.
+7. Such dein Gerät oben im Fenster von Xcode aus, dort, wo die Liste der Simulatoren ist, und drück den Abspielknopf. Voxtide kommt jetzt auf dein Gerät, öffnet sich beim ersten Mal aber noch nicht, weil dein Gerät nicht weiß, von wem diese App ist.
+8. Öffne auf dem Gerät **Einstellungen**, **Allgemein**, **VPN und Geräteverwaltung**, tippe auf dein eigenes Konto und wähle **Vertrauen**. Das Gerät braucht dafür Internet. Jetzt kannst du Voxtide öffnen.
 
 > [!NOTE]
 > Mit einem kostenlosen Konto lässt Apple die App sieben Tage laufen. Danach öffnet sie sich erst wieder, wenn du in Xcode noch einmal den Abspielknopf drückst. Deine gekoppelten Computer bleiben in der App. Mit einem bezahlten Entwicklerkonto läuft sie ein Jahr.
