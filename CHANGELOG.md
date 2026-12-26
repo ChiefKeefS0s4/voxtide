@@ -2,6 +2,56 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.9.0 - 2026-12-26
+
+Almost everything the console on your computer can do now works from your iPhone or iPad as well. Most of it is on the page **More** of a server.
+
+**In the app for iPhone and iPad**
+
+- **Mods and packs.** Search Modrinth and CurseForge for mods, data packs and texture packs, install them with one tap, choose an older version or remove what you don't want any more. If the server is running, the app asks first, and the server restarts with the new mod.
+- **All commands as buttons.** The console tab opens every quick command Voxtide has, including the ones you made yourself. With them you can heal a player, bring them to someone else or give them an item, and the app asks you whom you mean.
+- **Players.** Tap a player to make them an operator, change their game mode, empty their inventory, or ban them, also for a few hours only. You can let in somebody who has never played on your server as well.
+- **The server list.** Choose the texts, colors and picture your friends see before they join, also the ones that change by themselves.
+- **Commands for friends.** Turn on `/home`, `/spawn` and the others, set the welcome and the gifts for new players, and write commands of your own.
+- **Inviting.** Send the address of your server, with a finished invitation, through any app on your phone.
+- **Worlds and modpack.** Bring in another world from your computer, and update your modpack after reading what's new in it.
+- **What went wrong.** If the server didn't start, the app explains why and offers what helps. Voxtide can turn off the mod that is to blame and start again.
+- **All settings.** Every line of the server's settings file, with a search.
+- **Voxtide itself.** Read what is new and update the program on your computer from the sofa.
+
+**On your computer**
+
+- A crash report or a message that reaches your phone is now written in the language of the phone, also if your computer speaks another one.
+
+Creating a new server, the start command, signing in to other services and choosing files stay at the computer.
+
+These pages need this version on your computer, and the app has to be put on your phone once more. [The guide](https://github.com/ChiefKeefS0s4/voxtide/blob/main/docs/en/phone.md) shows how.
+
+### Deutsch
+
+Fast alles, was die Konsole auf deinem Computer kann, geht jetzt auch vom iPhone oder iPad aus. Das meiste findest du auf der Seite **Mehr** bei einem Server.
+
+**In der App für iPhone und iPad**
+
+- **Mods und Pakete.** Durchsuche Modrinth und CurseForge nach Mods, Datenpaketen und Texturpaketen, installiere sie mit einem Tipp, nimm eine ältere Version oder entferne, was du nicht mehr willst. Läuft der Server gerade, fragt die App vorher, und er startet mit der neuen Mod neu.
+- **Alle Befehle als Knöpfe.** Der Reiter Konsole öffnet jeden schnellen Befehl, den Voxtide hat, auch deine eigenen. Damit kannst du auch jemanden heilen, zu einem anderen Spieler bringen oder ihm etwas geben, und die App fragt dich, wen du meinst.
+- **Spieler.** Tippe auf einen Spieler, um ihn zum Operator zu machen, seinen Spielmodus zu ändern, sein Inventar zu leeren oder ihn zu bannen, auch nur für ein paar Stunden. Du kannst auch jemanden hereinlassen, der noch nie auf deinem Server war.
+- **Die Serverliste.** Such die Texte, Farben und das Bild aus, die deine Freunde vor dem Beitreten sehen, auch die, die sich von selbst ändern.
+- **Befehle für Freunde.** Schalte `/home`, `/spawn` und die anderen ein, stell die Begrüßung und die Geschenke für neue Spieler ein und schreib eigene Befehle.
+- **Einladen.** Verschick die Adresse deines Servers mit einer fertigen Einladung über jede App auf deinem Handy.
+- **Welten und Modpack.** Hol eine andere Welt von deinem Computer und aktualisiere dein Modpack, nachdem du gelesen hast, was darin neu ist.
+- **Was schiefging.** Ist der Server nicht gestartet, erklärt dir die App, warum, und bietet an, was hilft. Voxtide kann die schuldige Mod ausschalten und noch einmal starten.
+- **Alle Einstellungen.** Jede Zeile aus der Einstellungsdatei des Servers, mit einer Suche.
+- **Voxtide selbst.** Lies, was neu ist, und aktualisiere das Programm auf deinem Computer vom Sofa aus.
+
+**Auf deinem Computer**
+
+- Was der Server deinem Handy meldet, zum Beispiel nach einem Absturz, kommt jetzt in der Sprache des Handys an, auch wenn dein Computer eine andere spricht.
+
+Einen neuen Server anlegen, der Startbefehl, Anmeldungen bei anderen Diensten und das Auswählen von Dateien bleiben am Computer.
+
+Diese Seiten brauchen diese Version auf deinem Computer, und die App muss noch einmal auf dein Handy. [Die Anleitung](https://github.com/ChiefKeefS0s4/voxtide/blob/main/docs/de/phone.md) zeigt, wie das geht.
+
 ## 1.8.0 - 2026-12-26
 
 The app for iPhone and iPad can now do much more of what the console on your computer can. You find it all on the new page **More** of every server.

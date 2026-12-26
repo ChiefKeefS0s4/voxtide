@@ -75,6 +75,7 @@ final class Tour: XCTestCase {
         // The backup.
         app.buttons["backup"].tap()
         see(toast, "words about the backup")
+        print("The app says: \(toast.label)")
         app.buttons["tab-more"].tap()
         if app.buttons["back-more"].waitForExistence(timeout: 2), !app.buttons["place-backups"].exists { app.buttons["back-more"].tap() }
         see(app.buttons["place-backups"], "the overview")

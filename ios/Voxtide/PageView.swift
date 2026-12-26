@@ -554,9 +554,9 @@ private struct RowView: View {
     /// A whole row to tap.
     private func line(arrow: Bool) -> some View {
         let main = row.style == "main"
-        return HStack(spacing: 14) {
+        return HStack(spacing: tall ? 9 : 14) {
             if !row.symbol.isEmpty {
-                Image(systemName: row.symbol).font(.system(size: 18, weight: .semibold)).foregroundStyle(main ? Color.night : row.style == "danger" ? Color.alarm : row.color ?? look.hues.a).frame(width: 30)
+                Image(systemName: row.symbol).font(.system(size: 18, weight: .semibold)).foregroundStyle(main ? Color.night : row.style == "danger" ? Color.alarm : row.color ?? look.hues.a).frame(width: tall ? 24 : 30)
             }
             if row.motd.isEmpty {
                 VStack(alignment: .leading, spacing: 3) {
@@ -571,7 +571,7 @@ private struct RowView: View {
             if !row.mark.isEmpty { mark }
             if working { ProgressView().tint(main ? Color.night : look.hues.a) } else if arrow { Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.muted) }
         }
-        .padding(14)
+        .padding(tall ? 11 : 14)
         .frame(maxWidth: .infinity, minHeight: 52, maxHeight: tall ? .infinity : nil, alignment: .leading)
         .background { if main { Cut(corner: 12).fill(LinearGradient(colors: [look.hues.a, look.hues.c, look.hues.b], startPoint: .leading, endPoint: .trailing)).glow(look.hues.a, 8) } }
         .modifier(Glass(on: !main, lit: row.color))
