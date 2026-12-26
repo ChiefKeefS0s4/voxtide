@@ -29,6 +29,7 @@ KEPT = "backups/modpack"  # What updates replaced, one folder for each
 STEPS = "steps.json"
 WORK = ".renew-"          # A new version waits in here until the server is off
 OFF = ".disabled"
+BIG = 32 * 1024 ** 2      # Nobody's settings are that large. Some mods keep data in there.
 STAGES = ("release", "beta", "alpha")
 key_of = cursepack.path_key
 
@@ -260,6 +261,10 @@ class Renewal:
         shutil.rmtree(self.work, ignore_errors=True)
 
 
+def size_of_file(path):
+    return path.stat().st_size if path.is_file() else 0
+
+
 def size_of(folder):
     return sum(path.stat().st_size for path in Path(folder).rglob("*") if path.is_file()) if Path(folder).is_dir() else 0
 
@@ -296,9 +301,11 @@ def prepare(server, note, pack, preset, java, world, key, status):
         raise
 
 
-def related(note, renewal):
+def related(note, renewal, server):
     """Whether a pack from a file is the one this server was made from: at least a third of its mods are the same."""
     before = {name for ids in note["mods"].values() for name in ids}
+    if not before:  # Made by an older Voxtide, which kept no list.
+        before = {name for path in (Path(server) / "mods").glob("*.jar") for name in ids_of(path, note["loader"])}
     after = {name for ids in renewal.mods.values() for name in ids}
     return not before or not after or len(before & after) * 3 >= min(len(before), len(after))
 
@@ -405,6 +412,8 @@ def renew(server, note, renewal, found, world=""):
     swapped = [pair for pair in zip(data.get("args") or [], renewal.args or []) if pair[0] != pair[1]]
     steps = dict(state="moving", time=time.time(), world=str(world), out=found.out, put={place: digest(path) for place, path in found.put.items()},
                  loader=parts, had=[name for name in parts if (server / name).exists()], args=swapped, note=note, preset=text(preset), care=text(console / "care.json"))
+    if (server / "config").is_dir():  # Mods rewrite their settings when they start, and an older mod may not understand what a newer one wrote.
+        shutil.copytree(server / "config", kept / "settings", ignore=lambda folder, names: [name for name in names if size_of_file(Path(folder) / name) > BIG])
     write(kept / STEPS, steps)
     try:
         for place in found.out:
@@ -480,7 +489,7 @@ def undo(server, name, trial=False):
     trial means the new version never ran. Then what the repair did for it goes as well.
     """
     server, steps = Path(server), read_steps(server, name)
-    if not steps or steps["state"] == "back":
+    if not steps or steps["state"] in ("back", "old"):
         return steps
     kept = server / KEPT / name
     after = lambda place: move(server / place, kept / "after" / place) if not (kept / "after" / place).exists() else remove(server / place)
@@ -509,6 +518,13 @@ def undo(server, name, trial=False):
             if (server / place).exists():
                 after(place)
             move(kept / "files" / place, server / place)
+    for path in sorted((kept / "settings").rglob("*")) if (kept / "settings").is_dir() else ():
+        place = "config/" + path.relative_to(kept / "settings").as_posix()
+        if path.is_file() and not ((server / place).is_file() and digest(server / place) == digest(path)):
+            if (server / place).exists():
+                after(place)
+            (server / place).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, server / place)
     for part in steps["loader"]:
         if part in steps["had"] and not (kept / "loader" / part).exists():
             continue
@@ -548,6 +564,23 @@ def way_back(server, note):
     """The update that can be undone now: (its name, the version before), or None."""
     steps = read_steps(server, note.get("last"))
     return (note["last"], steps["note"]) if steps.get("state") == "done" else None
+
+
+def slim(server, keep=2):
+    """Of older updates only the settings stay. Their mods and loaders are in the store, and nobody goes back that far."""
+    server = Path(server)
+    for steps_file in sorted((server / KEPT).glob("*/" + STEPS))[:-keep] if (server / KEPT).is_dir() else ():
+        kept = steps_file.parent
+        steps = read_steps(server, kept.name)
+        if steps.get("state") not in ("done", "back"):
+            continue
+        steps["state"] = "old"
+        write(steps_file, steps)
+        packs = {Path(place).name for place in [*steps["note"].get("files", {}), *steps["put"]] if is_mod(place)}
+        for path in [*kept.glob("files/mods/**/*"), *kept.glob("after/mods/**/*")]:
+            if path.is_file() and (path.name[:-len(OFF)] if path.name.endswith(OFF) else path.name) in packs:
+                path.unlink()
+        shutil.rmtree(kept / "loader", ignore_errors=True)
 
 
 def sweep(server):

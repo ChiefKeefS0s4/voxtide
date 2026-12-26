@@ -56,6 +56,12 @@ Minecraft has no command to go home, visit a friend or vote for sunshine. Your s
 
 ![The commands players can type](docs/images/en-commands.png)
 
+### Keep the modpack up to date
+
+Modpacks get new versions all the time. When yours does, Home says so, and one press brings your server along. Voxtide shows you what changes, backs up the world and leaves your own mods and settings alone. If the new version doesn't start, the old one comes back by itself. There's a switch, too, that does all of this by itself while nobody is playing. [How it works](docs/en/mods-and-modpacks.md#keep-a-modpack-up-to-date).
+
+![What a new version of a modpack changes](docs/images/en-pack.png)
+
 ### Hand your friends the right mods
 
 A modded server is only fun if everybody has the same mods. Voxtide turns yours into a modpack: one file with the mods, their settings and the address of your server, for the Modrinth app, Prism or CurseForge. Add shaders, a texture pack or a minimap if you like. The server doesn't need those, but your friends will thank you.

@@ -1,6 +1,7 @@
 """The modpack a server was made from: the line on Home, its page, and the update with one press or all by itself."""
 import dataclasses
 import json
+import re
 import tempfile
 import threading
 import time
@@ -106,9 +107,15 @@ class FollowPage:
 
     # The line on Home
 
-    def pack_name(self, note=None, number=None):
+    def pack_name(self, note=None, number=None, whole=False):
+        """Name and version. "Cobbleverse - Pokemon Adventure [Fabric]" is only "Cobbleverse" here, so the version stays readable."""
         note = note or self.followed
-        return f"{note.get('title') or note.get('name') or t('Modpack')} {note.get('number') or '' if number is None else number}".strip()
+        name = note.get("title") or note.get("name") or t("Modpack")
+        if not whole:
+            short = re.split(r"\s+[-\u2013\u2014|~]\s+|:\s+|\s*[\[(]", name)[0].strip()
+            name = short if len(short) > 2 else name
+            name = name if len(name) < 33 else name[:31].rstrip() + "\u2026"
+        return f"{name} {note.get('number') or '' if number is None else number}".strip()
 
     def pack_row(self):
         note, fresh = self.followed or self.offered_pack, self.fresh_pack
@@ -153,7 +160,7 @@ class FollowPage:
         top = tk.Frame(inner, bg=neon.BG)
         top.grid(row=0, column=0, sticky="ew")
         neon.push(top, "Back", lambda: self.show_page(self.rail.choice), "quiet", 80, 42).pack(side="right")
-        neon.words(top, self.pack_name(), 28, bold=True, fit=True, raw=True).pack(side="left", fill="x", expand=True, padx=8)
+        neon.words(top, self.pack_name(whole=True), 28, bold=True, fit=True, raw=True).pack(side="left", fill="x", expand=True, padx=8)
         self.pack_text = tk.StringVar(self.root)
         neon.words(inner, var=self.pack_text, size=14, color=neon.TEXT_SOFT, fit=True).grid(row=1, column=0, sticky="ew", padx=10, pady=(4, 10))
         self.pack_buttons = tk.Frame(inner, bg=neon.BG)
@@ -314,7 +321,7 @@ class FollowPage:
                     pack = bring(Path(temp), self.tell_renewal)
                     old = follow.baseline(folder, note, self.tell_renewal)
                     renewal = follow.prepare(folder, old, pack, preset, java, world, key, self.tell_renewal)
-                    if file and not follow.related(old, renewal):
+                    if file and not follow.related(old, renewal, folder):
                         raise ValueError("This is a different modpack. Drop it onto Voxtide's start window, then it becomes a server of its own.")
                     self.tell_renewal("Comparing it with your server")
                     change = follow.plan(folder, old, renewal, self.care.title).change
@@ -439,6 +446,7 @@ class FollowPage:
         """The server is online. If a new version was on trial, it has passed."""
         if self.followed.get("trial"):
             self.keep_pack(trial="")
+            threading.Thread(target=follow.slim, args=(self.folder,), daemon=True).start()
             text = f"{self.pack_name()} runs. Tell your friends that they need this version now."
             self.root.after(1200, lambda: self.say(text, neon.LIME, "Copy link" if self.followed.get("link") else None, self.pack_line_pressed, 15))
 

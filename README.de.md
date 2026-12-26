@@ -56,6 +56,12 @@ Minecraft kennt keinen Befehl, um nach Hause zu gehen, einen Freund zu besuchen 
 
 ![Die Befehle, die Spieler tippen können](docs/images/de-commands.png)
 
+### Das Modpack aktuell halten
+
+Modpacks bekommen ständig neue Versionen. Gibt es eine für deins, steht das auf der Startseite, und ein Klick bringt deinen Server auf den neuesten Stand. Voxtide zeigt dir, was sich ändert, sichert die Welt und lässt deine eigenen Mods und Einstellungen in Ruhe. Startet die neue Version nicht, holt es von selbst die alte zurück. Und wenn du magst, erledigt ein Schalter das alles von allein, während niemand spielt. [So funktioniert es](docs/de/mods-and-modpacks.md#ein-modpack-aktuell-halten).
+
+![Was eine neue Version eines Modpacks ändert](docs/images/de-pack.png)
+
 ### Deinen Freunden die richtigen Mods geben
 
 Ein Server mit Mods macht nur Spaß, wenn alle dieselben haben. Voxtide macht aus deinem ein Modpack: eine Datei mit den Mods, ihren Einstellungen und der Adresse deines Servers, für die Modrinth-App, Prism oder CurseForge. Ergänze Shader, ein Texturpaket oder eine Minimap, wenn du magst. Der Server braucht sie nicht, aber deine Freunde werden es dir danken.

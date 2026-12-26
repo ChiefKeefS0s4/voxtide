@@ -23,7 +23,7 @@ Ab dann steht diese Adresse auch auf der Startseite. **Einladung kopieren** legt
 
 ## Sie brauchen deine Mods
 
-Hat dein Server Mods, brauchen deine Freunde dieselben. Unter **Freunde** kannst du [ein Modpack machen](mods-and-modpacks.md#ein-modpack-für-deine-freunde), in dem alles steckt, und es zusammen mit der Adresse verschicken.
+Hat dein Server Mods, brauchen deine Freunde dieselben. Unter **Freunde** kannst du [ein Modpack machen](mods-and-modpacks.md#ein-modpack-für-deine-freunde), in dem alles steckt, und es zusammen mit der Adresse verschicken. Ist der Server aus einem Modpack entstanden, steht in der Einladung schon ein Link zur richtigen Version.
 
 ## Wer was darf
 

@@ -24,6 +24,17 @@ Import a file takes a Modrinth .mrpack or a CurseForge .zip as it is. You can
 also drop the file onto the window.
 On this PC lists the packs you installed with the CurseForge app.
 
+NEW VERSIONS OF A MODPACK
+Home shows the version of the modpack your server was made from. When a newer
+one comes out, press Update there. Voxtide downloads and compares it while the
+server keeps running, then backs up the world, swaps the files and starts again.
+Your own mods stay. If mods would disappear, you are asked first. If the new
+version does not start, the earlier one comes back by itself. Click the line to
+see what changes, to go back, or to let it happen by itself while nobody plays.
+Friends need the same version, Copy link gives you its page.
+Packs from CurseForge need a connected key for this. Or drop the new ZIP onto
+the server's window.
+
 CURSEFORGE
 Connect CurseForge once and it works just like Modrinth. Voxtide opens the
 CurseForge page for keys in your browser. Sign in, open API keys and copy your
@@ -94,7 +105,8 @@ check that the authors of the files inside allow it.
 
 DRAG AND DROP
 Hold files over the window and Voxtide says what it would do with them.
-Console    Mods or a folder of mods, a world, data packs, pictures.
+Console    Mods or a folder of mods, a world, data packs, pictures, and a newer
+           version of the modpack your server was made from.
 Launcher   A modpack, a friend's setup ZIP, a world for a new server, or a
            server folder.
 
@@ -110,7 +122,8 @@ or if there is no safe repair, Home says what is wrong and what you can do.
 To switch all of this off, use Fix start problems by itself under Launcher.
 
 THE CONSOLE
-Home         Start, stop and addresses. After a crash, the likely reason.
+Home         Start, stop, addresses and the modpack. After a crash, the likely
+             reason.
 Console      Everything the server says. Below it are quick commands for the
              world, the players and the server, and under Own your own ones.
 Players      Operators, invitations, bans. Also works while the server is off.

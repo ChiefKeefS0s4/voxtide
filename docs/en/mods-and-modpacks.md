@@ -12,6 +12,35 @@ If the pack is already on your PC, there are two shortcuts. **Import a file** ta
 
 Many mods in a pack only change what a player sees: menus, shaders, nicer clouds. A server has no screen, and a good part of these mods crash as soon as they notice that. Voxtide recognizes them by what the mod says about itself and by what Modrinth knows about the file. It moves them to the `skipped-client-mods` folder and tells you which ones they were. Your friends keep them in their own game, where they belong.
 
+## Keep a modpack up to date
+
+![What a new version of a modpack changes](../images/en-pack.png)
+
+Voxtide remembers which modpack your server was made from. The line with its name on **Home** shows the version, and when a newer one comes out, an **Update** button appears there. Click the line itself to see what the new version changes and what its author writes about it.
+
+Press **Update** and this happens:
+
+1. The new version is downloaded and compared with your server. Your friends can keep playing meanwhile.
+2. If mods would disappear, Voxtide names them and asks you. Their blocks and items vanish from the world, so it's worth a look.
+3. The server saves and stops, and your world is backed up.
+4. The files are swapped, and the server starts again.
+
+Mods you added yourself stay, and mods you turned off stay off. Settings you changed stay too, unless the new version changed the same file. In that case the pack's file is used, and yours is kept in `backups`.
+
+If Minecraft doesn't start with the new version, Voxtide goes back by itself: mods, settings, loader and world are as they were before. You can also do that later with **Go back to**. The world goes back as well then, but the current one is kept in the backups.
+
+**Your friends need the same version.** **Copy link** gives you the page where they find exactly the one your server runs.
+
+### Let it happen by itself
+
+On the modpack's page there's a switch, **Update this modpack by itself**. Voxtide then updates as soon as nobody has been playing for a few minutes. It's off at first, because your friends have to update as well before they can join again. If mods would disappear, Voxtide waits for you even with the switch on.
+
+### When no new version is found
+
+- **Packs from CurseForge** need [a connection to CurseForge](#connect-curseforge). Without one, download the new ZIP yourself and drop it onto the window of your server.
+- **Packs from a file** that isn't on Modrinth work the same way: drop the newer file onto the window.
+- **Another Minecraft version** is only mentioned, never installed. Worlds don't always survive that step. Make a new server from the pack and [bring a copy of your world](worlds-rules-looks.md) if you want to try it.
+
 ## Add single mods
 
 ![Get mods in the console](../images/en-mods.png)

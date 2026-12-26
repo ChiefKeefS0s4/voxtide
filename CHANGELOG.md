@@ -2,6 +2,52 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.7.0 - 2026-12-26
+
+Modpacks don't stand still. Their authors swap mods, fix crashes and add new things, and until now a server stayed forever on the version it was made from. Now it can move along.
+
+**New**
+
+- **Modpacks update with one press.** When a new version of your modpack comes out, **Home** shows it. Press **Update**, and Voxtide downloads the new version and compares it with your server while everybody keeps playing. Then it saves the world, makes a backup, swaps the files and starts again.
+- **What is yours stays yours.** Mods you added are kept, mods you turned off stay off, and your settings survive, except where the new version changed the same file. Your copy of those lies in the `backups` folder.
+- **If it doesn't start, it goes back.** Should Minecraft fail to start with the new version, Voxtide brings back the mods, the settings, the loader and the world from before, starts that one and tells you what happened. You can also go back yourself later.
+- **By itself, if you want.** Click the name of the modpack on Home and turn on **Update this modpack by itself**. Voxtide then waits until nobody has been playing for a few minutes. It is off until you turn it on.
+- **No surprises in your world.** New versions sometimes drop mods, and with them their blocks disappear. Voxtide shows you which ones before anything happens, and even the switch waits for your answer then.
+- **Your friends know what they need.** Home shows which version of the modpack your server runs, and **Copy link** copies the page where your friends get exactly that one. The invitation under **Friends** has it as well.
+
+**Good to know**
+
+- Voxtide recognizes servers you made earlier from a modpack on Modrinth. It asks once whether it is right.
+- For packs from CurseForge, Voxtide finds new versions once CurseForge is connected. Without that, drop the new ZIP onto the window of your server. This also works with packs that somebody sent you.
+- You are only offered finished versions for the same Minecraft and the same loader. A world doesn't always survive the step to another Minecraft, so that calls for a new server.
+
+**Fixed**
+
+- Some modpacks mark a library as useless on a server although one of their server mods can't load without it. Voxtide now takes such a library along right when it installs the pack, in exactly the version the pack asks for. Until now it only noticed at the first start and then fetched the newest one.
+
+### Deutsch
+
+Modpacks bleiben nicht stehen. Ihre Autoren tauschen Mods aus, beheben Abstürze und bauen Neues ein, aber ein Server blieb bisher für immer auf der Version, aus der er entstanden war. Jetzt zieht er mit.
+
+**Neu**
+
+- **Modpacks aktualisieren sich mit einem Klick.** Wenn eine neue Version deines Modpacks erscheint, steht das auf **Start**. Drück **Updaten**, dann lädt Voxtide die neue Version und vergleicht sie mit deinem Server, während alle weiterspielen. Danach speichert es die Welt, macht eine Sicherung, tauscht die Dateien und startet neu.
+- **Was dir gehört, bleibt.** Mods, die du dazugelegt hast, werden behalten, ausgeschaltete bleiben aus, und deine Einstellungen überstehen das Update. Nur wo die neue Version dieselbe Datei geändert hat, gilt ihre. Deine Fassung liegt dann im Ordner `backups`.
+- **Startet es nicht, geht es zurück.** Falls Minecraft mit der neuen Version nicht startet, holt Voxtide die Mods, die Einstellungen, den Loader und die Welt von vorher zurück, startet damit und sagt dir, was los war. Du kannst auch später selbst zurückgehen.
+- **Von allein, wenn du willst.** Klick auf Start den Namen des Modpacks an und schalte **Dieses Modpack automatisch aktualisieren** ein. Voxtide wartet dann, bis ein paar Minuten lang niemand gespielt hat. Der Schalter ist aus, bis du ihn einschaltest.
+- **Keine Überraschungen in deiner Welt.** Manchmal lassen neue Versionen Mods weg, und mit ihnen verschwinden ihre Blöcke. Voxtide zeigt dir vorher, welche das sind. Dann wartet auch der Schalter auf deine Antwort.
+- **Deine Freunde wissen, was sie brauchen.** Auf Start steht, mit welcher Version des Modpacks dein Server läuft. **Link kopieren** kopiert die Seite, auf der deine Freunde genau diese bekommen. In der Einladung unter **Freunde** steht sie auch.
+
+**Gut zu wissen**
+
+- Server, die du früher aus einem Modpack von Modrinth gemacht hast, erkennt Voxtide wieder. Es fragt dich einmal, ob das stimmt.
+- Bei Packs von CurseForge findet Voxtide neue Versionen, sobald CurseForge verbunden ist. Ohne Verbindung ziehst du die neue ZIP auf das Fenster deines Servers. Das geht auch mit Packs, die dir jemand geschickt hat.
+- Angeboten werden nur fertige Versionen für dasselbe Minecraft und denselben Loader. Den Schritt zu einem anderen Minecraft übersteht eine Welt nicht immer, dafür ist ein neuer Server die bessere Wahl.
+
+**Behoben**
+
+- Manche Modpacks geben an, dass ein Server eine bestimmte Bibliothek nicht braucht, obwohl einer ihrer Server-Mods ohne sie nicht lädt. Voxtide nimmt sie jetzt gleich beim Installieren mit, und zwar genau in der Version, die das Pack verlangt. Bisher fiel das erst beim ersten Start auf, und dann wurde die neueste geholt.
+
 ## 1.6.3 - 2026-12-26
 
 A small one. The Mac version now lies right beside the one for Windows, and on Windows, Voxtide no longer dozes off.

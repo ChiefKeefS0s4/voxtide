@@ -23,7 +23,7 @@ From now on this address is on Home as well. **Copy invitation** puts a ready-ma
 
 ## They need your mods
 
-If your server has mods, your friends need the same ones. Under **Friends** you can [make a modpack](mods-and-modpacks.md#a-modpack-for-your-friends) that contains everything, and send it along with the address.
+If your server has mods, your friends need the same ones. Under **Friends** you can [make a modpack](mods-and-modpacks.md#a-modpack-for-your-friends) that contains everything, and send it along with the address. If the server was made from a modpack, the invitation already has a link to the right version of it.
 
 ## Who may do what
 

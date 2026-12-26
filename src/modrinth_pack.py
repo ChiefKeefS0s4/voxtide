@@ -162,6 +162,47 @@ def read(path):
         return Pack(path,name or "My Server",game,loader,build,index,list(downloads.values()),list(entries.values()),stamp)
 
 
+def left_out(pack):
+    """The mods its author marked as useless on a server."""
+    for item in pack.manifest.get("files",[]):
+        parts = cursepack.safe_parts(item["path"])
+        if (parts[0]=="mods" and parts[-1].lower().endswith(".jar") and cursepack.allowed(parts) and (item.get("env") or {}).get("server","required")!="required"
+                and type(item.get("fileSize")) is int and isinstance(item.get("hashes"),dict) and isinstance(item.get("downloads"),list)):
+            yield dict(item,path="/".join(parts))
+
+
+def bring_needed(pack,target,status):
+    """Authors mark libraries wrongly now and then. If a mod for the server cannot load without one, it comes along after all. Returns how many did."""
+    plain = lambda text: re.sub(r"[^a-z0-9]","",text.lower())
+    spare, count, mods = {item["path"]:item for item in left_out(pack)}, 0, {}
+    def look(path):
+        try:
+            mods[path] = sides.read(path,pack.loader)
+        except (OSError,zipfile.BadZipFile,RuntimeError,EOFError):
+            mods[path] = sides.Mod()
+    for path in (target/"mods").rglob("*.jar") if spare else ():
+        look(path)
+    while spare:  # What comes along can need something as well.
+        lost = set().union(*(mod.needs for mod in mods.values()))-set().union(*(mod.ids for mod in mods.values()))
+        wanted = [item for path,item in spare.items() if any(len(plain(need))>2 and plain(need) in plain(path.rsplit("/",1)[-1]) for need in lost)]
+        if not wanted:
+            break
+        status("Adding libraries that other mods need…")
+        for item in wanted:
+            del spare[item["path"]]
+            path = target/item["path"]
+            if path.exists():
+                continue
+            download(item["downloads"],path,item["hashes"],item["fileSize"])
+            look(path)
+            if mods[path].client or not mods[path].ids & lost:
+                del mods[path]
+                path.unlink()
+            else:
+                count += 1
+    return count
+
+
 def prepare(pack,target,profile,token,status):
     def fetch(item):
         download(item["downloads"],target/item["path"],item["hashes"],item["fileSize"])
@@ -186,6 +227,7 @@ def prepare(pack,target,profile,token,status):
     count, skipped = sides.set_aside(target,pack.loader,status,stated)
     if not count:
         raise ValueError("Every mod of this pack only works in the player's game. A server needs none of them. Choose a different pack.")
+    count += bring_needed(pack,target,status)
     report = dict(name=pack.name, version=pack.manifest.get("versionId"), loader_version=pack.build,
                   installed_mods=count, skipped_client_mods=skipped, verified_downloads=len(jobs))
     (target/"modrinth-import.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
