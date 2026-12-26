@@ -1,7 +1,7 @@
 """Quick check before a build: the code compiles, no name is used without being defined, the texts are complete and the version has patch notes.
 
 python tools/check.py            check everything
-python tools/check.py notes      print the patch notes of this version, for the release page
+python tools/check.py notes      print the text for the release page: the downloads, and what is new
 python tools/check.py version    print the version
 """
 import ast
@@ -20,6 +20,26 @@ sys.path[:0] = [str(SOURCE), str(SOURCE / "design/vendor")]
 import lang
 import update
 import version
+
+ENGLISH = """| Your computer | Download |
+| --- | --- |
+| **Windows** 10 or 11 | [Voxtide-Setup.exe]({files}/Voxtide-Setup.exe) |
+| **Mac** with an Apple chip (M1, M2, M3 and so on) | [Voxtide-Mac-Apple-chip.dmg]({files}/Voxtide-Mac-Apple-chip.dmg) |
+| **Mac** with an Intel processor | [Voxtide-Mac-Intel.dmg]({files}/Voxtide-Mac-Intel.dmg) |
+
+If you already have Voxtide, you need none of these. Click the glowing button next to the logo, and it updates itself.
+
+Voxtide has no paid certificate, so Windows or macOS may stop its first start. The guides show how to go on, [for Windows]({guides}/en/install-and-update.md#messages-from-windows) and [for the Mac]({guides}/en/mac.md#the-first-start). The Mac version is still a test version and needs macOS 11 or newer. `Voxtide-Portable.exe` is for Windows as well, if you'd rather not install anything."""
+
+GERMAN = """| Dein Computer | Download |
+| --- | --- |
+| **Windows** 10 oder 11 | [Voxtide-Setup.exe]({files}/Voxtide-Setup.exe) |
+| **Mac** mit Apple-Chip (M1, M2, M3 und so weiter) | [Voxtide-Mac-Apple-chip.dmg]({files}/Voxtide-Mac-Apple-chip.dmg) |
+| **Mac** mit Intel-Prozessor | [Voxtide-Mac-Intel.dmg]({files}/Voxtide-Mac-Intel.dmg) |
+
+Wenn du Voxtide schon hast, brauchst du nichts davon. Klick auf den leuchtenden Knopf neben dem Logo, dann aktualisiert es sich selbst.
+
+Voxtide hat kein bezahltes Zertifikat, deshalb halten Windows oder macOS den ersten Start vielleicht an. In den Anleitungen steht, wie es weitergeht, [für Windows]({guides}/de/install-and-update.md#meldungen-von-windows) und [für den Mac]({guides}/de/mac.md#der-erste-start). Die Mac-Version ist noch eine Testversion und braucht macOS 11 oder neuer. Auch für Windows ist `Voxtide-Portable.exe`, falls du nichts installieren möchtest."""
 
 
 def unknown_names(tree):
@@ -42,13 +62,21 @@ def unknown_names(tree):
     return {name: line for name, line in used.items() if name not in known}
 
 
+def release_page(notes):
+    """The text for the page of this version. Voxtide itself shows only what comes after update.MARK."""
+    english, german = (part.strip() for part in re.split(r"(?m)^### Deutsch\s*$", notes, maxsplit=1))
+    places = dict(files=f"{version.PAGE}/releases/download/v{version.VERSION}", guides=f"{version.PAGE}/blob/main/docs")
+    return "\n\n".join((ENGLISH.format(**places), "## What's new", update.MARK, english,
+                        "### Deutsch", GERMAN.format(**places), "## Was neu ist", update.MARK, german))
+
+
 def main():
     notes = next((item.notes for item in update.read_changelog((ROOT / "CHANGELOG.md").read_text(encoding="utf-8")) if item.version == version.VERSION), "")
     if "version" in sys.argv[1:]:
         print(version.VERSION)
         return 0
     if "notes" in sys.argv[1:]:
-        print(notes)
+        print(release_page(notes))
         return 0
     faults = []
     for file in SOURCE.glob("*.py"):
@@ -64,10 +92,6 @@ def main():
         lang.use(code)
         if code != "en":
             faults += [f"{code}: other number of blanks in {text!r}" for text, other in lang.WORDS.items() if len(BLANK.findall(text)) != len(BLANK.findall(other))]
-    for file in (*ROOT.glob("README*.md"), *ROOT.glob("docs/*/mac.md")):
-        old = set(re.findall(r"mac-v(\d+\.\d+\.\d+)", file.read_text(encoding="utf-8"))) - {version.VERSION}
-        if old:
-            faults.append(f"{file.relative_to(ROOT)} still links to the Mac version {', '.join(sorted(old))}.")
     print("\n".join(faults) or f"Voxtide {version.VERSION}: all good.")
     return bool(faults)
 

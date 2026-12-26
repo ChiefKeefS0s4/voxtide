@@ -146,8 +146,10 @@ If you'd like to write an app for another system, this and `ios/Voxtide/Wire.swi
 3. Run `python tools/check.py`. It tells you if something is missing.
 4. Push to `main`.
 
-GitHub builds the program, starts it once to see whether it works and publishes it together with the notes. From then on every Voxtide out there offers it as an update.
+GitHub then builds Voxtide three times, on Windows, on a Mac with an Apple chip and on a Mac with an Intel processor, and starts each result once to see whether it works. Only when all of them are fine does it publish them, in one release, together with the notes. From then on every Voxtide out there offers it as an update.
 
-The Mac version is built from the same commit by a second workflow. For now it becomes a release of its own, marked as a pre-release, with a tag like `mac-v1.4.0`. Windows ignores those, and a Mac looks for them. The Mac guides and READMEs link to the disk images by version. `tools/check.py` reminds you when these links are out of date.
+Sometimes all of GitHub's Macs are taken, and a build gives up after a quarter of an hour of waiting. `.github/workflows/again.yml` then starts the missing part again, three times at most. If a version still hasn't appeared after that, open the run under **Actions** and press **Re-run failed jobs**.
+
+Up to 1.6.2 the Mac version had releases of its own, with tags like `mac-v1.6.2`. They stay where they are, so old links keep working. Those versions also look into the shared release and find their update there.
 
 The updater is deliberately picky. It only downloads files from the release page of this repository, and their size and SHA-256 have to match what GitHub lists. The previous program is kept until the new one has opened. If Windows or macOS refuses to run the new one, the old one is put back.

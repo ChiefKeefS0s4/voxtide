@@ -22,6 +22,7 @@ import version
 API = f"https://api.github.com/repos/{version.REPO}/releases?per_page=60"
 FILE = version.NAME + ("-Setup.exe" if system.WINDOWS else "-Mac-Apple-chip.dmg" if system.APPLE_CHIP else "-Mac-Intel.dmg")  # On Windows, setup and program are the same file.
 MEMORY = version.HOME / "updates.json"
+MARK = "<!-- notes -->"  # On a release page, the downloads come before it.
 TRIES = 4
 EXE = Path(sys.executable).resolve()
 Release = namedtuple("Release", "version date notes url size digest")
@@ -47,10 +48,8 @@ def understand(data):
     """GitHub's answer as releases. Only files from this project's own release pages count."""
     result = []
     for item in data if isinstance(data, list) else ():
-        name = str(item.get("tag_name") or "")
-        trial = system.MAC and name.startswith("mac-")  # The Mac version is still being tested, so its releases are marked as such.
-        name = (name[4:] if trial else name).lstrip("vV")
-        if item.get("draft") or item.get("prerelease") and not trial or not re.fullmatch(r"\d+\.\d+\.\d+", name):
+        name = str(item.get("tag_name") or "").lstrip("vV")
+        if item.get("draft") or item.get("prerelease") or not re.fullmatch(r"\d+\.\d+\.\d+", name):
             continue
         file = next((asset for asset in item.get("assets") or () if asset.get("name") == FILE), {})
         url, digest = file.get("browser_download_url") or "", file.get("digest") or ""
@@ -106,12 +105,12 @@ def newest(found):
 def mine(notes):
     """Patch notes are written in English, with the same text in German below "Deutsch"."""
     parts = re.split(r"(?m)^#+\s*Deutsch\s*$", notes, 1)
-    return (parts[1] if lang.NOW == "de" and len(parts) > 1 else parts[0]).strip()
+    return (parts[1] if lang.NOW == "de" and len(parts) > 1 else parts[0]).rpartition(MARK)[2].strip()
 
 
 def story(found):
     """Every version with its notes, newest first, as one text."""
-    known = {item.version: item for item in sorted(found, key=lambda item: bool(item.url))}  # A Mac's own release comes first.
+    known = {item.version: item for item in found}
     known.update({item.version: item for item in bundled()})  # Their wording may have been improved since.
     here, result = version.number(version.VERSION), []
     for item in sorted(known.values(), key=lambda item: version.number(item.version), reverse=True):

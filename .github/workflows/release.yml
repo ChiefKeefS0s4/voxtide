@@ -1,20 +1,22 @@
-# Builds the program on every push to main. When src/version.py names a version that has no release yet,
-# the build is published. Every Voxtide out there then offers it as an update.
+# Builds Voxtide on every push to main: for Windows, for Macs with an Apple chip and for Macs with an Intel processor.
+# When src/version.py names a version that has no release yet, all of its files are published together, never only some
+# of them. Every Voxtide out there then offers it as an update.
 name: Build and release
 
 on:
   push:
     branches: [main]
+    paths-ignore: ["docs/**", "ios/**", "store/**", "README*.md"]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release
 
 jobs:
-  build:
+  windows:
     runs-on: windows-latest
     timeout-minutes: 30
     defaults:
@@ -50,15 +52,75 @@ jobs:
           $answer = Get-Content "$env:RUNNER_TEMP\answer.txt" -Raw
           if ($answer.Trim() -ne "ok $(python tools/check.py version)") { throw $answer }
 
+      - name: Name the files and write the text for the release page
+        run: |
+          New-Item files -ItemType Directory | Out-Null
+          Copy-Item dist\Voxtide.exe files\Voxtide-Setup.exe
+          Copy-Item dist\Voxtide.exe files\Voxtide-Portable.exe
+          python tools/check.py notes | Set-Content files\notes.md -Encoding utf8
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows
+          path: files/*
+          compression-level: 0
+          if-no-files-found: error
+
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        on: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install the packages
+        run: python -m pip install --disable-pip-version-check -r mac/requirements.txt
+
+      - name: Build, start once and check
+        run: sh mac/package.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.on }}
+          path: dist/*.dmg
+          compression-level: 0
+          if-no-files-found: error
+
+  publish:
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
+
       - name: Publish a new version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $version = python tools/check.py version
-          $known = gh release list --limit 200 --json tagName --jq '.[].tagName'
-          if ($LASTEXITCODE) { throw 'The releases could not be read.' }
-          if ($known -contains "v$version") { "Version $version is already published."; exit 0 }
-          Copy-Item dist\Voxtide.exe dist\Voxtide-Setup.exe
-          Copy-Item dist\Voxtide.exe dist\Voxtide-Portable.exe
-          python tools/check.py notes | Set-Content notes.md -Encoding utf8
-          gh release create "v$version" dist\Voxtide-Setup.exe dist\Voxtide-Portable.exe --target $env:GITHUB_SHA --title "Voxtide $version" --notes-file notes.md
+          version=$(sed -n 's/^VERSION = "\(.*\)"$/\1/p' src/version.py)
+          test -n "$version"
+          gh release list --limit 200 --json tagName,isDraft --jq '.[] | select(.isDraft | not) | .tagName' > known.txt
+          if grep -qxF "v$version" known.txt; then
+            echo "Version $version is already published."
+            exit 0
+          fi
+          cd files
+          ls -la
+          test -s notes.md
+          # The release stays hidden until the last file has arrived.
+          gh release create "v$version" Voxtide-Setup.exe Voxtide-Portable.exe Voxtide-Mac-Apple-chip.dmg Voxtide-Mac-Intel.dmg \
+            --target "$GITHUB_SHA" --title "Voxtide $version" --notes-file notes.md

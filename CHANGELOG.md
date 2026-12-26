@@ -2,6 +2,30 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.6.3 - 2026-12-26
+
+A small one. The Mac version now lies right beside the one for Windows, and on Windows, Voxtide no longer dozes off.
+
+**Better**
+
+- All downloads are on one page now, for Windows, for Macs with an Apple chip and for Macs with an Intel processor. The Mac version used to have a page of its own, which was easy to miss. A new version also comes out for Windows and Mac at the same moment.
+
+**Fixed**
+
+- On Windows, a Voxtide window could stop moving after another program had taken a picture of it, as some programs do while you share your screen. It only went on once you moved the mouse. Now it wakes up by itself.
+
+### Deutsch
+
+Eine kleine Version. Die für den Mac liegt jetzt direkt neben der für Windows, und kein Fenster schläft mehr ein.
+
+**Besser**
+
+- Alle Downloads stehen jetzt auf einer Seite, für Windows, für Macs mit Apple-Chip und für Macs mit Intel-Prozessor. Bisher hatte die Mac-Version eine eigene Seite, die man leicht übersehen hat. Außerdem erscheint eine neue Version für Windows und Mac jetzt im selben Moment.
+
+**Behoben**
+
+- Unter Windows konnte ein Fenster von Voxtide stehen bleiben, nachdem ein anderes Programm ein Bild davon gemacht hatte. Manche Programme tun das, während du deinen Bildschirm teilst. Erst wenn du die Maus bewegt hast, ging es weiter. Jetzt wacht es von selbst wieder auf.
+
 ## 1.6.2 - 2026-12-25
 
 A small one for everybody who uses [Playit](https://playit.gg).
