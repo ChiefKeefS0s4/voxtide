@@ -2,6 +2,30 @@
 
 What changed in Voxtide, newest first. You can read the same notes inside the app: click the version number next to the logo. German readers get the part below "Deutsch".
 
+## 1.11.0 - 2026-12-27
+
+Starting over with a new world now takes one press, and changing the port does what it says, together with Playit.
+
+- **A new world.** Under **Worlds** there is a **New world** button. Your current world moves to the backups, and Minecraft makes a new one at the next start, from a seed if you type one. Until now you had to delete folders by hand, and nothing in Voxtide told you how to go on. Data packs stay with the server, and homes and warps stay with the world they belong to.
+- **The port really changes.** After you changed it, Home kept showing the old port, so it looked as if nothing had happened. Now every page shows the new one right away, and **Change port** is on the **Friends** page too, where you need it for Playit.
+- **Playit and your server agree.** If your tunnel leads to a different port than your server uses, friends from elsewhere can't join. Voxtide now asks the Playit on your computer, tells you about it, and gives your server the right port with one press.
+- **Ports stay close.** If your port is taken by another program, Voxtide suggests the next free one instead of starting over at 25565. A server you took off the list no longer blocks its port for the next one you create.
+- **World names with umlauts.** Backups and worlds now also work if the world's folder has letters like ü or é in its name.
+
+All of this is in the app for iPhone and iPad as well, without an update of the app.
+
+### Deutsch
+
+Mit einer neuen Welt von vorne anzufangen ist jetzt ein Klick, und wenn du den Port änderst, ändert er sich auch, zusammen mit Playit.
+
+- **Eine neue Welt.** Unter **Welten** gibt es den Knopf **Neue Welt**. Deine jetzige Welt wandert zu den Backups, und Minecraft macht beim nächsten Start eine neue, auf Wunsch aus einem bestimmten Seed. Bisher musstest du Ordner von Hand löschen, und Voxtide hat dir nicht gesagt, wie es weitergeht. Datenpakete bleiben beim Server, und Homes und Warps bleiben bei der Welt, zu der sie gehören.
+- **Der Port ändert sich wirklich.** Nach dem Ändern stand auf der Startseite weiter der alte Port, als wäre nichts passiert. Jetzt zeigt jede Seite sofort den neuen, und **Port ändern** steht auch auf der Seite **Freunde**, wo du es für Playit brauchst.
+- **Playit und dein Server sind sich einig.** Führt dein Tunnel zu einem anderen Port, als dein Server benutzt, können Freunde von woanders nicht beitreten. Voxtide fragt jetzt das Playit auf deinem Computer, sagt dir Bescheid und gibt deinem Server mit einem Klick den richtigen Port.
+- **Ports bleiben in der Nähe.** Ist dein Port von einem anderen Programm belegt, schlägt Voxtide den nächsten freien vor, statt wieder bei 25565 anzufangen. Ein Server, den du aus der Liste genommen hast, blockiert seinen Port nicht mehr für den nächsten.
+- **Weltnamen mit Umlauten.** Backups und Welten funktionieren jetzt auch, wenn im Namen des Weltordners Buchstaben wie ü oder é stehen.
+
+Das alles gibt es auch in der App für iPhone und iPad, ohne dass du die App aktualisieren musst.
+
 ## 1.10.0 - 2026-12-26
 
 You now get from one server to the next without closing Voxtide, and the list of your servers can be tidied up.

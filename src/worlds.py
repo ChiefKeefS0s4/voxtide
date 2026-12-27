@@ -221,6 +221,38 @@ def peek(source):
     return dict(info, path=source)
 
 
+KEPT = "datapacks", "datapacks-off", "serverconfig"  # They belong to the server and its modpack more than to the old world.
+
+
+def renew(server, name, status=lambda text: None):
+    """Make room for a new world, which Minecraft creates at its next start. The old one moves into the backups. Returns where it is now, or None if there was none."""
+    server = Path(server).resolve()
+    world = server / name
+    if world.resolve().parent != server:
+        raise ValueError("This server keeps its world in an unusual place. Move the world by hand.")
+    if not world.exists():
+        return None
+    # A folder without a level.dat is only a rest of a world and cannot be restored, so it gets a name that the list of backups leaves out.
+    kept = server / "backups/worlds" / (("before_" if (world / "level.dat").is_file() else "rest_") + datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))
+    kept.parent.mkdir(parents=True, exist_ok=True)
+    status("Moving the old world to the backups…")
+    hosting.swap(world, kept)
+    try:
+        for part in KEPT:
+            if (kept / part).is_dir():
+                shutil.copytree(kept / part, world / part)
+    except OSError:
+        shutil.rmtree(world, ignore_errors=True)
+        hosting.swap(kept, world)
+        raise
+    for end, inner in (("_nether", "DIM-1"), ("_the_end", "DIM1")):  # Servers of the Bukkit family keep the Nether and the End next to the world.
+        extra = server / (name + end)
+        if (extra / inner).is_dir() and not (kept / inner).exists():
+            hosting.swap(extra / inner, kept / inner)
+            hosting.swap(extra, kept / extra.name)
+    return kept
+
+
 def bring(server, name, source, status):
     """Copy a world into the server. The source stays as it is, and the current world moves into the backups."""
     server, source = Path(server).resolve(), Path(source)

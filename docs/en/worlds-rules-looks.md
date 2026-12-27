@@ -8,6 +8,8 @@
 
 Minecraft converts older worlds the first time it opens them. The other direction doesn't work: a world from a newer version usually can't be opened by an older server. Voxtide warns you before you try.
 
+**New world** starts over. Your current world moves to the backups, and Minecraft makes a new one at the next start, from a seed if you type one. You don't have to delete any folders yourself, and data packs stay with the server.
+
 **Back up now** saves the current world as a ZIP, and every backup on the page can be restored with one press. If you turn on **Back up after every session**, you never have to think about it.
 
 Data packs belong to a world too. You find them [under Mods](mods-and-modpacks.md#data-packs-and-texture-packs), or you drop one onto the window, and it goes into the current world. They need Minecraft 1.13 or newer.

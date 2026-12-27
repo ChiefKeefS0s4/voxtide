@@ -10511,4 +10511,124 @@ Le nom Minecraft de ton ami.
 O nome do seu amigo no Minecraft.
 Имя вашего друга в Minecraft.
 你朋友的 Minecraft 名称。
+
+New world
+Neue Welt
+Mundo nuevo
+Nouveau monde
+Novo mundo
+Новый мир
+新世界
+
+A new world?
+Eine neue Welt?
+¿Un mundo nuevo?
+Un nouveau monde ?
+Um novo mundo?
+Создать новый мир?
+要新建世界吗？
+
+Make a new world
+Neue Welt machen
+Crear un mundo nuevo
+Créer un nouveau monde
+Criar um novo mundo
+Создать новый мир
+创建新世界
+
+Your current world moves to the backups, where you can bring it back.
+Deine jetzige Welt wandert zu den Backups. Von dort kannst du sie zurückholen.
+Tu mundo actual pasa a las copias, y desde ahí puedes recuperarlo.
+Ton monde actuel va dans les sauvegardes, d'où tu peux le récupérer.
+Seu mundo atual vai para os backups, de onde você pode trazê-lo de volta.
+Текущий мир переместится в резервные копии, откуда его можно вернуть.
+当前世界会移到备份中，你可以随时从那里恢复。
+
+This server has no world right now. Minecraft makes one at the next start.
+Dieser Server hat gerade keine Welt. Minecraft macht beim nächsten Start eine.
+Este servidor no tiene mundo ahora mismo. Minecraft crea uno en el próximo inicio.
+Ce serveur n'a pas de monde pour l'instant. Minecraft en crée un au prochain démarrage.
+Este servidor está sem mundo agora. O Minecraft cria um na próxima vez que iniciar.
+Сейчас у сервера нет мира. Minecraft создаст его при следующем запуске.
+此服务器目前没有世界。Minecraft 会在下次启动时创建一个。
+
+If you want a certain world, type its seed. Leave it empty for a surprise.
+Willst du eine bestimmte Welt, tipp ihren Seed ein. Lass das Feld leer, wenn du dich überraschen lassen willst.
+Si quieres un mundo concreto, escribe su semilla. Déjalo vacío para una sorpresa.
+Si tu veux un monde précis, saisis sa graine. Laisse vide pour une surprise.
+Se quiser um mundo específico, digite a seed dele. Deixe vazio para uma surpresa.
+Если нужен определённый мир, введите его сид. Оставьте поле пустым, чтобы мир был случайным.
+如果想要特定的世界，请输入它的种子。留空则随机生成。
+
+Seed
+Seed
+Semilla
+Graine
+Seed
+Сид
+种子
+
+The server stops, the old world moves to the backups, and Minecraft makes a new one.
+Der Server stoppt, die alte Welt wandert zu den Backups, und Minecraft macht eine neue.
+El servidor se detiene, el mundo anterior pasa a las copias y Minecraft crea uno nuevo.
+Le serveur s'arrête, l'ancien monde va dans les sauvegardes et Minecraft en crée un nouveau.
+O servidor para, o mundo antigo vai para os backups e o Minecraft cria um novo.
+Сервер остановится, старый мир переместится в резервные копии, и Minecraft создаст новый.
+服务器会停止，旧世界移到备份中，然后 Minecraft 创建一个新世界。
+
+Making room for the new world…
+Platz für die neue Welt wird gemacht…
+Preparando sitio para el mundo nuevo…
+Préparation du nouveau monde…
+Abrindo espaço para o novo mundo…
+Готовим место для нового мира…
+正在为新世界腾出位置…
+
+Moving the old world to the backups…
+Die alte Welt wandert zu den Backups…
+Moviendo el mundo anterior a las copias…
+Déplacement de l'ancien monde vers les sauvegardes…
+Movendo o mundo antigo para os backups…
+Старый мир переносится в резервные копии…
+正在将旧世界移到备份…
+
+Ready. Minecraft makes the new world at the next start.
+Fertig. Minecraft macht die neue Welt beim nächsten Start.
+Listo. Minecraft crea el mundo nuevo en el próximo inicio.
+C'est prêt. Minecraft crée le nouveau monde au prochain démarrage.
+Pronto. O Minecraft cria o novo mundo na próxima vez que iniciar.
+Готово. Minecraft создаст новый мир при следующем запуске.
+准备好了。Minecraft 会在下次启动时创建新世界。
+
+This server keeps its world in an unusual place. Move the world by hand.
+Dieser Server hat seine Welt an einem ungewöhnlichen Ort. Verschieb die Welt von Hand.
+Este servidor guarda su mundo en un lugar poco común. Mueve el mundo a mano.
+Ce serveur garde son monde à un endroit inhabituel. Déplace le monde à la main.
+Este servidor guarda o mundo em um lugar incomum. Mova o mundo manualmente.
+Мир этого сервера лежит в необычном месте. Переместите его вручную.
+此服务器的世界保存在特殊位置。请手动移动世界。
+
+This server uses port {}. The tunnel has to lead to the same one.
+Dieser Server nutzt Port {}. Der Tunnel muss zum selben Port führen.
+Este servidor usa el puerto {}. El túnel debe llevar al mismo.
+Ce serveur utilise le port {}. Le tunnel doit mener au même port.
+Este servidor usa a porta {}. O túnel precisa levar à mesma porta.
+Сервер использует порт {}. Туннель должен вести на тот же порт.
+此服务器使用端口 {}。隧道必须指向同一个端口。
+
+This server uses port {}, and your tunnel leads there.
+Dieser Server nutzt Port {}, und dein Tunnel führt dorthin.
+Este servidor usa el puerto {} y tu túnel lleva ahí.
+Ce serveur utilise le port {}, et ton tunnel y mène.
+Este servidor usa a porta {}, e seu túnel leva até ela.
+Сервер использует порт {}, и ваш туннель ведёт туда.
+此服务器使用端口 {}，你的隧道正指向它。
+
+Your tunnel leads to port {}, but this server uses port {}. Friends far away can't join like this.
+Dein Tunnel führt zu Port {}, aber dieser Server nutzt Port {}. So können Freunde von woanders nicht beitreten.
+Tu túnel lleva al puerto {}, pero este servidor usa el {}. Así los amigos lejanos no pueden entrar.
+Ton tunnel mène au port {}, mais ce serveur utilise le port {}. Tes amis à distance ne peuvent pas entrer ainsi.
+Seu túnel leva à porta {}, mas este servidor usa a porta {}. Assim, amigos distantes não conseguem entrar.
+Туннель ведёт на порт {}, а сервер использует порт {}. Друзья издалека так не войдут.
+你的隧道指向端口 {}，但此服务器使用端口 {}。这样远方的好友无法加入。
 """

@@ -8,7 +8,7 @@ Voxtide sieht vor jedem Start deine Mods durch. Stürzt Minecraft trotzdem ab, l
 
 **Eine Mod stürzt immer wieder ab.** Die Startseite sagt dir, welche. Schalte sie unter **Mods** aus, oder öffne ihre Seite und installiere eine andere Version. Lief sie gestern noch und du hast sie heute aktualisiert, geh zurück zur Version von gestern.
 
-**Der Port ist belegt.** Meistens ist das derselbe Server, der noch in einem anderen Fenster offen ist. Falls nicht, wähl unter **Regeln** einen anderen Port.
+**Der Port ist belegt.** Meistens ist das derselbe Server, der noch in einem anderen Fenster offen ist. Falls nicht, wähl unter **Freunde** einen anderen Port.
 
 **Der Speicher reicht nicht.** Ein großes Modpack braucht allein für den Server 6 bis 8 GB, und dein eigenes Spiel kommt noch dazu. Schließ andere Programme oder ändere die Menge unter **Launcher**. Mehr ist nicht immer besser: Gibst du Minecraft Speicher, den dein PC nicht hat, startet es gar nicht erst.
 
@@ -22,7 +22,7 @@ Vergleicht zuerst die Grundlagen. Alle brauchen genau dieselbe Minecraft-Version
 
 **In deinem WLAN** muss es die zweite Adresse von der Startseite sein. `localhost` bedeutet immer „dieser PC“ und funktioniert deshalb nur bei dir. Außerdem muss die Windows-Firewall Java in privaten Netzwerken erlauben.
 
-**Von woanders** muss Playit auf deinem PC laufen, und der Tunnel muss auf den Port zeigen, der auf der Startseite steht.
+**Von woanders** muss Playit auf deinem PC laufen, und der Tunnel muss auf den Port zeigen, der auf der Startseite steht. Stimmt das nicht, sagt es dir **Freunde** und behebt es mit einem Klick.
 
 Sagt Minecraft **„You are not white-listed on this server“**, kommt man auf den Server nur mit Einladung. Trag den Namen unter **Spieler** ein.
 

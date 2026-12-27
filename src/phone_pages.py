@@ -658,6 +658,8 @@ class PhonePages:
             if record["type"] != "prop" or record["key"] == "motd":
                 continue
             key, value = record["key"], record["value"].strip()
+            if key in rules_page.WRITTEN:
+                value = self.core.decode_motd_value(value)
             hidden = self.secret(key)
             title, note = say(titles[key]) if key in titles else key.replace("-", " ").replace(".", " ").capitalize(), say(notes[key]) if key in notes else key
             if value in ("true", "false"):
@@ -668,7 +670,7 @@ class PhonePages:
                 rows.append(row("choice", "all/" + key, title, note, value=self.chosen(key, choices, choices[0]).lower(), choices=[[choice.lower(), say(choice)] for choice in choices]))
             elif key == "server-port":
                 rows.append(row("number", "all/" + key, title, say("25565 is the normal one. If you use Playit, change the tunnel to match."), value=value, least=1, most=65535))
-            elif re.fullmatch(r"-?\d{1,9}", value) and not hidden and key not in ("level-seed", "level-name"):  # Those only look like numbers.
+            elif re.fullmatch(r"-?\d{1,9}", value) and not hidden and key not in rules_page.WRITTEN:  # Those only look like numbers.
                 rows.append(row("number", "all/" + key, title, note, value=value))
             else:
                 rows.append(dict(row("text", "all/" + key, title, note, hint="••••••" if hidden and value else say("Empty"), secret=hidden), value="" if hidden else value))
@@ -682,13 +684,11 @@ class PhonePages:
         if key in known:
             return self.set_from_phone(dict(key=key, value=value))
         old = records[key]
-        if old in ("true", "false") and value not in ("true", "false") or re.fullmatch(r"-?\d{1,9}", old) and not re.fullmatch(r"-?\d{1,9}", value):
+        if old in ("true", "false") and value not in ("true", "false") or key not in rules_page.WRITTEN and re.fullmatch(r"-?\d{1,9}", old) and not re.fullmatch(r"-?\d{1,9}", value):
             return "value"
         if key == "server-port" and not 1 <= int(value) <= 65535 or key == "level-name" and not re.fullmatch(r"\w[\w .()-]{0,60}(?<![ .])", value):
             return "value"  # The name of the world is a folder on this computer. A phone must not lead out of the server with it.
         answer = self.effect(self.set_rule(key, value))
-        if key == "server-port":
-            self.refresh_join()
         if key == "level-name":
             self.read_rules, self.rules_now = None, {}
         return answer
@@ -856,10 +856,21 @@ class PhonePages:
                 rows.append(row("item", key, world["name"], source, art=art, symbol="globe.europe.africa", mark=say("Too new for this server") if late else "", tone="waiting" if late else "",
                                 buttons=[row("button", "worlds/use/" + key, say("Use"), style="" if late else "main",
                                              form=form(world["name"], text, say("Try it anyway" if late else "Use this world"), bool(late)))]))
-            return dict(ok=True, title=say("Bring a world"), here=say("Find a world"), note="" if rows else say("No worlds were found on the PC. A ZIP or a folder can be chosen there, under Worlds."), groups=[dict(title="", rows=rows)])
+            fresh = row("button", "worlds/new", say("New world"), symbol="sparkles", form=form(say("A new world?"), "\n\n".join(map(say, filter(None, (
+                "Your current world moves to the backups, where you can bring it back." if self.world_folder().is_dir() else "This server has no world right now. Minecraft makes one at the next start.",
+                "If you want a certain world, type its seed. Leave it empty for a surprise.",
+                "The server stops, the old world moves to the backups, and Minecraft makes a new one." if running else "")))), say("Make a new world"), fields=[(say("Seed"), "", 1)]))
+            return dict(ok=True, title=say("Bring a world"), here=say("Find a world"), note="" if rows else say("No worlds were found on the PC. A ZIP or a folder can be chosen there, under Worlds."), groups=[dict(title="", rows=[fresh]), dict(title="", rows=rows)])
         return work
 
     def act_worlds(self, what, name, value, _):
+        if what == "new":
+            if self.process is None and self.is_server_reachable():
+                return "port"
+            if self.backing_up:
+                return "busy"
+            self.new_world(value, sure=True)
+            return None
         world = (self.phone_worlds or {}).get(name)
         if what != "use" or world is None or not world["path"].is_dir():
             return "missing"
@@ -878,16 +889,24 @@ class PhonePages:
         rows = [row("text", "friends/address", say("Public address"), say("The address your friends type into Minecraft, wherever they are."), value=address, hint="name.playit.gg")]
         if address:
             rows.insert(0, row("share", "friends/invite", say("Invitation"), self.invitation(address, say), text=self.invitation(address, say), symbol="envelope"))
+        tail = [row("number", "all/server-port", say("Server port"), say("25565 is the normal one. If you use Playit, change the tunnel to match."), value=str(self.get_server_port()), least=1, most=65535)]
+        wrong = self.astray()
+        if wrong:
+            tail.insert(0, row("button", "friends/port", say(f"Use port {wrong[1]}"), say(f"Your tunnel leads to port {wrong[1]}, but this server uses port {port}. Friends far away can't join like this."),
+                               symbol="arrow.triangle.branch", style="main"))
         home = [row("share", "friends/near/" + each, each, say("For friends on your Wi-Fi"), text=self.invitation(each, say), symbol="wifi") for each in near]
         tunnel = [row("switch", "friends/playit", say("Start Playit with the server"), say("Turn this on if Playit does not already start with Windows."), value=str(bool(self.auto_start_playit_var.get())).lower()),
                   row("link", TUNNELS, say("Open tunnels"), say(f"The tunnel leads to 127.0.0.1:{port} on the PC."), symbol="safari")]
         return dict(title=say("Friends"), groups=[dict(title=say("Friends anywhere"), rows=rows), dict(title=say("Friends on your Wi-Fi"), rows=home),
-                                                  dict(title="Playit", note=say("Playit is a free service that gives your PC a public address. You do this once."), rows=tunnel)])
+                                                  dict(title="Playit", note=say("Playit is a free service that gives your PC a public address. You do this once."), rows=tunnel + tail)])
 
     def act_friends(self, what, _, value, __):
         if what == "address":
             self.set_address(value)
             return None if self.playit_address_var.get() == re.sub(r"^\w+://", "", value.strip()).rstrip("/") else dict(refused=True)
+        if what == "port":
+            wrong = self.astray()
+            return self.effect(self.set_rule("server-port", str(wrong[1]))) if wrong else "missing"
         if what != "playit":
             return "unknown"
         if value == "true" and not Path(self.playit_path_var.get().strip()).is_file() and not hosting.playit_path():

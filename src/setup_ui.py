@@ -65,13 +65,7 @@ class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops, door.Door
         data = json.loads(file.read_text(encoding="utf-8-sig")) if file.exists() and not door.back() else {}  # Who comes back from a server has used the setup already.
         self.memory = hosting.memory_gb()
         self.saved = hosting.recent_servers()
-        self.seed_port, self.avoid_ports = int(data.get("port", 25565)), set()
-        for folder in self.saved:
-            try:
-                lines = (folder / "server.properties").read_text(errors="ignore").splitlines()
-                self.avoid_ports.update(int(line.split("=", 1)[1]) for line in lines if line.startswith("server-port="))
-            except (OSError, ValueError):
-                continue
+        self.seed_port = int(data.get("port", 25565))
         self.root_folder = tk.StringVar(value=str(installer.servers() if installer.installed() else BASE))
         self.name = tk.StringVar(value=data.get("server_name") or t("My Server"))
         self.name.set(self.free_name(self.name.get()))
@@ -159,6 +153,8 @@ class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops, door.Door
         draw = {"My servers": self.draw_library, "New server": self.draw_new, "Modpacks": self.draw_packs, "Phone": self.draw_phone, "Launcher": self.draw_launcher}[name]
         if name not in self.built or name in ("My servers", "New server", "Phone"):
             self.built.add(name)
+            if name == "New server":
+                self.pick_port()  # Servers may have come or gone since.
             draw(self.fresh(name))
         self.stage.show(name)
         if name == "Phone":
@@ -496,10 +492,22 @@ class Setup(update_page.UpdatePage, phone_page.PhonePage, drops.Drops, door.Door
             result, number = f"{name} {number}", number + 1
         return result
 
+    @staticmethod
+    def ports_of_servers():
+        """The ports of all servers on the list, read anew each time. One that was taken off the list gives its port back."""
+        found = set()
+        for folder in hosting.recent_servers():
+            try:
+                lines = (folder / "server.properties").read_text(encoding="utf-8", errors="ignore").splitlines()
+                found.update(int(line.split("=", 1)[1]) for line in lines if line.startswith("server-port="))
+            except (OSError, ValueError):
+                continue
+        return found
+
     def pick_port(self):
         if self.auto_port:
             try:
-                self.port.set(str(hosting.suggest_port(self.seed_port, self.avoid_ports)))
+                self.port.set(str(hosting.suggest_port(self.seed_port, self.ports_of_servers())))
             except ValueError:
                 self.auto_port = False
 

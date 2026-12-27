@@ -27,7 +27,8 @@ class WorldsPage:
         self.world_nav = neon.LiquidNav(top, ["Backups", "Bring a world"], command=self.show_worlds, size=15)
         self.world_nav.pack(side="left")
         neon.push(top, "Back up now", self.backup, "primary", 130, 42).pack(side="right")
-        neon.push(top, "Open folder", self.open_backups, "quiet", 104, 42).pack(side="right", padx=8)
+        neon.push(top, "New world", self.new_world, "pink", 116, 42).pack(side="right", padx=(8, 0))
+        neon.push(top, "Open folder", self.open_backups, "quiet", 104, 42).pack(side="right")
         self.world_stage = neon.Stage(page)
         self.world_stage.grid(row=1, column=0, sticky="nsew")
         mine, fresh = self.world_stage.add("Backups"), self.world_stage.add("Bring a world")
@@ -102,7 +103,48 @@ class WorldsPage:
     def bring_world(self, path, sure=False):
         bring = worlds.bring if path.is_dir() else hosting.restore_world
         self.when_stopped("Restore now?", "The server has to stop for this and starts again afterwards.", "Restart and restore",
-                          lambda: self.world_job("Restoring the backup…", lambda server, name, status: bring(server, name, path, status), lambda path: "World restored."), sure=sure)
+                          lambda: self.world_job("Restoring the backup…", lambda server, name, status: bring(server, name, path, status), lambda kept: self.moved_places(kept, path, "World restored.")), sure=sure)
+
+    def new_world(self, seed=None, sure=False):
+        """Minecraft only makes a world where none is. The old one goes to the backups, so nobody has to delete folders by hand."""
+        if self.backing_up:
+            return
+        if not sure:
+            there = self.world_folder().is_dir()
+            answer = neon.ask(self.root, "A new world?", "\n\n".join(t(text) for text in (
+                "Your current world moves to the backups, where you can bring it back." if there else "This server has no world right now. Minecraft makes one at the next start.",
+                "If you want a certain world, type its seed. Leave it empty for a surprise.")), ("Make a new world", "Cancel"), entry="")
+            if not answer or answer[0] != 0:
+                return
+            seed = answer[1]
+
+        def job():
+            try:
+                self.update_property_value("level-seed", self.core.encode_motd_value(" ".join((seed or "").split())))
+            except OSError as exc:
+                self.say(trust.explain(exc, "server.properties"), neon.RED)
+                self.resume = False
+                return
+            self.rules_later = {}  # They were meant for the old world.
+            self.save_note("rules.json", {})
+            self.world_job("Making room for the new world…", worlds.renew, lambda kept: self.moved_places(kept, None, "Ready. Minecraft makes the new world at the next start."))
+        self.when_stopped("Change the world now?", "The server stops, the old world moves to the backups, and Minecraft makes a new one.", "Restart and change", job, sure=sure)
+
+    def moved_places(self, kept, source, text):
+        """Homes and warps belong to one world, although every world of this server has the same name. Returns the text."""
+        def move():
+            every, name = self.commander.data.setdefault("worlds", {}), self.world_name()
+            back = every.get(source.name) if source else None
+            if source and source.suffix == ".zip" and source.parent == self.folder / "backups/worlds":
+                return  # An older copy of the same world.
+            old = every.pop(name, None)
+            if old and kept and kept.exists():
+                every[kept.name] = old
+            if back:
+                every[name] = back
+            self.commander.save()
+        self._post_ui(move)
+        return text
 
     def delete_backup(self, row):
         if neon.ask(self.root, "Delete this backup?", f"{row.title}\n\nThis cannot be undone.", ("Delete", "Cancel"), kind="danger") == 0:
@@ -122,7 +164,7 @@ class WorldsPage:
         self.backing_up = True
         self.say(text)
         self.set_status(self.status_var.get())
-        name = self.read_property_value("level-name", "world") or "world"
+        name = self.world_name()
 
         def run():
             good, message = True, ""
@@ -212,5 +254,5 @@ class WorldsPage:
         def job():
             self.rules_later = {}  # They were meant for the old world.
             self.save_note("rules.json", {})
-            self.world_job("Copying the world…", lambda server, name, status: worlds.bring(server, name, source, status), lambda path: "Your world is ready. Press Start.")
+            self.world_job("Copying the world…", lambda server, name, status: worlds.bring(server, name, source, status), lambda kept: self.moved_places(kept, source, "Your world is ready. Press Start."))
         self.when_stopped("Change the world now?", "The server saves the old world, swaps in the new one and starts again.", "Restart and change", job, sure=sure)

@@ -16,6 +16,8 @@ You only have to do this once:
 2. Press **Open tunnels** and create a tunnel for **Minecraft Java**. As its target, enter the address Voxtide shows you, usually `127.0.0.1` and your port.
 3. Playit now shows an address that looks a bit like `name.playit.gg`. Copy it and paste it into Voxtide.
 
+The tunnel and your server have to use the same port. If you have several servers, each one may have its own. While Playit is running, **Friends** tells you when the tunnel leads somewhere else, and one press gives your server the tunnel's port. **Change port** on the same page lets you type one yourself. A running server uses it after a restart.
+
 From now on this address is on Home as well. **Copy invitation** puts a ready-made message for your friends on the clipboard.
 
 > [!IMPORTANT]

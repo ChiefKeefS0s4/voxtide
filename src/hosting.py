@@ -321,6 +321,64 @@ def playit_trouble(path):
     return "link" if b"waiting for secret" in said or b"invalid secret" in said else "full" if b"over limit" in said else ""
 
 
+PLAYIT_PIPE = r"\\.\pipe\playitd-system"
+
+
+def playit_tunnels():
+    """What the Playit on this computer passes on to it: a list of (public address, port here). None if it does not run, is still starting or does not tell.
+
+    Its own window asks the same way. Nothing is changed. Call it from a thread, a pipe on Windows has no time limit.
+    """
+    try:
+        if system.MAC:
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as line:
+                line.settimeout(4)
+                line.connect(str(system.programs_data() / "playit_gg/playitd.sock"))
+                with line.makefile("rwb") as talk:
+                    return tunnels_from(talk)
+        with open(PLAYIT_PIPE, "r+b", buffering=0) as talk:
+            return tunnels_from(talk)
+    except (OSError, ValueError, LookupError, TypeError, AttributeError):
+        return None
+
+
+def tunnels_from(talk):
+    """The talk with Playit: it greets, one question, one answer, each a line of JSON."""
+    def hear():
+        data = b""
+        while not data.endswith(b"\n") and len(data) < 1 << 20:
+            piece = talk.readline()
+            if not piece:
+                raise ValueError("Playit hung up.")
+            data += piece
+        return json.loads(data)
+    hello = hear()
+    talk.write(json.dumps(dict(ipc_version=hello["data"]["protocol"]["ipc_version"], request_id=1, request=dict(type="get_state"))).encode() + b"\n")
+    talk.flush()
+    for _ in range(50):
+        said = hear()
+        if said["message_kind"] == "response":
+            break
+    state = said["data"]["response"]["data"]
+    if state["state"] != "running":
+        return None
+    here, found = lan_addresses(), []
+    for tunnel in state["data"]["tunnels"]:
+        host, _, port = tunnel["destination"].rpartition(":")
+        if not tunnel.get("is_disabled") and port.isdigit() and (host.startswith("127.") or host in ("localhost", "[::1]", "0.0.0.0", *here)):
+            found.append((tunnel["display_address"], int(port)))
+    return found
+
+
+def tunnel_for(port, address, tunnels):
+    """The tunnel friends use for Minecraft although it leads to another port than this server's. None if all is well or nobody can know."""
+    if not tunnels or any(at == port for _, at in tunnels):
+        return None
+    # Minecraft finds the port of a Java tunnel by itself, so its address shows none. Tunnels for other things show one.
+    mine = [tunnel for tunnel in tunnels if tunnel[0] == address] or [tunnel for tunnel in tunnels if ":" not in tunnel[0]] or [tunnel for tunnel in tunnels if tunnel[1] == 25565]
+    return mine[0] if len(mine) == 1 else None
+
+
 def playit_path():
     if system.MAC:
         app = playit_app()

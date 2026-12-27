@@ -365,7 +365,8 @@ class FollowPage:
     # The swap
 
     def world_name(self):
-        return self.read_property_value("level-name", "world") or "world"
+        """The name of its folder. Minecraft writes umlauts in the file as \\u00FC and the like."""
+        return self.core.decode_motd_value(self.read_property_value("level-name", "world")).strip() or "world"
 
     def renewal_ready(self, alone=False):
         renewal, _, mark, change, file = self.renewal

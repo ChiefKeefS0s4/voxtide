@@ -37,6 +37,7 @@ NUMBERS = {
 }
 LIVE = {"white-list": lambda v: "whitelist " + ("on" if v == "true" else "off"), "difficulty": lambda v: "difficulty " + v,
         "gamemode": lambda v: "defaultgamemode " + v}
+WRITTEN = "level-name", "level-seed"  # Words of the user. Outside ASCII they are written the way every Minecraft reads them.
 CHOICES = {"gamemode": GAME_MODES, "difficulty": DIFFICULTIES}
 CHOOSERS = (("gamemode", "Game mode", GAME_MODES, "survival"), ("difficulty", "Difficulty", DIFFICULTIES, "easy"))
 UNCHECKED = ("Let unchecked accounts in?", "Anyone could join under any name, including yours. Operators are not safe either. Only do this for a server on your own network.", "Turn off checks", "Keep checking")
@@ -62,7 +63,7 @@ class RulesPage:
         return value.lower() == "true" if isinstance(default, bool) else value
 
     def world_folder(self):
-        return self.folder / (self.read_property_value("level-name", "world") or "world")
+        return self.folder / self.world_name()
 
     def _page_rules(self, page):
         self.read_rules = None
@@ -161,12 +162,16 @@ class RulesPage:
         """Returns when it counts: now, from the next start (saved), after a restart, or nothing if it could not be saved."""
         if MOVED.get(key) in self.game_rules():
             return self.set_game_rule(MOVED[key], value)
+        if key in WRITTEN:
+            value = self.core.encode_motd_value(value)
         try:
             self.update_property_value(key, value)
         except OSError as exc:
             self.say(trust.explain(exc, "server.properties"), neon.RED)
             return ""
         self.keep_rule(key, value)
+        if key == "server-port":
+            self.show_port()
         if self.process is None:
             self.say("Saved")
             return "saved"
@@ -197,10 +202,10 @@ class RulesPage:
             row = neon.Row(name, t(notes[key]) if key in notes else key, data=key)
             if value in ("true", "false"):
                 row.toggle = value == "true"
-            elif re.fullmatch(r"-?\d{1,9}", value) and key != "server-port" and key not in CHOICES:
+            elif re.fullmatch(r"-?\d{1,9}", value) and key not in ("server-port", *WRITTEN) and key not in CHOICES:
                 row.number = value
             else:
-                shown = "••••••" if value and self.secret(key) else self.core.decode_motd_value(value).replace("\n", "  ") if key == "motd" else value
+                shown = "••••••" if value and self.secret(key) else self.core.decode_motd_value(value).replace("\n", "  ") if key in ("motd", *WRITTEN) else value
                 row.note, row.button, row.kind = re.sub("§.", "", shown) or t("Empty"), "Change", "secondary"
             rows.append(row)
         self.rule_rows.set(rows, keep=True)
@@ -246,6 +251,8 @@ class RulesPage:
             self.go("Server list") if key == "motd" else self.change_port()
             return
         now = self.read_property_value(key)
+        if key in WRITTEN:
+            now = self.core.decode_motd_value(now)
         if key in CHOICES:
             choices = CHOICES[key]
             picked = neon.choose(self.root, row.title, choices, now.capitalize() if now.capitalize() in choices else choices[int(now)] if now in ("0", "1", "2", "3") else choices[0])
@@ -269,8 +276,17 @@ class RulesPage:
                 self.say("Use a number from 1 to 65535.", neon.RED)
                 return
             self.set_rule("server-port", str(int(answer[1])))
+
+    def show_port(self):
+        """The port was changed somewhere. Every page that names it says the new one."""
+        if "Rules" in self.built:
             self.port_text.set(f"Port {self.get_server_port()}")
-            self.refresh_join()
+            if self.rule_stage.current == "Everything":
+                self.list_rules()
+        if self.process is None and not self.checking:
+            self.overview_note.set(self.idle_note())
+        self.refresh_join()
+        self.look_at_tunnels()
 
     # Game rules
 

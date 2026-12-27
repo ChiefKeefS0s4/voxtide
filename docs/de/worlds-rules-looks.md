@@ -8,6 +8,8 @@
 
 Ältere Welten wandelt Minecraft beim ersten Öffnen um. Andersherum geht es nicht: Eine Welt aus einer neueren Version kann ein älterer Server meistens nicht öffnen. Voxtide warnt dich, bevor du es versuchst.
 
+**Neue Welt** fängt von vorne an. Deine jetzige Welt wandert zu den Backups, und Minecraft macht beim nächsten Start eine neue, auf Wunsch aus einem bestimmten Seed. Du musst keine Ordner von Hand löschen, und Datenpakete bleiben beim Server.
+
 **Jetzt sichern** speichert die aktuelle Welt als ZIP, und jedes Backup auf der Seite lässt sich mit einem Klick zurückholen. Wenn du **Nach jeder Sitzung sichern** einschaltest, musst du nie wieder daran denken.
 
 Auch Datenpakete gehören zu einer Welt. Du findest sie [unter Mods](mods-and-modpacks.md#datenpakete-und-texturpakete), oder du ziehst eins auf das Fenster, und es landet in der aktuellen Welt. Dafür braucht es Minecraft 1.13 oder neuer.

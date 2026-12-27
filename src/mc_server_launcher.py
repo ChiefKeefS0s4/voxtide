@@ -552,6 +552,7 @@ class MinecraftLauncherApp(console_ui.Pages):
         self._shutdown_process = None
         self._shutdown_mode = None
         self.playit_process = None
+        self.ended = -60.0  # When the last session was over
         self.ai_process = None
         self.ai_service_port = None
         self.backing_up = False
@@ -669,11 +670,14 @@ class MinecraftLauncherApp(console_ui.Pages):
         self.under.configure(height=1)
         self.backup_button.configure(state="disabled" if self.backing_up or self.external_server_detected else "normal")
         if not active:
-            self.overview_note.set(f"Up to {self.max_ram_var.get()} GB memory  ·  Port {self.get_server_port()}")
+            self.overview_note.set(self.idle_note())
             self.refresh_join()
         if text != "FAILED":
             self.show_trouble()
         self.tell_phone()
+
+    def idle_note(self):
+        return f"Up to {self.max_ram_var.get()} GB memory  ·  Port {self.get_server_port()}"
 
     def persist_config(self):
         try:
@@ -697,10 +701,14 @@ class MinecraftLauncherApp(console_ui.Pages):
 
     def set_port_if_busy(self):
         port = self.get_server_port()
-        if hosting.free_port(port):
+        while not hosting.free_port(port):  # After a restart the system may need a moment to give the server's own port back.
+            if time.monotonic() - self.ended > 4:
+                break
+            time.sleep(.1)
+        else:
             return True
         try:
-            choice = hosting.suggest_port()
+            choice = hosting.suggest_port(port if port < 65400 else 25565)
         except ValueError as exc:
             self.say(trust.explain(exc), neon.RED)
             return False
@@ -709,7 +717,7 @@ class MinecraftLauncherApp(console_ui.Pages):
             return False
         self.update_property_value("server-port", str(choice))
         self.external_server_detected = False
-        self.refresh_join()
+        self.show_port()
         return True
 
     def when_stopped(self, title, text, yes, job, cancel=None, sure=False):
@@ -864,7 +872,7 @@ class MinecraftLauncherApp(console_ui.Pages):
         failed = not forced and bool(exit_code or not (self.ready or requested))
         played = self.ready and not forced and not failed
         early, since = not self.ready and not requested, self.server_started_at or time.time()
-        self.process = None
+        self.process, self.ended = None, time.monotonic()
         self.server_started_at = None
         self._shutdown_process = None
         self._shutdown_mode = None
@@ -1146,6 +1154,7 @@ class MinecraftLauncherApp(console_ui.Pages):
         self.show_trouble()
         self.say("Your server is online. Copy an address and join.", neon.LIME)
         self.start_playit(self.active_playit)
+        self.look_at_tunnels(told=False)
         self.pack_started()
 
     def update_property_value(self, key, value):
@@ -1418,7 +1427,8 @@ class MinecraftLauncherApp(console_ui.Pages):
         if relay and relay.poll() is None:
             try:
                 relay.kill()  # Everyone has left already, and it writes nothing.
-            except OSError:
+                relay.wait(2)  # It holds the server's port until then.
+            except (OSError, subprocess.TimeoutExpired):
                 pass
 
     def stop_playit(self):

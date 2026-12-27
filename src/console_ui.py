@@ -134,7 +134,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             for child in self.stage.pages[name].winfo_children():
                 child.destroy()
         self.build_page(name)
-        refresh = {"Players": self.refresh_players, "Worlds": self.refresh_worlds, "Mods": self.refresh_mods, "Friends": self.refresh_join}.get(name)
+        refresh = {"Players": self.refresh_players, "Worlds": self.refresh_worlds, "Mods": self.refresh_mods, "Friends": self.refresh_friends}.get(name)
         if refresh:
             refresh()
         self.stage.show(name)
@@ -224,6 +224,7 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             self.friend_rows.set(self.join_addresses()[:-1])
             port = self.active_port or self.get_server_port()
             self.tunnel_text.set(f"Make a Minecraft Java tunnel to 127.0.0.1:{port}, then paste the address Playit gives you.")
+            self.show_tunnel()
 
     def join_pressed(self, row):
         if row.data == "setup":
@@ -1087,6 +1088,9 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             for name, command in reversed(buttons):
                 neon.push(card, name, command, "secondary", 108).pack(side="right", padx=(0, 12))
             neon.words(card, text or "", 14, fit=True, var=None if text else self.tunnel_text).pack(side="left", fill="x", expand=True, padx=(0, 10), pady=12)
+        self.port_card = tk.Frame(page, bg=neon.BG)
+        self.port_card.grid(row=6, column=0, sticky="ew")
+        self.port_shown = None
         line = tk.Frame(page, bg=neon.BG)
         line.grid(row=7, column=0, sticky="ew", padx=4, pady=(10, 4))
         self.address_entry = neon.field(line, hint="Paste the public address here", size=16, height=46)
@@ -1103,6 +1107,74 @@ class Pages(rules_page.RulesPage, list_page.ListPage, worlds_page.WorldsPage, pa
             card.grid(row=9, column=0, sticky="ew", padx=4, pady=(8, 4))
             neon.push(card, "Make a modpack", self.open_export, "pink", 150).pack(side="right", padx=12)
             neon.words(card, "Your server has mods, so friends need the same ones. One file brings them everything.", 14, fit=True).pack(side="left", fill="x", expand=True, padx=(20, 10), pady=16)
+
+    # Playit has to lead to the port of this server
+
+    def refresh_friends(self):
+        self.refresh_join()
+        self.look_at_tunnels()
+
+    tunnels = None  # Addresses and ports as Playit names them, None if it does not run
+    tunnel_asked, tunnel_shown = 0, 0  # How often Playit was asked, and which answer is shown
+
+    def astray(self):
+        """The tunnel that leads past this server, or None."""
+        return hosting.tunnel_for(self.active_port or self.get_server_port(), self.playit_address_var.get().strip(), self.tunnels)
+
+    def show_tunnel(self):
+        """The port of this server, and whether the tunnel leads there."""
+        if "Friends" not in self.built or not self.port_card.winfo_exists():
+            return
+        port, wrong = self.active_port or self.get_server_port(), self.astray()
+        fits = bool(self.tunnels) and any(at == port for _, at in self.tunnels)
+        if self.port_shown == (port, wrong, fits):
+            return
+        self.port_shown = port, wrong, fits
+        for child in self.port_card.winfo_children():
+            child.destroy()
+        card = neon.Panel(self.port_card, neon.mix(neon.CARD, neon.AMBER, .14) if wrong else neon.CARD)
+        card.pack(fill="x", padx=4, pady=4)
+        neon.push(card, "Change port", self.change_port, "secondary", 116).pack(side="right", padx=(0, 12), pady=14)
+        if wrong:
+            neon.push(card, f"Use port {wrong[1]}", self.follow_tunnel, "primary", 130).pack(side="right", padx=(0, 8), pady=14)
+        neon.words(card, f"Your tunnel leads to port {wrong[1]}, but this server uses port {port}. Friends far away can't join like this." if wrong else
+                   f"This server uses port {port}, and your tunnel leads there." if fits else f"This server uses port {port}. The tunnel has to lead to the same one.", 14, fit=True).pack(
+            side="left", fill="x", expand=True, padx=(20, 10), pady=14)
+
+    def follow_tunnel(self):
+        wrong = self.astray()
+        if wrong:
+            self.set_rule("server-port", str(wrong[1]))
+
+    def look_at_tunnels(self, told=True):
+        """Ask Playit in the background. With told=False the server has just started, and somebody who uses Playit should hear about a wrong port."""
+        uses, server = bool(self.playit_address_var.get().strip() or self.auto_start_playit_var.get()), self.process
+        self.tunnel_asked += 1
+        number = self.tunnel_asked
+
+        def work():
+            for tries in range(1 if told or not uses else 15):  # Playit may have been started a moment ago as well.
+                if tries:
+                    time.sleep(2)
+                found = hosting.playit_tunnels()
+                if found or self._closing or self.process is not server:
+                    break
+
+            def show():
+                if number >= self.tunnel_shown:  # A slow answer never replaces a newer one.
+                    self.tunnel_shown, self.tunnels = number, found
+                    self.show_tunnel()
+                if told or not found or self.process is not server or server is None:
+                    return
+                wrong, port = self.astray(), self.active_port
+                if wrong and uses:
+                    self.say(f"Your tunnel leads to port {wrong[1]}, but this server uses port {port}. Friends far away can't join like this.", neon.AMBER,
+                             f"Use port {wrong[1]}", self.follow_tunnel, seconds=20)
+                fitting = [address for address, at in found if at == port and ":" not in address]
+                if len(fitting) == 1:
+                    self.offer_address(fitting[0])
+            self._post_ui(show)
+        threading.Thread(target=work, daemon=True).start()
 
     def open_export(self):
         self.go("Mods")
